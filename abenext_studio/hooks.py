@@ -1,0 +1,26 @@
+app_name = "abenext_studio"
+app_title = "Abenext Studio"
+app_publisher = "Abenext"
+app_description = "Premium, animated websites managed from Frappe. Beautiful websites. Connected businesses."
+app_email = "dev@abenext.com"
+app_license = "Proprietary"
+required_apps = ["frappe"]
+
+# The Studio shell is a single-page app at /studio. Every sub-route is served by the same entry page,
+# which checks the session and roles on the server before anything is sent to the browser.
+website_route_rules = [
+	{"from_route": "/studio/<path:app_path>", "to_route": "studio"},
+]
+
+before_install = "abenext_studio.install.ensure_roles"
+after_install = "abenext_studio.install.after_install"
+
+add_to_apps_screen = [
+	{
+		"name": "abenext_studio",
+		"logo": "/assets/abenext_studio/images/studio-mark.svg",
+		"title": "Abenext Studio",
+		"route": "/studio",
+		"has_permission": "abenext_studio.api.shell.has_app_permission",
+	}
+]
