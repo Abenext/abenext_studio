@@ -24,6 +24,7 @@ STATIC_RESERVED = (
 	"/socket.io",
 	"/website_script.js",
 	"/studio",
+	"/studio-preview",
 	"/printview",
 	"/print",
 	"/unsubscribe",

@@ -24,3 +24,9 @@ add_to_apps_screen = [
 		"has_permission": "abenext_studio.api.shell.has_app_permission",
 	}
 ]
+
+# Draft previews (/studio-preview/...) for signed-in Studio users; see engine/runtime.py.
+page_renderer = ["abenext_studio.engine.runtime.StudioPreviewRenderer"]
+
+# Rebuild the component and animation registries after `bench clear-cache`.
+clear_cache = "abenext_studio.engine.registry.clear_registry"
