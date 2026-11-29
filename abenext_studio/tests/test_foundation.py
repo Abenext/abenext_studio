@@ -147,7 +147,8 @@ class TestStudioFoundation(FrappeTestCase):
 		self.assertTrue(boot["capabilities"]["edit_content"])
 		self.assertFalse(boot["capabilities"]["design"])
 		self.assertEqual(boot["environment"]["erpnext_installed"], "erpnext" in frappe.get_installed_apps())
-		self.assertFalse(boot["website"]["exists"])
+		self.assertTrue(boot["website"]["data_model_available"])
+		self.assertEqual(boot["website"]["exists"], bool(frappe.db.exists("Studio Website", {})))
 
 	def test_boot_is_get_only(self):
 		from frappe import allowed_http_methods_for_whitelisted_func
