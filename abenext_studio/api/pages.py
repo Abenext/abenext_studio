@@ -23,14 +23,23 @@ PAGE_FIELDS = (
 )
 SECTION_FIELDS = (
 	"section_id", "label", "component", "component_version", "variant", "anchor",
-	"visibility", "hidden", "props", "style", "animation",
+	"visibility", "hidden", "props", "style", "animation", "responsive",
 )  # fmt: skip
+
+
+# Returned by page_payload for display; ignored if a client sends them back.
+SECTION_DISPLAY_KEYS = ("component_name", "available")
 
 
 def _json(value):
 	if value in (None, ""):
 		return {}
 	return json.loads(value) if isinstance(value, str) else value
+
+
+def _component_name(reg, section) -> str:
+	comp = reg.resolve(section.component, section.component_version)
+	return comp.manifest["name"] if comp else section.component
 
 
 def page_payload(doc, with_sections: bool = True) -> dict:
@@ -48,12 +57,16 @@ def page_payload(doc, with_sections: bool = True) -> dict:
 		"noindex": bool(doc.noindex),
 		"section_count": len(doc.sections),
 		"draft_rev": doc.draft_rev,
+		"preview_url": f"/studio-preview/page/{doc.name}",
 		"published_rev": doc.published_rev,
 		"modified": str(doc.modified),
 		"modified_by": doc.modified_by,
 		"modified_by_name": get_fullname(doc.modified_by),
 	}
 	if with_sections:
+		from abenext_studio.engine.registry import get_registry
+
+		reg = get_registry()
 		data["sections"] = [
 			{
 				"section_id": s.section_id,
@@ -67,6 +80,9 @@ def page_payload(doc, with_sections: bool = True) -> dict:
 				"props": _json(s.props),
 				"style": _json(s.style),
 				"animation": _json(s.animation),
+				"responsive": _json(s.responsive),
+				"component_name": _component_name(reg, s),
+				"available": reg.resolve(s.component, s.component_version) is not None,
 			}
 			for s in doc.sections
 		]
@@ -152,13 +168,19 @@ def _apply_sections(doc, sections):
 	existing = {s.section_id: s for s in doc.sections}
 	doc.set("sections", [])
 	for raw in sections:
+		if isinstance(raw, dict):
+			raw = {k: v for k, v in raw.items() if k not in SECTION_DISPLAY_KEYS}
 		row = only_keys(raw, SECTION_FIELDS, _("A section"))
 		prev = existing.get(row.get("section_id"))
 		values = {}
 		if prev:
 			values = {f: prev.get(f) for f in SECTION_FIELDS}
+			if row.get("component") and row["component"] != prev.component:
+				# a different component starts from its own defaults, not the old one's settings
+				for f in ("component_version", "variant", "props", "style", "animation", "responsive"):
+					values[f] = None
 		values.update(row)
-		for f in ("props", "style", "animation"):
+		for f in ("props", "style", "animation", "responsive"):
 			if isinstance(values.get(f), dict | list):
 				values[f] = json.dumps(values[f], sort_keys=True)
 		doc.append("sections", values)

@@ -211,8 +211,11 @@ def _pairs():
 		yield ("ink-muted", s, 4.5, True)
 		yield ("link", s, 4.5, True)
 		yield ("link-hover", s, 4.5, True)
+		yield ("brand", s, 4.5, True)  # components use the brand colour for small text (eyebrows, labels)
 		yield ("border-interactive", s, 3.0, False)
 		yield ("focus-ring", s, 3.0, False)
+	for s in ("surface", "surface-alt"):
+		yield ("ink-subtle", s, 4.5, True)  # captions and footnotes
 	for s in dark:
 		yield ("ink-inverse", s, 4.5, True)
 		yield ("focus-ring-on-dark", s, 3.0, False)

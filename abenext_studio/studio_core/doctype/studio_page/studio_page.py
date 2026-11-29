@@ -8,6 +8,7 @@ from abenext_studio.engine import guard
 from abenext_studio.engine.ids import is_section_id, new_section_id
 from abenext_studio.engine.revisions import StudioDraftDocument
 from abenext_studio.engine.routing import RouteError, check_route
+from abenext_studio.engine.sections import guard_props, validate_page_sections
 
 COMPONENT_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+$")
 ANCHOR = re.compile(r"^[a-z][a-z0-9-]{0,62}$")
@@ -19,6 +20,7 @@ SECTION_DESIGN_FIELDS = (
 	"variant",
 	"style",
 	"animation",
+	"responsive",
 	"anchor",
 	"visibility",
 	"hidden",
@@ -53,6 +55,7 @@ class StudioPage(StudioDraftDocument):
 		self.validate_sections()
 		if not self.is_new() and guard.guard_active(self):
 			self.guard_design_changes()
+		validate_page_sections(self)
 		if self.route == "/" and self.status == "Excluded":
 			frappe.throw(_("The home page can't be excluded from the website."))
 
@@ -112,7 +115,7 @@ class StudioPage(StudioDraftDocument):
 						)
 					)
 				seen_anchors.add(s.anchor)
-			for field in ("props", "style", "animation"):
+			for field in ("props", "style", "animation", "responsive"):
 				obj = _as_obj(s.get(field), field, s.idx)
 				s.set(field, json.dumps(obj, sort_keys=True) if obj else None)
 
@@ -131,6 +134,7 @@ class StudioPage(StudioDraftDocument):
 			diff = [f for f in SECTION_DESIGN_FIELDS if guard._norm(s.get(f)) != guard._norm(prev.get(f))]
 			if diff:
 				guard.refuse(diff, _("a section's layout, style or motion"))
+		guard_props(self, before)
 
 	def on_update(self):
 		self.sync_route()
