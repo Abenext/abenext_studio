@@ -1,0 +1,136 @@
+"""Route rules and reserved routes (architecture §17.2).
+
+Studio never captures a route that belongs to Frappe, ERPNext or any other installed app.
+"""
+
+import os
+import re
+
+import frappe
+from frappe import _
+
+# Prefixes owned by Frappe itself. A Studio route may not equal these or live below them.
+STATIC_RESERVED = (
+	"/app",
+	"/api",
+	"/assets",
+	"/files",
+	"/private",
+	"/login",
+	"/logout",
+	"/update-password",
+	"/me",
+	"/desk",
+	"/socket.io",
+	"/website_script.js",
+	"/studio",
+	"/printview",
+	"/print",
+	"/unsubscribe",
+	"/robots.txt",
+	"/sitemap.xml",
+	"/favicon.ico",
+)
+
+_SEGMENT = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+MAX_ROUTE_LENGTH = 140
+
+
+class RouteError(frappe.ValidationError):
+	pass
+
+
+def normalize_route(route: str | None) -> str:
+	"""Trim, lowercase and add the leading slash. '' and '/' both mean the home page."""
+	route = (route or "").strip().lower()
+	if not route or route == "/":
+		return "/"
+	if not route.startswith("/"):
+		route = "/" + route
+	return route.rstrip("/") or "/"
+
+
+def validate_route_format(route: str) -> None:
+	if route == "/":
+		return
+	if len(route) > MAX_ROUTE_LENGTH:
+		raise RouteError(_("Routes can be at most {0} characters long.").format(MAX_ROUTE_LENGTH))
+	for segment in route.strip("/").split("/"):
+		if not _SEGMENT.match(segment):
+			raise RouteError(
+				_(
+					"Use only lowercase letters, numbers and single hyphens in routes, for example /about-us. '{0}' isn't allowed."
+				).format(segment)
+			)
+
+
+def slugify(text: str) -> str:
+	text = re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
+	return re.sub(r"-{2,}", "-", text)[:80] or "page"
+
+
+def _www_routes(app: str) -> set[str]:
+	"""Routes served by an app's www folder (index files map to their folder)."""
+	routes = set()
+	try:
+		base = frappe.get_app_path(app, "www")
+	except Exception:
+		return routes
+	if not os.path.isdir(base):
+		return routes
+	for folder, _dirs, files in os.walk(base):
+		for name in files:
+			stem, ext = os.path.splitext(name)
+			if ext not in (".html", ".md", ".py") or stem.startswith("_") or stem == "__init__":
+				continue
+			rel = os.path.relpath(os.path.join(folder, stem), base).replace(os.sep, "/")
+			if rel.endswith("/index") or rel == "index":
+				rel = rel[: -len("index")].rstrip("/")
+			routes.add(normalize_route(rel.replace("_", "-")))
+			routes.add(normalize_route(rel))
+	return routes
+
+
+def get_reserved_routes() -> dict[str, str]:
+	"""Route -> owner. Static Frappe routes plus routes discovered from installed apps."""
+	reserved = {r: "frappe" for r in STATIC_RESERVED}
+	for app in frappe.get_installed_apps():
+		if app == "abenext_studio":
+			continue
+		for r in _www_routes(app):
+			if r != "/":
+				reserved.setdefault(r, app)
+		for rule in frappe.get_hooks("website_route_rules", app_name=app) or []:
+			prefix = (rule.get("from_route") or "").split("<")[0]
+			prefix = normalize_route(prefix)
+			if prefix != "/":
+				reserved.setdefault(prefix, app)
+		for item in frappe.get_hooks("standard_portal_menu_items", app_name=app) or []:
+			if item.get("route"):
+				reserved.setdefault(normalize_route(item["route"]), app)
+	return reserved
+
+
+def reserved_owner(route: str) -> str | None:
+	"""The app that owns this route (or a parent of it), or None if Studio may use it."""
+	if route == "/":
+		return None
+	reserved = get_reserved_routes()
+	parts = route.strip("/").split("/")
+	for i in range(len(parts), 0, -1):
+		candidate = "/" + "/".join(parts[:i])
+		if candidate in reserved:
+			return reserved[candidate]
+	return None
+
+
+def check_route(route: str) -> str:
+	"""Normalize, validate format and refuse reserved routes. Returns the normalized route."""
+	route = normalize_route(route)
+	validate_route_format(route)
+	owner = reserved_owner(route)
+	if owner:
+		raise RouteError(
+			_("The route {0} belongs to {1} and can't be used for a Studio page.").format(route, owner)
+		)
+	return route
