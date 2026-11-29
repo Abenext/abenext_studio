@@ -1,0 +1,62 @@
+// Small wrapper around Frappe's REST method calls. Errors come back as StudioApiError with the
+// server's message, so screens can show what actually went wrong.
+
+export class StudioApiError extends Error {
+	constructor(message, { status = 0, type = "error" } = {}) {
+		super(message);
+		this.name = "StudioApiError";
+		this.status = status;
+		this.type = type; // "permission" | "auth" | "network" | "error"
+	}
+}
+
+function serverMessage(data) {
+	try {
+		if (data && data._server_messages) {
+			const msgs = JSON.parse(data._server_messages).map((m) => JSON.parse(m).message);
+			if (msgs.length) return msgs.join(" ").replace(/<[^>]+>/g, "");
+		}
+	} catch (e) {
+		/* fall through */
+	}
+	return (data && (data.exception || data.message)) || null;
+}
+
+export async function call(method, params = {}, { http = "GET", fetchImpl = globalThis.fetch } = {}) {
+	let url = `/api/method/${method}`;
+	const init = {
+		method: http,
+		credentials: "same-origin",
+		headers: { Accept: "application/json", "X-Frappe-CSRF-Token": globalThis.csrf_token || "" },
+	};
+	if (http === "GET") {
+		const qs = new URLSearchParams(params).toString();
+		if (qs) url += `?${qs}`;
+	} else {
+		init.headers["Content-Type"] = "application/json";
+		init.body = JSON.stringify(params);
+	}
+	let res;
+	try {
+		res = await fetchImpl(url, init);
+	} catch (e) {
+		throw new StudioApiError("We couldn't reach the server. Check your connection and try again.", { type: "network" });
+	}
+	let data = null;
+	try {
+		data = await res.json();
+	} catch (e) {
+		/* non-JSON error page */
+	}
+	if (!res.ok) {
+		const type = res.status === 403 ? "permission" : res.status === 401 ? "auth" : "error";
+		const fallback =
+			type === "permission"
+				? "You don't have permission to do this in Abenext Studio."
+				: type === "auth"
+					? "Your session has ended. Please log in again."
+					: "Something went wrong on the server.";
+		throw new StudioApiError(serverMessage(data) || fallback, { status: res.status, type });
+	}
+	return data ? data.message : null;
+}

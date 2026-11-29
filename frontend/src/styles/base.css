@@ -1,0 +1,109 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: var(--stu-font-ui);
+	font-size: var(--stu-text-md);
+	line-height: 1.5;
+	color: var(--stu-navy);
+	background: var(--stu-frost);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--stu-font-heading);
+	color: var(--stu-navy);
+	margin: 0;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+}
+
+p {
+	margin: 0;
+}
+
+a {
+	color: var(--stu-action);
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: none;
+	box-shadow: var(--stu-focus);
+	border-radius: 6px;
+}
+
+.stu-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.stu-skip {
+	position: absolute;
+	left: -9999px;
+	top: 8px;
+	z-index: 1000;
+	padding: 10px 14px;
+	border-radius: var(--stu-radius-control);
+	background: var(--stu-navy);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+}
+.stu-skip:focus {
+	left: 12px;
+}
+
+.stu-eyebrow {
+	font: 700 12px/1 var(--stu-font-ui);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--stu-action);
+}
+
+.stu-mono {
+	font-family: var(--stu-font-mono);
+	font-size: 12.5px;
+}
+
+/* skeleton loading */
+.stu-skeleton {
+	display: block;
+	border-radius: 6px;
+	background: linear-gradient(90deg, #eef2f6 0%, #f7f9fb 40%, #eef2f6 80%) 0 0 / 200% 100%;
+	animation: stu-shimmer 1.4s linear infinite;
+}
+@keyframes stu-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.stu-skeleton {
+		animation: none;
+	}
+}

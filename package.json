@@ -1,0 +1,12 @@
+{
+  "name": "abenext_studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Abenext Studio build entry. The Studio shell source lives in frontend/.",
+  "scripts": {
+    "postinstall": "cd frontend && yarn install --frozen-lockfile --non-interactive || (cd frontend && yarn install --non-interactive)",
+    "build": "cd frontend && yarn build",
+    "dev": "cd frontend && yarn dev",
+    "test": "cd frontend && yarn test"
+  }
+}

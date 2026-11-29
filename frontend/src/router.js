@@ -1,0 +1,38 @@
+import { createRouter, createWebHistory } from "vue-router";
+import { NAV_GROUPS } from "./lib/nav";
+import OverviewView from "./views/OverviewView.vue";
+
+const AreaView = () => import("./views/AreaView.vue");
+const AccessView = () => import("./views/AccessView.vue");
+const NotFoundView = () => import("./views/NotFoundView.vue");
+
+const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];
+for (const group of NAV_GROUPS) {
+	for (const item of group.items) {
+		if (item.key === "overview") continue;
+		routes.push({
+			path: item.path,
+			name: item.key,
+			component: item.key === "access" ? AccessView : AreaView,
+			meta: { title: item.label, area: item.key, group: group.label },
+		});
+	}
+}
+routes.push({ path: "/:pathMatch(.*)*", name: "not-found", component: NotFoundView, meta: { title: "Not found" } });
+
+export const router = createRouter({
+	history: createWebHistory("/studio/"),
+	routes,
+	scrollBehavior: () => ({ top: 0 }),
+});
+
+router.afterEach((to) => {
+	document.title = `${to.meta.title || "Studio"} · Abenext Studio`;
+	// Move focus to the page content after navigation so keyboard and screen reader users land in the right place.
+	requestAnimationFrame(() => {
+		const main = document.getElementById("stu-main");
+		if (main && document.activeElement && document.activeElement !== document.body && !main.contains(document.activeElement)) {
+			if (!document.querySelector(".stu-nav.is-mobile.is-open")) main.focus({ preventScroll: true });
+		}
+	});
+});

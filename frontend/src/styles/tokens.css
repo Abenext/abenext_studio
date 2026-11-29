@@ -1,0 +1,106 @@
+/*
+ * Abenext Studio design tokens (approved baseline: docs/design/ui-ux.md, handoff 28 Nov 2026).
+ * These style the Studio application shell only. A customer's website theme is separate and never uses these.
+ */
+@font-face {
+	font-family: "Inter";
+	src: url("/assets/abenext_studio/fonts/inter.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Manrope";
+	src: url("/assets/abenext_studio/fonts/manrope.woff2") format("woff2");
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	src: url("/assets/abenext_studio/fonts/ibm-plex-mono-400.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	src: url("/assets/abenext_studio/fonts/ibm-plex-mono-500.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/* Brand */
+	--stu-brand: #f2115c; /* emphasis, selection outline, decorative motif */
+	--stu-action: #c20d49; /* accessible primary action with white text (5.9:1) */
+	--stu-action-hover: #a90b40;
+	--stu-tint: #fde7ef; /* selected state */
+	--stu-tint-strong: #f8cfdd;
+
+	/* Neutrals */
+	--stu-navy: #000b20; /* primary text */
+	--stu-text-2: #526178; /* secondary text */
+	--stu-text-3: #6b7a90; /* tertiary, still AA on white for 14px+ */
+	--stu-canvas: #ffffff;
+	--stu-frost: #f5f7fa; /* app background */
+	--stu-border: #e2e8f0;
+	--stu-border-strong: #cbd5e1;
+
+	/* Status */
+	--stu-success: #16794b;
+	--stu-success-bg: #e6f6ec;
+	--stu-warning: #925400;
+	--stu-warning-bg: #fff3d6;
+	--stu-error: #b42318;
+	--stu-error-bg: #fde8e8;
+	--stu-info: #33445f;
+	--stu-info-bg: #edf1f6;
+
+	/* Type */
+	--stu-font-heading: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--stu-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--stu-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--stu-text-xs: 12px;
+	--stu-text-sm: 13px;
+	--stu-text-md: 14px;
+	--stu-text-lg: 17px;
+	--stu-title-section: 24px;
+	--stu-title-page: 36px;
+
+	/* Space (4px base) */
+	--stu-s1: 4px;
+	--stu-s2: 8px;
+	--stu-s3: 12px;
+	--stu-s4: 16px;
+	--stu-s5: 24px;
+	--stu-s6: 32px;
+	--stu-s7: 40px;
+
+	/* Shape and depth */
+	--stu-radius-control: 8px;
+	--stu-radius-card: 14px;
+	--stu-radius-pill: 999px;
+	--stu-shadow-sm: 0 1px 2px rgba(0, 11, 32, 0.05);
+	--stu-shadow-md: 0 12px 28px -16px rgba(0, 11, 32, 0.28);
+	--stu-shadow-float: 0 24px 48px -24px rgba(0, 11, 32, 0.38);
+	--stu-focus: 0 0 0 2px #ffffff, 0 0 0 4px var(--stu-brand);
+
+	/* Layout */
+	--stu-nav-width: 240px;
+	--stu-nav-collapsed: 72px;
+	--stu-header-height: 64px;
+
+	/* Motion */
+	--stu-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--stu-fast: 140ms;
+	--stu-panel: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--stu-fast: 0ms;
+		--stu-panel: 0ms;
+	}
+}
