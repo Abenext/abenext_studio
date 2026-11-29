@@ -22,8 +22,15 @@ def ensure_roles() -> list[str]:
 	return created
 
 
+def ensure_route_index():
+	"""One registry row per (website, route), enforced by the database as well as by validation."""
+	if not frappe.db.has_index("tabStudio Route", "unique_website_route"):
+		frappe.db.add_unique("Studio Route", ["website", "route"], constraint_name="unique_website_route")
+
+
 def after_install():
 	ensure_roles()
+	ensure_route_index()
 	# The site Administrator can always open Studio after installation.
 	admin = frappe.get_doc("User", "Administrator")
 	if STUDIO_ADMINISTRATOR not in [r.role for r in admin.roles]:
