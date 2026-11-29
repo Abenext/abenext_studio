@@ -1,0 +1,70 @@
+{
+	"id": "hero.split",
+	"version": "1.0.0",
+	"name": "Hero",
+	"category": "hero",
+	"description": "The page's opening: headline with optional rotating words, supporting text, up to two buttons and an image.",
+	"tags": ["headline", "image", "intro"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "image-right", "name": "Image on the right" },
+		{ "id": "image-left", "name": "Image on the left" },
+		{ "id": "centered", "name": "Centred text, image below" }
+	],
+	"props_schema": {
+		"type": "object",
+		"required": ["heading"],
+		"properties": {
+			"eyebrow": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Small heading above" },
+			"heading": { "type": "string", "maxLength": 90, "x-role": "content", "x-widget": "textarea", "title": "Headline" },
+			"rotating_words": { "type": "array", "maxItems": 6, "items": { "type": "string", "maxLength": 30 }, "x-role": "content", "x-widget": "list", "title": "Rotating words", "x-help": "Shown one at a time after the headline. The first word is shown when motion is reduced." },
+			"heading_end": { "type": "string", "maxLength": 40, "x-role": "content", "x-widget": "text", "title": "Words after the rotating words" },
+			"lead": { "type": "string", "maxLength": 320, "x-role": "content", "x-widget": "textarea", "title": "Supporting text" },
+			"primary_cta": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Main button" },
+			"secondary_cta": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Second button" },
+			"image": { "$ref": "studio://image", "x-role": "content", "x-widget": "image", "title": "Image" },
+			"note": { "type": "string", "maxLength": 120, "x-role": "content", "x-widget": "text", "title": "Small note under the buttons" }
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Label" },
+					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["default", "alt", "tint", "dark"], "default": "default", "title": "Background" },
+			"image_shape": { "enum": ["rounded", "square", "arch"], "default": "rounded", "title": "Image shape" },
+			"size": { "enum": ["regular", "tall"], "default": "regular", "title": "Height" }
+		}
+	},
+	"responsive": {
+		"mobile_variants": ["centered"],
+		"hideable": { "image": "Image", "secondary_cta": "Second button", "note": "Small note" }
+	},
+	"animations": {
+		"targets": {
+			"entrance": { "label": "Text entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" },
+			"words": { "label": "Rotating words", "kind": "group", "allowed": ["rotator", "none"], "default": "rotator" },
+			"media": { "label": "Image entrance", "kind": "element", "allowed": ["reveal", "none"], "default": "reveal" }
+		}
+	},
+	"a11y": { "landmark": "none", "heading_levels": ["h1"] },
+	"defaults": {
+		"variant": "image-right",
+		"props": {
+			"eyebrow": "Welcome",
+			"heading": "A clear headline that says what you do",
+			"lead": "One or two sentences about what you offer, who it is for and why it helps.",
+			"primary_cta": { "label": "Get started", "target": { "type": "anchor", "anchor": "contact" } },
+			"secondary_cta": { "label": "Learn more", "target": { "type": "anchor", "anchor": "about" } },
+			"image": { "src": "/assets/abenext_studio/images/placeholders/landscape.svg", "alt": "", "decorative": true, "width": 1200, "height": 800 }
+		},
+		"style": {}
+	}
+}

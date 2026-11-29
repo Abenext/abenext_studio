@@ -1,0 +1,29 @@
+<div class="stu-c-cards-list__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-cards-list__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		{% if props.cards %}
+		<ul class="stu-c-cards-list__list" role="list" {{ anim("cards") }}>
+			{% for c in props.cards %}
+			{% set href = link(c.target) %}
+			<li class="stu-c-cards-list__card" data-stu-item>
+				{% if c.image and c.image.src %}<div class="stu-c-cards-list__media">{{ img(c.image, "stu-c-cards-list__img", sizes="(min-width: 900px) 33vw, 100vw") }}</div>{% endif %}
+				<div class="stu-c-cards-list__body">
+					{% if c.label %}<span class="stu-c-cards-list__label">{{ c.label }}</span>{% endif %}
+					{% if c.title %}<h3 class="stu-h4 stu-c-cards-list__title">{% if href %}<a class="stu-c-cards-list__cover" {{ link_attrs(c.target) }}>{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</h3>{% endif %}
+					{% if c.text %}<p class="stu-muted {{ hide_m('text') }}">{{ c.text }}</p>{% endif %}
+					{% if c.meta %}<p class="stu-c-cards-list__meta">{{ c.meta }}</p>{% endif %}
+				</div>
+			</li>
+			{% endfor %}
+		</ul>
+		{% endif %}
+		{% set more = link(props.more.target) if props.more else none %}
+		{% if more and props.more.label %}<div class="stu-c-cards-list__more"><a class="stu-btn stu-btn--secondary" {{ link_attrs(props.more.target) }}>{{ props.more.label }}{{ icon("arrow-right") }}</a></div>{% endif %}
+	</div>
+</div>

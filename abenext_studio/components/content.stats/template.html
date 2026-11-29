@@ -1,0 +1,16 @@
+<div class="stu-c-content-stats__wrap stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.heading %}<{{ section.heading }} class="stu-h3 stu-c-content-stats__heading">{{ props.heading }}</{{ section.heading }}>{% endif %}
+		{% if props.stats %}
+		<dl class="stu-c-content-stats__list" {{ anim("entrance") }}>
+			{% for s in props.stats %}
+			<div class="stu-c-content-stats__item" data-stu-item>
+				<dt class="stu-c-content-stats__label">{{ s.label }}</dt>
+				<dd class="stu-c-content-stats__value">{% if s.prefix %}<span>{{ s.prefix }}</span>{% endif %}<span {{ anim("numbers") }}>{{ s.value }}</span>{% if s.suffix %}<span class="stu-c-content-stats__suffix">{{ s.suffix }}</span>{% endif %}</dd>
+			</div>
+			{% endfor %}
+		</dl>
+		{% endif %}
+		{% if props.footnote %}<p class="stu-c-content-stats__note stu-muted">{{ props.footnote }}</p>{% endif %}
+	</div>
+</div>

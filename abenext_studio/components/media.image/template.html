@@ -1,0 +1,6 @@
+{% if props.image and props.image.src %}
+<figure class="stu-c-media-image__figure{% if variant == 'contained' %} stu-container{% endif %}" {{ anim("entrance") }}>
+	{{ img(props.image, "stu-c-media-image__img", sizes="100vw") }}
+	{% if props.caption %}<figcaption class="stu-c-media-image__caption">{{ props.caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}

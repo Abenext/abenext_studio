@@ -1,0 +1,24 @@
+<div class="stu-c-features-grid__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-features-grid__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		{% if props["items"] %}
+		<ul class="stu-c-features-grid__list" role="list" {{ anim("items") }}>
+			{% for f in props["items"] %}
+			<li class="stu-c-features-grid__item" data-stu-item>
+				{% if f.icon %}<span class="stu-c-features-grid__icon">{{ icon(f.icon) }}</span>{% endif %}
+				{% if f.title %}<h3 class="stu-h4">{{ f.title }}</h3>{% endif %}
+				{% if f.text %}<p class="stu-muted">{{ f.text }}</p>{% endif %}
+				{% set href = link(f.target) %}
+				{% if href and f.link_label %}<a class="stu-c-features-grid__link" {{ link_attrs(f.target) }}>{{ f.link_label }}{{ icon("arrow-right") }}</a>{% endif %}
+			</li>
+			{% endfor %}
+		</ul>
+		{% endif %}
+	</div>
+</div>

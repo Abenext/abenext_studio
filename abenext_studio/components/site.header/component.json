@@ -1,0 +1,47 @@
+{
+	"id": "site.header",
+	"version": "1.0.0",
+	"name": "Site header",
+	"category": "site",
+	"description": "Brand, main menu and an optional button. The menu comes from the website's Header menu and collapses on phones.",
+	"tags": ["navigation", "menu", "logo"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "split", "name": "Logo left, menu right" },
+		{ "id": "centered", "name": "Centred logo, menu below" }
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"brand_text": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Brand name", "x-help": "Leave empty to use the website name." },
+			"logo": { "$ref": "studio://image", "x-role": "content", "x-widget": "image", "title": "Logo" },
+			"cta": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Button" },
+			"menu_label": { "type": "string", "maxLength": 30, "default": "Menu", "x-role": "content", "x-widget": "text", "title": "Phone menu label" }
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Label" },
+					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["default", "alt", "dark"], "default": "default", "title": "Background" },
+			"sticky": { "type": "boolean", "default": true, "title": "Stay at the top while scrolling" },
+			"border": { "type": "boolean", "default": true, "title": "Bottom border" }
+		}
+	},
+	"responsive": { "hideable": { "cta": "Button" } },
+	"animations": { "targets": {} },
+	"a11y": { "landmark": "banner" },
+	"defaults": {
+		"variant": "split",
+		"props": { "cta": { "label": "Get in touch", "target": { "type": "anchor", "anchor": "contact" } } },
+		"style": {}
+	}
+}

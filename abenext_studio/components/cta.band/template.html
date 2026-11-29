@@ -1,0 +1,18 @@
+<div class="stu-c-cta-band__outer">
+	<div class="stu-c-cta-band__panel{% if style.surface == 'dark' %} stu-surface-dark{% elif style.surface == 'tint' %} stu-surface-tint{% endif %}">
+		<div class="stu-c-cta-band__inner" {{ anim("entrance") }}>
+			<div class="stu-c-cta-band__text" data-stu-item>
+				<{{ section.heading }} class="stu-h2 stu-c-cta-band__heading">{{ props.heading }}</{{ section.heading }}>
+				{% if props.text %}<p class="stu-c-cta-band__copy">{{ props.text }}</p>{% endif %}
+			</div>
+			{% set p_href = link(props.primary_cta.target) if props.primary_cta else none %}
+			{% set s_href = link(props.secondary_cta.target) if props.secondary_cta else none %}
+			{% if (p_href and props.primary_cta.label) or (s_href and props.secondary_cta.label) %}
+			<div class="stu-btns stu-c-cta-band__actions" data-stu-item>
+				{% if p_href and props.primary_cta.label %}<a class="stu-btn stu-c-cta-band__primary" {{ link_attrs(props.primary_cta.target) }}>{{ props.primary_cta.label }}{{ icon("arrow-right") }}</a>{% endif %}
+				{% if s_href and props.secondary_cta.label %}<a class="stu-btn stu-c-cta-band__secondary {{ hide_m('secondary_cta') }}" {{ link_attrs(props.secondary_cta.target) }}>{{ props.secondary_cta.label }}</a>{% endif %}
+			</div>
+			{% endif %}
+		</div>
+	</div>
+</div>

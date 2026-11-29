@@ -1,0 +1,28 @@
+{% set h = section.heading %}
+<div class="stu-c-hero-split__wrap stu-surface-{{ style.surface }}">
+	<div class="stu-container stu-c-hero-split__grid">
+		<div class="stu-c-hero-split__text" {{ anim("entrance") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			<{{ h }} class="stu-display stu-c-hero-split__title" data-stu-item>
+				{{ props.heading }}
+				{%- if props.rotating_words %} <span class="stu-c-hero-split__words" {{ anim("words") }}>{% for w in props.rotating_words %}<span data-stu-item>{{ w }}</span>{% endfor %}</span>{% endif %}
+				{%- if props.heading_end %} {{ props.heading_end }}{% endif %}
+			</{{ h }}>
+			{% if props.lead %}<p class="stu-lead stu-c-hero-split__lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+			{% set p_href = link(props.primary_cta.target) if props.primary_cta else none %}
+			{% set s_href = link(props.secondary_cta.target) if props.secondary_cta else none %}
+			{% if (p_href and props.primary_cta.label) or (s_href and props.secondary_cta.label) %}
+			<div class="stu-btns stu-c-hero-split__actions" data-stu-item>
+				{% if p_href and props.primary_cta.label %}<a class="stu-btn stu-btn--primary" {{ link_attrs(props.primary_cta.target) }}>{{ props.primary_cta.label }}{{ icon("arrow-right") }}</a>{% endif %}
+				{% if s_href and props.secondary_cta.label %}<a class="stu-btn stu-btn--secondary {{ hide_m('secondary_cta') }}" {{ link_attrs(props.secondary_cta.target) }}>{{ props.secondary_cta.label }}</a>{% endif %}
+			</div>
+			{% endif %}
+			{% if props.note %}<p class="stu-c-hero-split__note stu-muted {{ hide_m('note') }}" data-stu-item>{{ props.note }}</p>{% endif %}
+		</div>
+		{% if props.image and props.image.src %}
+		<figure class="stu-c-hero-split__media {{ hide_m('image') }}" {{ anim("media") }}>
+			{{ img(props.image, "stu-c-hero-split__img", sizes="(min-width: 900px) 50vw, 100vw", eager=true) }}
+		</figure>
+		{% endif %}
+	</div>
+</div>

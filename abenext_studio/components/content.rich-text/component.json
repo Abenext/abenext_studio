@@ -1,0 +1,43 @@
+{
+	"id": "content.rich-text",
+	"version": "1.0.0",
+	"name": "Text",
+	"category": "content",
+	"description": "A heading and formatted text: paragraphs, lists, quotes and links. Formatting is limited to safe, simple styles.",
+	"tags": ["article", "story", "about"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "narrow", "name": "Narrow column" },
+		{ "id": "side-heading", "name": "Heading beside the text" }
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"eyebrow": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Small heading above" },
+			"heading": { "type": "string", "maxLength": 140, "x-role": "content", "x-widget": "textarea", "title": "Heading" },
+			"body": { "$ref": "studio://rich-text", "x-role": "content", "x-widget": "rich-text", "title": "Text" }
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["default", "alt", "tint", "dark"], "default": "default", "title": "Background" },
+			"size": { "enum": ["regular", "large"], "default": "regular", "title": "Text size" }
+		}
+	},
+	"animations": {
+		"targets": {
+			"entrance": { "label": "Entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" }
+		}
+	},
+	"a11y": { "landmark": "none", "heading_levels": ["h2"] },
+	"defaults": {
+		"variant": "narrow",
+		"props": {
+			"eyebrow": "About",
+			"heading": "Tell your story",
+			"body": "<p>Write a few paragraphs about who you are and what you care about. Keep sentences short and use lists for details.</p><ul><li>One thing that makes you different</li><li>Another reason people choose you</li></ul>"
+		},
+		"style": {}
+	}
+}

@@ -1,0 +1,72 @@
+{
+	"id": "cards.list",
+	"version": "1.0.0",
+	"name": "Card list",
+	"category": "cards",
+	"description": "A set of cards with an image, label, title, text and link. Good for products, services, projects or articles.",
+	"tags": ["products", "projects", "gallery"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "grid", "name": "Grid" },
+		{ "id": "rows", "name": "Rows, image beside text" }
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"eyebrow": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Small heading above" },
+			"heading": { "type": "string", "maxLength": 120, "x-role": "content", "x-widget": "textarea", "title": "Heading" },
+			"lead": { "type": "string", "maxLength": 320, "x-role": "content", "x-widget": "textarea", "title": "Introduction" },
+			"cards": { "type": "array", "maxItems": 12, "x-role": "content", "x-widget": "list", "title": "Cards", "items": { "$ref": "#/$defs/card" } },
+			"more": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Button below the cards" }
+		},
+		"$defs": {
+			"card": {
+				"type": "object",
+				"properties": {
+					"image": { "$ref": "studio://image", "x-widget": "image", "title": "Image" },
+					"label": { "type": "string", "maxLength": 30, "x-widget": "text", "title": "Label" },
+					"title": { "type": "string", "maxLength": 90, "x-widget": "text", "title": "Title" },
+					"text": { "type": "string", "maxLength": 280, "x-widget": "textarea", "title": "Text" },
+					"meta": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Detail (price, date…)" },
+					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+				}
+			},
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Label" },
+					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["default", "alt", "tint", "dark"], "default": "default", "title": "Background" },
+			"columns": { "enum": ["2", "3"], "default": "3", "title": "Columns on large screens" },
+			"image_ratio": { "enum": ["landscape", "square", "portrait"], "default": "landscape", "title": "Image shape" }
+		}
+	},
+	"responsive": { "hideable": { "lead": "Introduction", "text": "Card text" } },
+	"animations": {
+		"targets": {
+			"intro": { "label": "Introduction entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" },
+			"cards": { "label": "Cards", "kind": "group", "allowed": ["reveal", "hover-lift", "none"], "default": "reveal" }
+		}
+	},
+	"a11y": { "landmark": "none", "heading_levels": ["h2", "h3"] },
+	"defaults": {
+		"variant": "grid",
+		"props": {
+			"eyebrow": "Featured",
+			"heading": "A few things worth a closer look",
+			"cards": [
+				{ "image": { "src": "/assets/abenext_studio/images/placeholders/landscape.svg", "alt": "", "decorative": true, "width": 1200, "height": 800 }, "label": "Label", "title": "Card title", "text": "A sentence or two describing this item." },
+				{ "image": { "src": "/assets/abenext_studio/images/placeholders/landscape.svg", "alt": "", "decorative": true, "width": 1200, "height": 800 }, "label": "Label", "title": "Card title", "text": "A sentence or two describing this item." },
+				{ "image": { "src": "/assets/abenext_studio/images/placeholders/landscape.svg", "alt": "", "decorative": true, "width": 1200, "height": 800 }, "label": "Label", "title": "Card title", "text": "A sentence or two describing this item." }
+			]
+		},
+		"style": {}
+	}
+}

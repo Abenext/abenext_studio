@@ -1,0 +1,42 @@
+{
+	"id": "media.image",
+	"version": "1.0.0",
+	"name": "Image",
+	"category": "media",
+	"description": "A single image with an optional caption, contained in the page width or running edge to edge.",
+	"tags": ["photo", "picture", "banner"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "contained", "name": "Page width" },
+		{ "id": "full-bleed", "name": "Edge to edge" }
+	],
+	"props_schema": {
+		"type": "object",
+		"required": ["image"],
+		"properties": {
+			"image": { "$ref": "studio://image", "x-role": "content", "x-widget": "image", "title": "Image" },
+			"caption": { "type": "string", "maxLength": 200, "x-role": "content", "x-widget": "text", "title": "Caption" }
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"ratio": { "enum": ["natural", "wide", "panorama", "square"], "default": "wide", "title": "Shape" },
+			"rounded": { "type": "boolean", "default": true, "title": "Rounded corners" },
+			"spacing": { "enum": ["none", "regular"], "default": "regular", "title": "Space above and below" }
+		}
+	},
+	"animations": {
+		"targets": {
+			"entrance": { "label": "Entrance", "kind": "element", "allowed": ["reveal", "none"], "default": "reveal" }
+		}
+	},
+	"a11y": { "landmark": "none" },
+	"defaults": {
+		"variant": "contained",
+		"props": {
+			"image": { "src": "/assets/abenext_studio/images/placeholders/landscape.svg", "alt": "", "decorative": true, "width": 1200, "height": 800 }
+		},
+		"style": {}
+	}
+}

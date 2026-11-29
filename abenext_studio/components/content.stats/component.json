@@ -1,0 +1,56 @@
+{
+	"id": "content.stats",
+	"version": "1.0.0",
+	"name": "Key numbers",
+	"category": "content",
+	"description": "Up to four numbers with labels, such as years in business or orders delivered. Numbers can count up when they appear.",
+	"tags": ["numbers", "facts", "counter"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "row", "name": "One row" },
+		{ "id": "boxed", "name": "Boxes" }
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"heading": { "type": "string", "maxLength": 120, "x-role": "content", "x-widget": "text", "title": "Heading (optional)" },
+			"stats": {
+				"type": "array", "maxItems": 4, "x-role": "content", "x-widget": "list", "title": "Numbers",
+				"items": {
+					"type": "object",
+					"properties": {
+						"value": { "type": "string", "maxLength": 16, "pattern": "^[0-9][0-9,.]*$", "x-widget": "text", "title": "Number", "x-help": "Digits only, for example 1,250 or 4.9." },
+						"prefix": { "type": "string", "maxLength": 4, "x-widget": "text", "title": "Before the number" },
+						"suffix": { "type": "string", "maxLength": 8, "x-widget": "text", "title": "After the number" },
+						"label": { "type": "string", "maxLength": 60, "x-widget": "text", "title": "Label" }
+					}
+				}
+			},
+			"footnote": { "type": "string", "maxLength": 160, "x-role": "content", "x-widget": "text", "title": "Footnote" }
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["default", "alt", "tint", "dark"], "default": "alt", "title": "Background" }
+		}
+	},
+	"animations": {
+		"targets": {
+			"numbers": { "label": "Numbers", "kind": "element", "allowed": ["counter", "none"], "default": "counter" },
+			"entrance": { "label": "Entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" }
+		}
+	},
+	"a11y": { "landmark": "none", "heading_levels": ["h2"] },
+	"defaults": {
+		"variant": "row",
+		"props": {
+			"stats": [
+				{ "value": "12", "suffix": "+", "label": "Years in business" },
+				{ "value": "4,800", "label": "Happy customers" },
+				{ "value": "4.9", "suffix": "/5", "label": "Average rating" }
+			]
+		},
+		"style": {}
+	}
+}

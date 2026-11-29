@@ -1,0 +1,37 @@
+{% set items = menu("Footer") %}
+{% set brand = props.brand_text or site.name %}
+{% set has_contact = props.show_contact and (site.email or site.phone or site.address) %}
+<footer class="stu-c-site-footer__bar stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		<div class="stu-c-site-footer__top">
+			<div class="stu-c-site-footer__brand">
+				<p class="stu-c-site-footer__name">{{ brand }}</p>
+				{% if props.blurb %}<p class="stu-c-site-footer__blurb">{{ props.blurb }}</p>{% endif %}
+				{% if props.show_social and site.socials %}
+				<ul class="stu-c-site-footer__social" role="list">
+					{% for s in site.socials %}<li><a href="{{ s.url }}" rel="noopener noreferrer" target="_blank">{{ icon(s.icon, label=s.network) }}</a></li>{% endfor %}
+				</ul>
+				{% endif %}
+			</div>
+			{% if items %}
+			<nav class="stu-c-site-footer__col" aria-label="{{ props.menu_heading or 'Footer' }}">
+				{% if props.menu_heading and variant == 'columns' %}<p class="stu-c-site-footer__heading">{{ props.menu_heading }}</p>{% endif %}
+				<ul role="list">{% for it in items %}<li>{% if it.href %}<a href="{{ it.href }}"{% if it.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ it.label }}</a>{% else %}{{ it.label }}{% endif %}</li>{% endfor %}</ul>
+			</nav>
+			{% endif %}
+			{% if has_contact and variant == 'columns' %}
+			<div class="stu-c-site-footer__col">
+				{% if props.contact_heading %}<p class="stu-c-site-footer__heading">{{ props.contact_heading }}</p>{% endif %}
+				<ul role="list" class="stu-c-site-footer__contact">
+					{% if site.phone %}<li>{{ icon("phone") }}<a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></li>{% endif %}
+					{% if site.email %}<li>{{ icon("mail") }}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+					{% if site.address %}<li>{{ icon("map-pin") }}<span>{{ site.address }}</span></li>{% endif %}
+				</ul>
+			</div>
+			{% endif %}
+		</div>
+		<div class="stu-c-site-footer__bottom">
+			<p>{% if props.legal_text %}{{ props.legal_text }}{% else %}© {{ site.year }} {{ site.company }}{% endif %}</p>
+		</div>
+	</div>
+</footer>

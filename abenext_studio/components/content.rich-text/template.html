@@ -1,0 +1,11 @@
+<div class="stu-c-content-rich-text__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container stu-c-content-rich-text__grid" {{ anim("entrance") }}>
+		{% if props.eyebrow or props.heading %}
+		<div class="stu-c-content-rich-text__head" data-stu-item>
+			{% if props.eyebrow %}<p class="stu-eyebrow">{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2">{{ props.heading }}</{{ section.heading }}>{% endif %}
+		</div>
+		{% endif %}
+		{% if props.body %}<div class="stu-c-content-rich-text__body" data-stu-item>{{ rich(props.body) }}</div>{% endif %}
+	</div>
+</div>

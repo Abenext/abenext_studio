@@ -1,0 +1,38 @@
+{
+	"id": "site.footer",
+	"version": "1.0.0",
+	"name": "Site footer",
+	"category": "site",
+	"description": "Brand, a short description, the Footer menu, contact details from the website settings and social links.",
+	"tags": ["navigation", "contact", "social"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "columns", "name": "Columns" },
+		{ "id": "simple", "name": "Simple, one row" }
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"brand_text": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Brand name", "x-help": "Leave empty to use the website name." },
+			"blurb": { "type": "string", "maxLength": 240, "x-role": "content", "x-widget": "textarea", "title": "Short description" },
+			"menu_heading": { "type": "string", "maxLength": 40, "default": "Explore", "x-role": "content", "x-widget": "text", "title": "Menu heading" },
+			"contact_heading": { "type": "string", "maxLength": 40, "default": "Contact", "x-role": "content", "x-widget": "text", "title": "Contact heading" },
+			"legal_text": { "type": "string", "maxLength": 160, "x-role": "content", "x-widget": "text", "title": "Copyright line", "x-help": "Leave empty for © year and company name." },
+			"show_contact": { "type": "boolean", "default": true, "x-role": "design", "x-widget": "toggle", "title": "Show contact details" },
+			"show_social": { "type": "boolean", "default": true, "x-role": "design", "x-widget": "toggle", "title": "Show social links" }
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["dark", "alt", "default"], "default": "dark", "title": "Background" }
+		}
+	},
+	"animations": { "targets": {} },
+	"a11y": { "landmark": "contentinfo" },
+	"defaults": {
+		"variant": "columns",
+		"props": { "blurb": "A sentence about the business and what it stands for." },
+		"style": {}
+	}
+}

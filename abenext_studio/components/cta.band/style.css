@@ -1,0 +1,22 @@
+.stu-c-cta-band__outer { padding-block: calc(var(--stu-section-y) * 0.7); }
+.stu-c-cta-band--s-inset .stu-c-cta-band__outer { width: 100%; max-width: var(--stu-container); margin-inline: auto; padding-inline: var(--stu-gutter); }
+.stu-c-cta-band__panel { background: var(--stu-brand); color: var(--stu-brand-on); }
+.stu-c-cta-band--s-inset .stu-c-cta-band__panel { border-radius: var(--stu-r-2xl); }
+.stu-c-cta-band__panel.stu-surface-dark { background: var(--stu-surface-dark); color: var(--stu-ink-inverse); }
+.stu-c-cta-band__panel.stu-surface-tint { background: var(--stu-surface-tint); color: var(--stu-ink); }
+.stu-c-cta-band__inner { display: grid; gap: 24px; justify-items: center; text-align: center; max-width: 760px; margin-inline: auto; padding: clamp(40px, 6vw, 72px) var(--stu-gutter); }
+.stu-c-cta-band--v-split .stu-c-cta-band__inner { max-width: var(--stu-container); grid-template-columns: minmax(0, 1fr) auto; justify-items: start; text-align: left; align-items: center; padding-inline: clamp(24px, 5vw, 64px); }
+.stu-c-cta-band__text { display: grid; gap: 12px; }
+.stu-c-cta-band__heading { color: inherit; }
+.stu-c-cta-band__copy { font-size: calc(var(--stu-fs-body) * 1.1); opacity: 0.9; }
+.stu-c-cta-band__primary { background: var(--stu-surface); color: var(--stu-ink); }
+.stu-c-cta-band__primary:hover { background: var(--stu-surface-alt); color: var(--stu-ink); }
+.stu-c-cta-band__secondary { background: transparent; color: inherit; border-color: currentColor; }
+.stu-c-cta-band__secondary:hover { color: inherit; background: transparent; text-decoration: underline; }
+.stu-c-cta-band__panel.stu-surface-tint .stu-c-cta-band__primary { background: var(--stu-action); color: var(--stu-action-on); }
+.stu-c-cta-band__panel.stu-surface-tint .stu-c-cta-band__primary:hover { background: var(--stu-action-hover); color: var(--stu-action-on); }
+.stu-c-cta-band__panel :focus-visible { outline-color: var(--stu-focus-ring-on-dark); }
+.stu-c-cta-band__panel.stu-surface-tint :focus-visible { outline-color: var(--stu-focus-ring); }
+@media (max-width: 767.98px) {
+	.stu-c-cta-band--v-split .stu-c-cta-band__inner { grid-template-columns: minmax(0, 1fr); }
+}

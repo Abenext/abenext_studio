@@ -1,0 +1,12 @@
+.stu-c-media-image__figure { margin: 0 auto; }
+.stu-c-media-image--s-spacing-regular { padding-block: calc(var(--stu-section-y) * 0.5); }
+.stu-c-media-image__img { width: 100%; object-fit: cover; }
+.stu-c-media-image--s-ratio-wide .stu-c-media-image__img { aspect-ratio: 16 / 9; }
+.stu-c-media-image--s-ratio-panorama .stu-c-media-image__img { aspect-ratio: 21 / 8; }
+.stu-c-media-image--s-ratio-square .stu-c-media-image__img { aspect-ratio: 1 / 1; max-height: 80vh; }
+.stu-c-media-image--s-rounded.stu-c-media-image--v-contained .stu-c-media-image__img { border-radius: var(--stu-r-2xl); }
+.stu-c-media-image__caption { margin-top: 12px; color: var(--stu-ink-subtle); font-size: var(--stu-fs-small); text-align: center; }
+.stu-c-media-image--v-full-bleed .stu-c-media-image__caption { padding-inline: var(--stu-gutter); }
+@media (max-width: 639.98px) {
+	.stu-c-media-image--s-ratio-panorama .stu-c-media-image__img { aspect-ratio: 16 / 9; }
+}

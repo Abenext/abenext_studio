@@ -1,0 +1,67 @@
+{
+	"id": "features.grid",
+	"version": "1.0.0",
+	"name": "Feature grid",
+	"category": "features",
+	"description": "A short introduction followed by a grid of features, each with an icon, title, text and optional link.",
+	"tags": ["services", "benefits", "icons"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "cards", "name": "Cards" },
+		{ "id": "minimal", "name": "Minimal, no card background" }
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"eyebrow": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Small heading above" },
+			"heading": { "type": "string", "maxLength": 120, "x-role": "content", "x-widget": "textarea", "title": "Heading" },
+			"lead": { "type": "string", "maxLength": 320, "x-role": "content", "x-widget": "textarea", "title": "Introduction" },
+			"items": {
+				"type": "array", "maxItems": 12, "x-role": "content", "x-widget": "list", "title": "Features",
+				"items": { "$ref": "#/$defs/feature" }
+			}
+		},
+		"$defs": {
+			"feature": {
+				"type": "object",
+				"properties": {
+					"icon": { "$ref": "studio://icon", "x-widget": "icon", "title": "Icon" },
+					"title": { "type": "string", "maxLength": 80, "x-widget": "text", "title": "Title" },
+					"text": { "type": "string", "maxLength": 300, "x-widget": "textarea", "title": "Text" },
+					"link_label": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Link label" },
+					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["default", "alt", "tint", "dark"], "default": "default", "title": "Background" },
+			"columns": { "enum": ["2", "3", "4"], "default": "3", "title": "Columns on large screens" },
+			"align": { "enum": ["start", "center"], "default": "start", "title": "Introduction alignment" }
+		}
+	},
+	"responsive": { "hideable": { "lead": "Introduction" } },
+	"animations": {
+		"targets": {
+			"intro": { "label": "Introduction entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" },
+			"items": { "label": "Features", "kind": "group", "allowed": ["reveal", "hover-lift", "none"], "default": "reveal" }
+		}
+	},
+	"a11y": { "landmark": "none", "heading_levels": ["h2", "h3"] },
+	"defaults": {
+		"variant": "cards",
+		"props": {
+			"eyebrow": "What we offer",
+			"heading": "Everything your customers need to know at a glance",
+			"lead": "Use this section to explain your main services or benefits in a few words each.",
+			"items": [
+				{ "icon": "sparkles", "title": "First feature", "text": "A short sentence about this feature and why it matters." },
+				{ "icon": "shield-check", "title": "Second feature", "text": "A short sentence about this feature and why it matters." },
+				{ "icon": "clock", "title": "Third feature", "text": "A short sentence about this feature and why it matters." }
+			]
+		},
+		"style": {}
+	}
+}
