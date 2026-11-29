@@ -120,7 +120,7 @@ class TestWebsite(StudioTestCase):
 		self.assertEqual(ov["website"]["name"], self.website)
 		states = {c["key"]: c["state"] for c in ov["checklist"]}
 		self.assertEqual(states["website"], "done")
-		self.assertEqual(states["publish"], "later")
+		self.assertEqual(states["publish"], "todo")  # nothing published yet
 		self.assertEqual(states["content"], "todo")  # scaffolded home page has no sections
 		self.assertGreaterEqual(ov["counts"]["pages"], 1)
 

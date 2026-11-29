@@ -14,8 +14,8 @@ import frappe
 
 from abenext_studio.api import components as components_api
 from abenext_studio.api import pages as pages_api
+from abenext_studio.engine import preview_tokens, semver
 from abenext_studio.engine import schema as S
-from abenext_studio.engine import semver
 from abenext_studio.engine.css_check import check_css, check_js, component_scope
 from abenext_studio.engine.registry import build, get_registry
 from abenext_studio.engine.render import render_page
@@ -437,7 +437,7 @@ class TestJuniperBakery(StudioTestCase):
 			self.assertEqual(page.problems, [], key)
 			self.assertNotIn("Unavailable component", page.html, key)
 			self.assertIn('<main id="main"', page.html)
-			self.assertEqual(page.html.count("<h1"), 1 if key in ("home", "about") else 0, key)
+			self.assertEqual(page.html.count("<h1"), 1, f"{key}: one main heading")
 
 	def test_no_abenext_identifiers_in_output(self):
 		for key, page in self.rendered():
@@ -478,7 +478,10 @@ class TestJuniperBakery(StudioTestCase):
 		frappe.set_user("dm-content@example.com")
 		r = StudioPreviewRenderer(f"studio-preview/page/{name}")
 		self.assertTrue(r.can_render())
+		self.assertEqual(r.render().status_code, 404, "a draft preview needs a signed link")
+		frappe.form_dict["t"] = preview_tokens.make("draft", name)
 		resp = r.render()
+		frappe.form_dict.pop("t", None)
 		self.assertEqual(resp.status_code, 200)
 		self.assertIn("no-store", resp.headers["Cache-Control"])
 		self.assertIn("noindex", resp.headers["X-Robots-Tag"])
