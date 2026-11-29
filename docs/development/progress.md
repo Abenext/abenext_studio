@@ -7,15 +7,38 @@
 |---|---|
 | **Last updated** | 29 Nov 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.1 Application foundation — **Implemented and tested, awaiting your review** |
-| **Next milestone** | 1.2 Website data model (starts after 1.1 is approved) |
-| **App version** | 0.1.0.dev1 |
+| **Current milestone** | 1.2 Website data model — **Implemented and tested, awaiting your review** |
+| **Next milestone** | 1.3 Component and animation registries (starts after 1.2 is approved) |
+| **App version** | 0.1.0.dev2 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`). Nothing deployed to abenext.com or any client site |
 
 ## Status legend
 
 ✅ Implemented and tested · 🟡 Implemented, not fully tested · 🟠 Partially implemented · ⬜ Planned · ⛔ Blocked
+
+## Milestone 1.2 — Website data model
+
+| Item | Status | Notes |
+|---|---|---|
+| DocTypes: Studio Website, Studio Settings, Studio Theme (+ Theme Font), Studio Page (+ Page Section), Studio Menu (+ Menu Item), Studio Route, Studio Revision, Studio Social Link | ✅ | 11 DocTypes in Studio Core |
+| One website per site (D6), idempotent creation key | ✅ | `api.website.create_website` (Studio Administrator) |
+| Starting theme, home page and menus for a new website | ✅ | `engine/scaffold.py` (until templates exist) |
+| Shared draft fields `website`, `draft_rev`, `published_rev`, `origin_id` | ✅ | |
+| Compare-and-swap saves with row lock; 409 with the current server state (C10) | ✅ | `engine/revisions.py` |
+| Every save increments `draft_rev`, from Desk, API or code | ✅ | `StudioDraftDocument` |
+| Revisions: created, manual, autosave checkpoint (≤ 1 per 10 min), pruning (keep 50; pre-publish always kept) | ✅ | |
+| Stable section ids (`s_` + 10), menu item ids (`m_` + 10); duplicates regenerated | ✅ | `engine/ids.py` |
+| Route rules, reserved routes (Frappe + installed apps' www, route rules, portal menu) | ✅ | `engine/routing.py` |
+| Route registry with database unique index (website, route) | ✅ | Studio Route + patch |
+| Theme token schema (§10.1), strict validation, WCAG contrast report (§10.2) | ✅ | `engine/theme.py` |
+| Content vs design guard enforced in controllers (Desk + API) | ✅ | `engine/guard.py` |
+| DocType permissions for the six roles | ✅ | |
+| APIs: overview, create/save website, pages (list, get, check route, create, save, delete, versions), theme, menus | ✅ | |
+| Shell: Overview with real website and launch checklist; Pages list, New page, page settings drawer, conflict handling, versions, delete | ✅ | |
+| Focus trap in dialogs and phone navigation (fixes K1) | ✅ | |
+| Python tests 57, shell unit tests 12, browser checks 15 (1.2) + 19 (1.1) | ✅ | Clean site and brand-new site |
+| Studio Block, Redirect, collection bindings, logo/asset fields | ⬜ | Later milestones (need Studio Asset, components, collections) |
 
 ## Milestone 1.1 — Application foundation
 
@@ -50,7 +73,7 @@ C9 1.4/1.5, C10 1.2 and 1.4.
 
 ## Decisions taken during development
 
-See `decisions.md`. New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
+See `decisions.md`. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
 role), R3 (roles kept on uninstall), R4 (shell built by Vite into `public/studio`, git-ignored), R5 (dev
 environment in the Claude workspace; reproducible from `setup.md`).
 
@@ -73,9 +96,10 @@ docs/** (architecture v0.3, design + handoff, development, deployment, licences)
 
 ## Known issues
 
-See `known-issues.md`. Summary: the phone navigation drawer does not trap focus yet; GitHub tarball
-downloads are blocked in the development workspace (workaround documented); roles remain after uninstall by
-design.
+See `known-issues.md`. Summary: K1 (phone drawer focus) fixed in 1.2. Open: the content/design guard treats
+all section props as content until component schemas mark design props (1.3); deleting a website removes all its
+Studio records (Administrator only, confirmation UX in Phase 2); GitHub tarball downloads blocked in the dev
+workspace (workaround documented).
 
 ## Blockers
 
@@ -83,7 +107,8 @@ None.
 
 ## Next recommended action
 
-1. Review Milestone 1.1 (screenshots and walkthrough in the milestone report).
-2. Approve the start of **Milestone 1.2 — Website data model**: Studio Website, Studio Settings, Studio Theme,
-   Studio Page, Studio Page Section, Studio Menu; validation, stable ids, `draft_rev` revision foundation (C10),
-   website-level permissions; the shell's Overview and Pages screens wired to real data.
+1. Review Milestone 1.2 (screenshots and walkthrough in the milestone report).
+2. Approve the start of **Milestone 1.3 — Component and animation registries**: component folder format and
+   manifests, property schemas with content/design roles (replaces the coarse props guard), variants, style and
+   responsive options, animation presets with reduced-motion rules, initial generic components, and the
+   unrelated *Juniper Bakery* sample page (C4).

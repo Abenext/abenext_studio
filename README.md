@@ -10,7 +10,7 @@ websites, without ordinary users writing code. ERPNext integration is optional.
 | | |
 |---|---|
 | App name | `abenext_studio` |
-| Version | 0.1.0.dev1 (Phase 1, Milestone 1.1) |
+| Version | 0.1.0.dev2 (Phase 1, Milestone 1.2) |
 | Requires | Frappe v15 (ERPNext v15 optional) |
 | Studio app | `/studio` (authenticated) |
 | Desk workspace | **Abenext Studio** |
@@ -33,7 +33,8 @@ abenext_studio/            Frappe app (Python package)
   api/                     whitelisted endpoints (shell boot, later pages, publish…)
   permissions.py           Studio roles and capabilities (server-side, D13)
   install.py               role creation and install hooks
-  studio_core/             module: workspace (DocTypes arrive in 1.2)
+  studio_core/             module: workspace and the website data model DocTypes
+  engine/                  ids, routing, theme tokens, revisions, content/design guard, scaffold
   www/studio.(html|py)     authenticated entry for the /studio app
   public/                  logo, fonts; public/studio/ is the built shell (git-ignored)
   tests/                   Python unit/integration tests

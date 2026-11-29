@@ -5,7 +5,7 @@ the **Elevate** implementation. Each milestone ends with working, tested softwar
 
 Legend: ✅ done · ⬜ to do. "Accept" lists what must be shown before a milestone is complete.
 
-## 1.1 Application foundation ✅ (awaiting review)
+## 1.1 Application foundation ✅ (reviewed)
 
 - ✅ Isolated v15 bench, separate database, reproducible setup (`setup.md`)
 - ✅ App skeleton, module, hooks, install/patch, private licence notice
@@ -17,20 +17,24 @@ Legend: ✅ done · ⬜ to do. "Accept" lists what must be shown before a milest
 
 Accept: screenshots, test results, install instructions (milestone report).
 
-## 1.2 Website data model
+## 1.2 Website data model ✅ (awaiting review)
 
-- ⬜ DocTypes: Studio Website (single website per site, D6), Studio Settings (single), Studio Theme, Studio Page,
-  Studio Page Section (child, stable `section_id`, `origin_id`), Studio Menu + Studio Menu Item
-- ⬜ Shared draft fields (§6.2): `draft_rev`, `content_status`, `modified_by_studio`
-- ⬜ Revision foundation: compare-and-swap saves, conflict response (C10), `Studio Revision` records
-- ⬜ Route registry + reserved routes (§17.2); slug and route validation
-- ⬜ Website-level permissions: DocPerms per role; server checks in every API; content vs design field guard
-- ⬜ Theme token schema validation (complete token set, §10.1)
-- ⬜ APIs: `get_overview`, `list_pages`, `get_page`, `create_page`, `save_page(base_rev, ops)`, `get_theme`, `save_theme(base_rev)`, `get_menu`, `save_menu(base_rev)`
-- ⬜ Shell: Overview and Pages wired to real data; launch checklist from real state
-- ⬜ Tests: validation, permissions per role, conflict on stale `base_rev`, reserved route refusal, one-website rule
-
-Accept: create/edit a website record, pages and menu through the API and Desk; conflicts proven by tests.
+- ✅ DocTypes: Studio Website (one per site, D6), Studio Settings (single), Studio Theme + Theme Font, Studio Page,
+  Studio Page Section (stable `section_id`, `origin_id`), Studio Menu + Studio Menu Item, Studio Route, Studio
+  Revision, Studio Social Link
+- ✅ Shared draft fields (§6.2): `website`, `draft_rev`, `published_rev`, `origin_id`
+- ✅ Revision foundation: compare-and-swap saves, 409 conflict with current state (C10), Studio Revision records,
+  checkpoints and pruning
+- ✅ Route registry + reserved routes (§17.2); route format and uniqueness (also a DB unique index)
+- ✅ Website-level permissions: DocPerms per role; server checks in every API; content vs design guard in controllers
+- ✅ Theme token schema validation (complete token set, §10.1) and WCAG contrast report (§10.2)
+- ✅ APIs: `get_overview`, `create_website`, `save_website`, `list_pages`, `get_page`, `check_page_route`,
+  `create_page`, `save_page(base_rev, changes)`, `delete_page`, `save_version`, `list_revisions`, `get_theme`,
+  `save_theme(base_rev)`, `list_menus`, `save_menu(base_rev)`
+- ✅ Shell: Overview and Pages wired to real data; launch checklist from real state
+- ✅ Tests: validation, permissions per role, conflict on stale `base_rev`, reserved route refusal, one-website rule
+- Deferred by design: Studio Block and block references, Studio Redirect, collection bindings, logo/asset fields
+  (they depend on components, collections and Studio Asset)
 
 ## 1.3 Component and animation registries
 
