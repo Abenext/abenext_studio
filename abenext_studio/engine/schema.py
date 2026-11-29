@@ -235,7 +235,9 @@ def _validate_builtin(ref, value, path, errors, icons):
 		if unknown:
 			errors.append(f"{path}: unknown image settings: {', '.join(sorted(unknown))}.")
 		src = value.get("src")
-		if src and not is_public_image(src):
+		if isinstance(src, str) and src.startswith("/files/") and src.lower().endswith(".svg"):
+			errors.append(f"{path}.src: uploaded SVG files can't be used; use PNG, JPEG or WebP.")
+		elif src and not is_public_image(src):
 			errors.append(
 				f"{path}.src: images must be public files under /files/ or /assets/ (private files can't be used)."
 			)

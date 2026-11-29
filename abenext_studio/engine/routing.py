@@ -125,6 +125,24 @@ def reserved_owner(route: str) -> str | None:
 	return None
 
 
+# Website records other apps (or Desk users) publish at a route of their own.
+DOC_ROUTE_DOCTYPES = (("Web Page", "published", "title"), ("Web Form", "published", "title"))
+
+
+def doc_route_owner(route: str) -> str | None:
+	"""A published Web Page or Web Form already answering this route, as "Web Page “Title”"."""
+	if route == "/":
+		return None
+	plain = route.strip("/")
+	for doctype, flag, title_field in DOC_ROUTE_DOCTYPES:
+		if not frappe.db.table_exists(doctype):
+			continue
+		row = frappe.db.get_value(doctype, {"route": plain, flag: 1}, ["name", title_field], as_dict=True)
+		if row:
+			return f"{doctype} “{row.get(title_field) or row.name}”"
+	return None
+
+
 def check_route(route: str) -> str:
 	"""Normalize, validate format and refuse reserved routes. Returns the normalized route."""
 	route = normalize_route(route)
@@ -133,5 +151,12 @@ def check_route(route: str) -> str:
 	if owner:
 		raise RouteError(
 			_("The route {0} belongs to {1} and can't be used for a Studio page.").format(route, owner)
+		)
+	doc_owner = doc_route_owner(route)
+	if doc_owner:
+		raise RouteError(
+			_(
+				"The route {0} is already used by the published {1}. Unpublish it or choose another route."
+			).format(route, doc_owner)
 		)
 	return route
