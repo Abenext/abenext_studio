@@ -126,6 +126,8 @@ class RenderContext:
 	problems: list = field(default_factory=list)
 	icons: frozenset = field(default_factory=icon_names)
 	demo: bool = False  # neutral sample data for library previews (no website)
+	assets: object = None  # AssetCollector when publishing: images become content-addressed copies
+	link_token: object = None  # callable(page) -> signed preview token, for links between draft previews
 
 	@classmethod
 	def for_website(cls, website, mode="preview"):
@@ -162,10 +164,25 @@ class RenderContext:
 
 	# -- links
 
+	@classmethod
+	def for_snapshot(cls, snap: dict, mode: str = "public"):
+		"""Context from a captured publication snapshot: no draft is read again while rendering."""
+		website = frappe._dict(snap["website"])
+		website["social_links"] = [frappe._dict(x) for x in snap["website"].get("social_links") or []]
+		ctx = cls(website=website, tokens=snap["tokens"], mode=mode)
+		ctx.pages = {p["name"]: p["route"] for p in snap["pages"]}
+		ctx.menus = {loc: [frappe._dict(i) for i in items] for loc, items in snap["menus"].items()}
+		return ctx
+
 	def page_href(self, page: str, anchor: str | None = None) -> str | None:
 		if page not in self.pages:
 			return None
-		href = f"/studio-preview/page/{page}" if self.mode == "preview" else self.pages[page]
+		if self.mode == "preview":
+			href = f"/studio-preview/page/{page}"
+			if self.link_token:
+				href += f"?t={self.link_token(page)}"
+		else:
+			href = self.pages[page]
 		return href + (f"#{anchor.lstrip('#')}" if anchor else "")
 
 	def href(self, target) -> str | None:
@@ -332,7 +349,8 @@ def render_section(ctx: RenderContext, row, index: int, heading: str = "h2") -> 
 		if not isinstance(image, dict) or not is_public_image(image.get("src")):
 			return Markup("")
 		alt = "" if image.get("decorative") else (image.get("alt") or "")
-		attrs = [f'src="{escape(image["src"])}"', f'alt="{escape(alt)}"']
+		src = ctx.assets.add_image(image["src"]) if ctx.assets is not None else image["src"]
+		attrs = [f'src="{escape(src)}"', f'alt="{escape(alt)}"']
 		if image.get("width") and image.get("height"):
 			attrs.append(f'width="{int(image["width"])}" height="{int(image["height"])}"')
 		attrs.append('loading="eager" fetchpriority="high"' if eager else 'loading="lazy"')
@@ -433,18 +451,24 @@ def _js_json(data) -> str:
 	)
 
 
-def assemble(
-	ctx: RenderContext,
-	body: str,
-	*,
-	title: str,
-	description: str | None,
-	lang: str = "en",
-	extra_css: str = "",
-) -> RenderedPage:
-	"""Wrap rendered sections in a complete document with only the CSS/JS the page uses."""
+HEAD_SCRIPT = (
+	"(function(d){var r=d.documentElement,q=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');"
+	"if(q&&q.matches)return;r.classList.add('stu-motion-ready');"
+	"setTimeout(function(){if(!(window.StudioMotion&&window.StudioMotion.started))r.classList.remove('stu-motion-ready');},2500);})(document);"
+)
+
+
+def head_script_hash() -> str:
+	"""CSP source for the one inline script public pages carry (it switches motion styles on early)."""
+	import base64
+	import hashlib
+
+	return "'sha256-" + base64.b64encode(hashlib.sha256(HEAD_SCRIPT.encode()).digest()).decode() + "'"
+
+
+def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
+	"""(css, js) for everything the context rendered: theme, base, components, presets, runtime."""
 	reg = get_registry()
-	nonce = secrets.token_urlsafe(18)
 	css = [
 		theme_css(ctx.tokens),
 		_read_engine_file("runtime", "base.css"),
@@ -462,14 +486,9 @@ def assemble(
 			css.append(preset.css)
 	if extra_css:
 		css.append(extra_css)
-	css = [_strip_css(c) for c in css if c]
+	css_text = "\n".join(_strip_css(c) for c in css if c)
 	preset_js = [_strip_js(reg.preset(pid).js) for pid in sorted(ctx.used_presets)]
-	head_script = (
-		"(function(d){var r=d.documentElement,q=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');"
-		"if(q&&q.matches)return;r.classList.add('stu-motion-ready');"
-		"setTimeout(function(){if(!(window.StudioMotion&&window.StudioMotion.started))r.classList.remove('stu-motion-ready');},2500);})(document);"
-	)
-	runtime = "\n".join(
+	js_text = "\n".join(
 		[
 			f"window.StudioMotionMeta={_js_json(_motion_meta(ctx))};",
 			_strip_js(_read_engine_file("motion", "core.js")),
@@ -478,20 +497,86 @@ def assemble(
 			"if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',StudioMotion.start);}else{StudioMotion.start();}",
 		]
 	)
-	robots = '<meta name="robots" content="noindex, nofollow">' if ctx.mode == "preview" else ""
+	return css_text, js_text
+
+
+def _head(title: str, description: str | None, theme_color: str, lang: str, extra: str = "") -> str:
 	desc = f'<meta name="description" content="{escape(description)}">' if description else ""
-	html = (
+	return (
 		f'<!doctype html><html lang="{escape(lang)}"><head><meta charset="utf-8">'
 		'<meta name="viewport" content="width=device-width, initial-scale=1">'
-		f"<title>{escape(title)}</title>{desc}{robots}"
+		f"<title>{escape(title)}</title>{desc}{extra}"
 		'<link rel="icon" href="data:,">'
-		f'<meta name="theme-color" content="{escape(ctx.tokens["colors"]["brand"])}">'
-		f'<script nonce="{nonce}">{head_script}</script>'
-		f'<style nonce="{nonce}">' + "\n".join(css).replace("</", "<\\/") + "</style></head>"
-		f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
-		f'<script nonce="{nonce}">' + runtime.replace("</script", "<\\/script") + "</script></body></html>"
+		f'<meta name="theme-color" content="{escape(theme_color)}">'
+	)
+
+
+def assemble(
+	ctx: RenderContext,
+	body: str,
+	*,
+	title: str,
+	description: str | None,
+	lang: str = "en",
+	extra_css: str = "",
+) -> RenderedPage:
+	"""Draft preview document: the CSS/JS the page uses, inlined under a per-response nonce."""
+	nonce = secrets.token_urlsafe(18)
+	css, js = build_bundle(ctx, extra_css)
+	html = (
+		_head(
+			title,
+			description,
+			ctx.tokens["colors"]["brand"],
+			lang,
+			'<meta name="robots" content="noindex, nofollow">',
+		)
+		+ f'<script nonce="{nonce}">{HEAD_SCRIPT}</script>'
+		+ f'<style nonce="{nonce}">'
+		+ css.replace("</", "<\\/")
+		+ "</style></head>"
+		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
+		+ f'<script nonce="{nonce}">'
+		+ js.replace("</script", "<\\/script")
+		+ "</script></body></html>"
 	)
 	return RenderedPage(html=html, nonce=nonce, problems=ctx.problems)
+
+
+def public_document(
+	body: str,
+	*,
+	title: str,
+	description: str | None,
+	theme_color: str,
+	css_url: str,
+	js_url: str,
+	noindex: bool = False,
+	canonical: str | None = None,
+	lang: str = "en",
+) -> str:
+	"""Published page: external, content-addressed bundles; one hashed inline script; no nonce."""
+	extra = '<meta name="robots" content="noindex">' if noindex else ""
+	if canonical:
+		extra += f'<link rel="canonical" href="{escape(canonical)}">'
+	extra += f'<meta property="og:title" content="{escape(title)}">'
+	if description:
+		extra += f'<meta property="og:description" content="{escape(description)}">'
+	return (
+		_head(title, description, theme_color, lang, extra)
+		+ f"<script>{HEAD_SCRIPT}</script>"
+		+ f'<link rel="stylesheet" href="{escape(css_url)}"></head>'
+		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
+		+ f'<script src="{escape(js_url)}" defer></script></body></html>'
+	)
+
+
+def page_title(page, website) -> str:
+	if page.get("seo_title"):
+		return page["seo_title"]
+	if page.get("route") == "/":
+		return website.website_name + (f" · {website.tagline}" if website.get("tagline") else "")
+	return f"{page['title']} · {website.website_name}"
 
 
 def render_sections(ctx: RenderContext, rows) -> str:
@@ -524,18 +609,14 @@ def render_sections(ctx: RenderContext, rows) -> str:
 	return f'{before}<main id="main" tabindex="-1">{main}</main>{after}'
 
 
-def render_page(page, mode: str = "preview") -> RenderedPage:
+def render_page(page, mode: str = "preview", link_token=None) -> RenderedPage:
+	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py)."""
 	website = frappe.get_doc("Studio Website", page.website)
 	ctx = RenderContext.for_website(website, mode=mode)
+	ctx.link_token = link_token
 	rows = [s.as_dict() for s in page.sections]
 	body = render_sections(ctx, rows)
-	if page.seo_title:
-		title = page.seo_title
-	elif page.route == "/":
-		title = website.website_name + (f" · {website.tagline}" if website.tagline else "")
-	else:
-		title = f"{page.title} · {website.website_name}"
-	return assemble(ctx, body, title=title, description=page.seo_description)
+	return assemble(ctx, body, title=page_title(page.as_dict(), website), description=page.seo_description)
 
 
 def render_component_demo(
