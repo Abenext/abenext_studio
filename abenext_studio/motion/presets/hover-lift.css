@@ -1,0 +1,14 @@
+[data-stu-anim="hover-lift"] { --stu-m-lift: -4px; --stu-m-shadow: var(--stu-shadow-md); }
+[data-stu-anim="hover-lift"][data-stu-shadow="sm"] { --stu-m-shadow: var(--stu-shadow-sm); }
+[data-stu-anim="hover-lift"][data-stu-shadow="lg"] { --stu-m-shadow: var(--stu-shadow-lg); }
+.stu-motion-ready [data-stu-anim="hover-lift"]:not([data-stu-group]),
+.stu-motion-ready [data-stu-anim="hover-lift"][data-stu-group] > [data-stu-item] {
+	transition: transform 220ms var(--stu-ease-standard), box-shadow 220ms var(--stu-ease-standard);
+}
+.stu-motion-ready [data-stu-anim="hover-lift"]:not([data-stu-group]):hover,
+.stu-motion-ready [data-stu-anim="hover-lift"]:not([data-stu-group]):focus-within,
+.stu-motion-ready [data-stu-anim="hover-lift"][data-stu-group] > [data-stu-item]:hover,
+.stu-motion-ready [data-stu-anim="hover-lift"][data-stu-group] > [data-stu-item]:focus-within {
+	transform: translateY(var(--stu-m-lift));
+	box-shadow: var(--stu-m-shadow);
+}

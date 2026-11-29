@@ -1,0 +1,8 @@
+[data-stu-anim="rotator"] > [data-stu-item]:not(:first-child) { display: none; }
+[data-stu-anim="rotator"].stu-rot-live { display: inline-grid; vertical-align: bottom; }
+[data-stu-anim="rotator"].stu-rot-live > [data-stu-item] {
+	display: inline-block; grid-area: 1 / 1; opacity: 0; transform: translateY(0.45em);
+	transition: opacity 380ms var(--stu-ease-entrance), transform 380ms var(--stu-ease-entrance);
+}
+[data-stu-anim="rotator"][data-stu-transition="fade"].stu-rot-live > [data-stu-item] { transform: none; }
+[data-stu-anim="rotator"].stu-rot-live > [data-stu-item].stu-rot-on { opacity: 1; transform: none; }

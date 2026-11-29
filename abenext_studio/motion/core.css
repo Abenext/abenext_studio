@@ -1,0 +1,11 @@
+/* Abenext Studio motion runtime: shared styles (pause control). Preset styles live with each preset. */
+[data-stu-section] { position: relative; }
+.stu-pause {
+	position: absolute; right: 12px; bottom: 12px; z-index: 5;
+	display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
+	border: 1px solid var(--stu-border-strong); border-radius: 999px;
+	background: var(--stu-surface); color: var(--stu-ink); cursor: pointer;
+	box-shadow: var(--stu-shadow-sm); opacity: 0.75; transition: opacity 150ms;
+}
+.stu-pause:hover, .stu-pause:focus-visible { opacity: 1; }
+.stu-pause:focus-visible { outline: 3px solid var(--stu-focus-ring); outline-offset: 2px; }

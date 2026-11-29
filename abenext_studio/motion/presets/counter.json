@@ -1,0 +1,18 @@
+{
+	"id": "counter",
+	"version": "1.0.0",
+	"name": "Counter",
+	"description": "Counts a number up from zero when it comes into view.",
+	"category": "number",
+	"targets": ["element"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"duration": { "type": "integer", "minimum": 400, "maximum": 3000, "default": 1400, "title": "Duration (milliseconds)" },
+			"start": { "type": "number", "minimum": 0, "maximum": 0.5, "default": 0.1, "title": "Start before entering view (share of screen)" }
+		}
+	},
+	"devices": { "mobile": { "duration_factor": 0.8 } },
+	"reduced_motion": "final-state",
+	"loops": false
+}

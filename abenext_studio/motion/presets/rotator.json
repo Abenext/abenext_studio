@@ -1,0 +1,17 @@
+{
+	"id": "rotator",
+	"version": "1.0.0",
+	"name": "Word rotator",
+	"description": "Cycles through a short list of words in place. Shows a pause control and stops for reduced motion.",
+	"category": "text",
+	"targets": ["group"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"interval": { "type": "integer", "minimum": 1500, "maximum": 8000, "default": 2600, "title": "Time per word (milliseconds)" },
+			"transition": { "enum": ["slide", "fade"], "default": "slide", "title": "Transition" }
+		}
+	},
+	"reduced_motion": "static",
+	"loops": true
+}

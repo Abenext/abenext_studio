@@ -1,0 +1,19 @@
+{
+	"id": "marquee",
+	"version": "1.0.0",
+	"name": "Marquee",
+	"description": "Scrolls a row of items continuously, for logos or short highlights. Has a pause control.",
+	"category": "loop",
+	"targets": ["group"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"speed": { "type": "integer", "minimum": 10, "maximum": 120, "default": 40, "title": "Speed (pixels per second)" },
+			"direction": { "enum": ["left", "right"], "default": "left", "title": "Direction" },
+			"pause_on_hover": { "type": "boolean", "default": true, "title": "Pause while pointed at" }
+		}
+	},
+	"devices": { "mobile": { "duration_factor": 1 } },
+	"reduced_motion": "static",
+	"loops": true
+}

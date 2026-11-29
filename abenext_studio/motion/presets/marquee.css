@@ -1,0 +1,3 @@
+[data-stu-anim="marquee"] { display: flex; flex-wrap: wrap; gap: var(--stu-gutter); }
+[data-stu-anim="marquee"].stu-mq-live { display: block; overflow: hidden; }
+[data-stu-anim="marquee"].stu-mq-live .stu-mq-track { display: flex; width: max-content; gap: var(--stu-gutter); padding-right: var(--stu-gutter); }

@@ -1,0 +1,22 @@
+{
+	"id": "reveal",
+	"version": "1.0.0",
+	"name": "Reveal",
+	"description": "Fades and slides content in as it scrolls into view. Groups reveal one item after another.",
+	"category": "entrance",
+	"targets": ["element", "group"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"direction": { "enum": ["up", "left", "right", "scale", "fade"], "default": "up", "title": "Direction" },
+			"duration": { "type": "integer", "minimum": 150, "maximum": 900, "default": 450, "title": "Duration (milliseconds)" },
+			"delay": { "type": "integer", "minimum": 0, "maximum": 600, "default": 0, "title": "Delay (milliseconds)" },
+			"easing": { "enum": ["standard", "entrance", "exit"], "default": "entrance", "title": "Easing" },
+			"stagger": { "type": "integer", "minimum": 0, "maximum": 120, "default": 70, "title": "Stagger between items (milliseconds)" },
+			"start": { "type": "number", "minimum": 0, "maximum": 0.5, "default": 0.2, "title": "Start before entering view (share of screen)" }
+		}
+	},
+	"devices": { "mobile": { "duration_factor": 0.85 } },
+	"reduced_motion": "final-state",
+	"loops": false
+}

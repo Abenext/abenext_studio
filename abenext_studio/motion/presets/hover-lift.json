@@ -1,0 +1,17 @@
+{
+	"id": "hover-lift",
+	"version": "1.0.0",
+	"name": "Hover lift",
+	"description": "Cards rise slightly with a deeper shadow when pointed at or focused.",
+	"category": "interaction",
+	"targets": ["element", "group"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"lift": { "type": "integer", "minimum": 1, "maximum": 8, "default": 4, "title": "Lift (pixels)" },
+			"shadow": { "enum": ["sm", "md", "lg"], "default": "md", "title": "Shadow" }
+		}
+	},
+	"reduced_motion": "static",
+	"loops": false
+}
