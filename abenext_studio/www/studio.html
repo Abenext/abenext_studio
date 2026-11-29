@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Abenext Studio</title>
+	<link rel="icon" type="image/svg+xml" href="/assets/abenext_studio/images/studio-mark.svg">
+	<link rel="preload" href="/assets/abenext_studio/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="/assets/abenext_studio/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+	{%- for href in assets.css %}
+	<link rel="stylesheet" href="{{ href }}">
+	{%- endfor %}
+	<script>
+		window.csrf_token = {{ csrf_token | tojson }};
+		window.studio_boot = {{ boot | tojson }};
+	</script>
+</head>
+<body>
+	<div id="studio-app">
+		<noscript><p style="font:16px/1.5 system-ui;padding:40px">Abenext Studio needs JavaScript. Please enable it and reload this page.</p></noscript>
+	</div>
+	{%- if assets.js %}
+	<script type="module" src="{{ assets.js }}"></script>
+	{%- else %}
+	<p style="font:15px/1.5 system-ui;padding:40px;color:#B42318">The Studio interface hasn't been built on this site yet. Run <code>bench build --app abenext_studio</code>.</p>
+	{%- endif %}
+</body>
+</html>
