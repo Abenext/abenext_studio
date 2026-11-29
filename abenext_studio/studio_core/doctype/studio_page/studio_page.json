@@ -1,0 +1,246 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 06:00:00.000000",
+ "description": "A page of the Studio website: route, sections and search settings.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "route",
+  "col1",
+  "status",
+  "page_type",
+  "sections_sb",
+  "sections",
+  "seo_sb",
+  "seo_title",
+  "seo_description",
+  "col2",
+  "canonical_override",
+  "noindex",
+  "studio_sb",
+  "website",
+  "draft_rev",
+  "published_rev",
+  "origin_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "description": "Address of the page, e.g. / or /about-us. Unique on the website."
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIncluded\nExcluded",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Included pages are published. Excluded pages are kept but never published."
+  },
+  {
+   "fieldname": "page_type",
+   "fieldtype": "Select",
+   "label": "Page type",
+   "options": "Standard",
+   "default": "Standard",
+   "description": "Collection list and detail pages arrive with content collections (1.5)."
+  },
+  {
+   "fieldname": "sections_sb",
+   "fieldtype": "Section Break",
+   "label": "Sections"
+  },
+  {
+   "fieldname": "sections",
+   "fieldtype": "Table",
+   "label": "Sections",
+   "options": "Studio Page Section"
+  },
+  {
+   "fieldname": "seo_sb",
+   "fieldtype": "Section Break",
+   "label": "Search engines",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "seo_title",
+   "fieldtype": "Data",
+   "label": "SEO title",
+   "length": 140
+  },
+  {
+   "fieldname": "seo_description",
+   "fieldtype": "Small Text",
+   "label": "SEO description"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "canonical_override",
+   "fieldtype": "Data",
+   "label": "Canonical URL override",
+   "options": "URL"
+  },
+  {
+   "fieldname": "noindex",
+   "fieldtype": "Check",
+   "label": "Hide from search engines"
+  },
+  {
+   "fieldname": "studio_sb",
+   "fieldtype": "Section Break",
+   "label": "Revision",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Link",
+   "label": "Website",
+   "options": "Studio Website",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "draft_rev",
+   "fieldtype": "Int",
+   "label": "Draft revision",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1,
+   "description": "Increases on every save. Saves from Studio must send the revision they started from (C10)."
+  },
+  {
+   "fieldname": "published_rev",
+   "fieldtype": "Int",
+   "label": "Published revision",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "origin_id",
+   "fieldtype": "Data",
+   "label": "Origin id",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Stable id from a template package; empty for records created by users."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-11-29 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Studio Page",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Studio Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Website Designer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Content Editor",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Website Publisher",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Media Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Analytics Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,route"
+}

@@ -1,0 +1,276 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 06:00:00.000000",
+ "description": "The website managed by Abenext Studio on this site. One per site (D6).",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "website_name",
+  "slug",
+  "status",
+  "col1",
+  "primary_domain",
+  "theme",
+  "home_page",
+  "business_sb",
+  "company_name",
+  "tagline",
+  "country",
+  "col2",
+  "contact_email",
+  "contact_phone",
+  "whatsapp",
+  "address",
+  "social_sb",
+  "social_links",
+  "system_sb",
+  "publication_seq",
+  "idempotency_key",
+  "draft_rev",
+  "published_rev"
+ ],
+ "fields": [
+  {
+   "fieldname": "website_name",
+   "fieldtype": "Data",
+   "label": "Website name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "description": "Lowercase letters, numbers and hyphens. Used as the record id."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nLive\nMaintenance",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Changes only through publishing (Milestone 1.4)."
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "primary_domain",
+   "fieldtype": "Data",
+   "label": "Primary domain",
+   "description": "Version 1: the site's own domain (D6)."
+  },
+  {
+   "fieldname": "theme",
+   "fieldtype": "Link",
+   "label": "Theme",
+   "options": "Studio Theme"
+  },
+  {
+   "fieldname": "home_page",
+   "fieldtype": "Link",
+   "label": "Home page",
+   "options": "Studio Page"
+  },
+  {
+   "fieldname": "business_sb",
+   "fieldtype": "Section Break",
+   "label": "Business information",
+   "description": "Shared with every component as site.* (content)."
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company name"
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp number",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "social_sb",
+   "fieldtype": "Section Break",
+   "label": "Social links"
+  },
+  {
+   "fieldname": "social_links",
+   "fieldtype": "Table",
+   "label": "Social links",
+   "options": "Studio Social Link"
+  },
+  {
+   "fieldname": "system_sb",
+   "fieldtype": "Section Break",
+   "label": "System",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "publication_seq",
+   "fieldtype": "Int",
+   "label": "Publication sequence",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "idempotency_key",
+   "fieldtype": "Data",
+   "label": "Creation key",
+   "read_only": 1,
+   "unique": 1,
+   "no_copy": 1,
+   "description": "Set when the website is created through the API, so a retried request can't create a second website."
+  },
+  {
+   "fieldname": "draft_rev",
+   "fieldtype": "Int",
+   "label": "Draft revision",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "published_rev",
+   "fieldtype": "Int",
+   "label": "Published revision",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-11-29 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Studio Website",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Studio Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Website Designer",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Content Editor",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Website Publisher",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Media Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Analytics Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:slug",
+ "naming_rule": "By fieldname",
+ "title_field": "website_name",
+ "show_title_field_in_link": 1
+}
