@@ -29,7 +29,7 @@
 | Integration "Request connection" toggle | Capability setup → Test → Enable | 19.1 |
 | Readiness checklist (illustrative) | `validate` report + checklist API | 13.3 |
 | Domain placeholder | Server-side DNS/HTTPS checks with timestamps | 17.4 |
-| Simulate publish | Lease → capture → validate → render artifacts → CAS pointer | 13 |
+| Simulate publish | Lease → capture → validate → render artifacts → CAS pointer (**built in 1.4**, Publish screen) | 13 |
 | Restore prior settings | Restore to draft (revision) vs Roll back live (publication pointer) | 13.7 |
 
 ## 2. Role × action matrix (server-enforced)

@@ -54,16 +54,26 @@ Accept: screenshots, test results, install instructions (milestone report).
 
 Accept: sample page renders from components only ✅; invalid manifests rejected with clear errors ✅.
 
-## 1.4 Rendering and publishing foundation
+## 1.4 Rendering and publishing foundation ✅ (awaiting review)
 
-- 🟠 Shared renderer (draft and publication), section-level render — draft rendering done in 1.3; publication mode here
-- 🟠 Protected preview: HMAC token, `no-store`, `noindex`, frame-ancestors (§15.5) — session-based preview with headers done in 1.3; HMAC links here
-- ⬜ Publication capture → validate → render → artifact (C8 completeness) → CAS live pointer, lease + fencing
-- ⬜ Revision history, rollback (re-point, integrity check), restore-to-draft
-- ⬜ Cache keys with publication id; failure recovery leaves the live site untouched
-- ⬜ Tests: success, validation failure, render failure, concurrent publish, rollback after app upgrade simulation
+- ✅ Shared renderer: draft previews and publications use the same component rendering (publication mode renders
+  from a captured snapshot, never from drafts)
+- ✅ Protected preview: HMAC-signed, expiring, user-bound links; `no-store`, `noindex`, strict CSP, frame-ancestors
+  `'self'` (§15.5); previews of earlier publications
+- ✅ Publication: lease → fence → consistent capture → validation → render every route + 404 → immutable private
+  artifact with checksums (C8) → content-addressed public bundles and images → compare-and-swap live pointer
+- ✅ Rollback (re-point after integrity check, no re-render), restore a page version to draft, pin ("keep")
+- ✅ Public runtime: live publication's routes only, cache keys with the publication number, checksum check on
+  read, maintenance page instead of anything unverified; "Serve the published website" setting (§17.3 safeguard)
+- ✅ Route conflicts: reserved app routes and published Web Pages / Web Forms block publishing
+- ✅ Retention: live, pinned, last 20 and last 90 days kept; unreferenced public files removed (daily job)
+- ✅ Shell: Publish screen (status, unpublished changes, check, publish, history, view, restore, keep); signed preview
+  links and version restore on Pages
+- ✅ Tests: success, validation failure, render failure, busy lease, fencing, lost lease, rollback after a component
+  upgrade (byte-identical), damaged artifact, stale rollback, unauthorized access, expired/tampered/foreign links,
+  route conflicts, retention, restore to draft
 
-Accept: publish, break, roll back — demonstrated with steps you can reproduce.
+Accept: publish, break, roll back — demonstrated with steps you can reproduce ✅ (`e2e/publish_check.py`, milestone report).
 
 ## 1.5 Content and media management
 

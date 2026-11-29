@@ -7,15 +7,36 @@
 |---|---|
 | **Last updated** | 29 Nov 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.3 Component and animation registries — **Implemented and tested, awaiting your review** |
-| **Next milestone** | 1.4 Rendering and publishing foundation (starts after 1.3 is approved) |
-| **App version** | 0.1.0.dev3 |
+| **Current milestone** | 1.4 Rendering and publishing foundation — **Implemented and tested, awaiting your review** |
+| **Next milestone** | 1.5 Content and media management (starts after 1.4 is approved) |
+| **App version** | 0.1.0.dev4 |
 | **Branch** | `main` |
-| **Environment** | Isolated Frappe v15 dev bench (see `setup.md`). Nothing deployed to abenext.com or any client site |
+| **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
 
 ## Status legend
 
 ✅ Implemented and tested · 🟡 Implemented, not fully tested · 🟠 Partially implemented · ⬜ Planned · ⛔ Blocked
+
+## Milestone 1.4 — Rendering and publishing foundation
+
+| Item | Status | Notes |
+|---|---|---|
+| Publish lease (Redis NX, 120 s, renewed) + fencing token checked by the switch | ✅ | `engine/leases.py` |
+| Consistent capture of drafts (one REPEATABLE READ snapshot) | ✅ | `engine/publish.capture` |
+| Pre-publish checks (theme, contrast, routes, conflicts, components, schemas, links, anchors, images, menus) | ✅ | `validate_snapshot`; also "Check before publishing" |
+| Immutable private artifact: every route + 404 + snapshot + manifest with SHA-256 (C8) | ✅ | Temp folder → atomic rename; files read-only; never rewritten |
+| Content-addressed public bundles and images (`/files/studio/a/<sha>`) | ✅ | `engine/assets.py`; no `/assets/` paths in published HTML |
+| Compare-and-swap live switch; failed/stale publishes never touch the live site | ✅ | |
+| Rollback with integrity check, no re-render (byte-identical after component upgrade) | ✅ | |
+| Public runtime: live routes only, ETag/304, strict CSP, checksum on read, maintenance fallback | ✅ | `engine/public_runtime.py`; "Serve the published website" setting (R27) |
+| Signed, expiring, user-bound preview links; publication previews; expired-link page | ✅ | `engine/preview_tokens.py` |
+| Route conflicts with published Web Pages / Web Forms | ✅ | On save and on publish |
+| Retention (live, pinned, last 20, 90 days) + unreferenced file clean-up, daily | ✅ | `engine/retention.py` |
+| Restore a page version to draft | ✅ | Pages → Versions → Restore |
+| DocTypes Studio Publication, Publication Asset, Publish Log | ✅ | |
+| Shell: Publish screen; signed preview links; version restore | ✅ | |
+| Python tests 98, shell unit tests 13, browser checks 35 (1.4) + 37 + 15 + 19 | ✅ | Test site and brand-new site |
+| Forms / data-source dynamic exceptions, background publishing, client-review links | ⬜ | K17, K20, K22 |
 
 ## Milestone 1.3 — Component and animation registries
 
@@ -89,12 +110,12 @@
 ## Architecture corrections (C1–C10)
 
 All recorded in `docs/architecture/phase-0.md` §32. Implementation happens in the milestone that owns the
-feature: C1–C2 Phase 3 (wizard), C3 Phase 3, C4 Milestone 1.3 (done), C5 Milestone 1.6, C6 1.6, C7 Phase 3, C8 1.4,
-C9 1.4/1.5, C10 1.2 and 1.4.
+feature: C1–C2 Phase 3 (wizard), C3 Phase 3, C4 Milestone 1.3 (done), C5 Milestone 1.6, C6 1.6, C7 Phase 3, C8 1.4 (done),
+C9 1.4 (draft pages; media in 1.5), C10 1.2 and 1.4.
 
 ## Decisions taken during development
 
-See `decisions.md`. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
+See `decisions.md`. New in 1.4: R22–R31 (publishing in the request, snapshot instead of pre-publish revisions, restore scope, cache key, SVG uploads refused, serving setting, HTML revalidation, Text can be the page heading, user-bound previews, website deletion cascade); R20 resolved. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
 role), R3 (roles kept on uninstall), R4 (shell built by Vite into `public/studio`, git-ignored), R5 (dev
 environment in the Claude workspace; reproducible from `setup.md`).
 
@@ -117,11 +138,12 @@ docs/** (architecture v0.3, design + handoff, development, deployment, licences)
 
 ## Known issues
 
-See `known-issues.md`. K1 fixed in 1.2, K8 fixed in 1.3. Open: K7 (deleting a website removes its records),
-K10 (header/footer repeated per page until reusable blocks), K11 (rich-text internal links open public routes in
-previews), K12 (desktop header shows top-level items), K13/K16 (motion choice and section settings come with the
-editor), K14 (thumbnails regenerated by script), K15 (image paths until Studio Asset), K2 (dev workspace GitHub
-downloads).
+See `known-issues.md`. Fixed: K1, K8. Open: K7 (deleting a website removes its records), K10 (header/footer repeated
+per page), K11 (rich-text internal links in draft previews open public routes), K12 (desktop header top level only),
+K13/K16 (motion choice and section settings with the editor), K14 (thumbnails regenerated by script), K15 (image paths
+until Studio Asset), K17 (publishing in the request), K18 (links inside a publication preview go live), K19 (overlap
+in browser checks), K20 (forms/data sources), K21 (nginx caching on servers), K22 (no client-review links), K2 (dev
+workspace GitHub downloads).
 
 ## Blockers
 
@@ -129,8 +151,8 @@ None.
 
 ## Next recommended action
 
-1. Review Milestone 1.3 (screenshots and walkthrough in the milestone report).
-2. Approve the start of **Milestone 1.4 — Rendering and publishing foundation**: publication capture → validate →
-   render → artifacts with content-addressed assets → compare-and-swap live pointer (with lease and fencing),
-   signed preview links, revision history and rollback, cache keys per publication, and failure recovery that never
-   touches the live site.
+1. Review Milestone 1.4 (screenshots, walkthrough and the publish → break → roll back steps in the milestone report).
+2. Decide K22: should clients be able to review a draft through an expiring link without a Studio login?
+3. Approve **Milestone 1.5 — Content and media management**: content types and safe generated collections (Services,
+   Industries, Projects), Studio Asset media library with private originals and published derivatives (C9), and
+   collection detail pages in publications.

@@ -10,7 +10,7 @@ websites, without ordinary users writing code. ERPNext integration is optional.
 | | |
 |---|---|
 | App name | `abenext_studio` |
-| Version | 0.1.0.dev3 (Phase 1, Milestone 1.3) |
+| Version | 0.1.0.dev4 (Phase 1, Milestone 1.4) |
 | Requires | Frappe v15 (ERPNext v15 optional) |
 | Studio app | `/studio` (authenticated) |
 | Desk workspace | **Abenext Studio** |

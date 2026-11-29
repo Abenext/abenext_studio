@@ -100,3 +100,30 @@ git clone abenext_studio.bundle abenext_studio && cd abenext_studio
 git remote set-url origin git@github.com:Abenext/abenext_studio.git
 git push -u origin main
 ```
+
+## Installing on your own bench (for example the `Abenext-Dev` WSL bench)
+
+Tested on a fresh Frappe 15 site. Running the sample install again is safe; it updates the same pages.
+
+```bash
+cd /home/frappe/abenext/studio-bench
+bench get-app git@github.com:Abenext/abenext_studio.git --branch main     # private repo: SSH key or `gh auth login`
+bench new-site studio.localhost --admin-password '<admin password>' --mariadb-root-password '<root password>' --install-app abenext_studio
+bench --site studio.localhost set-config developer_mode 1
+bench build --app abenext_studio
+bench --site studio.localhost execute abenext_studio.samples.loader.install    # Juniper Bakery sample website
+bench --site studio.localhost clear-cache
+bench set-config -g webserver_port 8001 && bench setup procfile && bench start
+```
+
+Updating to a newer commit later: `cd apps/abenext_studio && git pull`, then
+`bench --site studio.localhost migrate`, `bench build --app abenext_studio` and restart. (`migrate` is fine on this
+isolated development site; on production and client sites use the targeted commands in the release notes instead.)
+
+Optional:
+- Test users: `python3 apps/abenext_studio/e2e/seed_users.py --base http://studio.localhost:8001 --password '<admin password>'`
+- Publish the sample and serve it at `/`: open Studio → Publish & domains → set "Serve the published website" to
+  "Studio pages and home page" (Studio Administrator) → Publish now. Then open `http://studio.localhost:8001/`.
+- Server tests only on a separate test site (they delete and recreate the site's Studio website):
+  `bench new-site studio-test.localhost ... --install-app abenext_studio`, `bench --site studio-test.localhost set-config allow_tests true`,
+  `bench --site studio-test.localhost run-tests --app abenext_studio`.

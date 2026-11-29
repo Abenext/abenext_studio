@@ -4,6 +4,27 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+## [0.1.0.dev4] — 29 Nov 2026 — Milestone 1.4: Rendering and publishing foundation
+
+### Added
+- Publishing: a publish lease, a fencing token, one consistent capture of the drafts, pre-publish checks, every route
+  pre-rendered into an immutable private artifact with checksums, content-addressed public CSS/JS and images, and a
+  compare-and-swap switch of the live publication. A failure at any step leaves the live website unchanged.
+- Public runtime serving only the live publication's routes, with ETags, a strict CSP, checksum verification and a
+  maintenance page instead of anything unverified. "Serve the published website" setting (off / pages / pages and home).
+- Rollback to an earlier publication after an integrity check (byte-identical, even after component upgrades);
+  keep (pin) publications; daily retention clean-up of old publications and unreferenced files.
+- Signed, expiring, user-bound preview links for drafts and for earlier publications; expired-link page.
+- Route conflicts with published Web Pages and Web Forms are refused when saving and when publishing.
+- Restore a saved page version to the draft.
+- DocTypes: Studio Publication, Studio Publication Asset, Studio Publish Log; website publishing fields.
+- Shell: Publish screen; signed "Preview draft" links and "Restore" on page versions.
+- `e2e/seed_users.py` takes `--base` and `--password` and updates existing users in place.
+
+### Changed
+- Text component 1.1.0 can provide a page's main heading.
+- Uploaded SVG images are refused (SVG only from app folders).
+
 ## [0.1.0.dev3] — 29 Nov 2026 — Milestone 1.3: Component and animation registries
 
 ### Added

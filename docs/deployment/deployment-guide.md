@@ -25,3 +25,27 @@
 
 Take a site backup with files before every release (`bench --site <site> backup --with-files`). Roll back by
 restoring the backup and checking out the previous tag.
+
+## Published websites (from Milestone 1.4)
+
+- **Where publications live:** private artifacts in `sites/<site>/private/studio/publications/<website>/<n>/`
+  (never served directly) and public content-addressed files in `sites/<site>/public/files/studio/a/`. Both are
+  included in `bench backup --with-files`; restoring a backup restores every retained publication.
+- **nginx caching:** files under `/files/studio/a/` never change (their name is their SHA-256). Add, inside the site's
+  server block:
+
+  ```nginx
+  location ^~ /files/studio/a/ {
+      try_files $uri =404;
+      add_header Cache-Control "public, max-age=31536000, immutable";
+  }
+  ```
+
+  Published pages themselves are sent with `Cache-Control: no-cache` and an ETag, so a rollback shows immediately.
+- **What the site serves:** a new website serves only its published pages, never `/`, until a Studio Administrator
+  chooses "Studio pages and home page" on the Publish screen. Existing sites are never taken over by installing or
+  publishing.
+- **Scheduler:** the daily job `abenext_studio.engine.retention.daily` removes old publications (keeps the live one,
+  pinned ones, the last 20 and the last 90 days) and unreferenced public files. The site scheduler must be enabled.
+- **Rolling back the app** (restoring an older app version) doesn't change any publication: they are pre-rendered.
+  Rolling back the *live website* is done from the Publish screen and needs no deployment.
