@@ -57,7 +57,6 @@ def page_payload(doc, with_sections: bool = True) -> dict:
 		"noindex": bool(doc.noindex),
 		"section_count": len(doc.sections),
 		"draft_rev": doc.draft_rev,
-		"preview_url": f"/studio-preview/page/{doc.name}",
 		"published_rev": doc.published_rev,
 		"modified": str(doc.modified),
 		"modified_by": doc.modified_by,
@@ -236,3 +235,41 @@ def list_revisions(name: str) -> list[dict]:
 		r["author_name"] = get_fullname(r["author"])
 		r["creation"] = str(r["creation"])
 	return rows
+
+
+@frappe.whitelist(methods=["GET"])
+def get_preview_link(name: str) -> dict:
+	"""A signed draft-preview link for this page, valid for the current user only (§15.5)."""
+	from abenext_studio.engine import preview_tokens
+
+	require_capability("open_studio")
+	get_readable("Studio Page", name)
+	token = preview_tokens.make("draft", name)
+	return {"url": f"/studio-preview/page/{name}?t={token}", "expires_in": preview_tokens.ttl_seconds()}
+
+
+RESTORE_FIELDS = ("title", "seo_title", "seo_description", "canonical_override", "noindex")
+
+
+@frappe.whitelist(methods=["POST"])
+def restore_revision(name: str, revision: str, base_rev: int | None) -> dict:
+	"""Copy a saved version back into the draft (§13.7). The live website is untouched until published.
+
+	Restores the title, search settings and sections. The route and status stay as they are now, so a
+	restore can't take a route another page has started using since."""
+	require_capability("design")
+	rev = frappe.get_doc("Studio Revision", revision)
+	if rev.ref_doctype != "Studio Page" or rev.ref_name != name:
+		frappe.throw(_("That version belongs to another page."))
+	data = json.loads(rev.data or "{}")
+
+	def apply(doc):
+		create_revision(doc, "Pre-restore")
+		for field in RESTORE_FIELDS:
+			doc.set(field, data.get(field))
+		doc.set("sections", [])
+		for row in data.get("sections") or []:
+			doc.append("sections", {k: row.get(k) for k in (*SECTION_FIELDS, "mode", "origin_id")})
+
+	doc = cas_save("Studio Page", name, base_rev, apply)
+	return page_payload(doc)

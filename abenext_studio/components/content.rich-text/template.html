@@ -3,7 +3,7 @@
 		{% if props.eyebrow or props.heading %}
 		<div class="stu-c-content-rich-text__head" data-stu-item>
 			{% if props.eyebrow %}<p class="stu-eyebrow">{{ props.eyebrow }}</p>{% endif %}
-			{% if props.heading %}<{{ section.heading }} class="stu-h2">{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="{{ 'stu-h1' if section.heading == 'h1' else 'stu-h2' }}">{{ props.heading }}</{{ section.heading }}>{% endif %}
 		</div>
 		{% endif %}
 		{% if props.body %}<div class="stu-c-content-rich-text__body" data-stu-item>{{ rich(props.body) }}</div>{% endif %}

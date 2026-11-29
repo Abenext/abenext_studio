@@ -34,6 +34,9 @@ def website_payload(doc) -> dict:
 		"address": doc.address,
 		"social_links": [{"network": r.network, "url": r.url} for r in doc.social_links],
 		"draft_rev": doc.draft_rev,
+		"live_publication": doc.get("live_publication"),
+		"live_seq": doc.get("live_seq") or 0,
+		"public_routing": doc.get("public_routing") or "Studio pages",
 		"modified": str(doc.modified),
 		"modified_by_name": get_fullname(doc.modified_by),
 	}
@@ -115,12 +118,15 @@ def checklist(doc) -> list[dict]:
 			else _("Add your company name and contact email"),
 		}
 	)
+	live_seq = doc.get("live_seq")
 	items.append(
 		{
 			"key": "publish",
 			"label": _("Publish your website"),
-			"state": "later",
-			"detail": _("Publishing arrives in milestone 1.4"),
+			"state": "done" if doc.get("live_publication") else "todo",
+			"detail": _("Publication #{0} is live").format(live_seq)
+			if doc.get("live_publication")
+			else _("Check and publish from Publish & domains"),
 		}
 	)
 	return items

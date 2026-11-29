@@ -1,6 +1,6 @@
 {
 	"id": "content.rich-text",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"name": "Text",
 	"category": "content",
 	"description": "A heading and formatted text: paragraphs, lists, quotes and links. Formatting is limited to safe, simple styles.",
@@ -30,7 +30,7 @@
 			"entrance": { "label": "Entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" }
 		}
 	},
-	"a11y": { "landmark": "none", "heading_levels": ["h2"] },
+	"a11y": { "landmark": "none", "heading_levels": ["h1", "h2"] },
 	"defaults": {
 		"variant": "narrow",
 		"props": {
