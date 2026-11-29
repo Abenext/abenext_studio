@@ -9,7 +9,7 @@ const props = defineProps({
 	open: { type: Boolean, default: false },
 	title: { type: String, required: true },
 	subtitle: { type: String, default: null },
-	variant: { type: String, default: "dialog" }, // dialog | drawer
+	variant: { type: String, default: "dialog" }, // dialog | drawer | drawer-left
 	initialFocus: { type: String, default: null },
 	closeable: { type: Boolean, default: true },
 	width: { type: String, default: null },
@@ -53,7 +53,7 @@ defineExpose({ panel });
 
 <template>
 	<teleport to="body">
-		<transition :name="variant === 'drawer' ? 'stu-drawer' : 'stu-dialog'">
+		<transition :name="variant.startsWith('drawer') ? 'stu-drawer' : 'stu-dialog'">
 			<div v-if="open" class="stu-dlg" :class="`stu-dlg--${variant}`">
 				<div class="stu-dlg__scrim" aria-hidden="true" @click="closeable && emit('close')"></div>
 				<section
@@ -192,5 +192,24 @@ defineExpose({ panel });
 .stu-drawer-enter-from .stu-dlg__panel,
 .stu-drawer-leave-to .stu-dlg__panel {
 	transform: translateX(24px);
+}
+.stu-drawer-enter-from.stu-dlg--drawer-left .stu-dlg__panel,
+.stu-drawer-leave-to.stu-dlg--drawer-left .stu-dlg__panel {
+	transform: translateX(-24px);
+}
+.stu-dlg--drawer-left {
+	justify-content: flex-start;
+	align-items: stretch;
+	padding: 0;
+}
+.stu-dlg--drawer-left .stu-dlg__panel {
+	width: min(560px, 100vw);
+	max-height: none;
+	height: 100%;
+	border-radius: 0;
+	border-width: 0 1px 0 0;
+}
+.stu-dlg--drawer-left .stu-dlg__foot {
+	border-radius: 0;
 }
 </style>

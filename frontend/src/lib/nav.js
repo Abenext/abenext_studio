@@ -16,7 +16,7 @@ export const NAV_GROUPS = [
 			{ key: "branding", label: "Branding", icon: "Palette", path: "/branding", status: "planned", milestone: "1.2", capability: "design" },
 			{ key: "content", label: "Content", icon: "Database", path: "/content", status: "planned", milestone: "1.5", capability: "edit_content" },
 			{ key: "media", label: "Media library", icon: "Image", path: "/media", status: "planned", milestone: "1.5", capability: "manage_media" },
-			{ key: "motion", label: "Motion", icon: "Sparkles", path: "/motion", status: "planned", milestone: "1.3", capability: "design" },
+			{ key: "motion", label: "Motion", icon: "Sparkles", path: "/motion", status: "ready", capability: "design" },
 		],
 	},
 	{

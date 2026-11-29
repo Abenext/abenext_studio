@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { call, StudioApiError } from "../src/lib/api";
+import { call, decodeEntities, StudioApiError } from "../src/lib/api";
 
 function fakeFetch(status, body) {
 	return async () => ({ ok: status < 400, status, json: async () => body });
@@ -57,5 +57,20 @@ describe("api.call conflicts", () => {
 	it("treats 417 as a validation error", async () => {
 		const err = await call("x.y", {}, { fetchImpl: async () => ({ ok: false, status: 417, json: async () => ({}) }) }).catch((e) => e);
 		expect(err.type).toBe("validation");
+	});
+});
+
+describe("section validation errors", () => {
+	it("decodes entities and keeps field errors", async () => {
+		const body = {
+			_server_messages: JSON.stringify([JSON.stringify({ message: "Section 1 (Hero): props.heading: isn&apos;t valid", title: "Some section settings aren&apos;t valid" })]),
+			studio_errors: [{ section_id: "s_abc", idx: 1, path: "props.heading", message: "is required." }],
+		};
+		const fetchImpl = async () => ({ ok: false, status: 417, json: async () => body });
+		const err = await call("x", {}, { http: "POST", fetchImpl }).catch((e) => e);
+		expect(err.message).toBe("Section 1 (Hero): props.heading: isn't valid");
+		expect(err.type).toBe("validation");
+		expect(err.fieldErrors[0].path).toBe("props.heading");
+		expect(decodeEntities("a &amp; b &lt;c&gt;")).toBe("a & b <c>");
 	});
 });

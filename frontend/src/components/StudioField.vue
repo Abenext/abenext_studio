@@ -18,6 +18,9 @@ const props = defineProps({
 	mono: { type: Boolean, default: false },
 	required: { type: Boolean, default: false },
 	placeholder: { type: String, default: null },
+	min: { type: Number, default: null },
+	max: { type: Number, default: null },
+	step: { type: Number, default: null },
 	id: { type: String, default: () => `stu-f-${Math.random().toString(36).slice(2, 8)}` },
 });
 const emit = defineEmits(["update:modelValue", "input"]);
@@ -95,6 +98,9 @@ function update(v) {
 			:aria-describedby="describedBy"
 			:required="required || undefined"
 			:placeholder="placeholder || undefined"
+			:min="min ?? undefined"
+			:max="max ?? undefined"
+			:step="step ?? undefined"
 			autocomplete="off"
 			@input="update($event.target.value)"
 		/>

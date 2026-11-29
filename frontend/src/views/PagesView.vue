@@ -10,6 +10,7 @@ import StudioDialog from "@/components/StudioDialog.vue";
 import StudioEmptyState from "@/components/StudioEmptyState.vue";
 import StudioField from "@/components/StudioField.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
+import ComponentLibrary from "@/components/ComponentLibrary.vue";
 
 const pages = ref([]);
 const loading = ref(true);
@@ -225,6 +226,42 @@ async function confirmDelete() {
 	}
 }
 
+/* ---------------- sections ---------------- */
+const lib = reactive({ open: false, busyId: null, error: "", page: null });
+function openLibrary() {
+	lib.page = edit.page;
+	lib.error = "";
+	edit.open = false;
+	lib.open = true;
+}
+function closeLibrary() {
+	lib.open = false;
+	if (lib.page) edit.open = true;
+}
+async function addSection(componentId) {
+	lib.busyId = componentId;
+	lib.error = "";
+	try {
+		const r = await call(
+			"abenext_studio.api.components.add_section",
+			{ page: lib.page.name, base_rev: lib.page.draft_rev, component: componentId },
+			{ http: "POST" }
+		);
+		fillForm(r.page);
+		edit.state = "idle";
+		lib.open = false;
+		edit.open = true;
+		load();
+		loadRevisions();
+		const added = r.page.sections.find((s) => s.section_id === r.section_id);
+		flash(`${added ? added.component_name : "Section"} was added to “${r.page.title}”.`);
+	} catch (e) {
+		lib.error = e.type === "conflict" ? "Someone else saved this page in the meantime. Close this panel to reload it, then try again." : e.message;
+	} finally {
+		lib.busyId = null;
+	}
+}
+
 const REASON = { Created: "Created", Manual: "Saved version", "Autosave checkpoint": "Checkpoint", "Pre-publish": "Before publishing", "Pre-restore": "Before restore", "Template install": "Template" };
 const designLock = "Needs the Website Designer role";
 </script>
@@ -314,7 +351,7 @@ const designLock = "Needs the Website Designer role";
 		</StudioCard>
 
 		<!-- New page -->
-		<StudioDialog :open="creating.open" title="New page" subtitle="Add a page to your website. You'll add sections to it in the editor." @close="creating.open = false">
+		<StudioDialog :open="creating.open" title="New page" subtitle="Add a page to your website, then add sections to it from its settings." @close="creating.open = false">
 			<form id="pg-create-form" @submit.prevent="submitCreate">
 				<StudioField v-model="creating.title" label="Title" required placeholder="About us" @input="onTitle" />
 				<StudioField
@@ -381,6 +418,28 @@ const designLock = "Needs the Website Designer role";
 					:locked-reason="!canDesign ? designLock : null"
 				/>
 
+				<h3 class="pg-section">Sections</h3>
+				<ol v-if="edit.page.sections && edit.page.sections.length" class="pg-secs">
+					<li v-for="(s, i) in edit.page.sections" :key="s.section_id" :class="{ 'is-off': !s.available || s.hidden }">
+						<span class="pg-secs__n">{{ i + 1 }}</span>
+						<div class="pg-secs__body">
+							<b>{{ s.label || s.component_name }}</b>
+							<span class="stu-mono">{{ s.component }}<template v-if="s.variant"> · {{ s.variant }}</template></span>
+						</div>
+						<StudioBadge v-if="!s.available" tone="warning">Unavailable</StudioBadge>
+						<StudioBadge v-else-if="s.hidden">Hidden</StudioBadge>
+					</li>
+				</ol>
+				<p v-else class="pg-muted">This page has no sections yet.</p>
+				<p v-if="edit.page.sections && edit.page.sections.some((s) => !s.available)" class="pg-muted pg-warn">
+					<StudioIcon name="TriangleAlert" :size="14" />A component used on this page isn't installed. The section is kept in the draft, but this page can't be published until it's replaced.
+				</p>
+				<div class="pg-sec-actions">
+					<StudioButton size="sm" icon="Eye" :href="edit.page.preview_url" target="_blank" rel="noopener">Preview draft</StudioButton>
+					<StudioButton v-if="canDesign" size="sm" icon="Plus" :disabled="dirtyFields.length > 0" @click="openLibrary">Add a section</StudioButton>
+				</div>
+				<p v-if="canDesign && dirtyFields.length" class="pg-muted pg-small">Save your changes before adding a section.</p>
+
 				<h3 class="pg-section">Search engines</h3>
 				<StudioField v-model="edit.form.seo_title" label="SEO title" :recommended="60" hint="Shown as the page title in search results." :disabled="!canEdit" />
 				<StudioField
@@ -429,6 +488,8 @@ const designLock = "Needs the Website Designer role";
 				>
 			</template>
 		</StudioDialog>
+
+		<ComponentLibrary :open="lib.open" :page-title="lib.page ? lib.page.title : ''" :busy-id="lib.busyId" :error="lib.error" @close="closeLibrary" @add="addSection" />
 
 		<!-- Delete confirmation -->
 		<StudioDialog :open="del.open" title="Delete page?" width="440px" @close="del.open = false">
@@ -665,6 +726,74 @@ const designLock = "Needs the Website Designer role";
 .pg-revs__who {
 	grid-column: 2;
 	color: var(--stu-text-2);
+	font-size: 12.5px;
+}
+.pg-secs {
+	list-style: none;
+	margin: 0 0 12px;
+	padding: 0;
+	border: 1px solid var(--stu-border);
+	border-radius: 10px;
+}
+.pg-secs li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 12px;
+	font-size: 13px;
+}
+.pg-secs li + li {
+	border-top: 1px solid var(--stu-border);
+}
+.pg-secs li.is-off .pg-secs__body {
+	opacity: 0.7;
+}
+.pg-secs__n {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	display: grid;
+	place-items: center;
+	border-radius: 6px;
+	background: var(--stu-tint);
+	color: var(--stu-action);
+	font: 700 11.5px/1 var(--stu-font-ui);
+}
+.pg-secs__body {
+	flex: 1;
+	min-width: 0;
+}
+.pg-secs__body b {
+	display: block;
+	color: var(--stu-navy);
+	font-weight: 600;
+}
+.pg-secs__body span {
+	display: block;
+	margin-top: 1px;
+	font-size: 11.5px;
+	color: var(--stu-text-2);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.pg-sec-actions {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.pg-warn {
+	display: flex;
+	gap: 7px;
+	align-items: flex-start;
+	color: var(--stu-warning);
+}
+.pg-warn :deep(svg) {
+	flex: none;
+	margin-top: 3px;
+}
+.pg-small {
+	margin-top: 8px;
 	font-size: 12.5px;
 }
 .pg-danger {

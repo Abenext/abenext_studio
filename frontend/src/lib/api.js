@@ -2,13 +2,14 @@
 // server's message, so screens can show what actually went wrong.
 
 export class StudioApiError extends Error {
-	constructor(message, { status = 0, type = "error", conflict = null, title = null } = {}) {
+	constructor(message, { status = 0, type = "error", conflict = null, title = null, fieldErrors = [] } = {}) {
 		super(message);
 		this.name = "StudioApiError";
 		this.status = status;
 		this.type = type; // "permission" | "auth" | "network" | "conflict" | "validation" | "error"
 		this.conflict = conflict; // server state when someone else saved first (HTTP 409)
 		this.title = title;
+		this.fieldErrors = fieldErrors; // [{section_id, idx, label, path, message}] for section settings
 	}
 }
 
@@ -24,11 +25,16 @@ function serverTitle(data) {
 	return null;
 }
 
+const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&apos;": "'", "&#34;": '"' };
+export function decodeEntities(text) {
+	return String(text).replace(/&(?:amp|lt|gt|quot|apos|#39|#34);/g, (m) => ENTITIES[m]);
+}
+
 function serverMessage(data) {
 	try {
 		if (data && data._server_messages) {
 			const msgs = JSON.parse(data._server_messages).map((m) => JSON.parse(m).message);
-			if (msgs.length) return msgs.join(" ").replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "");
+			if (msgs.length) return decodeEntities(msgs.join(" ").replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, ""));
 		}
 	} catch (e) {
 		/* fall through */
@@ -84,6 +90,7 @@ export async function call(method, params = {}, { http = "GET", fetchImpl = glob
 			type,
 			conflict: (data && data.studio_conflict) || null,
 			title: serverTitle(data),
+			fieldErrors: (data && data.studio_errors) || [],
 		});
 	}
 	return data ? data.message : null;
