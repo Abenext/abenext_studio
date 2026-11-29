@@ -26,7 +26,14 @@ add_to_apps_screen = [
 ]
 
 # Draft previews (/studio-preview/...) for signed-in Studio users; see engine/runtime.py.
-page_renderer = ["abenext_studio.engine.runtime.StudioPreviewRenderer"]
+# The published website (live publication's routes only) is served by StudioPublicRenderer.
+page_renderer = [
+	"abenext_studio.engine.runtime.StudioPreviewRenderer",
+	"abenext_studio.engine.public_runtime.StudioPublicRenderer",
+]
+
+# Daily clean-up of old publications and unreferenced public files (keeps live, pinned, recent).
+scheduler_events = {"daily": ["abenext_studio.engine.retention.daily"]}
 
 # Rebuild the component and animation registries after `bench clear-cache`.
 clear_cache = "abenext_studio.engine.registry.clear_registry"

@@ -6,13 +6,15 @@ strict Content Security Policy: inline styles and scripts run only with a per-re
 only from this site, and the page can be framed only by Studio itself.
 
 Paths:
-  /studio-preview/page/<page name>              a draft page
+  /studio-preview/page/<page name>?t=<token>    a draft page (signed link, see engine/preview_tokens.py)
+  /studio-preview/pub/<seq>?route=/x&t=<token>  a page of a retained publication, exactly as published
   /studio-preview/component/<id>?variant=<v>    a component with its default content
                                                 (&theme=default: engine theme, for thumbnails)
   /studio-preview/thumb/<id>                    a component's library thumbnail (preview.webp)
   /studio-preview/motion/<preset>?options=<json> a live demo of an animation preset
 
-Milestone 1.4 adds signed, time-limited preview links (HMAC) on top of this session check.
+Draft pages and publications additionally need a signed, expiring link issued to the same user; component
+and motion demos contain no website content and need only the session.
 """
 
 import json
@@ -21,6 +23,7 @@ import frappe
 from markupsafe import Markup
 from werkzeug.wrappers import Response
 
+from abenext_studio.engine import preview_tokens
 from abenext_studio.engine import schema as S
 from abenext_studio.engine.registry import get_registry
 from abenext_studio.engine.render import RenderContext, assemble, render_component_demo, render_page
@@ -53,6 +56,36 @@ def _not_found() -> Response:
 	return Response("Not found", status=404, mimetype="text/plain", headers=_headers())
 
 
+def _message(status: int, title: str, text: str) -> Response:
+	body = (
+		"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+		f"<meta name=robots content='noindex, nofollow'><title>{title}</title></head>"
+		"<body style='font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;color:#0f172a'>"
+		f"<main style='max-width:440px;padding:24px;text-align:center'><h1 style='font-size:24px'>{title}</h1>"
+		f"<p style='color:#475569;line-height:1.6'>{text}</p></main></body></html>"
+	)
+	return Response(
+		body,
+		status=status,
+		mimetype="text/html",
+		headers=_headers(
+			{
+				"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'"
+			}
+		),
+	)
+
+
+def _token_error(exc) -> Response:
+	if isinstance(exc, preview_tokens.PreviewTokenExpired):
+		return _message(
+			403,
+			"This preview link has expired",
+			"Preview links last a short time. Open the preview again from Abenext Studio.",
+		)
+	return _not_found()
+
+
 def _html(rendered) -> Response:
 	return Response(
 		rendered.html,
@@ -83,6 +116,8 @@ class StudioPreviewRenderer:
 				return self.component(ident)
 			if kind == "thumb":
 				return self.thumb(ident)
+			if kind == "pub":
+				return self.publication(ident)
 			if kind == "motion":
 				return self.motion(ident)
 		except frappe.DoesNotExistError:
@@ -94,7 +129,45 @@ class StudioPreviewRenderer:
 			"Studio Page", "read", name
 		):
 			return _not_found()
-		return _html(render_page(frappe.get_doc("Studio Page", name)))
+		try:
+			preview_tokens.verify(frappe.form_dict.get("t"), "draft", name)
+		except (preview_tokens.PreviewTokenInvalid, preview_tokens.PreviewTokenExpired) as e:
+			return _token_error(e)
+		user = frappe.session.user
+		return _html(
+			render_page(
+				frappe.get_doc("Studio Page", name),
+				link_token=lambda page: preview_tokens.make("draft", page, user=user),
+			)
+		)
+
+	def publication(self, seq: str) -> Response:
+		from abenext_studio.engine.public_runtime import public_csp, read_publication_page
+		from abenext_studio.engine.publish import read_manifest
+
+		if not seq.isdigit() or not frappe.has_permission("Studio Publication", "read"):
+			return _not_found()
+		name = frappe.db.get_value(
+			"Studio Publication", {"seq": int(seq), "status": ["in", ("Live", "Superseded", "Ready")]}
+		)
+		if not name:
+			return _not_found()
+		try:
+			preview_tokens.verify(frappe.form_dict.get("t"), f"publication:{seq}", None)
+		except (preview_tokens.PreviewTokenInvalid, preview_tokens.PreviewTokenExpired) as e:
+			return _token_error(e)
+		pub = frappe.get_doc("Studio Publication", name)
+		route = frappe.form_dict.get("route") or "/"
+		html = read_publication_page(pub, route)
+		if html is None:
+			return _not_found()
+		csp = public_csp(read_manifest(pub).get("csp_script_hashes") or []).replace(
+			"frame-ancestors 'none'", "frame-ancestors 'self'"
+		)
+		html = html.replace(b"<head>", b'<head><meta name="robots" content="noindex, nofollow">', 1)
+		return Response(
+			html, status=200, mimetype="text/html", headers=_headers({"Content-Security-Policy": csp})
+		)
 
 	def component(self, component_id: str) -> Response:
 		comp = get_registry().latest(component_id)
