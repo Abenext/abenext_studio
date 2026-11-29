@@ -7,4 +7,4 @@
 | K3 | 1.1 | Install | During a manual `install-app` straight after editing `apps.txt` without clearing the cache, the workspace wasn't imported (stale module cache). Fresh installs and `bench get-app` flows are fine | Low | Covered by the fresh-site install test; documented in `setup.md` |
 | K4 | 1.1 | Uninstall | Roles remain after uninstall (decision R3) | Info | — |
 | K5 | 1.1 | Website | "Create my website" is disabled: the website data model arrives in 1.2 and creation with the wizard in Phase 3 | Expected | 1.2 / Phase 3 |
-| K6 | 1.1 | Repo | The GitHub repository doesn't exist yet; history is delivered as a git bundle | Blocker for CI | Create `Abenext/abenext_studio` (private) |
+| K6 | 1.1 | Repo | ~~The GitHub repository didn't exist~~ **Resolved 29 Nov 2026**: pushed to `Abenext/abenext_studio` | — | — |

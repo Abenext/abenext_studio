@@ -23,7 +23,7 @@
 |---|---|---|
 | Isolated Frappe v15 dev bench (Frappe 15.128.0, Python 3.11, MariaDB 10.11, Redis, Node 22) | ✅ | `setup.md` |
 | Independent app `abenext_studio` (Frappe only, ERPNext optional) | ✅ | `required_apps = ["frappe"]` |
-| Repository structure and git history | ✅ | Local repo; GitHub push blocked (see Blockers) |
+| Repository structure and git history | ✅ | Private repo `Abenext/abenext_studio` on GitHub (pushed 29 Nov 2026) |
 | Module `Studio Core` | ✅ | Other modules are added with their first DocType |
 | Six Studio roles (D13) created on install, idempotent | ✅ | `install.py`, patch `ensure_studio_roles` |
 | Server-side capability model | ✅ | `permissions.py`, 9 capabilities |
@@ -39,7 +39,7 @@
 | Frontend unit tests (8) | ✅ | Vitest |
 | Browser checks (19) + screenshots desktop/tablet/phone | ✅ | `e2e/shell_check.py` |
 | Fresh-site install, uninstall and reinstall | ✅ | `testing.md` |
-| CI workflow | 🟡 | `.github/workflows/ci.yml` written; runs once the repo is on GitHub |
+| CI workflow | 🟡 | `.github/workflows/ci.yml` is on GitHub; first run not yet confirmed |
 | ERPNext-enabled install test | ⬜ | Planned in 1.7 (also needs the vendored GitHub dependency workaround, see Known issues) |
 
 ## Architecture corrections (C1–C10)
@@ -79,14 +79,12 @@ design.
 
 ## Blockers
 
-| Blocker | Impact | What's needed |
-|---|---|---|
-| Private GitHub repository `Abenext/abenext_studio` doesn't exist yet, and this workspace can't create GitHub repositories | Work is in a local git repo and delivered as a git bundle | Create the empty private repo on GitHub, then either push the bundle (instructions in `setup.md`) or give this workspace push access to it |
+None.
 
 ## Next recommended action
 
 1. Review Milestone 1.1 (screenshots and walkthrough in the milestone report).
-2. Create the private GitHub repository and push the bundle.
+2. Check the first CI run on GitHub (Actions tab).
 3. Approve the start of **Milestone 1.2 — Website data model**: Studio Website, Studio Settings, Studio Theme,
    Studio Page, Studio Page Section, Studio Menu; validation, stable ids, `draft_rev` revision foundation (C10),
    website-level permissions; the shell's Overview and Pages screens wired to real data.
