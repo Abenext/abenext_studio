@@ -1,3 +1,4 @@
+import os
 import re
 
 import frappe
@@ -8,6 +9,15 @@ from abenext_studio.engine.revisions import StudioDraftDocument
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DESIGN_FIELDS = ("theme", "home_page", "primary_domain")
+# Changed only by the publishing engine (SQL) or the Studio Administrator API, never by a document save.
+SYSTEM_FIELDS = (
+	"live_publication",
+	"live_seq",
+	"publish_fence",
+	"publication_seq",
+	"public_routing",
+	"published_rev",
+)
 
 
 class StudioWebsite(StudioDraftDocument):
@@ -32,6 +42,13 @@ class StudioWebsite(StudioDraftDocument):
 				frappe.throw(_("{0} must belong to this website.").format(self.meta.get_label(field)))
 		if self.home_page and frappe.db.get_value("Studio Page", self.home_page, "route") != "/":
 			frappe.throw(_("The home page must use the route /."))
+		if not self.is_new():
+			before = self.get_doc_before_save()
+			for field in SYSTEM_FIELDS:
+				if before and guard._norm(self.get(field)) != guard._norm(before.get(field)):
+					self.set(
+						field, before.get(field)
+					)  # silently keep: these come from publishing, not from forms
 		if not self.is_new() and guard.guard_active(self):
 			changed = guard.changed_fields(self, DESIGN_FIELDS)
 			if changed:
@@ -46,6 +63,16 @@ class StudioWebsite(StudioDraftDocument):
 
 	def on_trash(self):
 		frappe.flags.studio_deleting_website = True
+		pubs = frappe.get_all("Studio Publication", filters={"website": self.name}, pluck="name")
+		if pubs:
+			frappe.db.delete("Studio Publication Asset", {"publication": ["in", pubs]})
+		frappe.db.delete("Studio Publication", {"website": self.name})
+		frappe.db.delete("Studio Publish Log", {"website": self.name})
+		from abenext_studio.engine.publish import publications_root
+		from abenext_studio.engine.retention import _rmtree
+
+		_rmtree(os.path.join(publications_root(), self.name))
+		frappe.db.set_value("Studio Website", self.name, "live_publication", None, update_modified=False)
 		for doctype in ("Studio Menu", "Studio Page", "Studio Theme", "Studio Route"):
 			for name in frappe.get_all(doctype, filters={"website": self.name}, pluck="name"):
 				frappe.delete_doc(doctype, name, ignore_permissions=True, force=True, delete_permanently=True)

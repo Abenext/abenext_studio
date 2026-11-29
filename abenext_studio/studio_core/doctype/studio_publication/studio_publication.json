@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-29 16:00:00.000000",
+ "description": "One immutable, pre-rendered version of a website (D15). Created only by publishing.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "website",
+  "seq",
+  "status",
+  "note",
+  "pinned",
+  "col1",
+  "published_by",
+  "started_at",
+  "finished_at",
+  "went_live_at",
+  "base_publication",
+  "artifact_sb",
+  "route_count",
+  "size_bytes",
+  "manifest_sha",
+  "engine_version",
+  "app_version",
+  "col2",
+  "fence",
+  "captured_revs",
+  "report_sb",
+  "validation_report",
+  "error"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Website",
+   "options": "Studio Website",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "seq",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Publication number",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Capturing",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Capturing\nValidating\nRendering\nReady\nLive\nSuperseded\nFailed\nPurged",
+   "read_only": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Pinned publications are never removed by the retention clean-up.",
+   "fieldname": "pinned",
+   "fieldtype": "Check",
+   "label": "Keep forever",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published_by",
+   "fieldtype": "Link",
+   "label": "Published by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished_at",
+   "fieldtype": "Datetime",
+   "label": "Finished",
+   "read_only": 1
+  },
+  {
+   "fieldname": "went_live_at",
+   "fieldtype": "Datetime",
+   "label": "Went live",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_publication",
+   "fieldtype": "Link",
+   "label": "Published on top of",
+   "options": "Studio Publication",
+   "read_only": 1
+  },
+  {
+   "fieldname": "artifact_sb",
+   "fieldtype": "Section Break",
+   "label": "Artifact"
+  },
+  {
+   "fieldname": "route_count",
+   "fieldtype": "Int",
+   "label": "Routes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "size_bytes",
+   "fieldtype": "Int",
+   "label": "Size (bytes)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manifest_sha",
+   "fieldtype": "Data",
+   "label": "Manifest SHA-256",
+   "read_only": 1
+  },
+  {
+   "fieldname": "engine_version",
+   "fieldtype": "Data",
+   "label": "Engine version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "app_version",
+   "fieldtype": "Data",
+   "label": "App version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fence",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Fencing token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "captured_revs",
+   "fieldtype": "JSON",
+   "label": "Captured revisions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "report_sb",
+   "fieldtype": "Section Break",
+   "label": "Checks"
+  },
+  {
+   "fieldname": "validation_report",
+   "fieldtype": "JSON",
+   "label": "Validation report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-29 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Studio Publication",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Studio Administrator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Website Designer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Content Editor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Website Publisher",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Media Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Analytics Viewer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "quick_entry": 0,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 0
+}

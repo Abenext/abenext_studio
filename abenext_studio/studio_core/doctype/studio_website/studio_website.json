@@ -29,7 +29,13 @@
   "publication_seq",
   "idempotency_key",
   "draft_rev",
-  "published_rev"
+  "published_rev",
+  "publishing_sb",
+  "live_publication",
+  "live_seq",
+  "public_routing",
+  "col_pub",
+  "publish_fence"
  ],
  "fields": [
   {
@@ -179,13 +185,56 @@
    "read_only": 1,
    "default": "0",
    "no_copy": 1
+  },
+  {
+   "fieldname": "publishing_sb",
+   "fieldtype": "Section Break",
+   "label": "Publishing"
+  },
+  {
+   "fieldname": "live_publication",
+   "fieldtype": "Link",
+   "label": "Live publication",
+   "options": "Studio Publication",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "live_seq",
+   "fieldtype": "Int",
+   "label": "Live publication number",
+   "read_only": 1,
+   "no_copy": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "public_routing",
+   "fieldtype": "Select",
+   "label": "Serve the published website",
+   "options": "Off\nStudio pages\nStudio pages and home page",
+   "default": "Studio pages",
+   "read_only": 1,
+   "description": "Off: nothing is served publicly. Studio pages: published pages except the home page. With the home page: Studio also answers /. Changed by a Studio Administrator from Studio."
+  },
+  {
+   "fieldname": "col_pub",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "publish_fence",
+   "fieldtype": "Int",
+   "label": "Publish fence",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "default": "0"
   }
  ],
  "index_web_pages_for_search": 0,
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-11-29 06:00:00.000000",
+ "modified": "2026-11-29 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",
