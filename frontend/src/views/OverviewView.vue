@@ -1,6 +1,8 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
+import { call } from "@/lib/api";
 import { boot, refreshBoot } from "@/lib/boot";
+import { timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
@@ -8,12 +10,14 @@ import StudioIcon from "@/components/StudioIcon.vue";
 
 const loading = ref(true);
 const error = ref("");
+const overview = ref(null);
 
 async function load() {
 	loading.value = true;
 	error.value = "";
 	try {
 		await refreshBoot();
+		overview.value = boot.website.exists ? await call("abenext_studio.api.website.get_overview") : null;
 	} catch (e) {
 		error.value = e.message;
 	} finally {
@@ -48,10 +52,14 @@ const checks = computed(() => [
 	{
 		key: "website",
 		label: "Your website",
-		detail: boot.website.exists ? "Created" : "Not created yet",
+		detail: boot.website.exists ? `${boot.website.website_name} (draft)` : "Not created yet",
 		state: boot.website.exists ? "done" : "todo",
 	},
 ]);
+const site = computed(() => overview.value && overview.value.website);
+const CHECK_ICON = { done: "Check", todo: "Info", later: "History" };
+const CHECK_LABEL = { done: "Done", todo: "To do", later: "Coming later" };
+const CHECK_TONE = { done: "success", todo: "warning", later: "neutral" };
 
 const quick = [
 	{ to: "/pages", icon: "FileText", title: "Manage pages", text: "Pages, addresses and search settings" },
@@ -72,7 +80,75 @@ const quick = [
 		</header>
 
 		<div class="ov-grid">
-			<StudioCard :padded="false" class="ov-welcome" tag="section" aria-labelledby="ov-welcome-title">
+			<div v-if="site" class="ov-main">
+			<StudioCard :padded="false" class="ov-site" tag="section" aria-labelledby="ov-site-title">
+				<header class="ov-site__head">
+					<div>
+						<h2 id="ov-site-title">{{ site.website_name }}</h2>
+						<p>
+							<span class="stu-mono">{{ site.primary_domain }}</span> · {{ site.theme_name || "No theme" }}
+						</p>
+					</div>
+					<StudioBadge tone="neutral" dot>{{ site.status }}</StudioBadge>
+				</header>
+				<div class="ov-site__preview" aria-hidden="true">
+					<div class="ov-preview__win">
+						<div class="ov-preview__bar"><i></i><i></i><i></i></div>
+						<div class="ov-preview__nav"><b></b><span></span><span></span><span></span></div>
+						<div class="ov-preview__hero">
+							<div><em></em><strong></strong><strong class="short"></strong><span></span><u></u></div>
+							<figure></figure>
+						</div>
+						<div class="ov-preview__cards"><i></i><i></i><i></i></div>
+					</div>
+					<p class="ov-preview__cap">Live preview arrives with rendering (milestone 1.4)</p>
+				</div>
+				<footer class="ov-site__foot">
+					<span>
+						{{ overview.counts.pages }} pages · {{ overview.counts.included_pages }} in the website ·
+						{{ overview.counts.sections }} sections · edited by {{ site.modified_by_name }} {{ timeAgo(site.modified) }}
+					</span>
+					<StudioButton to="/pages" variant="primary" icon="FileText">Manage pages</StudioButton>
+				</footer>
+			</StudioCard>
+			<StudioCard title="Studio status" subtitle="Live checks on this site" class="ov-status" aria-live="polite">
+				<template #actions>
+					<StudioButton size="sm" variant="ghost" :disabled="loading" @click="load">Refresh</StudioButton>
+				</template>
+				<div v-if="error" class="ov-error" role="alert">
+					<StudioIcon name="CircleAlert" :size="18" />
+					<div>
+						<b>We couldn't load the latest status.</b>
+						<p>{{ error }}</p>
+					</div>
+				</div>
+				<ul v-if="loading" class="ov-checks" aria-busy="true" aria-label="Loading status">
+					<li v-for="n in 4" :key="n" class="ov-check">
+						<span class="stu-skeleton" style="width: 22px; height: 22px; border-radius: 50%"></span>
+						<div style="flex: 1">
+							<span class="stu-skeleton" style="width: 55%; height: 12px"></span>
+							<span class="stu-skeleton" style="width: 80%; height: 10px; margin-top: 8px"></span>
+						</div>
+					</li>
+				</ul>
+				<ul v-else class="ov-checks">
+					<li v-for="c in checks" :key="c.key" class="ov-check" :class="`is-${c.state}`">
+						<span class="ov-check__icon">
+							<StudioIcon :name="c.state === 'done' ? 'Check' : 'Info'" :size="14" :stroke-width="2.4" />
+						</span>
+						<div>
+							<b>{{ c.label }}</b>
+							<p>{{ c.detail }}</p>
+						</div>
+						<StudioBadge :tone="c.state === 'done' ? 'success' : c.state === 'optional' ? 'neutral' : 'warning'">
+							{{ c.state === "done" ? "Ready" : c.state === "optional" ? "Optional" : "To do" }}
+						</StudioBadge>
+					</li>
+				</ul>
+			</StudioCard>
+			</div>
+
+			<StudioCard v-else-if="!loading || !boot.website.exists" :padded="false" class="ov-welcome" tag="section" aria-labelledby="ov-welcome-title">
 				<div class="ov-welcome__body">
 					<div class="ov-welcome__text">
 						<StudioBadge tone="neutral" dot>No website yet</StudioBadge>
@@ -117,7 +193,20 @@ const quick = [
 				</div>
 			</StudioCard>
 
-			<StudioCard title="Studio status" subtitle="Live checks on this site" class="ov-status" aria-live="polite">
+			<div class="ov-side">
+			<StudioCard v-if="overview && overview.checklist" title="Launch checklist" subtitle="Worked out from your website's real state" class="ov-launch">
+				<ul class="ov-checks">
+					<li v-for="c in overview.checklist" :key="c.key" class="ov-check" :class="`is-${c.state}`">
+						<span class="ov-check__icon"><StudioIcon :name="CHECK_ICON[c.state]" :size="14" :stroke-width="2.4" /></span>
+						<div>
+							<b>{{ c.label }}</b>
+							<p>{{ c.detail }}</p>
+						</div>
+						<StudioBadge :tone="CHECK_TONE[c.state]">{{ CHECK_LABEL[c.state] }}</StudioBadge>
+					</li>
+				</ul>
+			</StudioCard>
+			<StudioCard v-if="!site" title="Studio status" subtitle="Live checks on this site" class="ov-status" aria-live="polite">
 				<template #actions>
 					<StudioButton size="sm" variant="ghost" :disabled="loading" @click="load">Refresh</StudioButton>
 				</template>
@@ -152,6 +241,7 @@ const quick = [
 					</li>
 				</ul>
 			</StudioCard>
+			</div>
 		</div>
 
 		<section class="ov-quick" aria-labelledby="ov-quick-title">
@@ -188,6 +278,61 @@ const quick = [
 	grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
 	gap: 20px;
 	align-items: start;
+}
+.ov-main {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+.ov-side {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+.ov-site__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 22px 24px 18px;
+}
+.ov-site__head h2 {
+	font-size: 22px;
+	font-weight: 800;
+}
+.ov-site__head p {
+	margin-top: 4px;
+	font-size: 13.5px;
+	color: var(--stu-text-2);
+}
+.ov-site__preview {
+	position: relative;
+	padding: 26px 40px 44px;
+	background:
+		radial-gradient(260px 180px at 90% 95%, rgba(242, 17, 92, 0.1), transparent 70%),
+		linear-gradient(160deg, #faf5f8, #f3f5f9);
+	border-top: 1px solid var(--stu-border);
+	border-bottom: 1px solid var(--stu-border);
+}
+.ov-site__preview .ov-preview__win {
+	max-width: 620px;
+	margin: 0 auto;
+}
+.ov-site__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 16px 24px;
+	font-size: 13px;
+	color: var(--stu-text-2);
+}
+.ov-check.is-later .ov-check__icon {
+	background: var(--stu-frost);
+	color: var(--stu-text-2);
 }
 .ov-welcome__body {
 	display: grid;
@@ -524,7 +669,62 @@ const quick = [
 	}
 }
 @media (max-width: 760px) {
-	.ov-welcome__body {
+	.ov-main {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+.ov-side {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+.ov-site__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 22px 24px 18px;
+}
+.ov-site__head h2 {
+	font-size: 22px;
+	font-weight: 800;
+}
+.ov-site__head p {
+	margin-top: 4px;
+	font-size: 13.5px;
+	color: var(--stu-text-2);
+}
+.ov-site__preview {
+	position: relative;
+	padding: 26px 40px 44px;
+	background:
+		radial-gradient(260px 180px at 90% 95%, rgba(242, 17, 92, 0.1), transparent 70%),
+		linear-gradient(160deg, #faf5f8, #f3f5f9);
+	border-top: 1px solid var(--stu-border);
+	border-bottom: 1px solid var(--stu-border);
+}
+.ov-site__preview .ov-preview__win {
+	max-width: 620px;
+	margin: 0 auto;
+}
+.ov-site__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 16px 24px;
+	font-size: 13px;
+	color: var(--stu-text-2);
+}
+.ov-check.is-later .ov-check__icon {
+	background: var(--stu-frost);
+	color: var(--stu-text-2);
+}
+.ov-welcome__body {
 		grid-template-columns: 1fr;
 	}
 	.ov-preview {

@@ -4,6 +4,9 @@ import OverviewView from "./views/OverviewView.vue";
 
 const AreaView = () => import("./views/AreaView.vue");
 const AccessView = () => import("./views/AccessView.vue");
+const PagesView = () => import("./views/PagesView.vue");
+
+const VIEWS = { access: AccessView, pages: PagesView };
 const NotFoundView = () => import("./views/NotFoundView.vue");
 
 const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];
@@ -13,7 +16,7 @@ for (const group of NAV_GROUPS) {
 		routes.push({
 			path: item.path,
 			name: item.key,
-			component: item.key === "access" ? AccessView : AreaView,
+			component: VIEWS[item.key] || AreaView,
 			meta: { title: item.label, area: item.key, group: group.label },
 		});
 	}
