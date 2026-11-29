@@ -6,8 +6,9 @@ const AreaView = () => import("./views/AreaView.vue");
 const AccessView = () => import("./views/AccessView.vue");
 const PagesView = () => import("./views/PagesView.vue");
 const MotionView = () => import("./views/MotionView.vue");
+const PublishView = () => import("./views/PublishView.vue");
 
-const VIEWS = { access: AccessView, pages: PagesView, motion: MotionView };
+const VIEWS = { access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView };
 const NotFoundView = () => import("./views/NotFoundView.vue");
 
 const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];

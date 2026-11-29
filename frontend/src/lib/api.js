@@ -2,7 +2,7 @@
 // server's message, so screens can show what actually went wrong.
 
 export class StudioApiError extends Error {
-	constructor(message, { status = 0, type = "error", conflict = null, title = null, fieldErrors = [] } = {}) {
+	constructor(message, { status = 0, type = "error", conflict = null, title = null, fieldErrors = [], report = null } = {}) {
 		super(message);
 		this.name = "StudioApiError";
 		this.status = status;
@@ -10,6 +10,7 @@ export class StudioApiError extends Error {
 		this.conflict = conflict; // server state when someone else saved first (HTTP 409)
 		this.title = title;
 		this.fieldErrors = fieldErrors; // [{section_id, idx, label, path, message}] for section settings
+		this.report = report; // pre-publish check results when publishing was refused
 	}
 }
 
@@ -91,6 +92,7 @@ export async function call(method, params = {}, { http = "GET", fetchImpl = glob
 			conflict: (data && data.studio_conflict) || null,
 			title: serverTitle(data),
 			fieldErrors: (data && data.studio_errors) || [],
+			report: (data && data.studio_publish_report) || null,
 		});
 	}
 	return data ? data.message : null;

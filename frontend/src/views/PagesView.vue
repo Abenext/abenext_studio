@@ -113,7 +113,21 @@ const edit = reactive({
 	conflict: null,
 	revisions: [],
 	savingVersion: false,
+	previewUrl: null,
 });
+let previewTimer = null;
+async function loadPreviewLink() {
+	clearTimeout(previewTimer);
+	if (!edit.page) return;
+	try {
+		const link = await call("abenext_studio.api.pages.get_preview_link", { name: edit.page.name });
+		edit.previewUrl = link.url;
+		// Signed links expire; fetch a fresh one shortly before that while the drawer stays open.
+		previewTimer = setTimeout(loadPreviewLink, Math.max(60, link.expires_in - 120) * 1000);
+	} catch (e) {
+		edit.previewUrl = null;
+	}
+}
 const EDIT_FIELDS = ["title", "route", "status", "seo_title", "seo_description", "noindex"];
 const dirtyFields = computed(() => EDIT_FIELDS.filter((f) => (edit.form[f] ?? "") !== (edit.original[f] ?? "")));
 
@@ -129,6 +143,7 @@ async function openEdit(row) {
 	try {
 		fillForm(await call("abenext_studio.api.pages.get_page", { name: row.name }));
 		loadRevisions();
+		loadPreviewLink();
 	} catch (e) {
 		edit.error = e.message;
 	} finally {
@@ -204,6 +219,33 @@ async function saveVersion() {
 		edit.state = "error";
 	} finally {
 		edit.savingVersion = false;
+	}
+}
+
+/* ---------------- restore a saved version ---------------- */
+const restoring = reactive({ open: false, rev: null, busy: false, error: "" });
+function askRestore(r) {
+	Object.assign(restoring, { open: true, rev: r, busy: false, error: "" });
+}
+async function confirmRestoreVersion() {
+	restoring.busy = true;
+	restoring.error = "";
+	try {
+		const page = await call(
+			"abenext_studio.api.pages.restore_revision",
+			{ name: edit.page.name, revision: restoring.rev.name, base_rev: edit.page.draft_rev },
+			{ http: "POST" }
+		);
+		fillForm(page);
+		restoring.open = false;
+		edit.state = "idle";
+		load();
+		loadRevisions();
+		flash(`“${page.title}” was restored to revision ${restoring.rev.draft_rev} in the draft. Publish to make it live.`);
+	} catch (e) {
+		restoring.error = e.type === "conflict" ? "Someone saved this page in the meantime. Close this and reload the page first." : e.message;
+	} finally {
+		restoring.busy = false;
 	}
 }
 
@@ -435,7 +477,7 @@ const designLock = "Needs the Website Designer role";
 					<StudioIcon name="TriangleAlert" :size="14" />A component used on this page isn't installed. The section is kept in the draft, but this page can't be published until it's replaced.
 				</p>
 				<div class="pg-sec-actions">
-					<StudioButton size="sm" icon="Eye" :href="edit.page.preview_url" target="_blank" rel="noopener">Preview draft</StudioButton>
+					<StudioButton size="sm" icon="Eye" :href="edit.previewUrl" :disabled="!edit.previewUrl" target="_blank" rel="noopener">Preview draft</StudioButton>
 					<StudioButton v-if="canDesign" size="sm" icon="Plus" :disabled="dirtyFields.length > 0" @click="openLibrary">Add a section</StudioButton>
 				</div>
 				<p v-if="canDesign && dirtyFields.length" class="pg-muted pg-small">Save your changes before adding a section.</p>
@@ -458,6 +500,7 @@ const designLock = "Needs the Website Designer role";
 						<span class="stu-mono">rev {{ r.draft_rev }}</span>
 						<span>{{ REASON[r.reason] || r.reason }}</span>
 						<span class="pg-revs__who">{{ r.author_name }} · {{ timeAgo(r.creation) }}</span>
+						<button v-if="canDesign && r.draft_rev !== edit.page.draft_rev" type="button" class="pg-revs__restore" @click="askRestore(r)">Restore</button>
 					</li>
 				</ul>
 				<p v-else class="pg-muted">No saved versions yet.</p>
@@ -490,6 +533,18 @@ const designLock = "Needs the Website Designer role";
 		</StudioDialog>
 
 		<ComponentLibrary :open="lib.open" :page-title="lib.page ? lib.page.title : ''" :busy-id="lib.busyId" :error="lib.error" @close="closeLibrary" @add="addSection" />
+
+		<StudioDialog :open="restoring.open" title="Restore this version?" width="440px" @close="restoring.open = false">
+			<p class="pg-muted" v-if="restoring.rev">
+				The draft of “{{ edit.page && edit.page.title }}” gets the title, search settings and sections of revision {{ restoring.rev.draft_rev }}. The current
+				draft is saved as a version first, and the live website doesn't change until you publish.
+			</p>
+			<p v-if="restoring.error" class="pg-form-error" role="alert"><StudioIcon name="CircleAlert" :size="15" />{{ restoring.error }}</p>
+			<template #footer>
+				<StudioButton @click="restoring.open = false">Cancel</StudioButton>
+				<StudioButton variant="primary" :disabled="restoring.busy" @click="confirmRestoreVersion">{{ restoring.busy ? "Restoring…" : "Restore to draft" }}</StudioButton>
+			</template>
+		</StudioDialog>
 
 		<!-- Delete confirmation -->
 		<StudioDialog :open="del.open" title="Delete page?" width="440px" @close="del.open = false">
@@ -715,13 +770,29 @@ const designLock = "Needs the Website Designer role";
 }
 .pg-revs li {
 	display: grid;
-	grid-template-columns: auto 1fr;
+	grid-template-columns: auto 1fr auto;
 	column-gap: 10px;
 	padding: 9px 12px;
 	font-size: 13px;
 }
 .pg-revs li + li {
 	border-top: 1px solid var(--stu-border);
+}
+.pg-revs__restore {
+	grid-column: 3;
+	grid-row: 1 / span 2;
+	align-self: center;
+	border: 1px solid var(--stu-border);
+	background: #fff;
+	border-radius: 8px;
+	padding: 5px 10px;
+	font: 600 12.5px/1 var(--stu-font-ui);
+	color: var(--stu-navy);
+	cursor: pointer;
+}
+.pg-revs__restore:hover {
+	border-color: var(--stu-action);
+	color: var(--stu-action);
 }
 .pg-revs__who {
 	grid-column: 2;

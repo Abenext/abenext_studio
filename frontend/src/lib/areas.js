@@ -47,7 +47,7 @@ export const AREAS = {
 	},
 	revisions: {
 		title: "Revision history",
-		lead: "Every saved and published version of your website.",
-		points: ["Compare versions", "Restore an older version as a draft", "Roll the live website back in one step"],
+		lead: "One timeline of every saved and published version. Until then, page versions are in each page's settings and publications in Publish.",
+		points: ["Compare versions side by side", "Restore a page version as a draft (available now in Pages)", "Return to an earlier publication (available now in Publish)"],
 	},
 };
