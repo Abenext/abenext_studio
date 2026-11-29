@@ -3,7 +3,7 @@
 Phase 1 goal: the core engine, working end to end in an isolated environment, with abenext.com reproduced as
 the **Elevate** implementation. Each milestone ends with working, tested software and a review.
 
-Legend: ✅ done · ⬜ to do. "Accept" lists what must be shown before a milestone is complete.
+Legend: ✅ done · 🟠 partly done · ⬜ to do. "Accept" lists what must be shown before a milestone is complete.
 
 ## 1.1 Application foundation ✅ (reviewed)
 
@@ -17,7 +17,7 @@ Legend: ✅ done · ⬜ to do. "Accept" lists what must be shown before a milest
 
 Accept: screenshots, test results, install instructions (milestone report).
 
-## 1.2 Website data model ✅ (awaiting review)
+## 1.2 Website data model ✅ (reviewed)
 
 - ✅ DocTypes: Studio Website (one per site, D6), Studio Settings (single), Studio Theme + Theme Font, Studio Page,
   Studio Page Section (stable `section_id`, `origin_id`), Studio Menu + Studio Menu Item, Studio Route, Studio
@@ -36,22 +36,28 @@ Accept: screenshots, test results, install instructions (milestone report).
 - Deferred by design: Studio Block and block references, Studio Redirect, collection bindings, logo/asset fields
   (they depend on components, collections and Studio Asset)
 
-## 1.3 Component and animation registries
+## 1.3 Component and animation registries ✅ (awaiting review)
 
-- ⬜ Component folder format (`component.json`, `template.html`, `style.css`, optional `behaviour.js`, preview)
-- ⬜ Manifest + property schemas (content vs design roles), variants, style options, responsive settings
-- ⬜ Registry loader with hook-based registration (`studio_components`), validation, dependency resolution, versioning
-- ⬜ Animation registry: preset JSON + runtime, option validation, reduced-motion behaviour
-- ⬜ Initial generic components: header, hero, feature grid, card list, CTA band, rich text, image, footer
-- ⬜ **Juniper Bakery** sample page with unrelated branding (C4); identifier-leak test
-- ⬜ APIs: `list_components`, `get_component_schema`, `list_presets`
+- ✅ Component folder format (`component.json`, `template.html`, `style.css`, optional `behaviour.js`, `preview.webp`);
+  authoring guide in `docs/components/authoring.md`
+- ✅ Manifest + property schemas (content vs design roles, R14/R15), variants, token-only style options (R16),
+  phone settings (layout swap, hide elements)
+- ✅ Registry loader with hook-based registration (`studio_components`, `studio_animation_presets`), validation,
+  dependency checks, SemVer/engine ranges, one implementation per major
+- ✅ Animation registry: preset JSON + runtime, option validation, reduced-motion behaviour, pause control for loops;
+  presets `reveal`, `hover-lift`, `counter`, `rotator`, `marquee` (rest of the §9.3 catalogue with Elevate in 1.6)
+- ✅ Initial generic components: header, hero, feature grid, card list, key numbers, CTA band, rich text, image, footer
+- ✅ **Juniper Bakery** sample website with unrelated branding (C4); identifier-leak test
+- ✅ APIs: `list_components`, `get_component_schema`, `list_presets` (+ `add_section`, `validate_section`)
+- ✅ Also delivered: shared renderer and protected draft previews (session-based; signed links in 1.4), field-level
+  content/design guard (fixes K8), Motion screen, "Add a section" library and sections list in the shell
 
-Accept: sample page renders from components only; invalid manifests rejected with clear errors.
+Accept: sample page renders from components only ✅; invalid manifests rejected with clear errors ✅.
 
 ## 1.4 Rendering and publishing foundation
 
-- ⬜ Shared renderer (draft and publication), section-level render
-- ⬜ Protected preview: HMAC token, `no-store`, `noindex`, frame-ancestors (§15.5)
+- 🟠 Shared renderer (draft and publication), section-level render — draft rendering done in 1.3; publication mode here
+- 🟠 Protected preview: HMAC token, `no-store`, `noindex`, frame-ancestors (§15.5) — session-based preview with headers done in 1.3; HMAC links here
 - ⬜ Publication capture → validate → render → artifact (C8 completeness) → CAS live pointer, lease + fencing
 - ⬜ Revision history, rollback (re-point, integrity check), restore-to-draft
 - ⬜ Cache keys with publication id; failure recovery leaves the live site untouched

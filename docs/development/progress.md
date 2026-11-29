@@ -7,15 +7,36 @@
 |---|---|
 | **Last updated** | 29 Nov 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.2 Website data model — **Implemented and tested, awaiting your review** |
-| **Next milestone** | 1.3 Component and animation registries (starts after 1.2 is approved) |
-| **App version** | 0.1.0.dev2 |
+| **Current milestone** | 1.3 Component and animation registries — **Implemented and tested, awaiting your review** |
+| **Next milestone** | 1.4 Rendering and publishing foundation (starts after 1.3 is approved) |
+| **App version** | 0.1.0.dev3 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`). Nothing deployed to abenext.com or any client site |
 
 ## Status legend
 
 ✅ Implemented and tested · 🟡 Implemented, not fully tested · 🟠 Partially implemented · ⬜ Planned · ⛔ Blocked
+
+## Milestone 1.3 — Component and animation registries
+
+| Item | Status | Notes |
+|---|---|---|
+| Component folder format and manifest validation (clear reasons per rule) | ✅ | `engine/registry.py`; guide `docs/components/authoring.md` |
+| Strict schema subset with `x-role`, editor hints, built-in link/image/icon/rich-text types | ✅ | `engine/schema.py` (R14, R15) |
+| Variants, token-only style options, phone settings (layout swap, hide elements) | ✅ | R16; new section field `responsive` |
+| Hook registration (`studio_components`, `studio_animation_presets`), SemVer/engine ranges, one implementation per major, dependency checks | ✅ | |
+| Template safety (sandbox, no include/import/extends), CSS scoping and token-only colours, behaviour script checks | ✅ | `engine/templating.py`, `engine/css_check.py` |
+| Animation runtime + presets reveal, hover-lift, counter, rotator, marquee; reduced motion, pause control, visible without JS | ✅ | `motion/` |
+| Nine generic components | ✅ | header, hero, feature grid, card list, key numbers, CTA band, text, image, footer |
+| Shared renderer (draft) and protected previews `/studio-preview/` | ✅ | Session-based (R18); HMAC links in 1.4 |
+| Section validation on save; rich text sanitised on save and render; unavailable components kept but frozen | ✅ | `engine/sections.py` |
+| Field-level content/design guard (fixes K8) | ✅ | |
+| APIs `list_components`, `get_component_schema`, `list_presets`, `add_section`, `validate_section` | ✅ | `api/components.py` |
+| Juniper Bakery sample (C4) + identifier-leak test | ✅ | `samples/`; R20 |
+| Shell: Motion screen; sections list, Preview draft, Add a section library on Pages | ✅ | |
+| Python tests 79, shell unit tests 13, browser checks 36 (1.3) + 15 (1.2) + 19 (1.1) | ✅ | Test site and brand-new site |
+| Remaining §9.3 presets (hero-assemble, path-draw, scene-cycle, …), composition primitives (D11) | ⬜ | With Elevate (1.6) |
+| Editing section settings in the shell | ⬜ | Phase 2 visual editor (K16) |
 
 ## Milestone 1.2 — Website data model
 
@@ -68,12 +89,12 @@
 ## Architecture corrections (C1–C10)
 
 All recorded in `docs/architecture/phase-0.md` §32. Implementation happens in the milestone that owns the
-feature: C1–C2 Phase 3 (wizard), C3 Phase 3, C4 Milestone 1.3, C5 Milestone 1.6, C6 1.6, C7 Phase 3, C8 1.4,
+feature: C1–C2 Phase 3 (wizard), C3 Phase 3, C4 Milestone 1.3 (done), C5 Milestone 1.6, C6 1.6, C7 Phase 3, C8 1.4,
 C9 1.4/1.5, C10 1.2 and 1.4.
 
 ## Decisions taken during development
 
-See `decisions.md`. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
+See `decisions.md`. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
 role), R3 (roles kept on uninstall), R4 (shell built by Vite into `public/studio`, git-ignored), R5 (dev
 environment in the Claude workspace; reproducible from `setup.md`).
 
@@ -96,10 +117,11 @@ docs/** (architecture v0.3, design + handoff, development, deployment, licences)
 
 ## Known issues
 
-See `known-issues.md`. Summary: K1 (phone drawer focus) fixed in 1.2. Open: the content/design guard treats
-all section props as content until component schemas mark design props (1.3); deleting a website removes all its
-Studio records (Administrator only, confirmation UX in Phase 2); GitHub tarball downloads blocked in the dev
-workspace (workaround documented).
+See `known-issues.md`. K1 fixed in 1.2, K8 fixed in 1.3. Open: K7 (deleting a website removes its records),
+K10 (header/footer repeated per page until reusable blocks), K11 (rich-text internal links open public routes in
+previews), K12 (desktop header shows top-level items), K13/K16 (motion choice and section settings come with the
+editor), K14 (thumbnails regenerated by script), K15 (image paths until Studio Asset), K2 (dev workspace GitHub
+downloads).
 
 ## Blockers
 
@@ -107,8 +129,8 @@ None.
 
 ## Next recommended action
 
-1. Review Milestone 1.2 (screenshots and walkthrough in the milestone report).
-2. Approve the start of **Milestone 1.3 — Component and animation registries**: component folder format and
-   manifests, property schemas with content/design roles (replaces the coarse props guard), variants, style and
-   responsive options, animation presets with reduced-motion rules, initial generic components, and the
-   unrelated *Juniper Bakery* sample page (C4).
+1. Review Milestone 1.3 (screenshots and walkthrough in the milestone report).
+2. Approve the start of **Milestone 1.4 — Rendering and publishing foundation**: publication capture → validate →
+   render → artifacts with content-addressed assets → compare-and-swap live pointer (with lease and fencing),
+   signed preview links, revision history and rollback, cache keys per publication, and failure recovery that never
+   touches the live site.

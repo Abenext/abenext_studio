@@ -4,6 +4,33 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+## [0.1.0.dev3] — 29 Nov 2026 — Milestone 1.3: Component and animation registries
+
+### Added
+- Component registry: component folders (`component.json`, `template.html`, `style.css`, optional
+  `behaviour.js`, `preview.webp`) from the engine and from apps that declare `studio_components`. Strict manifest
+  validation with clear reasons, SemVer and engine ranges, one implementation per major version, dependency checks.
+- Property schemas (a strict JSON Schema subset) with `x-role` content/design on every property, editor hints,
+  built-in link, image, icon and rich-text types; variants, token-only style options and phone settings.
+- Animation registry and runtime: presets `reveal`, `hover-lift`, `counter`, `rotator`, `marquee`; content visible
+  without JavaScript, reveal before entering view, final states for reduced motion, pause control for loops.
+- Nine generic components: site header, hero, feature grid, card list, key numbers, call to action, text, image,
+  site footer.
+- Shared renderer (sandboxed templates, sanitised rich text, theme tokens as CSS variables, only the CSS/JS a page
+  uses) and protected draft previews at `/studio-preview/` (signed-in Studio users only, no-store, noindex, strict
+  CSP with a per-response nonce).
+- Field-level content/design permissions for section properties (replaces the 1.2 rule that all props are content).
+- Section validation on save: schemas, variants, styles, animation options, phone settings, links to pages of the
+  same website; rich text sanitised on save and again on render; unavailable components kept but frozen.
+- APIs: `list_components`, `get_component_schema`, `list_presets`, `add_section`, `validate_section`.
+- Juniper Bakery sample website (fictional, C4) and an identifier-leak test.
+- Shell: Motion screen with live previews from the real runtime; page sections list, "Preview draft" and an
+  "Add a section" component library on the Pages screen.
+- Contrast check also covers the brand colour on light surfaces and the subtle text colour.
+
+### Changed
+- Switching a section to another component starts from that component's defaults.
+
 ## [0.1.0.dev2] — 29 Nov 2026 — Milestone 1.2: Website data model
 
 ### Added

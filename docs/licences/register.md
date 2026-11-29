@@ -11,6 +11,12 @@ before adding the dependency.
 | Vue | ^3.5 | MIT | Shell bundle | |
 | vue-router | ^4.5 | MIT | Shell bundle | |
 | lucide-vue-next (Lucide icons) | ^0.460 | ISC | Shell bundle | Icons imported individually |
+| Lucide icons (subset) | 0.460 | ISC | `abenext_studio/engine/icons.json` | 63 icons for server-rendered pages, extracted by `scripts/extract_icons.py`; source and licence noted in the file |
+| bleach | 6.x (Frappe dependency) | Apache-2.0 | Rich-text sanitiser | Already required by Frappe; no new dependency |
+| Jinja2, MarkupSafe | Frappe dependencies | BSD-3-Clause | Sandboxed component templates | Already required by Frappe |
+| Placeholder images | — | Abenext proprietary (own work) | `public/images/placeholders/` | Neutral SVGs drawn for component defaults |
+| Juniper Bakery illustrations | — | Abenext proprietary (own work) | `public/images/samples/juniper/` | Original SVGs for the fictional sample website; no stock imagery |
+| Component thumbnails | — | Abenext proprietary (own work) | `components/*/preview.webp` | Screenshots of our own components, made by `e2e/make_component_previews.py` |
 | Inter | variable | SIL OFL 1.1 | `public/fonts/inter.woff2` | Licence file included |
 | Manrope | variable | SIL OFL 1.1 | `public/fonts/manrope.woff2` | Licence file included |
 | IBM Plex Mono | 400, 500 | SIL OFL 1.1 | `public/fonts/` | Licence file included |

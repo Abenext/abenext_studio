@@ -10,7 +10,7 @@ websites, without ordinary users writing code. ERPNext integration is optional.
 | | |
 |---|---|
 | App name | `abenext_studio` |
-| Version | 0.1.0.dev2 (Phase 1, Milestone 1.2) |
+| Version | 0.1.0.dev3 (Phase 1, Milestone 1.3) |
 | Requires | Frappe v15 (ERPNext v15 optional) |
 | Studio app | `/studio` (authenticated) |
 | Desk workspace | **Abenext Studio** |
@@ -25,6 +25,7 @@ websites, without ordinary users writing code. ERPNext integration is optional.
 | See the approved UI design | [`docs/design/ui-ux.md`](docs/design/ui-ux.md) and [`docs/design/handoff/`](docs/design/handoff/) |
 | See what's planned | [`docs/development/roadmap.md`](docs/development/roadmap.md), [`docs/development/phase-1-backlog.md`](docs/development/phase-1-backlog.md) |
 | Run the tests | [`docs/development/testing.md`](docs/development/testing.md) |
+| Write a component or animation preset | [`docs/components/authoring.md`](docs/components/authoring.md) |
 
 ## Repository layout
 
@@ -34,12 +35,17 @@ abenext_studio/            Frappe app (Python package)
   permissions.py           Studio roles and capabilities (server-side, D13)
   install.py               role creation and install hooks
   studio_core/             module: workspace and the website data model DocTypes
-  engine/                  ids, routing, theme tokens, revisions, content/design guard, scaffold
+  engine/                  registry, schemas, renderer, previews, sanitising, routing, theme tokens, revisions, guard
+  components/              generic components (component.json, template.html, style.css, preview.webp)
+  motion/                  animation runtime (core.js/css) and presets
+  runtime/                 base stylesheet for rendered pages
+  samples/                 fictional sample websites (Juniper Bakery) used to test the engine
   www/studio.(html|py)     authenticated entry for the /studio app
   public/                  logo, fonts; public/studio/ is the built shell (git-ignored)
   tests/                   Python unit/integration tests
 frontend/                  Studio shell source (Vue 3 + vue-router + Vite)
-e2e/                       Playwright browser checks and screenshots
+e2e/                       Playwright browser checks, screenshots and thumbnail generation
+scripts/                   maintenance scripts (icon subset extraction)
 docs/                      architecture, design, development, deployment, licences
 ```
 

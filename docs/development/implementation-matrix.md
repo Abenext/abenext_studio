@@ -147,10 +147,10 @@ Users can hold several roles (e.g. WD + WP).
 | Item | Detail |
 |---|---|
 | DocTypes | (registry, code); section `animation` JSON when targeted from the editor |
-| APIs | `registry.list_presets`, `sections` save ops for animation |
+| APIs | `components.list_presets` (1.3); section `animation` saved through `pages.save_page` (validated per preset) |
 | Permissions | View all; apply WD, SA |
 | States | Reduced motion (static previews); incompatible preset (disabled with reason) |
-| Phase | 2 |
+| Phase | **Preview screen built in 1.3** (live previews from the real runtime, option validation, replay); applying presets to sections in Phase 2 |
 | Tests | Options outside schema rejected; reduced-motion public render shows final state; loops >5 s render a pause control |
 
 ### 3.10 Media — `/studio/media` (13)
