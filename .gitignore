@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Built shell (produced by `bench build --app abenext_studio`)
+abenext_studio/public/studio/
+
+# Local
+.DS_Store
+*.log
+.env
+*.sqlite
+e2e/output/

@@ -1,0 +1,6 @@
+Copyright (c) 2026 Abenext. All rights reserved.
+
+Abenext Studio is proprietary software. No licence is granted to use, copy, modify, distribute or sublicense
+this software, in whole or in part, without the prior written permission of Abenext.
+
+Third-party components keep their own licences; see docs/licences/register.md.
