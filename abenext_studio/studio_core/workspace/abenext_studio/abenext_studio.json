@@ -1,0 +1,107 @@
+{
+ "app": "abenext_studio",
+ "charts": [],
+ "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Abenext Studio</b></span>\", \"col\": 12}}, {\"id\": \"para1\", \"type\": \"paragraph\", \"data\": {\"text\": \"Beautiful websites. Connected businesses. Open Studio to manage your website. The forms below are for technical administration.\", \"col\": 12}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Studio\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Studio users\", \"col\": 3}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Administration</b></span>\", \"col\": 12}}, {\"id\": \"card1\", \"type\": \"card\", \"data\": {\"card_name\": \"Access\", \"col\": 4}}]",
+ "creation": "2026-11-29 05:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "website",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Abenext Studio",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Access",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Users",
+   "link_count": 0,
+   "link_to": "User",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Roles",
+   "link_count": 0,
+   "link_to": "Role",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Role Permissions Manager",
+   "link_count": 0,
+   "link_to": "permission-manager",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-29 05:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Abenext Studio",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Studio Administrator"
+  },
+  {
+   "role": "Website Designer"
+  },
+  {
+   "role": "Content Editor"
+  },
+  {
+   "role": "Website Publisher"
+  },
+  {
+   "role": "Media Manager"
+  },
+  {
+   "role": "Analytics Viewer"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 40.0,
+ "shortcuts": [
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "Open Studio",
+   "type": "URL",
+   "url": "/studio"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Studio users",
+   "link_to": "User",
+   "type": "DocType",
+   "stats_filter": "[]"
+  }
+ ],
+ "title": "Abenext Studio"
+}
