@@ -1,0 +1,210 @@
+{
+	"id": "juniper-bakery",
+	"about": "Fictional neighbourhood bakery used to prove the engine works for any business (architecture C4). All names, numbers and contact details are invented; links use example.com and the reserved 555 phone range.",
+	"website": {
+		"website_name": "Juniper Bakery",
+		"company_name": "Juniper Bakery",
+		"tagline": "Slow bread, baked every morning",
+		"contact_email": "hello@juniperbakery.example.com",
+		"contact_phone": "+1 555 0142",
+		"address": "14 Mill Lane, Riverside",
+		"social_links": [
+			{ "network": "Instagram", "url": "https://example.com/juniper-bakery/instagram" },
+			{ "network": "Facebook", "url": "https://example.com/juniper-bakery/facebook" }
+		]
+	},
+	"theme": {
+		"theme_name": "Juniper",
+		"tokens": {
+			"colors": {
+				"brand": "#9a3a18", "brand-on": "#ffffff",
+				"action": "#8a3215", "action-hover": "#722912", "action-active": "#5c210e", "action-on": "#ffffff",
+				"action-disabled": "#ece2d6", "action-disabled-on": "#776556",
+				"ink": "#2b1d14", "ink-muted": "#5a4638", "ink-subtle": "#6e5a4b", "ink-inverse": "#fdf8f2",
+				"link": "#8a3215", "link-hover": "#5c210e",
+				"surface": "#fffaf3", "surface-alt": "#f7eee2", "surface-tint": "#f3e5d0",
+				"surface-dark": "#2f2219", "surface-dark-elevated": "#3e2e23",
+				"border": "#eadcc8", "border-strong": "#d6c0a3", "border-interactive": "#8c7560", "border-dark": "#5a4432",
+				"focus-ring": "#8a3215", "focus-ring-on-dark": "#f3cf98",
+				"success": "#3c6a2c", "success-tint": "#e3efd9", "warning": "#7a4d07", "warning-tint": "#fbefd2",
+				"error": "#a42a1f", "error-tint": "#fbe3df", "info": "#2f5577", "info-tint": "#e1ebf4"
+			},
+			"type": {
+				"families": {
+					"heading": "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif",
+					"body": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
+					"mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+				},
+				"scale": {
+					"display": [40, 70], "h1": [34, 52], "h2": [28, 40], "h3": [21, 26], "h4": [18, 21],
+					"body": [16, 18], "small": [14, 15], "label": [12, 12]
+				}
+			},
+			"shape": {
+				"radius": { "sm": 8, "md": 14, "lg": 18, "xl": 24, "2xl": 34 },
+				"shadow": {
+					"sm": "0 1px 2px rgba(47, 34, 25, 0.08)",
+					"md": "0 14px 30px -18px rgba(47, 34, 25, 0.35)",
+					"lg": "0 34px 70px -34px rgba(47, 34, 25, 0.45)"
+				}
+			},
+			"space": { "base": 4, "section": [64, 120], "gutter": 28, "container": 1180 },
+			"motion": {
+				"speed": 1.0,
+				"easing": {
+					"standard": "cubic-bezier(0.2, 0, 0, 1)",
+					"entrance": "cubic-bezier(0.16, 1, 0.3, 1)",
+					"exit": "cubic-bezier(0.4, 0, 1, 1)"
+				}
+			}
+		}
+	},
+	"menus": {
+		"Header": [
+			{ "label": "Our bakes", "page": "@bakes" },
+			{ "label": "About us", "page": "@about" },
+			{ "label": "Visit us", "page": "@visit" }
+		],
+		"Footer": [
+			{ "label": "Home", "page": "@home" },
+			{ "label": "Our bakes", "page": "@bakes" },
+			{ "label": "About us", "page": "@about" },
+			{ "label": "Visit us", "page": "@visit" }
+		]
+	},
+	"pages": [
+		{
+			"key": "home", "title": "Home", "route": "/", "status": "Included",
+			"seo_description": "Naturally leavened bread, pastries and celebration cakes, baked in small batches every morning.",
+			"sections": [
+				{ "key": "header", "component": "site.header", "variant": "split",
+				  "props": { "cta": { "label": "Order for pickup", "target": { "type": "page", "page": "@visit" } } },
+				  "style": { "surface": "default", "sticky": true, "border": true } },
+				{ "key": "hero", "component": "hero.split", "variant": "image-right",
+				  "props": {
+					"eyebrow": "Neighbourhood bakery since 2012",
+					"heading": "Bread baked slowly,",
+					"rotating_words": ["every morning.", "by hand.", "with care."],
+					"lead": "Naturally leavened loaves, flaky pastries and celebration cakes, made from scratch in small batches on Mill Lane.",
+					"primary_cta": { "label": "See today's bakes", "target": { "type": "page", "page": "@bakes" } },
+					"secondary_cta": { "label": "Plan a visit", "target": { "type": "page", "page": "@visit" } },
+					"image": { "src": "/assets/abenext_studio/images/samples/juniper/hero-loaves.svg", "alt": "Illustration of a round sourdough loaf and a seeded loaf on a wooden counter", "width": 960, "height": 760 },
+					"note": "Open daily from 7am. Pre-order cakes until 6pm the day before."
+				  },
+				  "style": { "surface": "tint", "image_shape": "arch", "size": "regular" },
+				  "responsive": { "hide_on_mobile": ["note"] } },
+				{ "key": "stats", "component": "content.stats", "variant": "row",
+				  "props": { "stats": [
+					{ "value": "12", "suffix": "+", "label": "Years on Mill Lane" },
+					{ "value": "1,250", "label": "Loaves every week" },
+					{ "value": "48", "suffix": "h", "label": "Sourdough fermentation" }
+				  ] },
+				  "style": { "surface": "default" } },
+				{ "key": "why", "component": "features.grid", "variant": "cards",
+				  "props": {
+					"eyebrow": "Why it tastes different",
+					"heading": "Simple ingredients, given time",
+					"lead": "No shortcuts and no premixes: just flour, water, salt and patience.",
+					"items": [
+						{ "icon": "wheat", "title": "Stone-milled flour", "text": "Whole grains milled nearby, so the flavour stays in the flour." },
+						{ "icon": "clock", "title": "Long fermentation", "text": "Our dough rests for up to two days for a deeper taste and an easier crumb." },
+						{ "icon": "flame", "title": "Baked on stone", "text": "A hot deck oven gives every loaf a crackling, caramelised crust." },
+						{ "icon": "leaf", "title": "Seasonal fruit", "text": "Pastries change with what local growers bring in each week." }
+					]
+				  },
+				  "style": { "surface": "alt", "columns": "4", "align": "center" },
+				  "animation": { "items": { "preset": "reveal", "options": { "direction": "up", "stagger": 90 } } } },
+				{ "key": "favourites", "component": "cards.list", "variant": "grid",
+				  "props": {
+					"eyebrow": "From the counter",
+					"heading": "This week's favourites",
+					"cards": [
+						{ "image": { "src": "/assets/abenext_studio/images/samples/juniper/card-sourdough.svg", "alt": "Illustration of a scored sourdough loaf", "width": 800, "height": 600 }, "label": "Bread", "title": "Country sourdough", "text": "Our everyday loaf: open crumb, gentle tang and a dark, blistered crust.", "meta": "From 6.50", "target": { "type": "page", "page": "@bakes" } },
+						{ "image": { "src": "/assets/abenext_studio/images/samples/juniper/card-croissant.svg", "alt": "Illustration of a golden croissant", "width": 800, "height": 600 }, "label": "Pastry", "title": "Butter croissant", "text": "Laminated over three days and baked until deeply golden.", "meta": "3.20", "target": { "type": "page", "page": "@bakes" } },
+						{ "image": { "src": "/assets/abenext_studio/images/samples/juniper/card-cake.svg", "alt": "Illustration of a layered cake topped with cherries", "width": 800, "height": 600 }, "label": "Cakes", "title": "Cherry celebration cake", "text": "Vanilla sponge, cherry compote and whipped cream. Order a day ahead.", "meta": "From 32", "target": { "type": "page", "page": "@visit", "anchor": "order" } }
+					],
+					"more": { "label": "See everything we bake", "target": { "type": "page", "page": "@bakes" } }
+				  },
+				  "style": { "surface": "default", "columns": "3", "image_ratio": "landscape" },
+				  "animation": { "cards": { "preset": "hover-lift", "options": { "lift": 4, "shadow": "md" } } } },
+				{ "key": "counter", "component": "media.image", "variant": "full-bleed",
+				  "props": { "image": { "src": "/assets/abenext_studio/images/samples/juniper/bakery-counter.svg", "alt": "Illustration of the bakery counter with shelves of bread behind it", "width": 1600, "height": 700 }, "caption": "The counter at 7am, just after the first bake." },
+				  "style": { "ratio": "panorama", "rounded": false, "spacing": "none" } },
+				{ "key": "story", "component": "content.rich-text", "variant": "side-heading", "anchor": "story",
+				  "props": {
+					"eyebrow": "Our story",
+					"heading": "A small bakery with a long memory",
+					"body": "<p>Juniper started with one wood-fired oven and a sourdough starter older than the shop itself. Twelve years later we still bake the same way: slowly, by hand and in small batches.</p><p>Everything is made on site each morning, and whatever we don't sell goes to the community kitchen down the road.</p>"
+				  },
+				  "style": { "surface": "default", "size": "large" } },
+				{ "key": "cta", "component": "cta.band", "variant": "split",
+				  "props": {
+					"heading": "Planning a celebration?",
+					"text": "Order a cake or a bread basket for your table at least a day ahead.",
+					"primary_cta": { "label": "Order a cake", "target": { "type": "page", "page": "@visit", "anchor": "order" } },
+					"secondary_cta": { "label": "Call the bakery", "target": { "type": "url", "url": "tel:+15550142" } }
+				  },
+				  "style": { "surface": "brand", "inset": true } },
+				{ "key": "footer", "component": "site.footer", "variant": "columns",
+				  "props": { "blurb": "A neighbourhood bakery on Mill Lane, baking naturally leavened bread and seasonal pastries every morning.", "menu_heading": "Explore", "contact_heading": "Find us" },
+				  "style": { "surface": "dark" } }
+			]
+		},
+		{
+			"key": "about", "title": "About us", "route": "/about-us", "status": "Included",
+			"seo_title": "About Juniper Bakery",
+			"seo_description": "How a small bakery on Mill Lane bakes: slowly, by hand and in small batches.",
+			"sections": [
+				{ "key": "header", "component": "site.header", "variant": "split", "props": { "cta": { "label": "Order for pickup", "target": { "type": "page", "page": "@visit" } } } },
+				{ "key": "hero", "component": "hero.split", "variant": "centered",
+				  "props": { "eyebrow": "About us", "heading": "Good bread takes time. We give it plenty.", "lead": "We are a team of six bakers, two counter staff and one very old sourdough starter.", "image": { "src": "/assets/abenext_studio/images/samples/juniper/bakery-counter.svg", "alt": "Illustration of the bakery counter", "width": 1600, "height": 700 } },
+				  "style": { "surface": "default", "image_shape": "rounded" } },
+				{ "key": "story", "component": "content.rich-text", "variant": "narrow",
+				  "props": { "heading": "How we bake", "body": "<p>Every loaf starts the day before it is sold. We mix in the afternoon, shape in the evening and let the dough rest overnight in the cool room.</p><blockquote>The slower the dough, the better the bread.</blockquote><p>We buy flour from a mill forty minutes away and fruit from growers we know by name.</p>" } },
+				{ "key": "values", "component": "features.grid", "variant": "minimal",
+				  "props": { "heading": "What we care about", "items": [
+					{ "icon": "heart", "title": "Made by hand", "text": "Shaped, scored and baked by people, not machines." },
+					{ "icon": "users", "title": "Part of the street", "text": "We know most of our customers by their usual order." },
+					{ "icon": "leaf", "title": "Nothing wasted", "text": "Unsold bread goes to the community kitchen every evening." }
+				  ] },
+				  "style": { "surface": "alt", "columns": "3" } },
+				{ "key": "footer", "component": "site.footer", "variant": "columns", "props": { "blurb": "A neighbourhood bakery on Mill Lane." } }
+			]
+		},
+		{
+			"key": "bakes", "title": "Our bakes", "route": "/our-bakes", "status": "Included",
+			"seo_description": "Bread, pastries and cakes baked at Juniper Bakery each week.",
+			"sections": [
+				{ "key": "header", "component": "site.header", "variant": "split", "props": { "cta": { "label": "Order for pickup", "target": { "type": "page", "page": "@visit" } } } },
+				{ "key": "intro", "component": "content.rich-text", "variant": "narrow",
+				  "props": { "eyebrow": "Our bakes", "heading": "What comes out of the oven", "body": "<p>Bread is ready from 7am and pastries from 8am. Popular loaves sell out by lunchtime, so pre-order if your heart is set on one.</p>" },
+				  "style": { "surface": "tint" } },
+				{ "key": "list", "component": "cards.list", "variant": "rows",
+				  "props": { "cards": [
+					{ "image": { "src": "/assets/abenext_studio/images/samples/juniper/card-sourdough.svg", "alt": "Illustration of a sourdough loaf", "width": 800, "height": 600 }, "label": "Bread", "title": "Country sourdough", "text": "Wheat and a little rye, fermented for 48 hours.", "meta": "6.50 / 9.00" },
+					{ "image": { "src": "/assets/abenext_studio/images/samples/juniper/card-croissant.svg", "alt": "Illustration of a croissant", "width": 800, "height": 600 }, "label": "Pastry", "title": "Butter croissant", "text": "Cultured butter, three days of lamination.", "meta": "3.20" },
+					{ "image": { "src": "/assets/abenext_studio/images/samples/juniper/card-cake.svg", "alt": "Illustration of a celebration cake", "width": 800, "height": 600 }, "label": "Cakes", "title": "Cherry celebration cake", "text": "Serves 10 to 12. Order a day ahead.", "meta": "From 32" }
+				  ] },
+				  "style": { "surface": "default" } },
+				{ "key": "cta", "component": "cta.band", "variant": "centered",
+				  "props": { "heading": "Want something set aside?", "text": "Pre-order until 6pm and we'll keep it at the counter for you.", "primary_cta": { "label": "How to order", "target": { "type": "page", "page": "@visit", "anchor": "order" } } },
+				  "style": { "surface": "dark", "inset": true } },
+				{ "key": "footer", "component": "site.footer", "variant": "columns", "props": { "blurb": "A neighbourhood bakery on Mill Lane." } }
+			]
+		},
+		{
+			"key": "visit", "title": "Visit us", "route": "/visit-us", "status": "Included",
+			"seo_description": "Opening hours, pre-orders and how to find Juniper Bakery on Mill Lane.",
+			"sections": [
+				{ "key": "header", "component": "site.header", "variant": "split", "props": { "cta": { "label": "Call the bakery", "target": { "type": "url", "url": "tel:+15550142" } } } },
+				{ "key": "hours", "component": "content.rich-text", "variant": "side-heading",
+				  "props": { "eyebrow": "Visit us", "heading": "Opening hours", "body": "<ul><li><strong>Monday to Friday:</strong> 7am to 4pm</li><li><strong>Saturday:</strong> 7am to 2pm</li><li><strong>Sunday:</strong> 8am to 1pm</li></ul><p>14 Mill Lane, Riverside. There is bike parking right outside.</p>" },
+				  "style": { "surface": "default", "size": "large" } },
+				{ "key": "order", "component": "content.rich-text", "variant": "side-heading", "anchor": "order",
+				  "props": { "eyebrow": "Pre-orders", "heading": "Ordering ahead", "body": "<p>Call us or ask at the counter by 6pm the day before. Celebration cakes need a day's notice; larger orders need three.</p><p><a href=\"tel:+15550142\">Call +1 555 0142</a></p>" },
+				  "style": { "surface": "alt" } },
+				{ "key": "footer", "component": "site.footer", "variant": "simple", "props": { "blurb": "A neighbourhood bakery on Mill Lane." } }
+			]
+		}
+	]
+}
