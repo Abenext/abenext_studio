@@ -11,7 +11,7 @@ exists; it's complete when these pass on a **fresh** site as well as the develop
 | Shell unit | Vitest + jsdom | `frontend/tests/` | `cd frontend && yarn test` |
 | Browser (permissions, layout, keyboard, screenshots) | Playwright (Python) | `e2e/shell_check.py` | see below |
 | Clean install | bench | — | see "Fresh-site check" |
-| CI | GitHub Actions | `.github/workflows/ci.yml` | runs on push once the repo exists |
+| CI | GitHub Actions | `.github/workflows/ci.yml` | runs on every push to `main` and on pull requests |
 
 ## Browser checks
 
@@ -38,3 +38,4 @@ bench --site studio-clean.localhost run-tests --app abenext_studio
 | Date | Milestone | Server | Shell unit | Browser | Fresh site |
 |---|---|---|---|---|---|
 | 29 Nov 2026 | 1.1 | 25/25 pass (dev site and fresh site) | 8/8 pass | 19/19 pass | install ✓, uninstall ✓, reinstall ✓ + 25/25 |
+| 29 Nov 2026 | 1.1 (CI) | GitHub Actions run #4 green: install, server tests, shell tests, build (Node 20) | | | |

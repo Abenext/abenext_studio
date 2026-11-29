@@ -39,7 +39,7 @@
 | Frontend unit tests (8) | ✅ | Vitest |
 | Browser checks (19) + screenshots desktop/tablet/phone | ✅ | `e2e/shell_check.py` |
 | Fresh-site install, uninstall and reinstall | ✅ | `testing.md` |
-| CI workflow | 🟡 | `.github/workflows/ci.yml` is on GitHub; first run not yet confirmed |
+| CI workflow (GitHub Actions) | ✅ | Passing on `main` since run #4 (install, server tests, shell tests, build on Node 20) |
 | ERPNext-enabled install test | ⬜ | Planned in 1.7 (also needs the vendored GitHub dependency workaround, see Known issues) |
 
 ## Architecture corrections (C1–C10)
@@ -84,7 +84,6 @@ None.
 ## Next recommended action
 
 1. Review Milestone 1.1 (screenshots and walkthrough in the milestone report).
-2. Check the first CI run on GitHub (Actions tab).
-3. Approve the start of **Milestone 1.2 — Website data model**: Studio Website, Studio Settings, Studio Theme,
+2. Approve the start of **Milestone 1.2 — Website data model**: Studio Website, Studio Settings, Studio Theme,
    Studio Page, Studio Page Section, Studio Menu; validation, stable ids, `draft_rev` revision foundation (C10),
    website-level permissions; the shell's Overview and Pages screens wired to real data.
