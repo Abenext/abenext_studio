@@ -37,6 +37,13 @@ async def pages_by_route(ctx, base):
 	return {p["route"]: p for p in (await r.json())["message"]}
 
 
+async def preview_url(ctx, base, name):
+	r = await ctx.request.get(
+		f"{base}/api/method/abenext_studio.api.pages.get_preview_link", params={"name": name}
+	)
+	return base + (await r.json())["message"]["url"]
+
+
 async def scroll_through(page):
 	h = await page.evaluate("document.body.scrollHeight")
 	for y in range(0, h, 400):
@@ -60,8 +67,12 @@ async def main(base, chrome, out):
 		errors = []
 		page.on("pageerror", lambda e: errors.append(str(e)))
 		page.on("console", lambda m: errors.append(m.text) if m.type in ("error", "warning") else None)
-		resp = await page.goto(f"{base}/studio-preview/page/{home}")
-		check("draft preview opens for a Studio user", resp.status == 200)
+		r = await page.goto(f"{base}/studio-preview/page/{home}")
+		check("draft preview without a signed link is refused", r.status == 404)
+		await page.wait_for_timeout(400)
+		errors.clear()  # that refusal is logged as a 404 in the console on purpose
+		resp = await page.goto(await preview_url(ctx, base, home))
+		check("draft preview opens with a signed link", resp.status == 200)
 		headers = resp.headers
 		check(
 			"preview is never cached or indexed",
@@ -107,7 +118,7 @@ async def main(base, chrome, out):
 		ctx = await browser.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
 		await login(ctx, base, ADMIN)
 		page = await ctx.new_page()
-		await page.goto(f"{base}/studio-preview/page/{home}")
+		await page.goto(await preview_url(ctx, base, home))
 		await page.wait_for_timeout(500)
 		ready = await page.evaluate("document.documentElement.classList.contains('stu-motion-ready')")
 		visible = await page.evaluate(
@@ -121,7 +132,7 @@ async def main(base, chrome, out):
 		ctx = await browser.new_context(viewport={"width": 1280, "height": 900}, java_script_enabled=False)
 		await login(ctx, base, ADMIN)
 		page = await ctx.new_page()
-		await page.goto(f"{base}/studio-preview/page/{home}")
+		await page.goto(await preview_url(ctx, base, home))
 		low = await page.evaluate(
 			"[...document.querySelectorAll('[data-stu-item], [data-stu-anim]')].filter(i => getComputedStyle(i).opacity !== '1').length"
 		)
@@ -132,7 +143,7 @@ async def main(base, chrome, out):
 		ctx = await browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
 		await login(ctx, base, ADMIN)
 		page = await ctx.new_page()
-		await page.goto(f"{base}/studio-preview/page/{home}")
+		await page.goto(await preview_url(ctx, base, home))
 		await scroll_through(page)
 		await page.screenshot(path=f"{out}/m13-juniper-home-phone.png", full_page=True)
 		overflow = await page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
@@ -148,7 +159,7 @@ async def main(base, chrome, out):
 		await login(ctx, base, ADMIN)
 		page = await ctx.new_page()
 		for route, shot in (("/our-bakes", "bakes"), ("/about-us", "about"), ("/visit-us", "visit")):
-			r = await page.goto(f"{base}/studio-preview/page/{pages[route]['name']}")
+			r = await page.goto(await preview_url(ctx, base, pages[route]["name"]))
 			await scroll_through(page)
 			if shot == "bakes":
 				await page.screenshot(path=f"{out}/m13-juniper-{shot}.png", full_page=True)
@@ -156,7 +167,7 @@ async def main(base, chrome, out):
 				f"preview of {route} renders",
 				r.status == 200 and await page.locator("[data-stu-section]").count() >= 3,
 			)
-		await page.goto(f"{base}/studio-preview/page/{home}")
+		await page.goto(await preview_url(ctx, base, home))
 		await page.click(".stu-c-site-header__list >> text=About us")
 		await page.wait_for_load_state()
 		check(
@@ -217,8 +228,12 @@ async def main(base, chrome, out):
 		await page.wait_for_selector(".pg-secs li")
 		await page.wait_for_timeout(400)
 		check("page settings list the page's sections", await page.locator(".pg-secs li").count() == 9)
+		await page.wait_for_selector("a:has-text('Preview draft')", timeout=10000)
 		href = await page.get_attribute("a:has-text('Preview draft')", "href")
-		check("preview draft link points at the protected preview", href == f"/studio-preview/page/{home}")
+		check(
+			"preview draft link is a signed preview link",
+			(href or "").startswith(f"/studio-preview/page/{home}?t="),
+		)
 		await page.screenshot(path=f"{out}/m13-page-sections.png")
 		await page.keyboard.press("Escape")
 		await page.wait_for_timeout(300)
@@ -268,6 +283,7 @@ async def main(base, chrome, out):
 			"content editors can't add sections",
 			not await page.is_visible("button:has-text('Add a section')"),
 		)
+		await page.wait_for_selector("a:has-text('Preview draft')", timeout=10000)
 		check("content editors can preview drafts", await page.is_visible("a:has-text('Preview draft')"))
 		token = await page.evaluate("window.csrf_token")
 		r = await ctx.request.post(
