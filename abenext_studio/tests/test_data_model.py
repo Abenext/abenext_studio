@@ -196,8 +196,8 @@ class TestSections(StudioTestCase):
 			p["draft_rev"],
 			{
 				"sections": [
-					{"component": "hero.split", "props": {"title": "Hi"}},
-					{"component": "cards.grid", "anchor": "Industries"},
+					{"component": "hero.split", "props": {"heading": "Hi"}},
+					{"component": "cards.list", "anchor": "Industries"},
 				]
 			},
 		)
@@ -273,21 +273,21 @@ class TestRoleGuards(StudioTestCase):
 		self.page = pages_api.save_page(
 			self.page["name"],
 			self.page["draft_rev"],
-			{"sections": [{"component": "hero.split", "props": {"title": "Old"}}]},
+			{"sections": [{"component": "hero.split", "props": {"heading": "Old"}}]},
 		)
 		frappe.set_user("Administrator")
 
 	def test_content_editor_can_edit_content(self):
 		frappe.set_user("dm-content@example.com")
 		sections = self.page["sections"]
-		sections[0]["props"] = {"title": "New"}
+		sections[0]["props"] = {"heading": "New"}
 		sections[0]["label"] = "Intro"
 		r = pages_api.save_page(
 			self.page["name"],
 			self.page["draft_rev"],
 			{"title": "Renamed", "seo_title": "SEO", "sections": sections},
 		)
-		self.assertEqual(r["sections"][0]["props"], {"title": "New"})
+		self.assertEqual(r["sections"][0]["props"], {"heading": "New"})
 		self.assertEqual(r["title"], "Renamed")
 
 	def test_content_editor_cannot_change_design(self):
@@ -298,9 +298,9 @@ class TestRoleGuards(StudioTestCase):
 			{"status": "Excluded"},
 			{"sections": []},
 			{"sections": [{"section_id": sid}, {"component": "cta.band"}]},
-			{"sections": [{"section_id": sid, "variant": "dark"}]},
+			{"sections": [{"section_id": sid, "variant": "centered"}]},
 			{"sections": [{"section_id": sid, "hidden": 1}]},
-			{"sections": [{"section_id": sid, "style": {"tone": "dark"}}]},
+			{"sections": [{"section_id": sid, "style": {"surface": "dark"}}]},
 		)
 		for changes in attempts:
 			with attempt(self, frappe.PermissionError, msg=json.dumps(changes)):
