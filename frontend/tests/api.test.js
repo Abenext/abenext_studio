@@ -42,3 +42,20 @@ describe("api.call", () => {
 		expect(JSON.parse(seen.init.body)).toEqual({ a: 1 });
 	});
 });
+
+describe("api.call conflicts", () => {
+	it("exposes the server's current state on 409", async () => {
+		const body = {
+			studio_conflict: { current_rev: 7, modified_by_name: "Ayesha Khan", current: { title: "Theirs" } },
+			_server_messages: JSON.stringify([JSON.stringify({ message: "Ayesha Khan changed this", title: "Someone else saved a newer version" })]),
+		};
+		const err = await call("x.y", {}, { fetchImpl: async () => ({ ok: false, status: 409, json: async () => body }) }).catch((e) => e);
+		expect(err.type).toBe("conflict");
+		expect(err.conflict.current_rev).toBe(7);
+		expect(err.title).toBe("Someone else saved a newer version");
+	});
+	it("treats 417 as a validation error", async () => {
+		const err = await call("x.y", {}, { fetchImpl: async () => ({ ok: false, status: 417, json: async () => ({}) }) }).catch((e) => e);
+		expect(err.type).toBe("validation");
+	});
+});

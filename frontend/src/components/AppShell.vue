@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { trapFocus } from "@/lib/focusTrap";
 import { useRoute } from "vue-router";
 import { boot } from "@/lib/boot";
 import SideNav from "./SideNav.vue";
@@ -44,6 +45,19 @@ document.addEventListener("keydown", onKey);
 onBeforeUnmount(() => {
 	mq.removeEventListener("change", onMq);
 	document.removeEventListener("keydown", onKey);
+});
+
+// Keep keyboard focus inside the phone navigation drawer while it's open (known issue K1).
+let releaseNav = null;
+watch(drawerOpen, async (open) => {
+	if (open) {
+		await nextTick();
+		const nav = document.getElementById("studio-nav");
+		if (nav) releaseNav = trapFocus(nav);
+	} else if (releaseNav) {
+		releaseNav();
+		releaseNav = null;
+	}
 });
 
 watch(

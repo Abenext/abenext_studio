@@ -2,19 +2,33 @@
 // server's message, so screens can show what actually went wrong.
 
 export class StudioApiError extends Error {
-	constructor(message, { status = 0, type = "error" } = {}) {
+	constructor(message, { status = 0, type = "error", conflict = null, title = null } = {}) {
 		super(message);
 		this.name = "StudioApiError";
 		this.status = status;
-		this.type = type; // "permission" | "auth" | "network" | "error"
+		this.type = type; // "permission" | "auth" | "network" | "conflict" | "validation" | "error"
+		this.conflict = conflict; // server state when someone else saved first (HTTP 409)
+		this.title = title;
 	}
+}
+
+function serverTitle(data) {
+	try {
+		if (data && data._server_messages) {
+			const first = JSON.parse(JSON.parse(data._server_messages)[0]);
+			return first.title || null;
+		}
+	} catch (e) {
+		/* no title */
+	}
+	return null;
 }
 
 function serverMessage(data) {
 	try {
 		if (data && data._server_messages) {
 			const msgs = JSON.parse(data._server_messages).map((m) => JSON.parse(m).message);
-			if (msgs.length) return msgs.join(" ").replace(/<[^>]+>/g, "");
+			if (msgs.length) return msgs.join(" ").replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "");
 		}
 	} catch (e) {
 		/* fall through */
@@ -49,14 +63,28 @@ export async function call(method, params = {}, { http = "GET", fetchImpl = glob
 		/* non-JSON error page */
 	}
 	if (!res.ok) {
-		const type = res.status === 403 ? "permission" : res.status === 401 ? "auth" : "error";
+		const type =
+			res.status === 409
+				? "conflict"
+				: res.status === 403
+					? "permission"
+					: res.status === 401
+						? "auth"
+						: res.status === 417
+							? "validation"
+							: "error";
 		const fallback =
 			type === "permission"
 				? "You don't have permission to do this in Abenext Studio."
 				: type === "auth"
 					? "Your session has ended. Please log in again."
 					: "Something went wrong on the server.";
-		throw new StudioApiError(serverMessage(data) || fallback, { status: res.status, type });
+		throw new StudioApiError(serverMessage(data) || fallback, {
+			status: res.status,
+			type,
+			conflict: (data && data.studio_conflict) || null,
+			title: serverTitle(data),
+		});
 	}
 	return data ? data.message : null;
 }
