@@ -1,0 +1,197 @@
+"""Website-level Studio API: overview, creation and business details."""
+
+import frappe
+from frappe import _
+from frappe.utils import get_fullname
+
+from abenext_studio.api._util import get_website_name, only_keys, parse
+from abenext_studio.engine.revisions import cas_save
+from abenext_studio.permissions import require_capability
+
+WEBSITE_FIELDS = (
+	"website_name", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp",
+	"address", "social_links", "theme", "home_page", "primary_domain",
+)  # fmt: skip
+
+
+def website_payload(doc) -> dict:
+	theme_name = frappe.db.get_value("Studio Theme", doc.theme, "theme_name") if doc.theme else None
+	return {
+		"name": doc.name,
+		"website_name": doc.website_name,
+		"slug": doc.slug,
+		"status": doc.status,
+		"primary_domain": doc.primary_domain or frappe.local.site,
+		"theme": doc.theme,
+		"theme_name": theme_name,
+		"home_page": doc.home_page,
+		"company_name": doc.company_name,
+		"tagline": doc.tagline,
+		"country": doc.country,
+		"contact_email": doc.contact_email,
+		"contact_phone": doc.contact_phone,
+		"whatsapp": doc.whatsapp,
+		"address": doc.address,
+		"social_links": [{"network": r.network, "url": r.url} for r in doc.social_links],
+		"draft_rev": doc.draft_rev,
+		"modified": str(doc.modified),
+		"modified_by_name": get_fullname(doc.modified_by),
+	}
+
+
+def checklist(doc) -> list[dict]:
+	"""Launch checklist computed from real records. 'later' marks steps that aren't built yet."""
+	items = [
+		{"key": "website", "label": _("Create your website"), "state": "done", "detail": doc.website_name}
+	]
+	contrast = (
+		frappe.db.get_value("Studio Theme", doc.theme, ["contrast_ok", "contrast_report"], as_dict=True)
+		if doc.theme
+		else None
+	)
+	if not contrast:
+		items.append(
+			{
+				"key": "theme",
+				"label": _("Set up your brand"),
+				"state": "todo",
+				"detail": _("No theme selected"),
+			}
+		)
+	else:
+		report = frappe.parse_json(contrast.contrast_report or "{}")
+		items.append(
+			{
+				"key": "theme",
+				"label": _("Set up your brand"),
+				"state": "done" if contrast.contrast_ok else "todo",
+				"detail": _("Text is readable on every background")
+				if contrast.contrast_ok
+				else _("{0} text colour pairs are hard to read").format(report.get("failures", "?")),
+			}
+		)
+	home_sections = (
+		frappe.db.count("Studio Page Section", {"parent": doc.home_page, "parenttype": "Studio Page"})
+		if doc.home_page
+		else 0
+	)
+	items.append(
+		{
+			"key": "content",
+			"label": _("Add content to your home page"),
+			"state": "done" if home_sections else "todo",
+			"detail": (_("1 section") if home_sections == 1 else _("{0} sections").format(home_sections))
+			if home_sections
+			else _("The home page has no sections yet"),
+		}
+	)
+	header_items = frappe.db.sql(
+		"""select count(*) from `tabStudio Menu Item` i join `tabStudio Menu` m on m.name = i.parent
+		where m.website = %s and m.location = 'Header' and i.parenttype = 'Studio Menu'""",
+		doc.name,
+	)[0][0]
+	items.append(
+		{
+			"key": "navigation",
+			"label": _("Set up navigation"),
+			"state": "done" if header_items else "todo",
+			"detail": (
+				_("1 item in the main menu")
+				if header_items == 1
+				else _("{0} items in the main menu").format(header_items)
+			)
+			if header_items
+			else _("The main menu is empty"),
+		}
+	)
+	has_details = bool(doc.company_name and doc.contact_email)
+	items.append(
+		{
+			"key": "details",
+			"label": _("Add your business details"),
+			"state": "done" if has_details else "todo",
+			"detail": _("Company name and contact email set")
+			if has_details
+			else _("Add your company name and contact email"),
+		}
+	)
+	items.append(
+		{
+			"key": "publish",
+			"label": _("Publish your website"),
+			"state": "later",
+			"detail": _("Publishing arrives in milestone 1.4"),
+		}
+	)
+	return items
+
+
+@frappe.whitelist(methods=["GET"])
+def get_overview() -> dict:
+	require_capability("open_studio")
+	name = get_website_name(required=False)
+	if not name:
+		return {"website": None}
+	doc = frappe.get_doc("Studio Website", name)
+	doc.check_permission("read")
+	pages = frappe.get_all("Studio Page", filters={"website": name}, fields=["status"])
+	return {
+		"website": website_payload(doc),
+		"counts": {
+			"pages": len(pages),
+			"included_pages": sum(1 for p in pages if p.status == "Included"),
+			"sections": frappe.db.sql(
+				"""select count(*) from `tabStudio Page Section` s join `tabStudio Page` p on p.name = s.parent
+				where p.website = %s and s.parenttype = 'Studio Page'""",
+				name,
+			)[0][0],
+			"menus": frappe.db.count("Studio Menu", {"website": name}),
+		},
+		"checklist": checklist(doc),
+	}
+
+
+@frappe.whitelist(methods=["POST"])
+def create_website(website_name: str, slug: str | None = None, idempotency_key: str | None = None) -> dict:
+	"""Create the site's website with a starting theme, home page and menus (Studio Administrator).
+
+	The idempotency key makes a retried request return the website it already created (C1/C7).
+	"""
+	require_capability("administer")
+	from abenext_studio.engine.routing import slugify
+
+	if idempotency_key:
+		existing = frappe.db.get_value("Studio Website", {"idempotency_key": idempotency_key}, "name")
+		if existing:
+			return {"name": existing, "created": False}
+	doc = frappe.get_doc(
+		{
+			"doctype": "Studio Website",
+			"website_name": website_name,
+			"slug": slugify(slug or website_name),
+			"company_name": website_name,
+			"primary_domain": frappe.local.site,
+			"idempotency_key": idempotency_key or None,
+		}
+	).insert()
+	return {"name": doc.name, "created": True}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_website(base_rev: int | None, changes) -> dict:
+	"""Save business details (content) or theme/home page/domain (design; checked by the controller)."""
+	require_capability("edit_content")
+	name = get_website_name()
+	changes = only_keys(parse(changes, {}), WEBSITE_FIELDS, _("Website settings"))
+
+	def apply(doc):
+		for key, value in changes.items():
+			if key == "social_links":
+				doc.set("social_links", [])
+				for row in value or []:
+					doc.append("social_links", {"network": row.get("network"), "url": row.get("url")})
+			else:
+				doc.set(key, value)
+
+	doc = cas_save("Studio Website", name, base_rev, apply)
+	return website_payload(doc)

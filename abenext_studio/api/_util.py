@@ -1,0 +1,37 @@
+import json
+
+import frappe
+from frappe import _
+
+
+def get_website_name(required: bool = True) -> str | None:
+	name = frappe.db.get_value("Studio Website", {}, "name")
+	if not name and required:
+		raise frappe.DoesNotExistError(_("No Studio website exists on this site yet."))
+	return name
+
+
+def parse(value, default=None):
+	if value is None:
+		return default
+	if isinstance(value, str):
+		try:
+			return json.loads(value)
+		except ValueError:
+			frappe.throw(_("Invalid JSON in request."))
+	return value
+
+
+def only_keys(changes: dict, allowed: tuple, what: str) -> dict:
+	if not isinstance(changes, dict):
+		frappe.throw(_("Changes must be an object."))
+	unknown = [k for k in changes if k not in allowed]
+	if unknown:
+		frappe.throw(_("{0} can't change: {1}.").format(what, ", ".join(unknown)))
+	return changes
+
+
+def get_readable(doctype: str, name: str):
+	doc = frappe.get_doc(doctype, name)
+	doc.check_permission("read")
+	return doc

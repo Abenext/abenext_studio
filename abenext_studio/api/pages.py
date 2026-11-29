@@ -1,0 +1,216 @@
+"""Pages API: list, read, create, save (compare-and-swap), delete and save versions."""
+
+import json
+
+import frappe
+from frappe import _
+from frappe.utils import get_fullname
+
+from abenext_studio.api._util import get_readable, get_website_name, only_keys, parse
+from abenext_studio.engine.revisions import cas_save, create_revision, lock_and_check
+from abenext_studio.engine.routing import check_route, slugify
+from abenext_studio.permissions import require_capability
+
+PAGE_FIELDS = (
+	"title",
+	"route",
+	"status",
+	"seo_title",
+	"seo_description",
+	"canonical_override",
+	"noindex",
+	"sections",
+)
+SECTION_FIELDS = (
+	"section_id", "label", "component", "component_version", "variant", "anchor",
+	"visibility", "hidden", "props", "style", "animation",
+)  # fmt: skip
+
+
+def _json(value):
+	if value in (None, ""):
+		return {}
+	return json.loads(value) if isinstance(value, str) else value
+
+
+def page_payload(doc, with_sections: bool = True) -> dict:
+	home = frappe.db.get_value("Studio Website", doc.website, "home_page")
+	data = {
+		"name": doc.name,
+		"title": doc.title,
+		"route": doc.route,
+		"status": doc.status,
+		"page_type": doc.page_type,
+		"is_home": doc.name == home,
+		"seo_title": doc.seo_title,
+		"seo_description": doc.seo_description,
+		"canonical_override": doc.canonical_override,
+		"noindex": bool(doc.noindex),
+		"section_count": len(doc.sections),
+		"draft_rev": doc.draft_rev,
+		"published_rev": doc.published_rev,
+		"modified": str(doc.modified),
+		"modified_by": doc.modified_by,
+		"modified_by_name": get_fullname(doc.modified_by),
+	}
+	if with_sections:
+		data["sections"] = [
+			{
+				"section_id": s.section_id,
+				"label": s.label,
+				"component": s.component,
+				"component_version": s.component_version,
+				"variant": s.variant,
+				"anchor": s.anchor,
+				"visibility": s.visibility,
+				"hidden": bool(s.hidden),
+				"props": _json(s.props),
+				"style": _json(s.style),
+				"animation": _json(s.animation),
+			}
+			for s in doc.sections
+		]
+	return data
+
+
+@frappe.whitelist(methods=["GET"])
+def list_pages() -> list[dict]:
+	require_capability("open_studio")
+	website = get_website_name(required=False)
+	if not website:
+		return []
+	home = frappe.db.get_value("Studio Website", website, "home_page")
+	rows = frappe.get_list(
+		"Studio Page",
+		filters={"website": website},
+		fields=["name", "title", "route", "status", "draft_rev", "published_rev", "modified", "modified_by"],
+		order_by="route asc",
+		limit_page_length=0,
+	)
+	counts = dict(
+		frappe.db.sql(
+			"""select parent, count(*) from `tabStudio Page Section` where parenttype = 'Studio Page' group by parent"""
+		)
+	)
+	for r in rows:
+		r["is_home"] = r["name"] == home
+		r["section_count"] = counts.get(r["name"], 0)
+		r["modified"] = str(r["modified"])
+		r["modified_by_name"] = get_fullname(r["modified_by"])
+	rows.sort(key=lambda r: (not r["is_home"], r["route"]))
+	return rows
+
+
+@frappe.whitelist(methods=["GET"])
+def get_page(name: str) -> dict:
+	require_capability("open_studio")
+	return page_payload(get_readable("Studio Page", name))
+
+
+@frappe.whitelist(methods=["GET"])
+def check_page_route(route: str, name: str | None = None) -> dict:
+	"""Early feedback while typing a route: format, reserved routes and routes already used."""
+	require_capability("open_studio")
+	try:
+		normalized = check_route(route)
+	except frappe.ValidationError as e:
+		return {"ok": False, "route": route, "message": str(e)}
+	website = get_website_name(required=False)
+	owner = frappe.db.get_value(
+		"Studio Route", {"website": website, "route": normalized}, ["ref_name"], as_dict=True
+	)
+	if owner and owner.ref_name != name:
+		title = frappe.db.get_value("Studio Page", owner.ref_name, "title")
+		return {
+			"ok": False,
+			"route": normalized,
+			"message": _("{0} is already used by {1}.").format(normalized, title),
+		}
+	return {"ok": True, "route": normalized, "message": None}
+
+
+@frappe.whitelist(methods=["POST"])
+def create_page(title: str, route: str | None = None, status: str = "Draft") -> dict:
+	require_capability("design")
+	website = get_website_name()
+	doc = frappe.get_doc(
+		{
+			"doctype": "Studio Page",
+			"website": website,
+			"title": (title or "").strip(),
+			"route": route or "/" + slugify(title),
+			"status": status if status in ("Draft", "Included", "Excluded") else "Draft",
+		}
+	).insert()
+	create_revision(doc, "Created")
+	return page_payload(doc)
+
+
+def _apply_sections(doc, sections):
+	if not isinstance(sections, list):
+		frappe.throw(_("sections must be a list."))
+	existing = {s.section_id: s for s in doc.sections}
+	doc.set("sections", [])
+	for raw in sections:
+		row = only_keys(raw, SECTION_FIELDS, _("A section"))
+		prev = existing.get(row.get("section_id"))
+		values = {}
+		if prev:
+			values = {f: prev.get(f) for f in SECTION_FIELDS}
+		values.update(row)
+		for f in ("props", "style", "animation"):
+			if isinstance(values.get(f), dict | list):
+				values[f] = json.dumps(values[f], sort_keys=True)
+		doc.append("sections", values)
+
+
+@frappe.whitelist(methods=["POST"])
+def save_page(name: str, base_rev: int | None, changes) -> dict:
+	"""Apply changes only if base_rev is the current draft revision; otherwise 409 with the latest state."""
+	require_capability("edit_content")
+	changes = only_keys(parse(changes, {}), PAGE_FIELDS, _("Page settings"))
+
+	def apply(doc):
+		for key, value in changes.items():
+			if key == "sections":
+				_apply_sections(doc, value)
+			elif key == "noindex":
+				doc.noindex = 1 if value else 0
+			else:
+				doc.set(key, value)
+
+	return page_payload(cas_save("Studio Page", name, base_rev, apply))
+
+
+@frappe.whitelist(methods=["POST"])
+def delete_page(name: str, base_rev: int | None) -> dict:
+	require_capability("design")
+	lock_and_check("Studio Page", name, base_rev)
+	frappe.delete_doc("Studio Page", name)
+	return {"deleted": name}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_version(name: str) -> dict:
+	"""Save a named point the page can be restored to later."""
+	require_capability("edit_content")
+	doc = get_readable("Studio Page", name)
+	doc.check_permission("write")
+	return {"revision": create_revision(doc, "Manual"), "draft_rev": doc.draft_rev}
+
+
+@frappe.whitelist(methods=["GET"])
+def list_revisions(name: str) -> list[dict]:
+	require_capability("open_studio")
+	get_readable("Studio Page", name)
+	rows = frappe.get_all(
+		"Studio Revision",
+		filters={"ref_doctype": "Studio Page", "ref_name": name},
+		fields=["name", "draft_rev", "reason", "author", "creation", "size"],
+		order_by="creation desc",
+		limit_page_length=50,
+	)
+	for r in rows:
+		r["author_name"] = get_fullname(r["author"])
+		r["creation"] = str(r["creation"])
+	return rows

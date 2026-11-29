@@ -16,6 +16,19 @@ def _initials(name: str) -> str:
 	return (parts[0][0] + parts[-1][0]).upper()
 
 
+def _website_summary() -> dict:
+	row = frappe.db.get_value("Studio Website", {}, ["name", "website_name", "status"], as_dict=True)
+	if not row:
+		return {"exists": False, "data_model_available": True}
+	return {
+		"exists": True,
+		"data_model_available": True,
+		"name": row.name,
+		"website_name": row.website_name,
+		"status": row.status,
+	}
+
+
 def build_boot() -> dict:
 	"""Everything the shell needs on first paint. Only facts the server knows; nothing invented."""
 	user = frappe.session.user
@@ -37,9 +50,7 @@ def build_boot() -> dict:
 			"developer_mode": bool(frappe.conf.developer_mode),
 			"site": frappe.local.site,
 		},
-		# The Studio Website DocType arrives in milestone 1.2. Until then the shell reports, truthfully,
-		# that no Studio website exists on this site.
-		"website": {"exists": False, "data_model_available": False},
+		"website": _website_summary(),
 	}
 
 
