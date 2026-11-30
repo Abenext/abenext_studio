@@ -101,6 +101,18 @@ class AssetCollector:
 		self.records[url] = {"url": url, "sha256": sha, "kind": kind, "source": source, "size": len(data)}
 		return url
 
+	def add_private(self, sha: str, source: str) -> str:
+		"""Copy one private media-library size into the public store (checked against its checksum)."""
+		key = f"private:{sha}"
+		if key in self._by_source:
+			url = self._by_source[key]
+		else:
+			from abenext_studio.engine.media import read_private
+
+			url = self.add_bytes(read_private(sha), ".webp", "image", source)
+			self._by_source[key] = url
+		return url
+
 	def add_image(self, src: str) -> str:
 		if src in self._by_source:
 			return self._by_source[src]

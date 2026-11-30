@@ -13,6 +13,10 @@
   "revision_checkpoint_minutes",
   "col1",
   "preview_token_ttl_minutes",
+  "media_sb",
+  "media_max_upload_mb",
+  "col_media",
+  "media_quota_mb",
   "features_sb",
   "erpnext_capabilities_enabled",
   "allowed_embed_providers"
@@ -24,24 +28,24 @@
    "label": "Editor"
   },
   {
+   "default": "1500",
    "fieldname": "autosave_debounce_ms",
    "fieldtype": "Int",
    "label": "Autosave delay (ms)",
-   "default": "1500",
    "non_negative": 1
   },
   {
+   "default": "50",
    "fieldname": "max_revisions_per_document",
    "fieldtype": "Int",
    "label": "Revisions kept per document",
-   "default": "50",
    "non_negative": 1
   },
   {
+   "default": "10",
    "fieldname": "revision_checkpoint_minutes",
    "fieldtype": "Int",
    "label": "Autosave checkpoint every (minutes)",
-   "default": "10",
    "non_negative": 1
   },
   {
@@ -49,11 +53,34 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "15",
    "fieldname": "preview_token_ttl_minutes",
    "fieldtype": "Int",
    "label": "Preview link lifetime (minutes)",
-   "default": "15",
    "non_negative": 1
+  },
+  {
+   "fieldname": "media_sb",
+   "fieldtype": "Section Break",
+   "label": "Media library"
+  },
+  {
+   "default": "15",
+   "description": "Images larger than this are refused. Maximum 50.",
+   "fieldname": "media_max_upload_mb",
+   "fieldtype": "Int",
+   "label": "Largest upload (MB)"
+  },
+  {
+   "fieldname": "col_media",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2048",
+   "description": "Originals and every size count towards the limit. 0 means no limit.",
+   "fieldname": "media_quota_mb",
+   "fieldtype": "Int",
+   "label": "Media storage limit (MB)"
   },
   {
    "fieldname": "features_sb",
@@ -61,53 +88,53 @@
    "label": "Features"
   },
   {
+   "default": "0",
+   "description": "Off by default. Each integration still has to be switched on separately.",
    "fieldname": "erpnext_capabilities_enabled",
    "fieldtype": "Check",
-   "label": "Allow ERPNext integrations",
-   "default": "0",
-   "description": "Off by default. Each integration still has to be switched on separately."
+   "label": "Allow ERPNext integrations"
   },
   {
+   "default": "youtube\nvimeo\ngoogle_maps",
+   "description": "One per line. Only these providers can be embedded (D14).",
    "fieldname": "allowed_embed_providers",
    "fieldtype": "Small Text",
-   "label": "Allowed embed providers",
-   "default": "youtube\nvimeo\ngoogle_maps",
-   "description": "One per line. Only these providers can be embedded (D14)."
+   "label": "Allowed embed providers"
   }
  ],
  "index_web_pages_for_search": 0,
- "istable": 0,
  "issingle": 1,
+ "istable": 0,
  "links": [],
- "modified": "2026-11-29 06:00:00.000000",
+ "modified": "2026-12-01 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Settings",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "Studio Administrator",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 0,
-   "report": 1,
+   "email": 0,
    "export": 1,
    "print": 0,
-   "email": 0,
-   "share": 0
+   "read": 1,
+   "report": 1,
+   "role": "Studio Administrator",
+   "share": 0,
+   "write": 1
   },
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 0,
    "create": 0,
    "delete": 0,
-   "report": 1,
+   "email": 0,
    "export": 0,
    "print": 0,
-   "email": 0,
-   "share": 0
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 0
   }
  ],
  "quick_entry": 0,

@@ -23,6 +23,7 @@ TYPES = ("string", "integer", "number", "boolean", "array", "object")
 ROLES = ("content", "design")
 WIDGETS = (
 	"text", "textarea", "rich-text", "image", "icon", "link", "select", "list", "toggle", "number",
+	"collection",
 )  # fmt: skip
 KEYWORDS = {
 	"type", "properties", "required", "items", "enum", "default", "minLength", "maxLength", "minimum",
@@ -32,6 +33,7 @@ KEYWORDS = {
 ANCHOR = re.compile(r"^[a-z][a-z0-9-]{0,62}$")
 PAGE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _.\-]{0,139}$")
 MAX_DEPTH = 8
+ASSET_NAME = re.compile(r"^[a-z0-9]{6,20}$")
 
 BUILTIN_REFS = ("studio://link", "studio://icon", "studio://image", "studio://rich-text")
 
@@ -231,10 +233,13 @@ def _validate_builtin(ref, value, path, errors, icons):
 		if not isinstance(value, dict):
 			errors.append(f"{path}: must be an image.")
 			return
-		unknown = set(value) - {"src", "alt", "decorative", "width", "height"}
+		unknown = set(value) - {"src", "asset", "alt", "decorative", "width", "height"}
 		if unknown:
 			errors.append(f"{path}: unknown image settings: {', '.join(sorted(unknown))}.")
-		src = value.get("src")
+		asset = value.get("asset")
+		if asset is not None and not (isinstance(asset, str) and ASSET_NAME.match(asset)):
+			errors.append(f"{path}.asset: isn't a media library image.")
+		src = None if asset else value.get("src")
 		if isinstance(src, str) and src.startswith("/files/") and src.lower().endswith(".svg"):
 			errors.append(f"{path}.src: uploaded SVG files can't be used; use PNG, JPEG or WebP.")
 		elif src and not is_public_image(src):
@@ -244,7 +249,7 @@ def _validate_builtin(ref, value, path, errors, icons):
 		alt = value.get("alt") or ""
 		if not isinstance(alt, str) or len(alt) > 250:
 			errors.append(f"{path}.alt: must be text of at most 250 characters.")
-		elif src and not alt.strip() and not value.get("decorative"):
+		elif src and not asset and not alt.strip() and not value.get("decorative"):
 			errors.append(f"{path}.alt: describe the image, or mark it as decorative.")
 		for dim in ("width", "height"):
 			if (

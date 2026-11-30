@@ -12,6 +12,9 @@ Paths:
                                                 (&theme=default: engine theme, for thumbnails)
   /studio-preview/thumb/<id>                    a component's library thumbnail (preview.webp)
   /studio-preview/motion/<preset>?options=<json> a live demo of an animation preset
+  /studio-preview/media/<asset>?w=<width>       a media library image size (drafts, previews, the shell)
+
+A collection detail page previews `&record=<record name>` (or the collection's first record).
 
 Draft pages and publications additionally need a signed, expiring link issued to the same user; component
 and motion demos contain no website content and need only the session.
@@ -120,6 +123,8 @@ class StudioPreviewRenderer:
 				return self.publication(ident)
 			if kind == "motion":
 				return self.motion(ident)
+			if kind == "media":
+				return self.media(ident)
 		except frappe.DoesNotExistError:
 			pass
 		return _not_found()
@@ -138,7 +143,41 @@ class StudioPreviewRenderer:
 			render_page(
 				frappe.get_doc("Studio Page", name),
 				link_token=lambda page: preview_tokens.make("draft", page, user=user),
+				record=frappe.form_dict.get("record"),
 			)
+		)
+
+	def media(self, name: str) -> Response:
+		"""A private image size. Only Studio users get here; visitors and other users get "not found"."""
+		from abenext_studio.engine import media
+
+		if not frappe.db.exists("Studio Asset", name) or not frappe.has_permission(
+			"Studio Asset", "read", name
+		):
+			return _not_found()
+		asset = frappe.get_doc("Studio Asset", name)
+		try:
+			width = int(frappe.form_dict.get("w") or 0)
+		except ValueError:
+			width = 0
+		size = media.pick(asset.derivatives, width)
+		if not size:
+			return _not_found()
+		try:
+			data = media.read_private(size.sha256)
+		except media.MediaError:
+			return _not_found()
+		return Response(
+			data,
+			status=200,
+			mimetype="image/webp",
+			headers=_headers(
+				{
+					"Cache-Control": "private, max-age=300",
+					"Content-Security-Policy": "default-src 'none'; sandbox",
+					"ETag": f'"{size.sha256}"',
+				}
+			),
 		)
 
 	def publication(self, seq: str) -> Response:

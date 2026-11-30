@@ -1,1 +1,3 @@
 Studio Core
+Studio Media
+Studio Content

@@ -1,0 +1,298 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-01 10:00:00.000000",
+ "description": "An image in the Studio media library. The original and every size stay private; a publication copies the sizes it uses to public, content-addressed files.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "status",
+  "kind",
+  "website",
+  "column_break_main",
+  "preview_html",
+  "section_description",
+  "alt",
+  "caption",
+  "column_break_desc",
+  "credit",
+  "licence_ref",
+  "is_illustrative",
+  "redistributable",
+  "focus_x",
+  "focus_y",
+  "section_file",
+  "original_name",
+  "file",
+  "mime",
+  "width",
+  "height",
+  "column_break_file",
+  "bytes",
+  "sha256",
+  "draft_rev",
+  "published_rev",
+  "derivatives"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "length": 140,
+   "reqd": 1
+  },
+  {
+   "default": "Ready",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Processing\nReady\nFailed\nArchived",
+   "read_only": 1
+  },
+  {
+   "default": "Image",
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Image",
+   "read_only": 1
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Link",
+   "label": "Website",
+   "options": "Studio Website",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Preview"
+  },
+  {
+   "fieldname": "section_description",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "description": "Describes the image for people who can't see it. Required before a publication can use the image, unless a section marks it as decorative.",
+   "fieldname": "alt",
+   "fieldtype": "Small Text",
+   "label": "Alternative text"
+  },
+  {
+   "fieldname": "caption",
+   "fieldtype": "Small Text",
+   "label": "Caption"
+  },
+  {
+   "fieldname": "column_break_desc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "credit",
+   "fieldtype": "Data",
+   "label": "Credit",
+   "length": 140
+  },
+  {
+   "description": "Where the right to use this image comes from, for example \"Own photo\" or a licence reference.",
+   "fieldname": "licence_ref",
+   "fieldtype": "Data",
+   "label": "Licence",
+   "length": 140
+  },
+  {
+   "description": "Shown as an illustration, not a real photo of this business.",
+   "fieldname": "is_illustrative",
+   "fieldtype": "Check",
+   "label": "Illustrative image"
+  },
+  {
+   "fieldname": "redistributable",
+   "fieldtype": "Check",
+   "label": "Can be included in template exports"
+  },
+  {
+   "default": "50",
+   "fieldname": "focus_x",
+   "fieldtype": "Int",
+   "label": "Focus point, across (%)"
+  },
+  {
+   "default": "50",
+   "fieldname": "focus_y",
+   "fieldtype": "Int",
+   "label": "Focus point, down (%)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_file",
+   "fieldtype": "Section Break",
+   "label": "File"
+  },
+  {
+   "fieldname": "original_name",
+   "fieldtype": "Data",
+   "label": "Uploaded file name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Link",
+   "label": "Original (private file)",
+   "options": "File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mime",
+   "fieldtype": "Data",
+   "label": "Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "width",
+   "fieldtype": "Int",
+   "label": "Width",
+   "read_only": 1
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Int",
+   "label": "Height",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_file",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bytes",
+   "fieldtype": "Int",
+   "label": "Original size (bytes)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "SHA-256 of the original",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "draft_rev",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Draft revision",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "published_rev",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Published revision",
+   "read_only": 1
+  },
+  {
+   "fieldname": "derivatives",
+   "fieldtype": "Table",
+   "label": "Sizes",
+   "options": "Studio Asset Derivative",
+   "read_only": 1
+  }
+ ],
+ "image_field": null,
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Media",
+ "name": "Studio Asset",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 0,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Studio Administrator",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 0,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Media Manager",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 0,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Website Designer",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Content Editor",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "Website Publisher",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "title,alt",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

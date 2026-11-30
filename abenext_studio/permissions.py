@@ -39,6 +39,8 @@ CAPABILITIES = {
 	"design": (STUDIO_ADMINISTRATOR, WEBSITE_DESIGNER),
 	"publish": (STUDIO_ADMINISTRATOR, WEBSITE_PUBLISHER),
 	"manage_media": (STUDIO_ADMINISTRATOR, MEDIA_MANAGER, WEBSITE_DESIGNER, CONTENT_EDITOR),
+	# replace, archive and delete images (Content Editors upload and describe them)
+	"organise_media": (STUDIO_ADMINISTRATOR, MEDIA_MANAGER, WEBSITE_DESIGNER),
 	"manage_templates": (STUDIO_ADMINISTRATOR, WEBSITE_DESIGNER),
 	"manage_integrations": (STUDIO_ADMINISTRATOR,),
 	"administer": (STUDIO_ADMINISTRATOR,),
