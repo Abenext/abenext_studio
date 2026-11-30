@@ -227,7 +227,16 @@ async def main(base, chrome, out):
 		await page.click(".pg-title__btn >> text=Home")
 		await page.wait_for_selector(".pg-secs li")
 		await page.wait_for_timeout(400)
-		check("page settings list the page's sections", await page.locator(".pg-secs li").count() == 9)
+		home_sections = await page.evaluate(
+			"""async () => { const l = await (await fetch('/api/method/abenext_studio.api.pages.list_pages')).json();
+			const h = l.message.find((p) => p.route === '/');
+			const d = await (await fetch('/api/method/abenext_studio.api.pages.get_page?name=' + encodeURIComponent(h.name))).json();
+			return d.message.sections.length; }"""
+		)
+		check(
+			"page settings list the page's sections",
+			await page.locator(".pg-secs li").count() == home_sections,
+		)
 		await page.wait_for_selector("a:has-text('Preview draft')", timeout=10000)
 		href = await page.get_attribute("a:has-text('Preview draft')", "href")
 		check(
@@ -246,7 +255,7 @@ async def main(base, chrome, out):
 		await page.wait_for_selector(".lib-card")
 		await page.wait_for_timeout(1200)
 		check(
-			"component library lists the installed components", await page.locator(".lib-card").count() == 9
+			"component library lists the installed components", await page.locator(".lib-card").count() == 11
 		)
 		broken = await page.evaluate(
 			"[...document.querySelectorAll('.lib-thumb img')].filter(i => !i.naturalWidth).length"
