@@ -28,3 +28,5 @@
 | K24 | 1.5 | Shell | Choosing a media library image or a collection inside a section's settings needs the visual editor; until then use the API or Desk (records already have an image picker) | Expected | Phase 2 visual editor |
 | K25 | 1.5 | Media | Uploads are processed inside the request (about a second for a large photo) | Low | Background processing if needed |
 | K26 | 1.5 | Tests | `e2e/content_media_check.py` uploads three new images on every run; on a development site the library grows | Info | — |
+| K27 | 1.6 | Process | The GitHub copy of `abenext_website` is behind the live site (demo pages missing) | Medium | Owners push the live source (B5) |
+| K28 | 1.6 | Templates | The Elevate hero uses a placeholder illustration until `hero.product-stage` (1.6b) | Expected | 1.6b |

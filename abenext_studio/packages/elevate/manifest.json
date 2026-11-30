@@ -1,0 +1,56 @@
+{
+ "format": "abenext-studio-template",
+ "format_version": 1,
+ "id": "elevate",
+ "name": "Elevate",
+ "version": "0.1.0",
+ "summary": "A light, product-led website for technology and service companies: animated hero, services, industries, case studies, a clear process and a strong call to action.",
+ "author": {
+  "name": "Abenext",
+  "url": "https://abenext.com"
+ },
+ "licence": {
+  "type": "commercial",
+  "tier": "premium",
+  "file": "LICENCE.md"
+ },
+ "categories": [
+  "technology",
+  "services",
+  "b2b"
+ ],
+ "motion_level": "high",
+ "status": "concept",
+ "engine": ">=1.0.0 <2.0.0",
+ "requires": {
+  "components": {
+   "nav.header-mega": "^1.0.0",
+   "nav.footer-columns": "^1.0.0",
+   "hero.split": "^1.0.0",
+   "collection.cards": "^1.0.0",
+   "collection.detail": "^1.0.0",
+   "timeline.progress": "^1.0.0",
+   "content.split-list": "^1.0.0",
+   "cta.band": "^1.0.0",
+   "content.rich-text": "^1.1.0",
+   "features.grid": "^1.0.0"
+  },
+  "presets": {
+   "reveal": "^1.0.0",
+   "rotator": "^1.0.0",
+   "hover-lift": "^1.0.0"
+  },
+  "content_types": [
+   "studio.service",
+   "studio.industry",
+   "studio.case-study"
+  ]
+ },
+ "pages": [
+  "home",
+  "work",
+  "work-detail",
+  "service-detail",
+  "contact"
+ ]
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "title": "One system for a growing manufacturer",
+  "slug": "growing-manufacturer",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "client": "Example Fabrics Co.",
+   "industry": "@manufacturing",
+   "year": 2026,
+   "summary": "Orders, production and costing moved from spreadsheets into one system.",
+   "challenge": "<p>Orders, stock and costing lived in separate spreadsheets.</p>",
+   "solution": "<p>A phased implementation starting with stock and purchasing, then production.</p>",
+   "results": "<p>One place for orders and stock, with costing per order. Sample content.</p>"
+  }
+ },
+ {
+  "title": "Clinic appointments without the phone queue",
+  "slug": "clinic-appointments",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "client": "Example Health Clinic",
+   "industry": "@healthcare",
+   "year": 2025,
+   "summary": "Appointments, patient records and billing connected.",
+   "challenge": "<p>Front-desk staff juggled paper diaries and separate billing.</p>",
+   "solution": "<p>Appointments, patient records and invoices in one system.</p>",
+   "results": "<p>Shorter queues and one patient history. Sample content.</p>"
+  }
+ },
+ {
+  "title": "Farm accounts that close on time",
+  "slug": "farm-accounts",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "client": "Example Farms",
+   "industry": "@agriculture",
+   "year": 2025,
+   "summary": "Daily production and month-end accounts in one flow.",
+   "challenge": "<p>Daily records were typed twice.</p>",
+   "solution": "<p>Daily production forms that post straight to accounts.</p>",
+   "results": "<p>Month-end closes on time. Sample content.</p>"
+  }
+ }
+]

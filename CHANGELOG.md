@@ -4,6 +4,16 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Milestone 1.6, part a)
+- Declarative template packages with validation, a compatibility report and "Create website from package"
+  (transactional, idempotent, undone on failure); Studio Template Installation; templates API.
+- Elevate 0.1.0 (concept) with neutral sample content.
+- Components `nav.header-mega`, `nav.footer-columns`, `timeline.progress`, `content.split-list`; menu icons and badges;
+  26 more icons.
+
+### Changed
+- Media thumbnails show the whole image; collection counts show total, approved, draft and archived.
+
 ## [0.1.0.dev5] — 1 Dec 2026 — Milestone 1.5: Content and media management
 
 ### Added

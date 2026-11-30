@@ -1,0 +1,50 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact-us",
+ "status": "Included",
+ "seo_description": "Sample contact page.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Brightline Systems",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "panel_note": "Not sure where to start?",
+    "panel_link": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "eyebrow": "Contact",
+    "heading": "Let's talk about your business",
+    "body": "<p>Tell us how your business runs today and what you would like to change. We reply within one working day.</p><p><strong>Email:</strong> hello@brightline.example.com<br><strong>Phone:</strong> +1 555 0190</p><p>The enquiry form arrives with the forms milestone; this sample page keeps contact details only.</p>"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Brightline Systems plans, builds and supports business software for growing companies. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

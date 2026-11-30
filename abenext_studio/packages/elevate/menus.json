@@ -1,0 +1,100 @@
+{
+ "Header": [
+  {
+   "label": "Services",
+   "children": [
+    {
+     "label": "Implementation",
+     "page": "@home",
+     "icon": "layers",
+     "description": "Plan, configure and launch your business system.",
+     "anchor": "services"
+    },
+    {
+     "label": "Customization",
+     "page": "@home",
+     "icon": "settings-2",
+     "description": "Forms, reports and workflows shaped to how you work.",
+     "anchor": "services"
+    },
+    {
+     "label": "Cloud hosting",
+     "page": "@home",
+     "icon": "cloud",
+     "description": "Secure, monitored servers with daily backups.",
+     "anchor": "services"
+    },
+    {
+     "label": "Support",
+     "page": "@home",
+     "icon": "headset",
+     "description": "A team that already knows your system.",
+     "anchor": "services"
+    }
+   ]
+  },
+  {
+   "label": "Industries",
+   "page": "@home",
+   "anchor": "industries"
+  },
+  {
+   "label": "Projects",
+   "page": "@work"
+  },
+  {
+   "label": "Process",
+   "page": "@home",
+   "anchor": "process"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Services",
+   "children": [
+    {
+     "label": "Implementation",
+     "page": "@home",
+     "anchor": "services"
+    },
+    {
+     "label": "Customization",
+     "page": "@home",
+     "anchor": "services"
+    },
+    {
+     "label": "Cloud hosting",
+     "page": "@home",
+     "anchor": "services"
+    },
+    {
+     "label": "Support",
+     "page": "@home",
+     "anchor": "services"
+    }
+   ]
+  },
+  {
+   "label": "Company",
+   "children": [
+    {
+     "label": "Projects",
+     "page": "@work"
+    },
+    {
+     "label": "How we work",
+     "page": "@home",
+     "anchor": "process"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

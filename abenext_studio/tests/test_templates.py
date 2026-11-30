@@ -1,0 +1,159 @@
+"""Milestone 1.6: declarative template packages and the Elevate package (neutral sample content).
+
+Destructive like the other Studio suites: run on a test site.
+"""
+
+import json
+import os
+import re
+
+import frappe
+
+from abenext_studio.api import templates as templates_api
+from abenext_studio.engine import content, packages
+from abenext_studio.engine import publish as engine
+from abenext_studio.engine.render import render_page
+from abenext_studio.tests.test_data_model import StudioTestCase, reset_website
+
+LEAK = re.compile(r"abenext|\babx[-_]|design\s?360|threads\s?co|ventureforce|\bvfg\b|erpnext|fbr\b", re.I)
+
+
+def drop_website():
+	frappe.set_user("Administrator")
+	frappe.flags.studio_deleting_website = True
+	try:
+		for name in frappe.get_all("Studio Website", pluck="name"):
+			frappe.delete_doc("Studio Website", name, force=True, ignore_permissions=True)
+	finally:
+		frappe.flags.studio_deleting_website = False
+	for ct in content.installed():
+		frappe.db.delete(ct["doctype"])
+	frappe.db.delete("Studio Revision")
+	frappe.db.delete("Studio Route")
+	frappe.db.delete("Studio Template Installation")
+	frappe.db.commit()
+
+
+class TestTemplates(StudioTestCase):
+	@classmethod
+	def tearDownClass(cls):
+		frappe.conf.developer_mode = cls._dev
+		drop_website()
+		reset_website()
+		frappe.db.commit()
+		super().tearDownClass()
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls._dev = frappe.conf.developer_mode
+		frappe.conf.developer_mode = 1
+
+	def test_elevate_is_valid_and_neutral(self):
+		pkg = packages.load("elevate")
+		report = packages.check(pkg)
+		self.assertEqual(report["errors"], [], report)
+		self.assertEqual(report["missing"], [], report)
+		for root, _d, files in os.walk(pkg["folder"]):
+			for name in files:
+				if name == "LICENCE.md":
+					continue
+				with open(os.path.join(root, name), encoding="utf-8") as f:
+					text = f.read()
+				if name == "manifest.json":  # the template's author and licence name its publisher
+					data = json.loads(text)
+					data.pop("author", None)
+					data.pop("format", None)
+					text = json.dumps(data)
+				text = text.replace("/assets/abenext_studio/images/placeholders/", "")  # engine placeholders
+				self.assertIsNone(LEAK.search(text), f"{name} must not contain company-specific text")
+		for key, records in pkg["content"].items():
+			self.assertTrue(records, key)
+
+	def test_concepts_install_only_in_developer_mode_and_only_without_a_website(self):
+		frappe.conf.developer_mode = 0
+		try:
+			info = next(t for t in templates_api.list_templates()["templates"] if t["id"] == "elevate")
+			self.assertFalse(info["installable"])
+		finally:
+			frappe.conf.developer_mode = 1
+		with self.assertRaises(packages.PackageError):
+			packages.create_website("elevate", idempotency_key="second-site")  # a website exists
+		frappe.set_user("dm-designer@example.com")
+		with self.assertRaises(frappe.PermissionError):
+			templates_api.create_website_from_template("elevate")
+
+	def test_create_website_from_elevate(self):
+		drop_website()
+		result = packages.create_website("elevate")
+		self.assertEqual(result["status"], "Installed")
+		again = packages.create_website("elevate")
+		self.assertFalse(again["created"], "the same installation key returns the first result")
+		w = frappe.get_doc("Studio Website", result["website"])
+		self.assertEqual(w.company_name, "Brightline Systems")
+		pages = {
+			p.route: p
+			for p in frappe.get_all(
+				"Studio Page", fields=["name", "route", "page_type", "content_type", "origin_id"]
+			)
+		}
+		self.assertEqual(set(pages), {"/", "/work", "/work/{slug}", "/services/{slug}", "/contact-us"})
+		self.assertEqual(pages["/work/{slug}"].page_type, "Collection detail")
+		self.assertEqual(pages["/"].origin_id, "elevate:home")
+		home = frappe.get_doc("Studio Page", w.home_page)
+		self.assertEqual(home.sections[0].origin_id, "elevate:home:header")
+		header = frappe.get_doc("Studio Menu", {"website": w.name, "location": "Header"})
+		parents = [i for i in header.items if not i.parent_item_id]
+		children = [i for i in header.items if i.parent_item_id]
+		self.assertEqual(parents[0].label, "Services")
+		self.assertTrue(children and all(c.icon for c in children))
+		for ct in ("Studio Service", "Studio Industry", "Studio Case Study"):
+			rows = frappe.get_all(ct, fields=["is_sample", "studio_status"])
+			self.assertTrue(rows and all(r.is_sample for r in rows), ct)
+		study = frappe.get_all("Studio Case Study", fields=["industry"], limit=1)[0]
+		self.assertTrue(
+			frappe.db.exists("Studio Industry", study.industry), "links between collections resolve"
+		)
+		tokens = json.loads(frappe.db.get_value("Studio Theme", w.theme, "tokens"))
+		self.assertEqual(tokens["colors"]["action"], "#4338ca")
+
+		html = render_page(home).html
+		for text in (
+			"Brightline Systems",
+			"Implementation",
+			"A clear path from first call to launch",
+			"stu-c-nav-header-mega",
+		):
+			self.assertIn(text, html)
+		report = engine.validate_snapshot(engine.capture(w.name))
+		self.assertTrue(report["errors"], "sample content blocks publishing")
+		self.assertTrue(all("sample content" in e["message"] for e in report["errors"]), report["errors"][:3])
+
+	def test_a_failed_installation_is_undone(self):
+		drop_website()
+		original = packages._install
+
+		def broken(pkg, log):
+			original_step = log.step
+
+			def step(name):
+				if name == "menus":
+					raise RuntimeError("disk full")
+				original_step(name)
+
+			log.step = step
+			return original(pkg, log)
+
+		packages._install = broken
+		try:
+			with self.assertRaises(packages.PackageError):
+				packages.create_website("elevate")
+		finally:
+			packages._install = original
+		self.assertFalse(frappe.db.get_value("Studio Website", {}, "name"))
+		self.assertFalse(frappe.get_all("Studio Page"))
+		inst = frappe.get_all("Studio Template Installation", fields=["status", "error"])[0]
+		self.assertEqual(inst.status, "Failed")
+		self.assertIn("disk full", inst.error)
+		retry = packages.create_website("elevate")
+		self.assertEqual(retry["status"], "Installed", "the same key can be retried")

@@ -7,8 +7,8 @@
 |---|---|
 | **Last updated** | 1 Dec 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.5 Content and media management — **Implemented and tested, awaiting your review** (1.4 approved) |
-| **Next milestone** | 1.6 Elevate implementation (starts after 1.5 is approved) |
+| **Current milestone** | 1.6 Elevate implementation — **In progress (part 1.6a done)**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
+| **Next milestone** | 1.6b product hero, service grid and app demos, then 1.6c; 1.7 migration and validation after 1.6 |
 | **App version** | 0.1.0.dev5 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
@@ -17,7 +17,23 @@
 
 ✅ Implemented and tested · 🟡 Implemented, not fully tested · 🟠 Partially implemented · ⬜ Planned · ⛔ Blocked
 
-## Milestone 1.5 — Content and media management
+## Milestone 1.6 — Elevate implementation (in progress)
+
+Plan and source review: `docs/elevate/source-review.md`.
+
+| Item | Status | Notes |
+|---|---|---|
+| Review of the latest website source and approved design references | ✅ | Live site = local copy; GitHub `abenext_website` is behind (B5) |
+| Declarative template packages: validation, compatibility report, "Create website from package" (transactional, idempotent, undone on failure) | ✅ | `engine/packages.py`, Studio Template Installation, `api/templates.py` (R39–R40) |
+| Elevate package 0.1.0 (concept): theme, 5 pages incl. 2 detail pages, menus, neutral sample records (`is_sample`) | ✅ | Fictional Brightline Systems; no company-specific text (tested) |
+| Components `nav.header-mega`, `nav.footer-columns`, `timeline.progress`, `content.split-list`; 26 more icons; menu icons and badges | ✅ | Mega menu works without JavaScript (details/summary), Escape and outside click close it |
+| `hero.product-stage`, `features.service-grid`, `showcase.app-demo-tabs`; presets `path-draw`, `scene-cycle`, `demo-sequence` | ⬜ | 1.6b |
+| `collection.case-study-explorer`, photo cards, `form.enquiry` → Lead, analytics setting (default none) | ⬜ | 1.6c |
+| abenext.com as site data in the isolated environment, side-by-side screenshots | ⬜ | 1.6c (acceptance) |
+| Templates screen in the shell | ⬜ | 1.6c; API ready |
+| Python tests 121, shell unit tests 13, browser checks 37 + 35 | ✅ | So far |
+
+## Milestone 1.5 — Content and media management (accepted 1 Dec 2026)
 
 | Item | Status | Notes |
 |---|---|---|
@@ -169,8 +185,7 @@ None.
 
 ## Next recommended action
 
-1. Review Milestone 1.5 (screenshots and the milestone report): upload, describe, records, detail pages, publish.
+1. On your bench: publish, break and roll back once (the pending 1.5 check).
 2. Decide K22 (client-review links without a Studio login) when convenient; it doesn't block 1.6.
-3. Approve **Milestone 1.6 — Elevate implementation**: re-read the latest `abenext_website` source first, then the
-   Elevate components and presets, neutral sample content, abenext.com content as site data (services, industries
-   and projects as collections), routes, SEO and the contact form.
+3. Push the live `abenext_website` source to GitHub (B5) so the 1.7 comparison has a versioned baseline.
+4. Continue 1.6b (product hero, service grid, app demos and their presets).

@@ -255,7 +255,11 @@ async def main(base, chrome, out):
 		await page.wait_for_selector(".lib-card")
 		await page.wait_for_timeout(1200)
 		check(
-			"component library lists the installed components", await page.locator(".lib-card").count() == 11
+			"component library lists the installed components",
+			await page.locator(".lib-card").count()
+			== await page.evaluate(
+				"async () => (await (await fetch('/api/method/abenext_studio.api.components.list_components')).json()).message.components.length"
+			),
 		)
 		broken = await page.evaluate(
 			"[...document.querySelectorAll('.lib-thumb img')].filter(i => !i.naturalWidth).length"

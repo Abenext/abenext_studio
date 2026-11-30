@@ -1,0 +1,46 @@
+[
+ {
+  "title": "Implementation",
+  "slug": "implementation",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Plan, configure and launch your business system across finance, stock and people.",
+   "icon": "layers",
+   "body": "<p>We map how your business works, agree the scope and launch in stages your team can absorb.</p><ul><li>Process workshops</li><li>Configuration and data loading</li><li>Training and go-live support</li></ul>"
+  }
+ },
+ {
+  "title": "Customization",
+  "slug": "customization",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Forms, reports and workflows shaped to how you work.",
+   "icon": "settings-2",
+   "body": "<p>We change what matters to your processes and keep the rest standard, so upgrades stay simple.</p>"
+  }
+ },
+ {
+  "title": "Cloud hosting",
+  "slug": "cloud-hosting",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Secure, monitored servers with daily backups.",
+   "icon": "cloud",
+   "body": "<p>Managed servers with monitoring, updates and tested backups.</p>"
+  }
+ },
+ {
+  "title": "Support",
+  "slug": "support",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Help from people who already know your system.",
+   "icon": "headset",
+   "body": "<p>A support plan with clear response times and one team that knows your setup.</p>"
+  }
+ }
+]

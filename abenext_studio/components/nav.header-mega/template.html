@@ -1,0 +1,76 @@
+{% set items = menu("Header") %}
+{% set brand = props.brand_text or site.name %}
+{% set cta_href = link(props.cta.target) if props.cta and props.cta.target else none %}
+{% set note_href = link(props.panel_link.target) if props.panel_link and props.panel_link.target else none %}
+<header class="stu-c-nav-header-mega__bar stu-surface-{{ style.surface }}" data-stu-mega>
+	<div class="stu-container stu-c-nav-header-mega__inner">
+		<a class="stu-c-nav-header-mega__brand" href="{{ site.home or '#main' }}">
+			{%- if props.logo and props.logo.src -%}
+				{{ img(props.logo, "stu-c-nav-header-mega__logo", eager=true) }}
+				{%- if props.logo.decorative or not props.logo.alt %}<span class="stu-sr">{{ brand }}</span>{% endif -%}
+			{%- else -%}
+				<span class="stu-c-nav-header-mega__name">{{ brand }}</span>
+			{%- endif -%}
+		</a>
+		{% if items %}
+		<nav class="stu-c-nav-header-mega__nav" aria-label="Main">
+			<ul class="stu-c-nav-header-mega__list">
+				{% for it in items %}
+				<li class="stu-c-nav-header-mega__item">
+					{% if it.children %}
+					<details class="stu-c-nav-header-mega__menu">
+						<summary class="stu-c-nav-header-mega__link">{{ it.label }}{{ icon("chevron-down", "stu-c-nav-header-mega__chev", size=16) }}</summary>
+						<div class="stu-c-nav-header-mega__panel">
+							<ul class="stu-c-nav-header-mega__grid" role="list">
+								{% for ch in it.children %}
+								<li>
+									<a class="stu-c-nav-header-mega__entry" href="{{ ch.href or '#main' }}"{% if ch.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+										{% if ch.icon %}<span class="stu-c-nav-header-mega__icon">{{ icon(ch.icon, size=20) }}</span>{% endif %}
+										<span class="stu-c-nav-header-mega__text"><strong>{{ ch.label }}{% if ch.badge %}<span class="stu-c-nav-header-mega__badge">{{ ch.badge }}</span>{% endif %}</strong>{% if ch.description %}<small>{{ ch.description }}</small>{% endif %}</span>
+									</a>
+								</li>
+								{% endfor %}
+							</ul>
+							{% if props.panel_note or (note_href and props.panel_link.label) %}
+							<div class="stu-c-nav-header-mega__foot">
+								{% if props.panel_note %}<span>{{ props.panel_note }}</span>{% endif %}
+								{% if note_href and props.panel_link.label %}<a {{ link_attrs(props.panel_link.target) }}>{{ props.panel_link.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+							</div>
+							{% endif %}
+						</div>
+					</details>
+					{% elif it.href %}
+					<a class="stu-c-nav-header-mega__link" href="{{ it.href }}"{% if it.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ it.label }}</a>
+					{% else %}
+					<span class="stu-c-nav-header-mega__link">{{ it.label }}</span>
+					{% endif %}
+				</li>
+				{% endfor %}
+			</ul>
+		</nav>
+		{% endif %}
+		{% if cta_href and props.cta.label %}
+		<a class="stu-btn stu-btn--primary stu-c-nav-header-mega__cta {{ hide_m('cta') }}" {{ link_attrs(props.cta.target) }}>{{ props.cta.label }}{{ icon("arrow-right", size=18) }}</a>
+		{% endif %}
+		{% if items %}
+		<details class="stu-c-nav-header-mega__mobile">
+			<summary class="stu-c-nav-header-mega__toggle">{{ icon("menu", size=22) }}<span>{{ props.menu_label or "Menu" }}</span></summary>
+			<nav class="stu-c-nav-header-mega__sheet" aria-label="Main">
+				<ul role="list">
+					{% for it in items %}
+					<li>
+						{% if it.href and not it.children %}<a class="stu-c-nav-header-mega__sheet-link" href="{{ it.href }}">{{ it.label }}</a>{% else %}<p class="stu-c-nav-header-mega__sheet-head">{{ it.label }}</p>{% endif %}
+						{% if it.children %}
+						<ul role="list" class="stu-c-nav-header-mega__sheet-sub">
+							{% for ch in it.children %}<li><a href="{{ ch.href or '#main' }}">{% if ch.icon %}{{ icon(ch.icon, size=18) }}{% endif %}<span>{{ ch.label }}</span>{% if ch.badge %}<span class="stu-c-nav-header-mega__badge">{{ ch.badge }}</span>{% endif %}</a></li>{% endfor %}
+						</ul>
+						{% endif %}
+					</li>
+					{% endfor %}
+				</ul>
+				{% if cta_href and props.cta.label %}<a class="stu-btn stu-btn--primary" {{ link_attrs(props.cta.target) }}>{{ props.cta.label }}</a>{% endif %}
+			</nav>
+		</details>
+		{% endif %}
+	</div>
+</header>

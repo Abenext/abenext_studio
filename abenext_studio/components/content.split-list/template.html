@@ -1,0 +1,19 @@
+{% set cta_href = link(props.cta.target) if props.cta and props.cta.target else none %}
+<div class="stu-c-content-split-list__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container stu-c-content-split-list__grid">
+		<div class="stu-c-content-split-list__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+			{% if cta_href and props.cta.label %}<p data-stu-item><a class="stu-btn stu-btn--secondary" {{ link_attrs(props.cta.target) }}>{{ props.cta.label }}{{ icon("arrow-right", size=18) }}</a></p>{% endif %}
+		</div>
+		<ul class="stu-c-content-split-list__list" role="list" {{ anim("items") }}>
+			{% for it in props["items"] %}
+			<li class="stu-c-content-split-list__item" data-stu-item>
+				{% if it.icon %}<span class="stu-c-content-split-list__icon">{{ icon(it.icon, size=20) }}</span>{% endif %}
+				<div><h3 class="stu-h4">{{ it.title }}</h3>{% if it.text %}<p class="stu-muted">{{ it.text }}</p>{% endif %}</div>
+			</li>
+			{% endfor %}
+		</ul>
+	</div>
+</div>

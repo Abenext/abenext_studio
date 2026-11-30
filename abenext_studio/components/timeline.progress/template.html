@@ -1,0 +1,22 @@
+<div class="stu-c-timeline-progress__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-timeline-progress__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		<ol class="stu-c-timeline-progress__list" {{ anim("steps") }}>
+			{% for s in props.steps %}
+			<li class="stu-c-timeline-progress__step" data-stu-item>
+				<span class="stu-c-timeline-progress__marker">{% if s.icon %}{{ icon(s.icon, size=22) }}{% else %}{{ loop.index }}{% endif %}</span>
+				<div class="stu-c-timeline-progress__body">
+					<h3 class="stu-h4">{% if style.numbers %}<span class="stu-c-timeline-progress__num">{{ "%02d" | format(loop.index) }}</span>{% endif %}{{ s.title }}</h3>
+					{% if s.text %}<p class="stu-muted">{{ s.text }}</p>{% endif %}
+				</div>
+			</li>
+			{% endfor %}
+		</ol>
+	</div>
+</div>

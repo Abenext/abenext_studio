@@ -1,0 +1,63 @@
+{
+	"id": "timeline.progress",
+	"version": "1.0.0",
+	"name": "Process steps",
+	"category": "content",
+	"description": "Numbered steps joined by a line that draws itself as the section comes into view. Good for how you work, from first call to go-live.",
+	"tags": ["process", "steps", "approach", "timeline"],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{ "id": "horizontal", "name": "Steps in a row" },
+		{ "id": "vertical", "name": "Steps down the page" }
+	],
+	"props_schema": {
+		"type": "object",
+		"required": ["steps"],
+		"properties": {
+			"eyebrow": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Small heading above" },
+			"heading": { "type": "string", "maxLength": 120, "x-role": "content", "x-widget": "textarea", "title": "Heading" },
+			"lead": { "type": "string", "maxLength": 320, "x-role": "content", "x-widget": "textarea", "title": "Introduction" },
+			"steps": { "type": "array", "minItems": 2, "maxItems": 6, "x-role": "content", "x-widget": "list", "title": "Steps", "items": { "$ref": "#/$defs/step" } }
+		},
+		"$defs": {
+			"step": {
+				"type": "object",
+				"required": ["title"],
+				"properties": {
+					"icon": { "$ref": "studio://icon", "x-widget": "icon", "title": "Icon" },
+					"title": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Title" },
+					"text": { "type": "string", "maxLength": 200, "x-widget": "textarea", "title": "Text" }
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": { "enum": ["default", "alt", "tint"], "default": "default", "title": "Background" },
+			"numbers": { "type": "boolean", "default": true, "title": "Show step numbers" }
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": { "label": "Introduction entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" },
+			"steps": { "label": "Steps", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" }
+		}
+	},
+	"a11y": { "landmark": "none", "heading_levels": ["h2", "h3"] },
+	"defaults": {
+		"variant": "horizontal",
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "A clear path from first call to launch",
+			"steps": [
+				{ "icon": "compass", "title": "Discover", "text": "We learn how your business runs today and what has to change." },
+				{ "icon": "pencil-ruler", "title": "Design", "text": "A plan for scope, data and roles, agreed up front." },
+				{ "icon": "settings", "title": "Build", "text": "Configuration and testing with your team." },
+				{ "icon": "rocket", "title": "Launch", "text": "Training, go-live and close support." },
+				{ "icon": "sparkles", "title": "Evolve", "text": "Ongoing support as you grow." }
+			]
+		},
+		"style": {}
+	}
+}

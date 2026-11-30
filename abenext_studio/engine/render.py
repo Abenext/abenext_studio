@@ -190,6 +190,8 @@ class RenderContext:
 							"url",
 							"parent_item_id",
 							"description",
+							"badge_text",
+							"icon",
 							"opens_new_tab",
 						],
 						order_by="idx asc",
@@ -250,11 +252,17 @@ class RenderContext:
 
 	def menu(self, location: str) -> list[dict]:
 		if self.demo:
-			labels = ("Home", "About", "Services", "Contact")
-			return [
-				{"label": x, "href": "#main", "new_tab": False, "description": None, "children": []}
-				for x in labels
+
+			def entry(label, children=(), icon=None, description=None):
+				return {"label": label, "href": "#main", "new_tab": False, "description": description,
+					"badge": None, "icon": icon, "children": list(children)}  # fmt: skip
+
+			services = [
+				entry("Consulting", icon="compass", description="Plan the right system for your team."),
+				entry("Implementation", icon="layers", description="Set up, configure and launch."),
+				entry("Support", icon="headset", description="Help from people who know your system."),
 			]
+			return [entry("Services", services), entry("About"), entry("Projects"), entry("Contact")]
 		items = self.menus.get(location) or []
 		out, by_id = [], {}
 		for it in items:
@@ -269,6 +277,8 @@ class RenderContext:
 				"href": href,
 				"new_tab": bool(it.opens_new_tab),
 				"description": it.description,
+				"badge": it.get("badge_text"),
+				"icon": it.get("icon") if it.get("icon") in self.icons else None,
 				"children": [],
 			}
 			by_id[it.item_id] = entry

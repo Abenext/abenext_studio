@@ -1,0 +1,39 @@
+{
+ "theme_name": "Elevate",
+ "colors": {
+  "brand": "#4f46e5",
+  "brand-on": "#ffffff",
+  "action": "#4338ca",
+  "action-hover": "#3730a3",
+  "action-active": "#312e81",
+  "action-on": "#ffffff",
+  "action-disabled": "#e5e7eb",
+  "action-disabled-on": "#6b7280",
+  "ink": "#0b1530",
+  "ink-muted": "#4b5670",
+  "ink-subtle": "#5f6b85",
+  "ink-inverse": "#ffffff",
+  "link": "#4338ca",
+  "link-hover": "#312e81",
+  "surface": "#ffffff",
+  "surface-alt": "#f5f7fa",
+  "surface-tint": "#eef0ff",
+  "surface-dark": "#0b1530",
+  "surface-dark-elevated": "#16213f",
+  "border": "#e2e8f0",
+  "border-strong": "#cbd5e1",
+  "border-interactive": "#5f6b85",
+  "border-dark": "#2b3b54",
+  "focus-ring": "#4338ca",
+  "focus-ring-on-dark": "#a5b4fc"
+ },
+ "shape": {
+  "radius": {
+   "sm": 8,
+   "md": 12,
+   "lg": 16,
+   "xl": 22,
+   "2xl": 30
+  }
+ }
+}

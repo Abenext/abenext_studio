@@ -1,0 +1,75 @@
+{
+ "key": "work",
+ "title": "Projects",
+ "route": "/work",
+ "status": "Included",
+ "seo_description": "Sample case studies.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Brightline Systems",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "panel_note": "Not sure where to start?",
+    "panel_link": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "eyebrow": "Projects",
+    "heading": "Projects, step by step",
+    "lead": "Every approved case study appears here and on its own page.",
+    "collection": "studio.case-study",
+    "limit": 24,
+    "link_label": "Read the case study"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "props": {
+    "heading": "Let's plan what comes next.",
+    "text": "Tell us where your business is today and where you want it to be. We'll suggest a clear first step.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See our projects",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    }
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Brightline Systems plans, builds and supports business software for growing companies. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -64,6 +64,8 @@ MENU_ITEM_KEYS = (
 	"url",
 	"parent_item_id",
 	"description",
+	"badge_text",
+	"icon",
 	"opens_new_tab",
 )
 WEBSITE_KEYS = (

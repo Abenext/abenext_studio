@@ -1,0 +1,14 @@
+{
+ "website_name": "Brightline Systems",
+ "company_name": "Brightline Systems",
+ "tagline": "Business software, done properly",
+ "contact_email": "hello@brightline.example.com",
+ "contact_phone": "+1 555 0190",
+ "address": "200 Example Avenue, Suite 4, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/brightline/linkedin"
+  }
+ ]
+}

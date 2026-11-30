@@ -30,6 +30,7 @@ ENGINE_PRESETS = frappe.get_app_path("abenext_studio", "motion", "presets")
 EXPECTED_COMPONENTS = {
 	"site.header", "site.footer", "hero.split", "features.grid", "cards.list", "cta.band",
 	"content.rich-text", "content.stats", "media.image", "collection.cards", "collection.detail",
+	"nav.header-mega", "nav.footer-columns", "timeline.progress", "content.split-list",
 }  # fmt: skip
 EXPECTED_PRESETS = {"reveal", "hover-lift", "counter", "rotator", "marquee"}
 

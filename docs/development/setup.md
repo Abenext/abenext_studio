@@ -120,6 +120,31 @@ Updating to a newer commit later: `cd apps/abenext_studio && git pull`, then
 `bench --site studio.localhost migrate`, `bench build --app abenext_studio` and restart. (`migrate` is fine on this
 isolated development site; on production and client sites use the targeted commands in the release notes instead.)
 
+### Updating on WSL with two terminals
+
+Redis and the web server must keep running while you migrate, so use two terminals.
+
+**Terminal 1** (leave it running):
+
+```bash
+cd /home/frappe/abenext/studio-bench
+bench start                     # Redis, web server on 8001, workers, scheduler
+```
+
+**Terminal 2** (the update):
+
+```bash
+cd /home/frappe/abenext/studio-bench/apps/abenext_studio
+git pull origin main
+cd /home/frappe/abenext/studio-bench
+bench --site studio.localhost migrate          # isolated development site only
+bench build --app abenext_studio
+bench --site studio.localhost clear-cache
+```
+
+Then in Terminal 1 press Ctrl+C and run `bench start` again, so the Python code and the new build are loaded.
+If `migrate` says Redis can't be reached, Terminal 1 isn't running: start it and run `migrate` again.
+
 After updating to 0.1.0.dev5 (Milestone 1.5): `migrate` creates the media and collection DocTypes. Then open Studio →
 Content → "Add standard collections" (Studio Administrator), or run
 `bench --site studio.localhost execute abenext_studio.engine.content.install_standard`.

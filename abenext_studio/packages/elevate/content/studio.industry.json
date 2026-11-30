@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Manufacturing",
+  "slug": "manufacturing",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Plan production, track materials and cost every order.",
+   "icon": "factory"
+  }
+ },
+ {
+  "title": "Distribution",
+  "slug": "distribution",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Stock across warehouses, routes and customers.",
+   "icon": "boxes"
+  }
+ },
+ {
+  "title": "Healthcare",
+  "slug": "healthcare",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Patients, appointments and billing in one place.",
+   "icon": "hospital"
+  }
+ },
+ {
+  "title": "Agriculture",
+  "slug": "agriculture",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Flocks, fields and farm accounts, season by season.",
+   "icon": "tractor"
+  }
+ }
+]
