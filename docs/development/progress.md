@@ -5,17 +5,36 @@
 
 | | |
 |---|---|
-| **Last updated** | 29 Nov 2026 |
+| **Last updated** | 1 Dec 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.4 Rendering and publishing foundation — **Implemented and tested, awaiting your review** |
-| **Next milestone** | 1.5 Content and media management (starts after 1.4 is approved) |
-| **App version** | 0.1.0.dev4 |
+| **Current milestone** | 1.5 Content and media management — **Implemented and tested, awaiting your review** (1.4 approved) |
+| **Next milestone** | 1.6 Elevate implementation (starts after 1.5 is approved) |
+| **App version** | 0.1.0.dev5 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
 
 ## Status legend
 
 ✅ Implemented and tested · 🟡 Implemented, not fully tested · 🟠 Partially implemented · ⬜ Planned · ⛔ Blocked
+
+## Milestone 1.5 — Content and media management
+
+| Item | Status | Notes |
+|---|---|---|
+| Studio Asset + Studio Asset Derivative: private original (private File), WebP sizes 480/960/1600/2400 (never upscaled) | ✅ | `engine/media.py`; sizes in `private/studio/media/<sha>.webp` |
+| Upload safety: size limit, magic-byte type check, Pillow decompression-bomb guard, animations refused, EXIF orientation applied and metadata dropped | ✅ | JPEG, PNG, WebP, static GIF. SVG/fonts/video later (K23) |
+| Alt text, caption, credit, licence, illustrative flag, export flag, focus point; storage quota and upload limit in Studio Settings | ✅ | Pipeline fields can't be edited outside Replace |
+| Draft media only via `/studio-preview/media/<asset>` (Studio login); guests and non-Studio users get 404 | ✅ | Acceptance: draft image not reachable publicly |
+| Promotion at publish: only the sizes a publication uses are copied to `/files/studio/a/<sha>.webp`, with srcset and alt | ✅ | Acceptance: published image served from a content-addressed path |
+| Reference tracking (pages, records, retained publications); delete blocked while in use; replace and archive | ✅ | Replacing never changes a retained publication (rollback test) |
+| Studio Content Type → generated collection DocTypes with the D3 safeguards (namespace, allowlist, standard fields, roles only, additive changes, administrator only) | ✅ | `engine/content.py`; removed on uninstall |
+| Standard collections: Services, Industries, Case studies | ✅ | `content_types/*.json`; idempotent install |
+| Records: slug, Draft/Approved/Archived, order, sample flag, sanitised rich text, revisions, compare-and-swap saves | ✅ | Sample records block publishing |
+| Components `collection.cards` and `collection.detail`; collection detail pages (`/services/{slug}`) published once per approved record | ✅ | Detail routes checked for reserved routes and conflicts |
+| Unpublished changes include records and replaced images | ✅ | Publish screen |
+| Shell: Media library and Content screens; Desk workspace links | ✅ | Desk forms for Studio Asset, Content Type and every collection |
+| Python tests 117, shell unit tests 13, browser checks 34 (1.5) + 35 + 37 + 15 + 19 | ✅ | Test site and brand-new site; uninstall leaves nothing |
+| Choosing images and collections inside section settings | ⬜ | Phase 2 visual editor (K24); API/Desk until then |
 
 ## Milestone 1.4 — Rendering and publishing foundation
 
@@ -151,8 +170,8 @@ None.
 
 ## Next recommended action
 
-1. Review Milestone 1.4 (screenshots, walkthrough and the publish → break → roll back steps in the milestone report).
-2. Decide K22: should clients be able to review a draft through an expiring link without a Studio login?
-3. Approve **Milestone 1.5 — Content and media management**: content types and safe generated collections (Services,
-   Industries, Projects), Studio Asset media library with private originals and published derivatives (C9), and
-   collection detail pages in publications.
+1. Review Milestone 1.5 (screenshots and the milestone report): upload, describe, records, detail pages, publish.
+2. Decide K22 (client-review links without a Studio login) when convenient; it doesn't block 1.6.
+3. Approve **Milestone 1.6 — Elevate implementation**: re-read the latest `abenext_website` source first, then the
+   Elevate components and presets, neutral sample content, abenext.com content as site data (services, industries
+   and projects as collections), routes, SEO and the contact form.

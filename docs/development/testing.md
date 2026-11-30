@@ -9,7 +9,7 @@ exists; it's complete when these pass on a **fresh** site as well as the develop
 |---|---|---|---|
 | Server unit/integration | Frappe test runner (unittest) | `abenext_studio/tests/` | `bench --site <site> run-tests --app abenext_studio` |
 | Shell unit | Vitest + jsdom | `frontend/tests/` | `cd frontend && yarn test` |
-| Browser (permissions, layout, keyboard, motion, publishing, screenshots) | Playwright (Python) | `e2e/shell_check.py`, `e2e/pages_check.py`, `e2e/components_check.py`, `e2e/publish_check.py` | see below |
+| Browser (permissions, layout, keyboard, motion, publishing, media, collections, screenshots) | Playwright (Python) | `e2e/shell_check.py`, `e2e/pages_check.py`, `e2e/components_check.py`, `e2e/publish_check.py`, `e2e/content_media_check.py` | see below |
 | Clean install | bench | — | see "Fresh-site check" |
 | CI | GitHub Actions | `.github/workflows/ci.yml` | runs on every push to `main` and on pull requests |
 
@@ -23,6 +23,7 @@ python3 e2e/pages_check.py --base http://studio.localhost:8000 --out e2e/output 
 bench --site studio.localhost execute abenext_studio.samples.loader.install
 python3 e2e/components_check.py --base http://studio.localhost:8000 --out e2e/output
 python3 e2e/publish_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes and switches the site to serve /
+python3 e2e/content_media_check.py --base http://studio.localhost:8000 --out e2e/output   # uploads images, adds services, publishes
 ```
 
 After changing a component, regenerate its library thumbnail and commit it:
@@ -56,3 +57,4 @@ bench --site studio-clean.localhost run-tests --app abenext_studio
 | 29 Nov 2026 | 1.2 | 57/57 pass (test site and brand-new site) | 12/12 pass | 15/15 (1.2) + 19/19 (1.1) | install ✓ (11 DocTypes, route index) + 57/57 |
 | 29 Nov 2026 | 1.3 | 79/79 pass (test site and brand-new site) | 13/13 pass | 36/36 (1.3) + 15/15 (1.2) + 19/19 (1.1) | new site ✓ (install, registry loads 9 components + 5 presets, 79/79) |
 | 29 Nov 2026 | 1.4 | 98/98 pass (test site and brand-new site) | 13/13 pass | 35/35 (1.4) + 37/37 (1.3) + 15/15 (1.2) + 19/19 (1.1) | new site ✓ (install, 14 DocTypes, publish, 98/98) |
+| 1 Dec 2026 | 1.5 | 117/117 pass (test site and brand-new site) | 13/13 pass | 34/34 (1.5) + 35/35 (1.4) + 37/37 (1.3) + 15/15 (1.2) + 19/19 (1.1) | install ✓, 117/117, uninstall removes every Studio DocType incl. generated collections ✓, reinstall ✓ |

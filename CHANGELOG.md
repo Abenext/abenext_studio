@@ -4,6 +4,25 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+## [0.1.0.dev5] — 1 Dec 2026 — Milestone 1.5: Content and media management
+
+### Added
+- Media library: Studio Asset with a private original and private WebP sizes (480/960/1600/2400, never upscaled);
+  type checked by content, decompression-bomb guard, EXIF orientation applied and metadata removed; alt text,
+  caption, credit, licence, illustrative and export flags, focus point; upload limit and storage quota settings.
+- Draft images only through `/studio-preview/media/<asset>` for signed-in Studio users. Publishing copies the sizes a
+  page uses to `/files/studio/a/<sha256>.webp` with srcset and alt text.
+- Replace, archive, restore and delete with reference tracking (pages, records, retained publications).
+- Collections: Studio Content Type generating safe custom DocTypes (allowlisted fields, standard fields, Studio roles,
+  additive changes only, administrator only); standard Services, Industries and Case studies.
+- Records with slug, Draft/Approved/Archived, order and sample flag; sanitised rich text; compare-and-swap saves.
+- Components `collection.cards` (1.0.0) and `collection.detail` (1.0.0); collection detail pages published once per
+  approved record (`/services/{slug}`); pre-publish checks for images, sample records and detail routes.
+- Shell: Media library and Content screens. Desk workspace links.
+
+### Fixed
+- The public HTML cache key includes the publication's name (R37).
+
 ## [0.1.0.dev4] — 29 Nov 2026 — Milestone 1.4: Rendering and publishing foundation
 
 ### Added

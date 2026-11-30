@@ -77,13 +77,14 @@ Accept: publish, break, roll back — demonstrated with steps you can reproduce 
 
 ## 1.5 Content and media management
 
-- ⬜ Content types and safe generated collection DocTypes (D3 safeguards)
-- ⬜ Standard collections: Services, Industries, Projects/Case studies
-- ⬜ Studio Asset: private originals, derivatives (WebP/AVIF sizes), alt/credit/licence, reference tracking
-- ⬜ Promotion of referenced derivatives at publish; draft media never public (C9)
-- ⬜ Basic administrative editing (Desk forms + shell lists)
+- ✅ Content types and safe generated collection DocTypes (D3 safeguards)
+- ✅ Standard collections: Services, Industries, Projects/Case studies
+- ✅ Studio Asset: private originals, derivatives (WebP sizes; AVIF later, R33), alt/credit/licence, reference tracking
+- ✅ Promotion of referenced derivatives at publish; draft media never public (C9)
+- ✅ Basic administrative editing (Desk forms + shell lists)
+- ✅ Collection detail pages in publications (one route per approved record)
 
-Accept: draft image not reachable publicly; published image served from content-addressed path.
+Accept: draft image not reachable publicly; published image served from content-addressed path ✅ (`e2e/content_media_check.py`, `tests/test_content_media.py`).
 
 ## 1.6 Elevate implementation
 

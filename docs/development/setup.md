@@ -120,6 +120,10 @@ Updating to a newer commit later: `cd apps/abenext_studio && git pull`, then
 `bench --site studio.localhost migrate`, `bench build --app abenext_studio` and restart. (`migrate` is fine on this
 isolated development site; on production and client sites use the targeted commands in the release notes instead.)
 
+After updating to 0.1.0.dev5 (Milestone 1.5): `migrate` creates the media and collection DocTypes. Then open Studio →
+Content → "Add standard collections" (Studio Administrator), or run
+`bench --site studio.localhost execute abenext_studio.engine.content.install_standard`.
+
 Optional:
 - Test users: `python3 apps/abenext_studio/e2e/seed_users.py --base http://studio.localhost:8001 --password '<admin password>'`
 - Publish the sample and serve it at `/`: open Studio → Publish & domains → set "Serve the published website" to
