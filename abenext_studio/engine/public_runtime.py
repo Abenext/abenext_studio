@@ -105,12 +105,12 @@ class StudioPublicRenderer:
 
 	def render(self) -> Response:
 		info, entry = self.info, self.info["routes"][self.route]
-		key = f"studio:html:{info['seq']}:{self.route}"
+		key = f"studio:html:{info['publication']}:{self.route}"
 		gz = frappe.cache.get_value(key)
 		if gz is None:
 			gz = _read_verified(os.path.join(info["dir"], entry["file"]), entry["gz_sha256"])
 			if gz is None:
-				gz = frappe.cache.get_value(f"studio:html-good:{info['seq']}:{self.route}")
+				gz = frappe.cache.get_value(f"studio:html-good:{info['publication']}:{self.route}")
 				if gz is None:
 					frappe.log_error(
 						title=f"Studio: publication #{info['seq']} file for {self.route} is missing or changed"
@@ -123,7 +123,7 @@ class StudioPublicRenderer:
 					)
 			else:
 				frappe.cache.set_value(
-					f"studio:html-good:{info['seq']}:{self.route}", gz, expires_in_sec=GOOD_TTL
+					f"studio:html-good:{info['publication']}:{self.route}", gz, expires_in_sec=GOOD_TTL
 				)
 			frappe.cache.set_value(key, gz, expires_in_sec=HTML_TTL)
 

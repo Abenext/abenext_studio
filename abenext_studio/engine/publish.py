@@ -40,13 +40,14 @@ from abenext_studio.engine.assets import verify as verify_asset
 from abenext_studio.engine.registry import ENGINE_VERSION, get_registry
 from abenext_studio.engine.render import (
 	RenderContext,
+	asset_snapshot,
 	build_bundle,
 	head_script_hash,
 	page_title,
 	public_document,
 	render_sections,
 )
-from abenext_studio.engine.routing import RouteError, check_route
+from abenext_studio.engine.routing import RouteError, check_route, detail_route, validate_route_format
 from abenext_studio.engine.sections import check_animation, check_responsive
 from abenext_studio.engine.theme import collect_errors, contrast_report, default_tokens
 
@@ -142,6 +143,8 @@ def capture(website_name: str) -> dict:
 				"seo_description": p.seo_description,
 				"canonical_override": p.canonical_override,
 				"noindex": int(p.noindex or 0),
+				"page_type": p.page_type or "Standard",
+				"content_type": p.content_type if p.page_type == "Collection detail" else None,
 				"sections": [{k: s.get(k) for k in SECTION_KEYS} for s in p.sections],
 			}
 		)
@@ -163,13 +166,69 @@ def capture(website_name: str) -> dict:
 		)
 	website = {k: w.get(k) for k in WEBSITE_KEYS}
 	website["social_links"] = [{"network": s.network, "url": s.url} for s in w.social_links]
+	colls = _capture_collections(revs)
 	return {
 		"website": website,
 		"tokens": tokens,
 		"pages": pages,
 		"menus": {k: [dict(i) for i in v] for k, v in menus.items()},
+		"collections": colls,
+		"assets": _capture_assets(pages, colls, revs),
 		"captured_revs": revs,
 	}
+
+
+def _capture_collections(revs: dict) -> dict:
+	"""Approved records of every collection (records in Draft or Archived are never published)."""
+	from abenext_studio.engine import content as C
+
+	out = {}
+	for ct in C.installed():
+		records = C.list_records(ct, statuses=("Approved",), limit=2000)
+		for r in records:
+			revs[f"{ct['doctype']}:{r['name']}"] = r["draft_rev"]
+		out[ct["key"]] = {
+			"key": ct["key"],
+			"label": ct["label"],
+			"plural_label": ct["plural_label"],
+			"doctype": ct["doctype"],
+			"fields": ct["fields"],
+			"records": records,
+		}
+	return out
+
+
+def _image_refs(pages: list, colls: dict):
+	"""(asset, page, section, record, collection) for every media library image the snapshot uses."""
+	reg = get_registry()
+	for page in pages:
+		for s in page["sections"]:
+			if s.get("hidden"):
+				continue
+			comp = reg.resolve(s.get("component"), s.get("component_version"))
+			if not comp:
+				continue
+			props = S.apply_defaults(_json_obj(s.get("props")), comp.props_schema)
+			for image in S.collect(props, comp.props_schema, "studio://image"):
+				if isinstance(image, dict) and image.get("asset"):
+					yield image["asset"], page, s, image, None, None
+	for c in colls.values():
+		image_fields = [f["fieldname"] for f in c["fields"] if f["fieldtype"] == "Image"]
+		for r in c["records"]:
+			for field in image_fields:
+				if r["values"].get(field):
+					yield r["values"][field], None, None, None, r, c
+
+
+def _capture_assets(pages: list, colls: dict, revs: dict) -> dict:
+	assets = {}
+	for name, *_rest in _image_refs(pages, colls):
+		if name in assets or not frappe.db.exists("Studio Asset", name):
+			continue
+		a = frappe.get_doc("Studio Asset", name)
+		assets[name] = asset_snapshot(a)
+		revs[f"Studio Asset:{name}"] = a.draft_rev or 0
+	return assets
 
 
 # ---------------------------------------------------------------- validation
@@ -210,23 +269,60 @@ def validate_snapshot(snap: dict) -> dict:
 		for p in pages
 	}
 	home = snap["website"].get("home_page")
+	colls = snap.get("collections") or {}
+	assets = snap.get("assets") or {}
+	detail_names = {p["name"] for p in pages if p.get("page_type") == "Collection detail"}
 	if not pages:
 		add(errors, "No pages are set to “In website”, so there is nothing to publish.")
 	if home not in by_name:
 		add(errors, "The home page must be included in the website.")
+	elif home in detail_names:
+		add(errors, "The home page can't be a collection detail page.")
 	seen_routes = {}
 	reg = get_registry()
 	for page in pages:
 		if not (page.get("title") or "").strip():
 			add(errors, "The page needs a title.", page)
-		try:
-			route = check_route(page["route"])
-		except RouteError as e:
-			add(errors, str(e), page, path="route")
-			route = page["route"]
-		if route in seen_routes:
-			add(errors, f"The route {route} is also used by {seen_routes[route]}.", page, path="route")
-		seen_routes[route] = page["title"]
+		if page["name"] in detail_names:
+			c = colls.get(page.get("content_type"))
+			if not c:
+				add(
+					errors,
+					"The collection this detail page shows isn't installed.",
+					page,
+					path="content_type",
+				)
+			else:
+				if not c["records"]:
+					add(
+						warnings,
+						f"{c['plural_label']} has no approved records, so this page isn't published yet.",
+						page,
+					)
+				for r in c["records"]:
+					route = detail_route(page["route"], r["slug"])
+					try:
+						validate_route_format(route)
+						check_route(route)
+					except RouteError as e:
+						add(errors, f"{c['label']} “{r['title']}”: {e}", page, path="route")
+					if route in seen_routes:
+						add(
+							errors,
+							f"The route {route} is also used by {seen_routes[route]}.",
+							page,
+							path="route",
+						)
+					seen_routes[route] = f"{c['label']} “{r['title']}”"
+		else:
+			try:
+				route = check_route(page["route"])
+			except RouteError as e:
+				add(errors, str(e), page, path="route")
+				route = page["route"]
+			if route in seen_routes:
+				add(errors, f"The route {route} is also used by {seen_routes[route]}.", page, path="route")
+			seen_routes[route] = page["title"]
 		if not page.get("seo_description"):
 			add(warnings, "No search description: search engines will pick some text from the page.", page)
 		visible = [s for s in page["sections"] if not s.get("hidden")]
@@ -252,7 +348,11 @@ def validate_snapshot(snap: dict) -> dict:
 				if not isinstance(target, dict):
 					continue
 				kind, anchor = target.get("type"), (target.get("anchor") or "").lstrip("#")
-				if kind == "page":
+				if kind == "page" and target.get("page") in detail_names:
+					problems.append(
+						"props: a link points to a collection detail page; link to a record from a collection section instead."
+					)
+				elif kind == "page":
 					if target.get("page") not in by_name:
 						title = frappe.db.get_value("Studio Page", target.get("page"), "title") or target.get(
 							"page"
@@ -267,26 +367,74 @@ def validate_snapshot(snap: dict) -> dict:
 				elif kind == "anchor" and anchor and anchor not in anchors[page["name"]]:
 					problems.append(f"props: a link points to #{anchor}, which doesn't exist on this page.")
 			for image in S.collect(props, comp.props_schema, "studio://image"):
-				if isinstance(image, dict) and image.get("src"):
+				if isinstance(image, dict) and image.get("asset"):
+					problems += _asset_problems(assets.get(image["asset"]), image, "props")
+				elif isinstance(image, dict) and image.get("src"):
 					try:
 						resolve_source(image["src"])
 					except AssetError as e:
 						problems.append(f"props: {e}")
+			key = props.get("collection") if comp.id.startswith("collection.") else None
+			if comp.id.startswith("collection.") and "collection" in comp.props_schema.get("properties", {}):
+				if key not in colls:
+					problems.append(f"collection: the collection {key} isn't installed.")
+			if comp.id == "collection.detail" and page["name"] not in detail_names:
+				problems.append(
+					"component: a record's details can only be shown on a collection detail page."
+				)
 			for p in problems:
 				path, _sep, message = p.partition(": ")
 				add(errors, message, page, s, path)
 		if visible and not has_h1:
 			add(warnings, "The page has no main heading (no section provides one).", page)
 
+	for c in colls.values():
+		image_fields = [f for f in c["fields"] if f["fieldtype"] == "Image"]
+		for r in c["records"]:
+			where = f"{c['label']} “{r['title']}”"
+			if r.get("is_sample"):
+				add(
+					errors,
+					f"{where} is sample content. Replace it with real content or set it back to Draft.",
+				)
+			for f in image_fields:
+				name = r["values"].get(f["fieldname"])
+				if name:
+					for p in _asset_problems(assets.get(name), {"asset": name}, f["label"]):
+						add(errors, f"{where}: {p}")
 	for location, items in snap["menus"].items():
 		for it in items:
-			if it.get("link_type") == "Page" and it.get("page") not in by_name:
+			if it.get("link_type") == "Page" and it.get("page") in detail_names:
+				add(
+					errors,
+					f"{location} menu: “{it.get('label')}” links to a collection detail page, which has no single address.",
+				)
+			elif it.get("link_type") == "Page" and it.get("page") not in by_name:
 				title = frappe.db.get_value("Studio Page", it.get("page"), "title") or it.get("page")
 				add(
 					errors,
 					f"{location} menu: “{it.get('label')}” links to “{title}”, which isn't included in the website.",
 				)
 	return {"errors": errors, "warnings": warnings, "ok": not errors}
+
+
+def _asset_problems(info: dict | None, image: dict, path: str) -> list[str]:
+	if not info:
+		return [f"{path}: an image was deleted from the media library. Choose another image."]
+	title = info.get("title") or image.get("asset")
+	if info.get("status") == "Archived":
+		return [
+			f"{path}: the image “{title}” is archived. Restore it in the media library or choose another."
+		]
+	if info.get("status") != "Ready" or not info.get("derivatives"):
+		return [f"{path}: the image “{title}” isn't ready."]
+	if (
+		not image.get("decorative")
+		and not (image.get("alt") or "").strip()
+		and not (info.get("alt") or "").strip()
+	):
+		return [f"{path}: the image “{title}” needs alternative text (add it in the media library)."]
+	return []
 
 
 # ---------------------------------------------------------------- rendering
@@ -320,7 +468,25 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	ctx = RenderContext.for_snapshot(snap, mode="public")
 	ctx.assets = AssetCollector()
 	rendered = []
+	colls = snap.get("collections") or {}
 	for page in snap["pages"]:
+		if page.get("page_type") == "Collection detail":
+			c = colls.get(page.get("content_type")) or {"records": []}
+			for r in c["records"]:
+				ctx.record = ctx.item(page["content_type"], r)
+				body = render_sections(ctx, page["sections"])
+				detail = {
+					**page,
+					"route": detail_route(page["route"], r["slug"]),
+					"title": r["title"],
+					"seo_title": f"{r['title']} · {website['website_name']}",
+					"seo_description": (r["values"].get("summary") or page.get("seo_description") or None),
+					"canonical_override": None,
+					"record": r["name"],
+				}
+				rendered.append((detail, body))
+			ctx.record = None
+			continue
 		body = render_sections(ctx, page["sections"])
 		rendered.append((page, body))
 	# 404: the home page's header and footer around a not-found message
@@ -380,6 +546,8 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				"page": page["name"],
 				"title": page["title"],
 			}
+			if page.get("record"):
+				routes[page["route"]]["record"] = page["record"]
 		nf = public_document(
 			not_found_body,
 			title=f"Page not found · {website['website_name']}",

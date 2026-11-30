@@ -1,0 +1,43 @@
+{% if record %}
+{% set facts = record.fields | selectattr("type", "in", ["Data", "Int", "Float", "Currency", "Date", "Select", "Link"]) | rejectattr("name", "in", ["icon", "summary"]) | selectattr("value") | list %}
+{% set texts = record.fields | selectattr("type", "equalto", "Text Editor") | selectattr("value") | list %}
+<article class="stu-c-collection-detail__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% set back = link(props.back) %}
+		{% if back and props.back_label %}<p class="stu-c-collection-detail__back"><a {{ link_attrs(props.back) }}>{{ icon("arrow-left", size=18) }}{{ props.back_label }}</a></p>{% endif %}
+		<div class="stu-c-collection-detail__head">
+			<div class="stu-c-collection-detail__intro" {{ anim("intro") }}>
+				{% if record.collection %}<p class="stu-eyebrow" data-stu-item>{{ record.collection }}</p>{% endif %}
+				<{{ section.heading }} class="stu-h1" data-stu-item>{{ record.title }}</{{ section.heading }}>
+				{% if record.summary %}<p class="stu-lead" data-stu-item>{{ record.summary }}</p>{% endif %}
+				{% if preview and record.unapproved %}<p class="stu-c-collection-detail__draft" data-stu-item>Draft: this record isn't approved, so it won't be published yet.</p>{% endif %}
+			</div>
+			{% if record.image and record.image.src %}
+			<figure class="stu-c-collection-detail__media" {{ anim("media") }}>
+				{{ img(record.image, "stu-c-collection-detail__img", sizes="(min-width: 900px) 50vw, 100vw", eager=true) }}
+				{% if record.image.credit %}<figcaption class="stu-c-collection-detail__credit">{{ record.image.credit }}{% if record.image.illustrative %} · Illustrative image{% endif %}</figcaption>{% elif record.image.illustrative %}<figcaption class="stu-c-collection-detail__credit">Illustrative image</figcaption>{% endif %}
+			</figure>
+			{% endif %}
+		</div>
+		{% if (props.show_facts and facts) or texts %}
+		<div class="stu-c-collection-detail__content{% if not (props.show_facts and facts) %} stu-c-collection-detail__content--single{% endif %}">
+			{% if props.show_facts and facts %}
+			<dl class="stu-c-collection-detail__facts">
+				{% for f in facts %}<div><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>{% endfor %}
+			</dl>
+			{% endif %}
+			<div class="stu-c-collection-detail__texts">
+				{% for t in texts %}
+				<section class="stu-c-collection-detail__text">
+					{% if texts | length > 1 %}<h2 class="stu-h3">{{ t.label }}</h2>{% endif %}
+					<div class="stu-c-collection-detail__body">{{ t.value }}</div>
+				</section>
+				{% endfor %}
+			</div>
+		</div>
+		{% endif %}
+	</div>
+</article>
+{% elif preview %}
+<div class="stu-container stu-section-y"><p class="stu-c-collection-detail__empty">This section shows a record's details. Put it on a collection detail page; the preview then shows the collection's first record.</p></div>
+{% endif %}

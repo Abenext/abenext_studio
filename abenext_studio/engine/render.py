@@ -114,6 +114,28 @@ def load_tokens(website) -> dict:
 # ---------------------------------------------------------------- render context
 
 
+def asset_snapshot(a) -> dict:
+	"""What rendering needs to know about a media library image (also stored in publication snapshots)."""
+	return {
+		"name": a.name,
+		"title": a.title,
+		"status": a.status,
+		"alt": a.alt or "",
+		"credit": a.credit or "",
+		"licence_ref": a.licence_ref or "",
+		"is_illustrative": int(a.is_illustrative or 0),
+		"width": a.width,
+		"height": a.height,
+		"focus_x": a.focus_x if a.focus_x is not None else 50,
+		"focus_y": a.focus_y if a.focus_y is not None else 50,
+		"draft_rev": a.draft_rev or 0,
+		"derivatives": [
+			{"width": d.width, "height": d.height, "sha256": d.sha256, "bytes": d.bytes}
+			for d in sorted(a.derivatives, key=lambda d: d.width)
+		],
+	}
+
+
 @dataclass
 class RenderContext:
 	website: object
@@ -128,14 +150,26 @@ class RenderContext:
 	demo: bool = False  # neutral sample data for library previews (no website)
 	assets: object = None  # AssetCollector when publishing: images become content-addressed copies
 	link_token: object = None  # callable(page) -> signed preview token, for links between draft previews
+	snapshot: dict | None = None  # the captured publication (public mode): media and collections come from it
+	record: dict | None = None  # the collection record a detail page is showing
+	detail_pages: dict = field(default_factory=dict)  # collection key -> (page name, route pattern)
+	_assets_info: dict = field(default_factory=dict)
+	_collections: dict | None = None
+	_resolved: set = field(default_factory=set)
 
 	@classmethod
 	def for_website(cls, website, mode="preview"):
 		ctx = cls(website=website, tokens=load_tokens(website), mode=mode)
 		if website:
 			for p in frappe.get_all(
-				"Studio Page", filters={"website": website.name}, fields=["name", "route"]
+				"Studio Page",
+				filters={"website": website.name},
+				fields=["name", "route", "page_type", "content_type"],
 			):
+				if p.page_type == "Collection detail":
+					if p.content_type:
+						ctx.detail_pages[p.content_type] = (p.name, p.route)
+					continue
 				ctx.pages[p.name] = p.route
 			for m in frappe.get_all(
 				"Studio Menu",
@@ -170,7 +204,13 @@ class RenderContext:
 		website = frappe._dict(snap["website"])
 		website["social_links"] = [frappe._dict(x) for x in snap["website"].get("social_links") or []]
 		ctx = cls(website=website, tokens=snap["tokens"], mode=mode)
-		ctx.pages = {p["name"]: p["route"] for p in snap["pages"]}
+		ctx.snapshot = snap
+		for p in snap["pages"]:
+			if p.get("page_type") == "Collection detail":
+				if p.get("content_type"):
+					ctx.detail_pages[p["content_type"]] = (p["name"], p["route"])
+			else:
+				ctx.pages[p["name"]] = p["route"]
 		ctx.menus = {loc: [frappe._dict(i) for i in items] for loc, items in snap["menus"].items()}
 		return ctx
 
@@ -235,6 +275,159 @@ class RenderContext:
 			parent = by_id.get(it.parent_item_id) if it.parent_item_id else None
 			(parent["children"] if parent else out).append(entry)
 		return out
+
+	# -- media library images
+
+	def asset_info(self, name: str) -> dict | None:
+		if name in self._assets_info:
+			return self._assets_info[name]
+		info = None
+		if self.snapshot is not None:
+			info = (self.snapshot.get("assets") or {}).get(name)
+		elif frappe.db.exists("Studio Asset", name):
+			a = frappe.get_doc("Studio Asset", name)
+			info = asset_snapshot(a)
+		self._assets_info[name] = info
+		return info
+
+	def resolve_image(self, value):
+		"""A studio://image value with a media library asset → src, srcset, size and alt for templates."""
+		if not isinstance(value, dict) or not value.get("asset"):
+			return value
+		info = self.asset_info(value["asset"])
+		if not info or not info.get("derivatives"):
+			self.problems.append(
+				{"message": f"An image from the media library ({value['asset']}) is missing."}
+			)
+			return {**value, "src": None}
+		urls = []
+		for d in sorted(info["derivatives"], key=lambda d: d["width"]):
+			if self.mode == "public":
+				url = self.assets.add_private(d["sha256"], f"asset:{value['asset']}@{d['width']}")
+			else:
+				from abenext_studio.engine.media import preview_url
+
+				url = preview_url(value["asset"], d["width"])
+			urls.append((d["width"], url))
+		src = next((u for w, u in reversed(urls) if w <= 1600), urls[0][1])
+		resolved = {
+			"src": src,
+			"srcset": ", ".join(f"{u} {w}w" for w, u in urls),
+			"alt": (value.get("alt") or "").strip() or (info.get("alt") or ""),
+			"decorative": bool(value.get("decorative")),
+			"width": info.get("width"),
+			"height": info.get("height"),
+			"credit": info.get("credit"),
+			"illustrative": bool(info.get("is_illustrative")),
+			"focus": f"{info.get('focus_x', 50)}% {info.get('focus_y', 50)}%",
+		}
+		self._resolved.add(id(resolved))
+		return resolved
+
+	# -- collections
+
+	def collections(self) -> dict:
+		if self._collections is None:
+			if self.snapshot is not None:
+				self._collections = self.snapshot.get("collections") or {}
+			else:
+				from abenext_studio.engine import content as C
+
+				self._collections = {}
+				for ct in C.installed():
+					self._collections[ct["key"]] = {**ct, "records": C.list_records(ct)}
+		return self._collections
+
+	def record_href(self, key: str, record: dict) -> str | None:
+		detail = self.detail_pages.get(key)
+		if not detail:
+			return None
+		page, pattern = detail
+		if self.mode == "preview":
+			href = f"/studio-preview/page/{page}?record={record['name']}"
+			if self.link_token:
+				href += f"&t={self.link_token(page)}"
+			return href
+		return pattern.replace("{slug}", record["slug"])
+
+	def item(self, key: str, record: dict) -> dict:
+		"""What templates get for one record: common fields, the first image, its link and every field."""
+		ct = self.collections().get(key) or {}
+		values = record.get("values") or {}
+		fields = []
+		first_image = None
+		for f in ct.get("fields") or []:
+			value = values.get(f["fieldname"])
+			entry = {"name": f["fieldname"], "label": f["label"], "type": f["fieldtype"], "value": value}
+			if f["fieldtype"] == "Image":
+				entry["value"] = self.resolve_image({"asset": value}) if value else None
+				first_image = first_image or entry["value"]
+			elif f["fieldtype"] == "Text Editor":
+				entry["value"] = Markup(sanitize_rich_text(value)) if value else None
+			elif f["fieldtype"] == "Link" and value:
+				target = self.collections().get(f.get("options"))
+				rec = next((r for r in (target or {}).get("records", []) if r["name"] == value), None)
+				entry["value"] = rec["title"] if rec else None
+				entry["href"] = self.record_href(target["key"], rec) if rec and target else None
+			elif f["fieldtype"] == "Check":
+				entry["value"] = bool(value)
+			fields.append(entry)
+		return {
+			"name": record["name"],
+			"title": record["title"],
+			"slug": record["slug"],
+			"collection": ct.get("label"),
+			"summary": values.get("summary"),
+			"icon": values.get("icon") if values.get("icon") in self.icons else None,
+			"image": first_image,
+			"href": self.record_href(key, record),
+			"fields": fields,
+			"values": values,
+			"unapproved": record.get("studio_status") != "Approved",
+		}
+
+	def sample_item(self, i: int = 0) -> dict:
+		"""Neutral placeholder record for component library previews (no website data)."""
+		titles = ("First item", "Second item", "Third item")
+		image = {
+			"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+			"alt": "",
+			"decorative": True,
+			"width": 1200,
+			"height": 800,
+		}
+		return {
+			"name": f"sample-{i}",
+			"title": titles[i % 3],
+			"slug": f"item-{i + 1}",
+			"collection": "Collection",
+			"summary": "A sentence or two that introduces this record.",
+			"icon": ("sparkles", "layers", "target")[i % 3],
+			"image": image,
+			"href": "#main",
+			"fields": [
+				{
+					"name": "body",
+					"label": "Description",
+					"type": "Text Editor",
+					"value": Markup(
+						"<p>The record's main text appears here, with paragraphs, lists and links.</p>"
+					),
+				},
+				{"name": "client", "label": "Detail", "type": "Data", "value": "A short fact"},
+			],
+			"values": {},
+			"unapproved": False,
+		}
+
+	def items(self, key: str, limit: int = 12) -> list[dict]:
+		if self.demo:
+			return [self.sample_item(i) for i in range(3)]
+		ct = self.collections().get(key)
+		if not ct:
+			self.problems.append({"message": f"The collection {key} isn't installed."})
+			return []
+		return [self.item(key, r) for r in ct.get("records", [])[: max(1, min(int(limit or 12), 48))]]
 
 	def site(self) -> dict:
 		w = self.website
@@ -321,6 +514,7 @@ def render_section(ctx: RenderContext, row, index: int, heading: str = "h2") -> 
 	ctx.used_components[f"{comp.id}@{comp.major}"] = comp
 	props = S.apply_defaults(_obj(row.get("props")), comp.props_schema)
 	props = S.transform(props, comp.props_schema, "studio://rich-text", sanitize_rich_text)
+	props = S.transform(props, comp.props_schema, "studio://image", ctx.resolve_image)
 	style = S.apply_defaults(_obj(row.get("style")), comp.style_schema)
 	if S.validate(style, comp.style_schema, "style"):
 		style = S.apply_defaults(comp.manifest["defaults"].get("style") or {}, comp.style_schema)
@@ -346,11 +540,19 @@ def render_section(ctx: RenderContext, row, index: int, heading: str = "h2") -> 
 		return Markup(f'data-stu-anim="{escape(conf["preset"])}" data-stu-opts="{opts}"{group}')
 
 	def img(image, cls: str = "", sizes: str | None = None, eager: bool = False) -> Markup:
-		if not isinstance(image, dict) or not is_public_image(image.get("src")):
+		if not isinstance(image, dict):
+			return Markup("")
+		resolved = id(image) in ctx._resolved
+		if not image.get("src") or (not resolved and not is_public_image(image.get("src"))):
 			return Markup("")
 		alt = "" if image.get("decorative") else (image.get("alt") or "")
-		src = ctx.assets.add_image(image["src"]) if ctx.assets is not None else image["src"]
+		if resolved:
+			src = image["src"]
+		else:
+			src = ctx.assets.add_image(image["src"]) if ctx.assets is not None else image["src"]
 		attrs = [f'src="{escape(src)}"', f'alt="{escape(alt)}"']
+		if resolved and image.get("srcset"):
+			attrs.append(f'srcset="{escape(image["srcset"])}"')
 		if image.get("width") and image.get("height"):
 			attrs.append(f'width="{int(image["width"])}" height="{int(image["height"])}"')
 		attrs.append('loading="eager" fetchpriority="high"' if eager else 'loading="lazy"')
@@ -384,6 +586,9 @@ def render_section(ctx: RenderContext, row, index: int, heading: str = "h2") -> 
 		"anim": anim,
 		"menu": ctx.menu,
 		"hide_m": lambda name: "stu-hide-m" if name in hidden_m else "",
+		"items": ctx.items,
+		"record": ctx.record,
+		"preview": ctx.mode == "preview",
 	}
 	try:
 		inner = comp.template().render(**variables)
@@ -609,14 +814,23 @@ def render_sections(ctx: RenderContext, rows) -> str:
 	return f'{before}<main id="main" tabindex="-1">{main}</main>{after}'
 
 
-def render_page(page, mode: str = "preview", link_token=None) -> RenderedPage:
-	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py)."""
+def render_page(page, mode: str = "preview", link_token=None, record: str | None = None) -> RenderedPage:
+	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py).
+
+	A collection detail page shows `record` (or the collection's first record) in place of {slug}."""
 	website = frappe.get_doc("Studio Website", page.website)
 	ctx = RenderContext.for_website(website, mode=mode)
 	ctx.link_token = link_token
+	title = page_title(page.as_dict(), website)
+	if page.page_type == "Collection detail" and page.content_type:
+		records = (ctx.collections().get(page.content_type) or {}).get("records") or []
+		chosen = next((r for r in records if r["name"] == record), None) or (records[0] if records else None)
+		if chosen:
+			ctx.record = ctx.item(page.content_type, chosen)
+			title = f"{chosen['title']} · {website.website_name}"
 	rows = [s.as_dict() for s in page.sections]
 	body = render_sections(ctx, rows)
-	return assemble(ctx, body, title=page_title(page.as_dict(), website), description=page.seo_description)
+	return assemble(ctx, body, title=title, description=page.seo_description)
 
 
 def render_component_demo(
@@ -634,6 +848,10 @@ def render_component_demo(
 	if variant in component.variant_ids:
 		row["variant"] = variant
 	row["section_id"] = "s_demo"
+	if component.id == "collection.detail":
+		ctx.record = ctx.sample_item(0)
+	elif component.id == "collection.cards" and not website:
+		ctx.demo = True
 	heading = "h1" if "h1" in ((component.manifest.get("a11y") or {}).get("heading_levels") or []) else "h2"
 	body = '<main id="main" tabindex="-1">' + render_section(ctx, row, 0, heading) + "</main>"
 	return assemble(ctx, body, title=f"{component.manifest['name']} · preview", description=None)

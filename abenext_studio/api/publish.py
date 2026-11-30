@@ -59,6 +59,7 @@ def _pending_changes(website: str) -> list[dict]:
 		["draft_rev", "published_rev", "website_name", "live_publication"],
 		as_dict=True,
 	)
+	revs = {}
 	if w.live_publication:
 		# pages in the live publication that are no longer included would disappear on the next publish
 		revs = json.loads(
@@ -76,6 +77,36 @@ def _pending_changes(website: str) -> list[dict]:
 				)
 	if (w.draft_rev or 0) != (w.published_rev or 0):
 		changes.append({"doctype": "Studio Website", "name": website, "label": _("Website details")})
+	changes += _pending_content(website, revs if w.live_publication else {})
+	return changes
+
+
+def _pending_content(website: str, live_revs: dict) -> list[dict]:
+	"""Collection records and media library images that differ from the live publication."""
+	from abenext_studio.engine import content as collections
+
+	changes = []
+	for ct in collections.installed():
+		for r in frappe.get_all(
+			ct["doctype"],
+			filters={"studio_status": "Approved"},
+			fields=["name", "title", "draft_rev", "published_rev"],
+		):
+			if (r.draft_rev or 0) != (r.published_rev or 0):
+				changes.append(
+					{"doctype": ct["doctype"], "name": r.name, "label": f"{ct['label']}: {r.title}"}
+				)
+	for key, rev in live_revs.items():
+		doctype, _sep, name = key.partition(":")
+		if collections.is_known_doctype(doctype):
+			row = frappe.db.get_value(doctype, name, ["title", "studio_status"], as_dict=True)
+			if not row or row.studio_status != "Approved":
+				label = (row.title if row else name) + " " + _("(will be removed)")
+				changes.append({"doctype": doctype, "name": name, "label": label})
+		elif doctype == "Studio Asset":
+			row = frappe.db.get_value("Studio Asset", name, ["title", "draft_rev"], as_dict=True)
+			if row and (row.draft_rev or 0) != rev:
+				changes.append({"doctype": doctype, "name": name, "label": _("Image: {0}").format(row.title)})
 	return changes
 
 
