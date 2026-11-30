@@ -49,6 +49,9 @@ async function load() {
 }
 onMounted(load);
 
+function total(c) {
+	return (c.counts.Draft || 0) + (c.counts.Approved || 0) + (c.counts.Archived || 0);
+}
 const collection = computed(() => (overview.value ? overview.value.collections.find((c) => c.key === current.value) : null));
 
 async function loadRecords() {
@@ -318,7 +321,7 @@ function textType(t) {
 						<li v-for="c in overview.collections" :key="c.key">
 							<button type="button" :class="{ 'is-on': c.key === current }" :aria-current="c.key === current ? 'true' : undefined" @click="pick(c.key)">
 								<span class="ct-collections__name">{{ c.plural_label }}</span>
-								<span class="ct-collections__count">{{ c.counts.Approved }}<span class="stu-sr-only"> approved</span><template v-if="c.counts.Draft"> · {{ c.counts.Draft }} draft</template></span>
+								<span class="ct-collections__count">{{ total(c) }} total · {{ c.counts.Approved }} approved · {{ c.counts.Draft }} draft<template v-if="c.counts.Archived"> · {{ c.counts.Archived }} archived</template></span>
 							</button>
 						</li>
 					</ul>
@@ -345,7 +348,7 @@ function textType(t) {
 					<div class="ct-toolbar">
 						<div class="ct-tabs" role="group" aria-label="Show">
 							<button v-for="s in ['all', ...STATUSES]" :key="s" type="button" :class="{ 'is-on': filter.status === s }" :aria-pressed="filter.status === s" @click="filter.status = s; loadRecords()">
-								{{ s === "all" ? "All" : s }}<span v-if="s !== 'all' && collection.counts[s]" class="ct-count">{{ collection.counts[s] }}</span>
+								{{ s === "all" ? "All" : s }}<span class="ct-count">{{ s === "all" ? total(collection) : collection.counts[s] || 0 }}</span>
 							</button>
 						</div>
 						<label class="ct-search">
@@ -819,7 +822,7 @@ function textType(t) {
 .ct-thumb img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: contain;
 }
 .ct-when {
 	color: var(--stu-text-2);
@@ -884,7 +887,7 @@ function textType(t) {
 .ct-image__thumb img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: contain;
 }
 .ct-image__info {
 	display: grid;
@@ -933,7 +936,9 @@ function textType(t) {
 .ct-picker img {
 	width: 100%;
 	aspect-ratio: 4 / 3;
-	object-fit: cover;
+	object-fit: contain;
+	padding: 8px;
+	box-sizing: border-box;
 	background: var(--stu-frost);
 }
 .ct-picker span {

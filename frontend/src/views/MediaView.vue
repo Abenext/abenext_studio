@@ -260,7 +260,7 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 			<ul v-else-if="state" class="ml-grid" :class="{ 'is-drop': dragging }" aria-label="Images">
 				<li v-for="a in state.assets" :key="a.name">
 					<button type="button" class="ml-tile" :aria-label="`${a.title}, ${a.width} by ${a.height}${a.alt ? '' : ', no alternative text'}`" @click="openAsset(a)">
-						<span class="ml-tile__img"><img v-if="a.thumb" :src="a.thumb" alt="" loading="lazy" :style="{ objectPosition: `${a.focus_x}% ${a.focus_y}%` }" /></span>
+						<span class="ml-tile__img"><img v-if="a.thumb" :src="a.thumb" alt="" loading="lazy" /></span>
 						<span class="ml-tile__body">
 							<span class="ml-tile__title">{{ a.title }}</span>
 							<span class="ml-tile__meta">{{ a.width }} × {{ a.height }} · {{ fileSize(a.bytes) }}</span>
@@ -562,7 +562,9 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 .ml-tile__img img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: contain;
+	padding: 10px;
+	box-sizing: border-box;
 	display: block;
 }
 .ml-tile__body {
