@@ -7,13 +7,13 @@ from frappe import _
 from abenext_studio.engine import guard
 from abenext_studio.engine.ids import is_section_id, new_section_id
 from abenext_studio.engine.revisions import StudioDraftDocument
-from abenext_studio.engine.routing import RouteError, check_route
+from abenext_studio.engine.routing import RouteError, check_detail_route, check_route
 from abenext_studio.engine.sections import guard_props, validate_page_sections
 
 COMPONENT_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+$")
 ANCHOR = re.compile(r"^[a-z][a-z0-9-]{0,62}$")
 MAX_JSON_BYTES = 200_000
-PAGE_DESIGN_FIELDS = ("route", "status", "page_type")
+PAGE_DESIGN_FIELDS = ("route", "status", "page_type", "content_type")
 SECTION_DESIGN_FIELDS = (
 	"component",
 	"component_version",
@@ -47,10 +47,17 @@ class StudioPage(StudioDraftDocument):
 	def validate(self):
 		if not frappe.db.exists("Studio Website", self.website):
 			frappe.throw(_("Website {0} doesn't exist.").format(self.website))
+		self.page_type = self.page_type or "Standard"
 		try:
-			self.route = check_route(self.route)
+			if self.page_type == "Collection detail":
+				self.route = check_detail_route(self.route)
+			else:
+				self.content_type = None
+				self.route = check_route(self.route)
 		except RouteError as e:
 			frappe.throw(str(e), title=_("Route not allowed"))
+		if self.page_type == "Collection detail":
+			self.validate_detail_page()
 		self.validate_route_unique()
 		self.validate_sections()
 		if not self.is_new() and guard.guard_active(self):
@@ -58,6 +65,26 @@ class StudioPage(StudioDraftDocument):
 		validate_page_sections(self)
 		if self.route == "/" and self.status == "Excluded":
 			frappe.throw(_("The home page can't be excluded from the website."))
+
+	def validate_detail_page(self):
+		if not self.content_type or not frappe.db.get_value(
+			"Studio Content Type", self.content_type, "doctype_name"
+		):
+			frappe.throw(_("Choose the collection this detail page shows."))
+		other = frappe.db.get_value(
+			"Studio Page",
+			{
+				"website": self.website,
+				"content_type": self.content_type,
+				"page_type": "Collection detail",
+				"name": ["!=", self.name or ""],
+			},
+			"title",
+		)
+		if other:
+			frappe.throw(_("The page “{0}” already shows this collection's records.").format(other))
+		if frappe.db.get_value("Studio Website", self.website, "home_page") == self.name:
+			frappe.throw(_("The home page can't be a collection detail page."))
 
 	def validate_route_unique(self):
 		owner = frappe.db.get_value(
@@ -145,7 +172,14 @@ class StudioPage(StudioDraftDocument):
 		)
 		if row:
 			frappe.db.set_value(
-				"Studio Route", row, {"route": self.route, "website": self.website}, update_modified=False
+				"Studio Route",
+				row,
+				{
+					"route": self.route,
+					"website": self.website,
+					"kind": "Collection pattern" if self.page_type == "Collection detail" else "Page",
+				},
+				update_modified=False,
 			)
 		else:
 			frappe.get_doc(
@@ -153,7 +187,7 @@ class StudioPage(StudioDraftDocument):
 					"doctype": "Studio Route",
 					"website": self.website,
 					"route": self.route,
-					"kind": "Page",
+					"kind": "Collection pattern" if self.page_type == "Collection detail" else "Page",
 					"ref_doctype": self.doctype,
 					"ref_name": self.name,
 				}

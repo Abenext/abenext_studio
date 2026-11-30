@@ -1,0 +1,16 @@
+{
+	"key": "studio.case-study",
+	"label": "Case Study",
+	"plural_label": "Case studies",
+	"description": "Projects and case studies. Only publish client names and results the client agreed to share.",
+	"fields": [
+		{ "fieldname": "client", "label": "Client", "fieldtype": "Data", "in_list_view": 1 },
+		{ "fieldname": "industry", "label": "Industry", "fieldtype": "Link", "options": "studio.industry" },
+		{ "fieldname": "year", "label": "Year", "fieldtype": "Int" },
+		{ "fieldname": "summary", "label": "Summary", "fieldtype": "Small Text", "description": "One or two sentences shown on cards." },
+		{ "fieldname": "cover_image", "label": "Cover image", "fieldtype": "Image" },
+		{ "fieldname": "challenge", "label": "Challenge", "fieldtype": "Text Editor" },
+		{ "fieldname": "solution", "label": "Solution", "fieldtype": "Text Editor" },
+		{ "fieldname": "results", "label": "Results", "fieldtype": "Text Editor" }
+	]
+}

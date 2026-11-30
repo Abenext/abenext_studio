@@ -1,0 +1,12 @@
+{
+	"key": "studio.service",
+	"label": "Service",
+	"plural_label": "Services",
+	"description": "What the business offers. Each approved service can have its own page.",
+	"fields": [
+		{ "fieldname": "summary", "label": "Summary", "fieldtype": "Small Text", "in_list_view": 1, "description": "One or two sentences shown on cards." },
+		{ "fieldname": "icon", "label": "Icon", "fieldtype": "Data", "max_length": 40, "description": "An icon name from the Studio icon set, for example sparkles." },
+		{ "fieldname": "image", "label": "Image", "fieldtype": "Image" },
+		{ "fieldname": "body", "label": "Description", "fieldtype": "Text Editor" }
+	]
+}

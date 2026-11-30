@@ -1,0 +1,12 @@
+{
+	"key": "studio.industry",
+	"label": "Industry",
+	"plural_label": "Industries",
+	"description": "The industries the business serves.",
+	"fields": [
+		{ "fieldname": "summary", "label": "Summary", "fieldtype": "Small Text", "in_list_view": 1 },
+		{ "fieldname": "icon", "label": "Icon", "fieldtype": "Data", "max_length": 40, "description": "An icon name from the Studio icon set." },
+		{ "fieldname": "image", "label": "Image", "fieldtype": "Image" },
+		{ "fieldname": "body", "label": "Description", "fieldtype": "Text Editor" }
+	]
+}

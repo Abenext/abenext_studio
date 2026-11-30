@@ -160,3 +160,28 @@ def check_route(route: str) -> str:
 			).format(route, doc_owner)
 		)
 	return route
+
+
+DETAIL_SUFFIX = "/{slug}"
+
+
+def check_detail_route(route: str) -> str:
+	"""A collection detail page's route pattern: an allowed route followed by /{slug}, e.g. /work/{slug}."""
+	route = (route or "").strip().lower()
+	if not route.startswith("/"):
+		route = "/" + route
+	route = route.rstrip("/")
+	if not route.endswith(DETAIL_SUFFIX):
+		raise RouteError(
+			_("A collection detail page's route ends with /{slug}, for example /services/{slug}.")
+		)
+	prefix = route[: -len(DETAIL_SUFFIX)] or "/"
+	if prefix == "/":
+		raise RouteError(
+			_("Put collection detail pages below a route of their own, for example /services/{slug}.")
+		)
+	return check_route(prefix) + DETAIL_SUFFIX
+
+
+def detail_route(pattern: str, slug: str) -> str:
+	return pattern.replace("{slug}", slug)

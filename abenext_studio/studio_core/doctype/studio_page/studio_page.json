@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
+ "autoname": "hash",
  "creation": "2026-11-29 06:00:00.000000",
  "description": "A page of the Studio website: route, sections and search settings.",
  "doctype": "DocType",
@@ -12,6 +13,7 @@
   "col1",
   "status",
   "page_type",
+  "content_type",
   "sections_sb",
   "sections",
   "seo_sb",
@@ -28,44 +30,52 @@
  ],
  "fields": [
   {
+   "bold": 1,
    "fieldname": "title",
    "fieldtype": "Data",
-   "label": "Title",
-   "reqd": 1,
    "in_list_view": 1,
-   "bold": 1
+   "label": "Title",
+   "reqd": 1
   },
   {
+   "description": "Address of the page, e.g. / or /about-us. Unique on the website.",
    "fieldname": "route",
    "fieldtype": "Data",
-   "label": "Route",
-   "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "search_index": 1,
-   "description": "Address of the page, e.g. / or /about-us. Unique on the website."
+   "label": "Route",
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "col1",
    "fieldtype": "Column Break"
   },
   {
+   "default": "Draft",
+   "description": "Included pages are published. Excluded pages are kept but never published.",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "Status",
-   "options": "Draft\nIncluded\nExcluded",
-   "default": "Draft",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Included pages are published. Excluded pages are kept but never published."
+   "label": "Status",
+   "options": "Draft\nIncluded\nExcluded"
   },
   {
+   "default": "Standard",
+   "description": "A collection detail page is shown once for every approved record, at its route with {slug} replaced by the record's slug.",
    "fieldname": "page_type",
    "fieldtype": "Select",
    "label": "Page type",
-   "options": "Standard",
-   "default": "Standard",
-   "description": "Collection list and detail pages arrive with content collections (1.5)."
+   "options": "Standard\nCollection detail"
+  },
+  {
+   "depends_on": "eval:doc.page_type=='Collection detail'",
+   "fieldname": "content_type",
+   "fieldtype": "Link",
+   "label": "Collection",
+   "mandatory_depends_on": "eval:doc.page_type=='Collection detail'",
+   "options": "Studio Content Type"
   },
   {
    "fieldname": "sections_sb",
@@ -79,10 +89,10 @@
    "options": "Studio Page Section"
   },
   {
+   "collapsible": 1,
    "fieldname": "seo_sb",
    "fieldtype": "Section Break",
-   "label": "Search engines",
-   "collapsible": 1
+   "label": "Search engines"
   },
   {
    "fieldname": "seo_title",
@@ -111,136 +121,135 @@
    "label": "Hide from search engines"
   },
   {
+   "collapsible": 1,
    "fieldname": "studio_sb",
    "fieldtype": "Section Break",
-   "label": "Revision",
-   "collapsible": 1
+   "label": "Revision"
   },
   {
    "fieldname": "website",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Website",
    "options": "Studio Website",
    "reqd": 1,
-   "in_standard_filter": 1,
    "search_index": 1
   },
   {
+   "default": "0",
+   "description": "Increases on every save. Saves from Studio must send the revision they started from (C10).",
    "fieldname": "draft_rev",
    "fieldtype": "Int",
    "label": "Draft revision",
-   "read_only": 1,
-   "default": "0",
    "no_copy": 1,
-   "description": "Increases on every save. Saves from Studio must send the revision they started from (C10)."
+   "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "published_rev",
    "fieldtype": "Int",
    "label": "Published revision",
-   "read_only": 1,
-   "default": "0",
-   "no_copy": 1
+   "no_copy": 1,
+   "read_only": 1
   },
   {
+   "description": "Stable id from a template package; empty for records created by users.",
    "fieldname": "origin_id",
    "fieldtype": "Data",
    "label": "Origin id",
-   "read_only": 1,
    "no_copy": 1,
-   "description": "Stable id from a template package; empty for records created by users."
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
- "istable": 0,
  "issingle": 0,
+ "istable": 0,
  "links": [],
- "modified": "2026-11-29 06:00:00.000000",
+ "modified": "2026-12-01 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Page",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "Studio Administrator",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 0,
    "export": 1,
    "print": 0,
-   "email": 0,
-   "share": 0
+   "read": 1,
+   "report": 1,
+   "role": "Studio Administrator",
+   "share": 0,
+   "write": 1
   },
   {
-   "role": "Website Designer",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 0,
    "export": 0,
    "print": 0,
-   "email": 0,
-   "share": 0
+   "read": 1,
+   "report": 1,
+   "role": "Website Designer",
+   "share": 0,
+   "write": 1
   },
   {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
    "role": "Content Editor",
-   "read": 1,
-   "write": 1,
-   "create": 0,
-   "delete": 0,
-   "report": 1,
-   "export": 0,
-   "print": 0,
-   "email": 0,
-   "share": 0
+   "share": 0,
+   "write": 1
   },
   {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
    "role": "Website Publisher",
-   "read": 1,
-   "write": 0,
-   "create": 0,
-   "delete": 0,
-   "report": 1,
-   "export": 0,
-   "print": 0,
-   "email": 0,
-   "share": 0
+   "share": 0,
+   "write": 0
   },
   {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 1,
    "role": "Media Manager",
-   "read": 1,
-   "write": 0,
-   "create": 0,
-   "delete": 0,
-   "report": 1,
-   "export": 0,
-   "print": 0,
-   "email": 0,
-   "share": 0
+   "share": 0,
+   "write": 0
   },
   {
-   "role": "Analytics Viewer",
-   "read": 1,
-   "write": 0,
    "create": 0,
    "delete": 0,
-   "report": 1,
+   "email": 0,
    "export": 0,
    "print": 0,
-   "email": 0,
-   "share": 0
+   "read": 1,
+   "report": 1,
+   "role": "Analytics Viewer",
+   "share": 0,
+   "write": 0
   }
  ],
  "quick_entry": 0,
+ "search_fields": "title,route",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1,
- "autoname": "hash",
  "title_field": "title",
- "show_title_field_in_link": 1,
- "search_fields": "title,route"
+ "track_changes": 1
 }

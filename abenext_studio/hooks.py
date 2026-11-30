@@ -35,5 +35,14 @@ page_renderer = [
 # Daily clean-up of old publications and unreferenced public files (keeps live, pinned, recent).
 scheduler_events = {"daily": ["abenext_studio.engine.retention.daily"]}
 
+# Generated collection DocTypes have no controller of their own (architecture §11.1): one hook validates
+# their records. It returns at once for every other DocType.
+doc_events = {
+	"*": {
+		"validate": "abenext_studio.engine.content.on_record_validate",
+		"on_trash": "abenext_studio.engine.content.on_record_trash",
+	}
+}
+
 # Rebuild the component and animation registries after `bench clear-cache`.
 clear_cache = "abenext_studio.engine.registry.clear_registry"
