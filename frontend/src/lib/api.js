@@ -53,6 +53,8 @@ export async function call(method, params = {}, { http = "GET", fetchImpl = glob
 	if (http === "GET") {
 		const qs = new URLSearchParams(params).toString();
 		if (qs) url += `?${qs}`;
+	} else if (typeof FormData !== "undefined" && params instanceof FormData) {
+		init.body = params; // file uploads: the browser sets the multipart boundary
 	} else {
 		init.headers["Content-Type"] = "application/json";
 		init.body = JSON.stringify(params);

@@ -20,5 +20,7 @@ describe("navigation", () => {
 		expect(findNavItem("motion").capability).toBe("design");
 		expect(findNavItem("publish").status).toBe("ready"); // every Studio role can see publishing status
 		expect(findNavItem("nope")).toBeNull();
+		expect(findNavItem("media").status).toBe("ready");
+		expect(findNavItem("content").status).toBe("ready");
 	});
 });

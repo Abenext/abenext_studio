@@ -1,7 +1,7 @@
 {
  "app": "abenext_studio",
  "charts": [],
- "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Abenext Studio</b></span>\", \"col\": 12}}, {\"id\": \"para1\", \"type\": \"paragraph\", \"data\": {\"text\": \"Beautiful websites. Connected businesses. Open Studio to manage your website. The forms below are for technical administration.\", \"col\": 12}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Studio\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Studio users\", \"col\": 3}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Administration</b></span>\", \"col\": 12}}, {\"id\": \"card1\", \"type\": \"card\", \"data\": {\"card_name\": \"Access\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Abenext Studio</b></span>\", \"col\": 12}}, {\"id\": \"para1\", \"type\": \"paragraph\", \"data\": {\"text\": \"Beautiful websites. Connected businesses. Open Studio to manage your website. The forms below are for technical administration.\", \"col\": 12}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Studio\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Studio users\", \"col\": 3}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Administration</b></span>\", \"col\": 12}}, {\"id\": \"card1\", \"type\": \"card\", \"data\": {\"card_name\": \"Access\", \"col\": 4}}, {\"id\": \"card2\", \"type\": \"card\", \"data\": {\"card_name\": \"Website content\", \"col\": 4}}]",
  "creation": "2026-11-29 05:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -51,9 +51,61 @@
    "link_type": "Page",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Website content",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Media library",
+   "link_count": 0,
+   "link_to": "Studio Asset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Collections",
+   "link_count": 0,
+   "link_to": "Studio Content Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pages",
+   "link_count": 0,
+   "link_to": "Studio Page",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Publications",
+   "link_count": 0,
+   "link_to": "Studio Publication",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-11-29 05:00:00.000000",
+ "modified": "2026-12-01 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Abenext Studio",
@@ -99,8 +151,8 @@
    "doc_view": "List",
    "label": "Studio users",
    "link_to": "User",
-   "type": "DocType",
-   "stats_filter": "[]"
+   "stats_filter": "[]",
+   "type": "DocType"
   }
  ],
  "title": "Abenext Studio"
