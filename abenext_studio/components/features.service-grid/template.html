@@ -1,0 +1,67 @@
+{#- Node positions round an ellipse centred on (210, 118), for one to eight labels. -#}
+{% set POS = {1: [[210.0, 36.0]], 2: [[210.0, 36.0], [210.0, 200.0]], 3: [[210.0, 36.0], [352.9, 159.0], [67.1, 159.0]], 4: [[210.0, 36.0], [375.0, 118.0], [210.0, 200.0], [45.0, 118.0]], 5: [[210.0, 36.0], [366.9, 92.7], [307.0, 184.3], [113.0, 184.3], [53.1, 92.7]], 6: [[210.0, 36.0], [352.9, 77.0], [352.9, 159.0], [210.0, 200.0], [67.1, 159.0], [67.1, 77.0]], 7: [[210.0, 36.0], [339.0, 66.9], [370.9, 136.2], [281.6, 191.9], [138.4, 191.9], [49.1, 136.2], [81.0, 66.9]], 8: [[210.0, 36.0], [326.7, 60.0], [375.0, 118.0], [326.7, 176.0], [210.0, 200.0], [93.3, 176.0], [45.0, 118.0], [93.3, 60.0]]} %}
+{% set hl = props.highlight or {} %}
+{% set cards = items(props.collection, props.limit + props.offset)[props.offset:] if props.source == "collection" and props.collection else (props["items"] or []) %}
+{% set h3 = "h3" if section.heading == "h2" else "h4" %}
+<div class="stu-c-features-service-grid__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-features-service-grid__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		<div class="stu-c-features-service-grid__grid stu-c-features-service-grid__grid--{{ style.columns }}" {{ anim("cards") }}>
+			{% if hl.title %}
+			<article class="stu-c-features-service-grid__feature" data-stu-item>
+				<div class="stu-c-features-service-grid__head">
+					{% if hl.icon %}<span class="stu-c-features-service-grid__icon">{{ icon(hl.icon, size=22) }}</span>{% endif %}
+					{% if hl.badge %}<span class="stu-c-features-service-grid__badge">{{ hl.badge }}</span>{% endif %}
+				</div>
+				<{{ h3 }} class="stu-h3">{{ hl.title }}</{{ h3 }}>
+				{% if hl.text %}<p class="stu-muted">{{ hl.text }}</p>{% endif %}
+				{% set nodes = (hl.nodes or [])[:8] %}
+				{% if nodes %}
+				<div class="stu-c-features-service-grid__diagram {{ hide_m('diagram') }}">
+					<svg viewBox="-34 0 488 236" role="img" aria-label="{{ hl.hub or hl.title }} connecting {{ nodes | join(', ') }}" {{ anim("diagram") }}>
+						<ellipse class="stu-c-features-service-grid__ring" cx="210" cy="118" rx="165" ry="82" data-stu-draw/>
+						{% for p in POS[nodes | length] %}<path class="stu-c-features-service-grid__spoke" d="M210 118 L{{ p[0] }} {{ p[1] }}" data-stu-draw{% if loop.first %} data-stu-track{% endif %}/>{% endfor %}
+						<circle class="stu-c-features-service-grid__signal" r="3.5" cx="210" cy="118" data-stu-signal/>
+						{% for n in nodes %}{% set p = POS[nodes | length][loop.index0] %}{% set w = (n | length) * 7.6 + 26 %}
+						<g class="stu-c-features-service-grid__node" data-stu-node><rect x="{{ p[0] - w / 2 }}" y="{{ p[1] - 13 }}" width="{{ w }}" height="26" rx="13"/><text x="{{ p[0] }}" y="{{ p[1] + 4.5 }}" text-anchor="middle">{{ n }}</text></g>
+						{% endfor %}
+						{% if hl.hub %}{% set hw = (hl.hub | length) * 8 + 36 %}<g class="stu-c-features-service-grid__hub" data-stu-node><rect x="{{ 210 - hw / 2 }}" y="98" width="{{ hw }}" height="40" rx="12"/><text x="210" y="123" text-anchor="middle">{{ hl.hub }}</text></g>{% endif %}
+					</svg>
+				</div>
+				{% endif %}
+				{% if hl.points %}
+				<ul class="stu-c-features-service-grid__points">
+					{% for pt in hl.points %}<li>{{ icon("check", size=18) }}<span>{{ pt }}</span></li>{% endfor %}
+				</ul>
+				{% endif %}
+				{% set hl_href = link(hl.link.target) if hl.link else none %}
+				{% if hl_href and hl.link.label %}<a class="stu-c-features-service-grid__link" {{ link_attrs(hl.link.target) }}>{{ hl.link.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+			</article>
+			{% endif %}
+			{% for c in cards %}
+			{% set href = c.href if props.source == "collection" else (link(c.link.target) if c.link else none) %}
+			{% set label = props.link_label if props.source == "collection" else (c.link.label if c.link else "") %}
+			<article class="stu-c-features-service-grid__card" data-stu-item>
+				<div class="stu-c-features-service-grid__head">
+					{% if c.icon %}<span class="stu-c-features-service-grid__icon">{{ icon(c.icon, size=20) }}</span>{% endif %}
+					{% if preview and c.unapproved %}<span class="stu-c-features-service-grid__draft">Draft: not published yet</span>{% endif %}
+				</div>
+				<{{ h3 }} class="stu-h4">{{ c.title }}</{{ h3 }}>
+				{% set text = c.summary if props.source == "collection" else c.text %}
+				{% if text %}<p class="stu-muted">{{ text }}</p>{% endif %}
+				{% if href and label %}
+				{% if props.source == "collection" %}<a class="stu-c-features-service-grid__link" href="{{ href }}">{{ label }}<span class="stu-sr">: {{ c.title }}</span>{{ icon("arrow-right", size=18) }}</a>
+				{% else %}<a class="stu-c-features-service-grid__link" {{ link_attrs(c.link.target) }}>{{ label }}<span class="stu-sr">: {{ c.title }}</span>{{ icon("arrow-right", size=18) }}</a>{% endif %}
+				{% endif %}
+			</article>
+			{% endfor %}
+		</div>
+		{% if preview and props.source == "collection" and not cards %}<p class="stu-c-features-service-grid__empty">No records to show yet. Add records to this collection in Studio → Content.</p>{% endif %}
+	</div>
+</div>

@@ -1,0 +1,363 @@
+{
+	"id": "features.service-grid",
+	"version": "1.0.0",
+	"name": "Services with highlight",
+	"category": "features",
+	"description": "A larger card for your main service, with a diagram of what it connects, beside a grid of other services. The grid can come from a collection, so each card links to its own page.",
+	"tags": [
+		"services",
+		"offer",
+		"features",
+		"diagram"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "highlight-left",
+			"name": "Highlight on the left"
+		},
+		{
+			"id": "highlight-top",
+			"name": "Highlight across the top"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-widget": "text",
+				"title": "Small heading above",
+				"x-role": "content"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-widget": "textarea",
+				"title": "Heading",
+				"x-role": "content"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-widget": "textarea",
+				"title": "Introduction",
+				"x-role": "content"
+			},
+			"highlight": {
+				"type": "object",
+				"title": "Highlighted service",
+				"properties": {
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"badge": {
+						"type": "string",
+						"maxLength": 24,
+						"x-widget": "text",
+						"title": "Badge"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Title"
+					},
+					"text": {
+						"type": "string",
+						"maxLength": 280,
+						"x-widget": "textarea",
+						"title": "Text"
+					},
+					"hub": {
+						"type": "string",
+						"maxLength": 18,
+						"x-widget": "text",
+						"title": "Centre of the diagram"
+					},
+					"nodes": {
+						"type": "array",
+						"maxItems": 8,
+						"x-widget": "list",
+						"title": "Diagram labels",
+						"items": {
+							"type": "string",
+							"maxLength": 16
+						},
+						"x-help": "Up to eight short labels around the centre. Leave empty to hide the diagram."
+					},
+					"points": {
+						"type": "array",
+						"maxItems": 4,
+						"x-widget": "list",
+						"title": "Points",
+						"items": {
+							"type": "string",
+							"maxLength": 90
+						}
+					},
+					"link": {
+						"$ref": "#/$defs/cta",
+						"title": "Link"
+					}
+				},
+				"x-role": "content"
+			},
+			"source": {
+				"enum": [
+					"manual",
+					"collection"
+				],
+				"default": "manual",
+				"x-widget": "select",
+				"title": "Other services come from",
+				"x-role": "design"
+			},
+			"collection": {
+				"type": "string",
+				"maxLength": 80,
+				"pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+				"x-widget": "collection",
+				"title": "Collection",
+				"x-role": "design"
+			},
+			"limit": {
+				"type": "integer",
+				"minimum": 1,
+				"maximum": 8,
+				"default": 4,
+				"x-widget": "number",
+				"title": "Services shown at most",
+				"x-role": "design"
+			},
+			"offset": {
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 4,
+				"default": 0,
+				"x-widget": "number",
+				"title": "Leave out the first records",
+				"x-help": "Useful when the highlighted service is also the first record in the collection.",
+				"x-role": "design"
+			},
+			"link_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-widget": "text",
+				"title": "Link text on collection cards",
+				"x-role": "content"
+			},
+			"items": {
+				"type": "array",
+				"maxItems": 8,
+				"x-widget": "list",
+				"title": "Services",
+				"items": {
+					"type": "object",
+					"required": [
+						"title"
+					],
+					"properties": {
+						"icon": {
+							"$ref": "studio://icon",
+							"x-widget": "icon",
+							"title": "Icon"
+						},
+						"title": {
+							"type": "string",
+							"maxLength": 60,
+							"x-widget": "text",
+							"title": "Title"
+						},
+						"text": {
+							"type": "string",
+							"maxLength": 200,
+							"x-widget": "textarea",
+							"title": "Text"
+						},
+						"link": {
+							"$ref": "#/$defs/cta",
+							"title": "Link"
+						}
+					}
+				},
+				"x-role": "content"
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "default",
+				"title": "Background"
+			},
+			"columns": {
+				"enum": [
+					"2",
+					"3"
+				],
+				"default": "2",
+				"title": "Columns beside the highlight"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"lead": "Introduction",
+			"diagram": "Diagram"
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"diagram": {
+				"label": "Diagram",
+				"kind": "element",
+				"allowed": [
+					"path-draw",
+					"reveal",
+					"none"
+				],
+				"default": "path-draw"
+			},
+			"cards": {
+				"label": "Cards",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"hover-lift",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2",
+			"h3"
+		]
+	},
+	"defaults": {
+		"variant": "highlight-left",
+		"props": {
+			"eyebrow": "Services",
+			"heading": "One partner, from plan to support",
+			"lead": "A short introduction to how your services fit together.",
+			"highlight": {
+				"icon": "layers",
+				"badge": "Core service",
+				"title": "System implementation",
+				"text": "We map how your business runs, set up the system around it and train your team, so you go live with confidence.",
+				"hub": "Your system",
+				"nodes": [
+					"Finance",
+					"Sales",
+					"Purchasing",
+					"Stock",
+					"Production",
+					"People"
+				],
+				"points": [
+					"Workshops and a clear plan",
+					"Data moved in and checked",
+					"Training and go-live support"
+				],
+				"link": {
+					"label": "Plan your project",
+					"target": {
+						"type": "anchor",
+						"anchor": "contact"
+					}
+				}
+			},
+			"items": [
+				{
+					"icon": "settings-2",
+					"title": "Customisation",
+					"text": "Forms, reports and workflows fitted to how your team works.",
+					"link": {
+						"label": "Learn more",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				},
+				{
+					"icon": "receipt-text",
+					"title": "Compliance",
+					"text": "Invoices and filings prepared the way your regulator expects.",
+					"link": {
+						"label": "Learn more",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				},
+				{
+					"icon": "cloud",
+					"title": "Hosting",
+					"text": "Managed servers with backups, monitoring and updates.",
+					"link": {
+						"label": "Learn more",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				},
+				{
+					"icon": "headset",
+					"title": "Support",
+					"text": "Fixes, upgrades and new requests from people who know your system.",
+					"link": {
+						"label": "Learn more",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				}
+			]
+		},
+		"style": {}
+	}
+}

@@ -1,0 +1,683 @@
+{
+	"id": "showcase.app-demo-tabs",
+	"version": "1.0.0",
+	"name": "Product demos",
+	"category": "features",
+	"description": "Tabs for each tool or feature. Each tab explains it beside an illustrated product window that plays a short scripted demo, with a Replay button. Upcoming items can be marked as not available yet.",
+	"tags": [
+		"product",
+		"demo",
+		"tabs",
+		"showcase"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "tabs-side",
+			"name": "Tabs down the side"
+		},
+		{
+			"id": "tabs-top",
+			"name": "Tabs across the top"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"tabs"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-widget": "text",
+				"title": "Small heading above",
+				"x-role": "content"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-widget": "textarea",
+				"title": "Heading",
+				"x-role": "content"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-widget": "textarea",
+				"title": "Introduction",
+				"x-role": "content"
+			},
+			"tabs": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 6,
+				"x-widget": "list",
+				"title": "Tabs",
+				"items": {
+					"type": "object",
+					"required": [
+						"name",
+						"scene"
+					],
+					"properties": {
+						"name": {
+							"type": "string",
+							"maxLength": 40,
+							"x-widget": "text",
+							"title": "Tab name"
+						},
+						"icon": {
+							"$ref": "studio://icon",
+							"x-widget": "icon",
+							"title": "Icon"
+						},
+						"badge": {
+							"type": "string",
+							"maxLength": 20,
+							"x-widget": "text",
+							"title": "Badge"
+						},
+						"upcoming": {
+							"type": "boolean",
+							"default": false,
+							"x-widget": "toggle",
+							"title": "Not available yet"
+						},
+						"heading": {
+							"type": "string",
+							"maxLength": 80,
+							"x-widget": "text",
+							"title": "Heading"
+						},
+						"text": {
+							"type": "string",
+							"maxLength": 320,
+							"x-widget": "textarea",
+							"title": "Text"
+						},
+						"points": {
+							"type": "array",
+							"maxItems": 4,
+							"x-widget": "list",
+							"title": "Points",
+							"items": {
+								"type": "string",
+								"maxLength": 100
+							}
+						},
+						"link": {
+							"$ref": "#/$defs/cta",
+							"title": "Link"
+						},
+						"scene": {
+							"$ref": "#/$defs/scene",
+							"title": "Product window"
+						}
+					}
+				},
+				"x-role": "content"
+			},
+			"stage_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-widget": "text",
+				"title": "Product name in the window",
+				"x-role": "content"
+			},
+			"sample_label": {
+				"type": "string",
+				"maxLength": 80,
+				"x-widget": "text",
+				"title": "Sample-data label",
+				"x-role": "content"
+			},
+			"footnote": {
+				"type": "string",
+				"maxLength": 200,
+				"x-widget": "textarea",
+				"title": "Note under the demos",
+				"x-role": "content"
+			},
+			"footnote_link": {
+				"$ref": "#/$defs/cta",
+				"title": "Link beside the note",
+				"x-role": "content"
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			},
+			"scene": {
+				"type": "object",
+				"required": [
+					"name",
+					"summary"
+				],
+				"properties": {
+					"name": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Name"
+					},
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"status": {
+						"type": "string",
+						"maxLength": 20,
+						"x-widget": "text",
+						"title": "Status label"
+					},
+					"upcoming": {
+						"type": "boolean",
+						"default": false,
+						"x-widget": "toggle",
+						"title": "Not available yet"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Screen title"
+					},
+					"subtitle": {
+						"type": "string",
+						"maxLength": 80,
+						"x-widget": "text",
+						"title": "Screen subtitle"
+					},
+					"summary": {
+						"type": "string",
+						"maxLength": 280,
+						"x-widget": "textarea",
+						"title": "Description for screen readers",
+						"x-help": "Describes the illustrated screen in words, because the drawing itself is hidden from assistive technology."
+					},
+					"layout": {
+						"enum": [
+							"rows",
+							"score",
+							"message",
+							"chat"
+						],
+						"default": "rows",
+						"x-widget": "select",
+						"title": "Screen layout"
+					},
+					"progress_label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Progress text"
+					},
+					"progress": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 100,
+						"default": 0,
+						"x-widget": "number",
+						"title": "Progress bar (%)"
+					},
+					"score": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 100,
+						"default": 0,
+						"x-widget": "number",
+						"title": "Ring value (%)"
+					},
+					"score_text": {
+						"type": "string",
+						"maxLength": 12,
+						"x-widget": "text",
+						"title": "Ring text"
+					},
+					"score_label": {
+						"type": "string",
+						"maxLength": 20,
+						"x-widget": "text",
+						"title": "Ring caption"
+					},
+					"wait_label": {
+						"type": "string",
+						"maxLength": 20,
+						"x-widget": "text",
+						"title": "Status while working"
+					},
+					"rows": {
+						"type": "array",
+						"maxItems": 6,
+						"x-widget": "list",
+						"title": "Rows",
+						"items": {
+							"type": "object",
+							"required": [
+								"label"
+							],
+							"properties": {
+								"label": {
+									"type": "string",
+									"maxLength": 60,
+									"x-widget": "text",
+									"title": "Label"
+								},
+								"detail": {
+									"type": "string",
+									"maxLength": 60,
+									"x-widget": "text",
+									"title": "Detail"
+								},
+								"value": {
+									"type": "string",
+									"maxLength": 24,
+									"x-widget": "text",
+									"title": "Value"
+								},
+								"status": {
+									"type": "string",
+									"maxLength": 24,
+									"x-widget": "text",
+									"title": "Status"
+								},
+								"tone": {
+									"enum": [
+										"ok",
+										"ai",
+										"review",
+										"info"
+									],
+									"default": "ok",
+									"x-widget": "select",
+									"title": "Status colour"
+								}
+							}
+						}
+					},
+					"message_to": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Message recipient"
+					},
+					"message": {
+						"type": "string",
+						"maxLength": 400,
+						"x-widget": "textarea",
+						"title": "Message"
+					},
+					"chat": {
+						"type": "array",
+						"maxItems": 6,
+						"x-widget": "list",
+						"title": "Conversation",
+						"items": {
+							"type": "object",
+							"required": [
+								"text"
+							],
+							"properties": {
+								"from": {
+									"enum": [
+										"them",
+										"us"
+									],
+									"default": "them",
+									"x-widget": "select",
+									"title": "Sent by"
+								},
+								"text": {
+									"type": "string",
+									"maxLength": 160,
+									"x-widget": "textarea",
+									"title": "Text"
+								}
+							}
+						}
+					},
+					"actions": {
+						"type": "array",
+						"maxItems": 2,
+						"x-widget": "list",
+						"title": "Buttons drawn in the screen",
+						"items": {
+							"type": "string",
+							"maxLength": 24
+						}
+					},
+					"callout_title": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Floating note: title"
+					},
+					"callout_text": {
+						"type": "string",
+						"maxLength": 80,
+						"x-widget": "text",
+						"title": "Floating note: text"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "tint",
+				"title": "Background"
+			}
+		}
+	},
+	"responsive": {
+		"mobile_variants": [
+			"tabs-top"
+		],
+		"hideable": {
+			"lead": "Introduction",
+			"points": "Points"
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"panel": {
+				"label": "Demo area entrance",
+				"kind": "element",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"demo": {
+				"label": "Demos",
+				"kind": "element",
+				"allowed": [
+					"demo-sequence",
+					"none"
+				],
+				"default": "demo-sequence"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2",
+			"h3"
+		]
+	},
+	"defaults": {
+		"variant": "tabs-side",
+		"props": {
+			"eyebrow": "Product",
+			"heading": "See it at work",
+			"lead": "Each tool does the repetitive work and leaves the decisions to your team.",
+			"stage_label": "Your product",
+			"tabs": [
+				{
+					"name": "Reconciliation",
+					"icon": "landmark",
+					"badge": "Live",
+					"upcoming": false,
+					"heading": "Reconciliation",
+					"text": "Upload a statement. Each line is matched to the right entry, and the rest are suggested for review.",
+					"points": [
+						"Matches by amount, date and reference",
+						"Nothing posts until someone approves it"
+					],
+					"scene": {
+						"name": "Reconciliation",
+						"icon": "landmark",
+						"status": "Live",
+						"title": "Bank reconciliation",
+						"subtitle": "Main account · monthly statement",
+						"summary": "Sample reconciliation: 18 of 20 statement lines matched to ledger entries, one entry suggested and one deposit waiting for review.",
+						"layout": "rows",
+						"score": 90,
+						"score_text": "18/20",
+						"score_label": "matched",
+						"wait_label": "Matching",
+						"rows": [
+							{
+								"label": "Transfer from Northwind Ltd",
+								"detail": "Customer payment",
+								"value": "+12,450",
+								"status": "Matched",
+								"tone": "ok"
+							},
+							{
+								"label": "Cheque 004512",
+								"detail": "Supplier invoice",
+								"value": "−8,640",
+								"status": "Matched",
+								"tone": "ok"
+							},
+							{
+								"label": "Bank charges",
+								"detail": "Entry drafted",
+								"value": "−125",
+								"status": "Suggested",
+								"tone": "ai"
+							},
+							{
+								"label": "Cash deposit",
+								"detail": "Two possible entries",
+								"value": "+4,000",
+								"status": "Review",
+								"tone": "review"
+							}
+						],
+						"actions": [
+							"Review 2",
+							"Post 18 matches"
+						],
+						"callout_title": "18 of 20 lines matched",
+						"callout_text": "Monthly statement"
+					},
+					"link": {
+						"label": "Ask about this",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				},
+				{
+					"name": "Daily checks",
+					"icon": "shield-check",
+					"badge": "Live",
+					"upcoming": false,
+					"heading": "Daily checks",
+					"text": "Checks run every morning and flag what needs attention before month-end.",
+					"points": [
+						"A dashboard and a morning email",
+						"A plain-language reason for each flag"
+					],
+					"scene": {
+						"name": "Daily checks",
+						"icon": "shield-check",
+						"status": "Live",
+						"title": "Daily checks",
+						"subtitle": "Ran at 6:00 am",
+						"summary": "Sample daily checks: a health score of 92 out of 100, three checks passed and two items flagged for review.",
+						"layout": "score",
+						"score": 92,
+						"score_text": "92",
+						"score_label": "of 100",
+						"wait_label": "Checking",
+						"rows": [
+							{
+								"label": "Duplicate invoices",
+								"status": "1 found",
+								"tone": "review"
+							},
+							{
+								"label": "Negative stock",
+								"status": "Passed",
+								"tone": "ok"
+							},
+							{
+								"label": "Unbalanced entries",
+								"status": "Passed",
+								"tone": "ok"
+							},
+							{
+								"label": "Back-dated entries",
+								"status": "2 found",
+								"tone": "review"
+							},
+							{
+								"label": "Missing tax IDs",
+								"status": "Passed",
+								"tone": "ok"
+							}
+						],
+						"callout_title": "Morning report sent",
+						"callout_text": "3 items to review"
+					},
+					"link": {
+						"label": "Ask about this",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				},
+				{
+					"name": "Reminders",
+					"icon": "wallet",
+					"badge": "Live",
+					"upcoming": false,
+					"heading": "Payment reminders",
+					"text": "Polite, well-timed reminders for overdue invoices, written to suit each customer.",
+					"points": [
+						"Reminders on a schedule you set",
+						"Every message reviewed before it is sent"
+					],
+					"scene": {
+						"name": "Reminders",
+						"icon": "wallet",
+						"status": "Live",
+						"title": "Payment reminders",
+						"subtitle": "12 overdue invoices",
+						"summary": "Sample payment reminders: three overdue customers listed and a polite reminder drafted, waiting for approval before it is sent.",
+						"layout": "message",
+						"rows": [
+							{
+								"label": "Northwind Ltd",
+								"detail": "INV-0398 · 15 days",
+								"value": "1,250"
+							},
+							{
+								"label": "Harbor Foods",
+								"detail": "INV-0371 · 22 days",
+								"value": "885"
+							},
+							{
+								"label": "Summit Mills",
+								"detail": "INV-0344 · 31 days",
+								"value": "2,100"
+							}
+						],
+						"message_to": "Email · Northwind Ltd",
+						"message": "Hello, a friendly reminder that invoice INV-0398 (1,250) was due on 14 November. Reply here if you have any questions.",
+						"actions": [
+							"Edit",
+							"Approve and send"
+						],
+						"callout_title": "5 reminders ready",
+						"callout_text": "Waiting for your approval"
+					},
+					"link": {
+						"label": "Ask about this",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				},
+				{
+					"name": "Assistant",
+					"icon": "message-circle",
+					"badge": "Soon",
+					"upcoming": true,
+					"heading": "Team assistant",
+					"text": "Ask a question in chat and get an answer from your business data.",
+					"points": [],
+					"scene": {
+						"name": "Assistant",
+						"icon": "message-circle",
+						"status": "Coming soon",
+						"upcoming": true,
+						"title": "Team assistant",
+						"subtitle": "Answers from your business data",
+						"summary": "Sample conversation, coming soon: a team member asks about stock and an order, and the assistant answers from business data.",
+						"layout": "chat",
+						"chat": [
+							{
+								"from": "them",
+								"text": "Stock of item A-120?"
+							},
+							{
+								"from": "us",
+								"text": "1,240 units in the main store; 300 are reserved for an open order."
+							},
+							{
+								"from": "them",
+								"text": "Status of order SO-0412?"
+							},
+							{
+								"from": "us",
+								"text": "2 of 3 batches done. Expected to ship on Friday."
+							}
+						],
+						"callout_title": "Coming soon",
+						"callout_text": "Ask us for early access"
+					},
+					"link": {
+						"label": "Ask about this",
+						"target": {
+							"type": "anchor",
+							"anchor": "contact"
+						}
+					}
+				}
+			],
+			"sample_label": "Illustrative demo · sample data"
+		},
+		"style": {}
+	}
+}
