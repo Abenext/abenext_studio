@@ -123,8 +123,14 @@ class TestTemplates(StudioTestCase):
 			"Implementation",
 			"A clear path from first call to launch",
 			"stu-c-nav-header-mega",
+			"stu-c-hero-product-stage",
+			"stu-c-features-service-grid",
+			"stu-c-showcase-app-demo-tabs",
+			"Help from people who already know your system.",
 		):
 			self.assertIn(text, html)
+		self.assertNotIn("across finance, stock and people", html, "the highlighted service isn't repeated")
+		self.assertNotIn("placeholders/landscape.svg", html, "the product hero replaced the placeholder")
 		report = engine.validate_snapshot(engine.capture(w.name))
 		self.assertTrue(report["errors"], "sample content blocks publishing")
 		self.assertTrue(all("sample content" in e["message"] for e in report["errors"]), report["errors"][:3])

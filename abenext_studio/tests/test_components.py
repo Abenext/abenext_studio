@@ -31,8 +31,11 @@ EXPECTED_COMPONENTS = {
 	"site.header", "site.footer", "hero.split", "features.grid", "cards.list", "cta.band",
 	"content.rich-text", "content.stats", "media.image", "collection.cards", "collection.detail",
 	"nav.header-mega", "nav.footer-columns", "timeline.progress", "content.split-list",
+	"hero.product-stage", "features.service-grid", "showcase.app-demo-tabs",
 }  # fmt: skip
-EXPECTED_PRESETS = {"reveal", "hover-lift", "counter", "rotator", "marquee"}
+EXPECTED_PRESETS = {
+	"reveal", "hover-lift", "counter", "rotator", "marquee", "path-draw", "scene-cycle", "demo-sequence",
+}  # fmt: skip
 
 # Identifiers that must never appear in a website that isn't Abenext's own (C4).
 LEAK_PATTERNS = re.compile(

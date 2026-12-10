@@ -62,6 +62,13 @@ async def main(base, chrome, out):
 		ctx = await browser.new_context(viewport={"width": 1440, "height": 900})
 		await login(ctx, base, ADMIN)
 		pages = await pages_by_route(ctx, base)
+		if "/wholesale" not in pages:  # a Draft page to add sections to; the server tests remove it
+			await ctx.request.post(
+				f"{base}/api/method/abenext_studio.api.pages.create_page",
+				data={"title": "Wholesale", "route": "/wholesale", "status": "Draft"},
+				headers={"X-Frappe-CSRF-Token": "fetch"},
+			)
+			pages = await pages_by_route(ctx, base)
 		home = pages["/"]["name"]
 		page = await ctx.new_page()
 		errors = []
@@ -192,7 +199,12 @@ async def main(base, chrome, out):
 		await page.goto(f"{base}/studio/motion")
 		await page.wait_for_selector(".mo-card")
 		await page.wait_for_timeout(1500)
-		check("motion screen lists the installed presets", await page.locator(".mo-card").count() == 5)
+		r = await ctx.request.get(f"{base}/api/method/abenext_studio.api.components.list_presets")
+		installed = len((await r.json())["message"])
+		check(
+			"motion screen lists the installed presets",
+			installed >= 8 and await page.locator(".mo-card").count() == installed,
+		)
 		await page.click(".mo-card__name >> text=Counter")
 		await page.wait_for_timeout(300)
 		check("selecting a preset shows its settings", await page.is_visible(".mo-panel h2 >> text=Counter"))

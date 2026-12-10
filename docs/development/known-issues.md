@@ -29,4 +29,6 @@
 | K25 | 1.5 | Media | Uploads are processed inside the request (about a second for a large photo) | Low | Background processing if needed |
 | K26 | 1.5 | Tests | `e2e/content_media_check.py` uploads three new images on every run; on a development site the library grows | Info | — |
 | K27 | 1.6 | Process | The GitHub copy of `abenext_website` is behind the live site (demo pages missing) | Medium | Owners push the live source (B5) |
-| K28 | 1.6 | Templates | The Elevate hero uses a placeholder illustration until `hero.product-stage` (1.6b) | Expected | 1.6b |
+| K28 | 1.6 | Templates | ~~The Elevate hero uses a placeholder illustration until `hero.product-stage` (1.6b)~~ **Closed in 1.6b** | — | — |
+| K29 | 1.6 | Components | Product scenes, demo tabs and the service grid's own cards are edited as lists in the section settings; until the visual editor (Phase 2) they are changed through the API or the package files | Expected | Phase 2 visual editor |
+| K30 | 1.6 | Tests | `e2e/components_check.py` creates a Draft page "/wholesale" when it is missing, because the server tests remove it | Info | — |

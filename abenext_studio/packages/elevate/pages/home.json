@@ -31,53 +31,483 @@
   },
   {
    "key": "hero",
-   "component": "hero.split",
-   "variant": "image-right",
+   "component": "hero.product-stage",
+   "variant": "stage-right",
    "props": {
     "eyebrow": "Business software partner",
-    "heading": "Your business, connected.",
+    "heading": "Your business,",
     "rotating_words": [
-     "Finance.",
-     "Operations.",
-     "People."
+     "connected.",
+     "automated.",
+     "in control."
     ],
+    "heading_end": "One system, one partner.",
     "lead": "We plan, build and support the systems that run growing companies, so your team spends less time on admin and more on customers.",
     "primary_cta": {
-     "label": "Explore services",
+     "label": "Book a consultation",
      "target": {
-      "type": "anchor",
-      "anchor": "services"
+      "type": "page",
+      "page": "@contact"
      }
     },
     "secondary_cta": {
-     "label": "See projects",
+     "label": "See the product",
      "target": {
-      "type": "page",
-      "page": "@work"
+      "type": "anchor",
+      "anchor": "product"
      }
     },
-    "image": {
-     "src": "/assets/abenext_studio/images/placeholders/landscape.svg",
-     "alt": "",
-     "decorative": true,
-     "width": 1200,
-     "height": 800
-    },
+    "stage_label": "Brightline Suite",
+    "scenes": [
+     {
+      "name": "Finance",
+      "icon": "landmark",
+      "status": "Live",
+      "title": "Bank reconciliation",
+      "subtitle": "Main account · monthly statement",
+      "summary": "Sample reconciliation: 46 of 48 statement lines matched to ledger entries, one entry suggested and one deposit waiting for review.",
+      "layout": "rows",
+      "score": 96,
+      "score_text": "46/48",
+      "score_label": "matched",
+      "wait_label": "Matching",
+      "rows": [
+       {
+        "label": "Transfer from Oakridge Retail",
+        "detail": "Customer payment",
+        "value": "+18,400",
+        "status": "Matched",
+        "tone": "ok"
+       },
+       {
+        "label": "Card settlement",
+        "detail": "Daily sales",
+        "value": "+6,215",
+        "status": "Matched",
+        "tone": "ok"
+       },
+       {
+        "label": "Service fee",
+        "detail": "Entry drafted",
+        "value": "−42",
+        "status": "Suggested",
+        "tone": "ai"
+       },
+       {
+        "label": "Cash deposit",
+        "detail": "Two possible entries",
+        "value": "+2,500",
+        "status": "Review",
+        "tone": "review"
+       }
+      ],
+      "actions": [
+       "Review 2",
+       "Post 46 matches"
+      ],
+      "callout_title": "46 of 48 lines matched",
+      "callout_text": "Monthly statement"
+     },
+     {
+      "name": "Operations",
+      "icon": "boxes",
+      "status": "Live",
+      "title": "Stock and orders",
+      "subtitle": "Today · 3 warehouses",
+      "summary": "Sample operations view: stock is 94 percent available, two orders are ready to ship and one item is below its reorder level.",
+      "layout": "score",
+      "score": 94,
+      "score_text": "94%",
+      "score_label": "in stock",
+      "wait_label": "Updating",
+      "rows": [
+       {
+        "label": "Orders ready to ship",
+        "status": "2 ready",
+        "tone": "ok"
+       },
+       {
+        "label": "Items below reorder level",
+        "status": "1 item",
+        "tone": "review"
+       },
+       {
+        "label": "Purchase orders due",
+        "status": "On time",
+        "tone": "ok"
+       },
+       {
+        "label": "Production batches",
+        "status": "3 running",
+        "tone": "info"
+       }
+      ],
+      "callout_title": "Reorder suggested",
+      "callout_text": "Item B-204 · 120 units"
+     },
+     {
+      "name": "Service",
+      "icon": "headset",
+      "status": "Live",
+      "title": "Customer follow-ups",
+      "subtitle": "Open requests · this week",
+      "summary": "Sample follow-ups: three open customer requests and a reply drafted for the first one, waiting for approval.",
+      "layout": "message",
+      "rows": [
+       {
+        "label": "Oakridge Retail",
+        "detail": "Delivery date question",
+        "value": "2h"
+       },
+       {
+        "label": "Cedar Clinics",
+        "detail": "Invoice copy",
+        "value": "5h"
+       },
+       {
+        "label": "Lumen Foods",
+        "detail": "New user access",
+        "value": "1d"
+       }
+      ],
+      "message_to": "Email · Oakridge Retail",
+      "message": "Hello, your order SO-1182 is packed and leaves our warehouse on Thursday. You will receive tracking details by email.",
+      "actions": [
+       "Edit",
+       "Approve and send"
+      ],
+      "callout_title": "3 replies drafted",
+      "callout_text": "Waiting for your approval"
+     },
+     {
+      "name": "Assistant",
+      "icon": "bot",
+      "status": "Coming soon",
+      "upcoming": true,
+      "title": "Team assistant",
+      "subtitle": "Answers from your own data",
+      "summary": "Sample conversation, coming soon: a team member asks about stock and an order, and the assistant answers from business data.",
+      "layout": "chat",
+      "chat": [
+       {
+        "from": "them",
+        "text": "How many units of B-204 are left?"
+       },
+       {
+        "from": "us",
+        "text": "120 units in the main warehouse; 40 are reserved."
+       },
+       {
+        "from": "them",
+        "text": "When does SO-1182 ship?"
+       },
+       {
+        "from": "us",
+        "text": "Thursday. It is packed and waiting for pickup."
+       }
+      ],
+      "callout_title": "Coming soon",
+      "callout_text": "Ask about early access"
+     }
+    ],
+    "sample_label": "Illustrative · sample data",
+    "stats": [
+     {
+      "value": "120+",
+      "label": "Projects delivered"
+     },
+     {
+      "value": "14",
+      "label": "Industries served"
+     },
+     {
+      "value": "99.9%",
+      "label": "Server uptime"
+     }
+    ],
     "note": "Sample content. Replace it with your own story."
    }
   },
   {
    "key": "services",
-   "component": "collection.cards",
-   "variant": "icons",
+   "component": "features.service-grid",
+   "variant": "highlight-left",
    "anchor": "services",
    "props": {
     "eyebrow": "Services",
     "heading": "One partner, from plan to support",
     "lead": "Each service has its own page, filled from the Services collection.",
+    "highlight": {
+     "icon": "layers",
+     "badge": "Core service",
+     "title": "Implementation",
+     "text": "We map how your business runs, set up the system around it and train your team, so you go live with confidence.",
+     "hub": "Brightline",
+     "nodes": [
+      "Finance",
+      "Sales",
+      "Purchasing",
+      "Stock",
+      "Production",
+      "People"
+     ],
+     "points": [
+      "Workshops and a clear plan",
+      "Data moved in and checked",
+      "Training and go-live support"
+     ],
+     "link": {
+      "label": "Plan your project",
+      "target": {
+       "type": "page",
+       "page": "@contact"
+      }
+     }
+    },
+    "source": "collection",
     "collection": "studio.service",
-    "limit": 6,
+    "limit": 4,
+    "offset": 1,
     "link_label": "Learn more"
+   }
+  },
+  {
+   "key": "product",
+   "component": "showcase.app-demo-tabs",
+   "variant": "tabs-side",
+   "anchor": "product",
+   "props": {
+    "eyebrow": "Brightline Suite",
+    "heading": "Tools that do the routine work",
+    "lead": "Each tool prepares the work and leaves the decision to your team. Nothing is posted or sent without approval.",
+    "stage_label": "Brightline Suite",
+    "tabs": [
+     {
+      "name": "Finance",
+      "icon": "landmark",
+      "badge": "Live",
+      "upcoming": false,
+      "heading": "Bank reconciliation",
+      "text": "Upload a statement. Each line is matched to the right entry, and the rest are suggested for review.",
+      "points": [
+       "Matches by amount, date and reference",
+       "Nothing posts until someone approves it"
+      ],
+      "link": {
+       "label": "Ask about this",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      },
+      "scene": {
+       "name": "Finance",
+       "icon": "landmark",
+       "status": "Live",
+       "title": "Bank reconciliation",
+       "subtitle": "Main account · monthly statement",
+       "summary": "Sample reconciliation: 46 of 48 statement lines matched to ledger entries, one entry suggested and one deposit waiting for review.",
+       "layout": "rows",
+       "score": 96,
+       "score_text": "46/48",
+       "score_label": "matched",
+       "wait_label": "Matching",
+       "rows": [
+        {
+         "label": "Transfer from Oakridge Retail",
+         "detail": "Customer payment",
+         "value": "+18,400",
+         "status": "Matched",
+         "tone": "ok"
+        },
+        {
+         "label": "Card settlement",
+         "detail": "Daily sales",
+         "value": "+6,215",
+         "status": "Matched",
+         "tone": "ok"
+        },
+        {
+         "label": "Service fee",
+         "detail": "Entry drafted",
+         "value": "−42",
+         "status": "Suggested",
+         "tone": "ai"
+        },
+        {
+         "label": "Cash deposit",
+         "detail": "Two possible entries",
+         "value": "+2,500",
+         "status": "Review",
+         "tone": "review"
+        }
+       ],
+       "actions": [
+        "Review 2",
+        "Post 46 matches"
+       ],
+       "callout_title": "46 of 48 lines matched",
+       "callout_text": "Monthly statement"
+      }
+     },
+     {
+      "name": "Operations",
+      "icon": "boxes",
+      "badge": "Live",
+      "upcoming": false,
+      "heading": "Stock and orders",
+      "text": "One view of stock, open orders and production, with early warnings before items run out.",
+      "points": [
+       "Reorder suggestions from real usage",
+       "Alerts by email each morning"
+      ],
+      "link": {
+       "label": "Ask about this",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      },
+      "scene": {
+       "name": "Operations",
+       "icon": "boxes",
+       "status": "Live",
+       "title": "Stock and orders",
+       "subtitle": "Today · 3 warehouses",
+       "summary": "Sample operations view: stock is 94 percent available, two orders are ready to ship and one item is below its reorder level.",
+       "layout": "score",
+       "score": 94,
+       "score_text": "94%",
+       "score_label": "in stock",
+       "wait_label": "Updating",
+       "rows": [
+        {
+         "label": "Orders ready to ship",
+         "status": "2 ready",
+         "tone": "ok"
+        },
+        {
+         "label": "Items below reorder level",
+         "status": "1 item",
+         "tone": "review"
+        },
+        {
+         "label": "Purchase orders due",
+         "status": "On time",
+         "tone": "ok"
+        },
+        {
+         "label": "Production batches",
+         "status": "3 running",
+         "tone": "info"
+        }
+       ],
+       "callout_title": "Reorder suggested",
+       "callout_text": "Item B-204 · 120 units"
+      }
+     },
+     {
+      "name": "Service",
+      "icon": "headset",
+      "badge": "Live",
+      "upcoming": false,
+      "heading": "Customer follow-ups",
+      "text": "Replies to routine customer questions, drafted from order and invoice data.",
+      "points": [
+       "Drafts match your tone of voice",
+       "Every reply reviewed before it is sent"
+      ],
+      "link": {
+       "label": "Ask about this",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      },
+      "scene": {
+       "name": "Service",
+       "icon": "headset",
+       "status": "Live",
+       "title": "Customer follow-ups",
+       "subtitle": "Open requests · this week",
+       "summary": "Sample follow-ups: three open customer requests and a reply drafted for the first one, waiting for approval.",
+       "layout": "message",
+       "rows": [
+        {
+         "label": "Oakridge Retail",
+         "detail": "Delivery date question",
+         "value": "2h"
+        },
+        {
+         "label": "Cedar Clinics",
+         "detail": "Invoice copy",
+         "value": "5h"
+        },
+        {
+         "label": "Lumen Foods",
+         "detail": "New user access",
+         "value": "1d"
+        }
+       ],
+       "message_to": "Email · Oakridge Retail",
+       "message": "Hello, your order SO-1182 is packed and leaves our warehouse on Thursday. You will receive tracking details by email.",
+       "actions": [
+        "Edit",
+        "Approve and send"
+       ],
+       "callout_title": "3 replies drafted",
+       "callout_text": "Waiting for your approval"
+      }
+     },
+     {
+      "name": "Assistant",
+      "icon": "bot",
+      "badge": "Soon",
+      "upcoming": true,
+      "heading": "Team assistant",
+      "text": "Ask a question in chat and get an answer from your own business data.",
+      "points": [],
+      "link": {
+       "label": "Ask about this",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      },
+      "scene": {
+       "name": "Assistant",
+       "icon": "bot",
+       "status": "Coming soon",
+       "upcoming": true,
+       "title": "Team assistant",
+       "subtitle": "Answers from your own data",
+       "summary": "Sample conversation, coming soon: a team member asks about stock and an order, and the assistant answers from business data.",
+       "layout": "chat",
+       "chat": [
+        {
+         "from": "them",
+         "text": "How many units of B-204 are left?"
+        },
+        {
+         "from": "us",
+         "text": "120 units in the main warehouse; 40 are reserved."
+        },
+        {
+         "from": "them",
+         "text": "When does SO-1182 ship?"
+        },
+        {
+         "from": "us",
+         "text": "Thursday. It is packed and waiting for pickup."
+        }
+       ],
+       "callout_title": "Coming soon",
+       "callout_text": "Ask about early access"
+      }
+     }
+    ],
+    "sample_label": "Illustrative demo · sample data",
+    "footnote": "Sample content: these tools belong to a fictional company. Replace them with your own products or remove this section."
    }
   },
   {

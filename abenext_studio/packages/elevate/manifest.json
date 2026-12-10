@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "elevate",
  "name": "Elevate",
- "version": "0.1.0",
+ "version": "0.2.0",
  "summary": "A light, product-led website for technology and service companies: animated hero, services, industries, case studies, a clear process and a strong call to action.",
  "author": {
   "name": "Abenext",
@@ -26,19 +26,25 @@
   "components": {
    "nav.header-mega": "^1.0.0",
    "nav.footer-columns": "^1.0.0",
-   "hero.split": "^1.0.0",
    "collection.cards": "^1.0.0",
    "collection.detail": "^1.0.0",
    "timeline.progress": "^1.0.0",
    "content.split-list": "^1.0.0",
    "cta.band": "^1.0.0",
    "content.rich-text": "^1.1.0",
-   "features.grid": "^1.0.0"
+   "features.grid": "^1.0.0",
+   "hero.product-stage": "^1.0.0",
+   "features.service-grid": "^1.0.0",
+   "showcase.app-demo-tabs": "^1.0.0"
   },
   "presets": {
    "reveal": "^1.0.0",
    "rotator": "^1.0.0",
-   "hover-lift": "^1.0.0"
+   "hover-lift": "^1.0.0",
+   "counter": "^1.0.0",
+   "path-draw": "^1.0.0",
+   "scene-cycle": "^1.0.0",
+   "demo-sequence": "^1.0.0"
   },
   "content_types": [
    "studio.service",

@@ -5,10 +5,10 @@
 
 | | |
 |---|---|
-| **Last updated** | 1 Dec 2026 |
+| **Last updated** | 11 Dec 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.6 Elevate implementation — **In progress (part 1.6a done)**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
-| **Next milestone** | 1.6b product hero, service grid and app demos, then 1.6c; 1.7 migration and validation after 1.6 |
+| **Current milestone** | 1.6 Elevate implementation — **In progress (parts 1.6a and 1.6b done)**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
+| **Next milestone** | 1.6c case-study explorer, enquiry form, analytics setting, Templates screen and the abenext.com comparison; 1.7 migration and validation after 1.6 |
 | **App version** | 0.1.0.dev5 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
@@ -27,11 +27,13 @@ Plan and source review: `docs/elevate/source-review.md`.
 | Declarative template packages: validation, compatibility report, "Create website from package" (transactional, idempotent, undone on failure) | ✅ | `engine/packages.py`, Studio Template Installation, `api/templates.py` (R39–R40) |
 | Elevate package 0.1.0 (concept): theme, 5 pages incl. 2 detail pages, menus, neutral sample records (`is_sample`) | ✅ | Fictional Brightline Systems; no company-specific text (tested) |
 | Components `nav.header-mega`, `nav.footer-columns`, `timeline.progress`, `content.split-list`; 26 more icons; menu icons and badges | ✅ | Mega menu works without JavaScript (details/summary), Escape and outside click close it |
-| `hero.product-stage`, `features.service-grid`, `showcase.app-demo-tabs`; presets `path-draw`, `scene-cycle`, `demo-sequence` | ⬜ | 1.6b |
+| `hero.product-stage`, `features.service-grid`, `showcase.app-demo-tabs`; presets `path-draw`, `scene-cycle`, `demo-sequence` | ✅ | 1.6b: tabbed product scenes with scripted demos, Replay, cycle that stops after two rounds or when the visitor picks a tab; service grid can read a collection (R41–R43) |
+| Elevate 0.2.0: product hero, services with highlight (from the Services collection), product demos section, "Product" menu item | ✅ | Placeholder hero image gone (K28 closed) |
+| 11 more icons (refresh-cw, send, circle-alert, smartphone, inbox, banknote, bell, chart-line, play, scan-text, file-check) | ✅ | `scripts/extract_icons.py` now lists every icon in the set |
 | `collection.case-study-explorer`, photo cards, `form.enquiry` → Lead, analytics setting (default none) | ⬜ | 1.6c |
 | abenext.com as site data in the isolated environment, side-by-side screenshots | ⬜ | 1.6c (acceptance) |
 | Templates screen in the shell | ⬜ | 1.6c; API ready |
-| Python tests 121, shell unit tests 13, browser checks 37 + 35 | ✅ | So far |
+| Python tests 128, shell unit tests 13, browser checks 15 + 37 + 35 + 35 | ✅ | After 1.6b |
 
 ## Milestone 1.5 — Content and media management (accepted 1 Dec 2026)
 
@@ -91,7 +93,7 @@ Plan and source review: `docs/elevate/source-review.md`.
 | Juniper Bakery sample (C4) + identifier-leak test | ✅ | `samples/`; R20 |
 | Shell: Motion screen; sections list, Preview draft, Add a section library on Pages | ✅ | |
 | Python tests 79, shell unit tests 13, browser checks 36 (1.3) + 15 (1.2) + 19 (1.1) | ✅ | Test site and brand-new site |
-| Remaining §9.3 presets (hero-assemble, path-draw, scene-cycle, …), composition primitives (D11) | ⬜ | With Elevate (1.6) |
+| Remaining §9.3 presets: path-draw, scene-cycle and demo-sequence done in 1.6b; hero-assemble, scroll-sync and composition primitives (D11) | 🟠 | scroll-sync optional for 1.6c |
 | Editing section settings in the shell | ⬜ | Phase 2 visual editor (K16) |
 
 ## Milestone 1.2 — Website data model
@@ -188,4 +190,4 @@ None.
 1. On your bench: publish, break and roll back once (the pending 1.5 check).
 2. Decide K22 (client-review links without a Studio login) when convenient; it doesn't block 1.6.
 3. Push the live `abenext_website` source to GitHub (B5) so the 1.7 comparison has a versioned baseline.
-4. Continue 1.6b (product hero, service grid, app demos and their presets).
+4. Review the 1.6b screenshots (product hero, services, product demos), then continue 1.6c.

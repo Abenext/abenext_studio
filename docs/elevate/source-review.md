@@ -55,8 +55,8 @@ pause control for loops.
 
 | Part | Content | Status |
 |---|---|---|
-| 1.6a | Template package format and installer (declarative, no code, transactional, idempotent); Elevate theme, pages, menus and sample records; `nav.header-mega`, `nav.footer-columns`, `timeline.progress`, `content.split-list` | In progress |
-| 1.6b | `hero.product-stage`, `features.service-grid`, `showcase.app-demo-tabs`; presets `path-draw`, `scene-cycle`, `demo-sequence` | Planned |
+| 1.6a | Template package format and installer (declarative, no code, transactional, idempotent); Elevate theme, pages, menus and sample records; `nav.header-mega`, `nav.footer-columns`, `timeline.progress`, `content.split-list` | Done |
+| 1.6b | `hero.product-stage`, `features.service-grid`, `showcase.app-demo-tabs`; presets `path-draw`, `scene-cycle`, `demo-sequence` | Done |
 | 1.6c | `collection.case-study-explorer`, photo variant, `form.enquiry` → Lead, analytics setting (default none, C6), abenext.com as site data in the isolated environment, side-by-side screenshots | Planned |
 
 Nothing here changes the publishing engine, media library, collections, permissions or revisions; Elevate uses them.

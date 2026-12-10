@@ -11,6 +11,16 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Components `nav.header-mega`, `nav.footer-columns`, `timeline.progress`, `content.split-list`; menu icons and badges;
   26 more icons.
 
+### Added (Milestone 1.6, part b)
+- `hero.product-stage` (1.0.0): headline with rotating words, buttons, an illustrated product window with tabbed scenes
+  (rows, score, message or chat layouts), floating notes, key figures that count up, and a decorative drawn line.
+- `features.service-grid` (1.0.0): a highlighted service with a connection diagram and points, beside service cards
+  written in the section or read from a collection (with "leave out the first records").
+- `showcase.app-demo-tabs` (1.0.0): accessible tabs, each with text, points, a link and a product window that plays a
+  scripted demo; upcoming items marked and never animated.
+- Presets `path-draw`, `scene-cycle` and `demo-sequence` (1.0.0); shared product window styles; 11 more icons.
+- Elevate 0.2.0 uses the new sections and adds a "Product" menu item.
+
 ### Changed
 - Media thumbnails show the whole image; collection counts show total, approved, draft and archived.
 
