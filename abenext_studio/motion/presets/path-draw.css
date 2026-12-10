@@ -1,0 +1,7 @@
+[data-stu-anim="path-draw"] [data-stu-signal] { opacity: 0; }
+[data-stu-anim="path-draw"].stu-pd-live [data-stu-signal] { opacity: 1; transition: opacity 300ms var(--stu-ease-standard); }
+.stu-motion-ready [data-stu-anim="path-draw"]:not(.stu-in) [data-stu-node] { opacity: 0; transform: scale(0.92); }
+[data-stu-anim="path-draw"] [data-stu-node] {
+	transform-box: fill-box; transform-origin: center;
+	transition: opacity 420ms var(--stu-ease-entrance), transform 420ms var(--stu-ease-entrance);
+}

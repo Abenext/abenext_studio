@@ -1,0 +1,7 @@
+[data-stu-anim="scene-cycle"] [data-stu-cycle-bar] { transform: scaleX(0); transform-origin: left center; }
+[data-stu-anim="scene-cycle"].stu-sc-live [role="tab"][aria-selected="true"] [data-stu-cycle-bar] {
+	animation: stu-m-scene-cycle-fill var(--stu-sc-ms, 7000ms) linear forwards;
+}
+[data-stu-anim="scene-cycle"].stu-sc-paused [role="tab"] [data-stu-cycle-bar] { animation-play-state: paused; }
+[data-stu-anim="scene-cycle"].stu-sc-done [data-stu-cycle-bar] { animation: none; transform: scaleX(0); }
+@keyframes stu-m-scene-cycle-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }

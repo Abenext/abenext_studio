@@ -265,6 +265,13 @@ body { background: var(--stu-surface-alt); }
 .stu-motion-demo .d-words { font-family: var(--stu-font-heading); font-size: 30px; font-weight: 700; }
 .stu-motion-demo .d-words [data-stu-item] { color: var(--stu-brand); }
 .stu-motion-demo .d-mq { width: 100%; }
+.stu-motion-demo .d-path { width: min(90vw, 480px); }
+.stu-motion-demo .d-path path { stroke: var(--stu-brand); stroke-width: 2; stroke-linecap: round; }
+.stu-motion-demo .d-path circle { fill: var(--stu-brand); }
+.stu-motion-demo .d-tab { position: relative; overflow: hidden; padding: 10px 18px; border: 1px solid var(--stu-border); border-radius: var(--stu-r-md); background: var(--stu-surface); font: inherit; font-weight: 600; }
+.stu-motion-demo .d-tab[aria-selected="true"] { border-color: var(--stu-brand); }
+.stu-motion-demo .d-tab i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--stu-brand); }
+.stu-motion-demo .d-app { width: min(90vw, 420px); }
 .stu-motion-demo .d-pill { padding: 8px 16px; border-radius: 999px; background: var(--stu-surface); border: 1px solid var(--stu-border); white-space: nowrap; font-weight: 600; }
 """
 
@@ -286,6 +293,15 @@ def motion_demo(preset, options: dict) -> str:
 		"rotator": Markup(
 			'<p class="d-words">Made <span {0}{1}><span data-stu-item>fresh</span><span data-stu-item>daily</span><span data-stu-item>by hand</span></span></p>'
 		).format(attrs, group),
+		"path-draw": Markup(
+			'<svg class="d-path" viewBox="0 0 400 160" fill="none" aria-hidden="true" {0}><path d="M10 140 C 120 140, 150 40, 220 60 S 330 20, 390 16" data-stu-draw data-stu-track/><path d="M40 156 C 150 150, 200 90, 260 96 S 350 60, 396 56" data-stu-draw/><circle r="5" cx="10" cy="140" data-stu-signal/></svg>'
+		).format(attrs),
+		"scene-cycle": Markup(
+			'<div class="d-cycle" {0}><div class="d-row"><button type="button" role="tab" aria-selected="true" class="d-tab">One<i data-stu-cycle-bar></i></button><button type="button" role="tab" aria-selected="false" class="d-tab">Two<i data-stu-cycle-bar></i></button><button type="button" role="tab" aria-selected="false" class="d-tab">Three<i data-stu-cycle-bar></i></button></div></div>'
+		).format(attrs),
+		"demo-sequence": Markup(
+			'<div class="stu-app d-app" {0}><div class="stu-app__scene"><ul class="stu-app__rows"><li class="stu-app__row" data-stu-step><div><b>First item</b></div><span class="stu-app__val">120</span><span class="stu-st stu-st--ok"><span class="stu-st__wait">Checking</span><span class="stu-st__done">Done</span></span></li><li class="stu-app__row" data-stu-step><div><b>Second item</b></div><span class="stu-app__val">85</span><span class="stu-st stu-st--review"><span class="stu-st__wait">Checking</span><span class="stu-st__done">Review</span></span></li></ul><p data-stu-type>A short message types itself here.</p></div><p class="stu-app__note" data-stu-replay-slot></p></div>'
+		).format(attrs),
 		"marquee": Markup(
 			'<div class="d-mq" {0}{1}><span class="d-pill" data-stu-item>Item one</span><span class="d-pill" data-stu-item>Item two</span><span class="d-pill" data-stu-item>Item three</span><span class="d-pill" data-stu-item>Item four</span><span class="d-pill" data-stu-item>Item five</span></div>'
 		).format(attrs, group),

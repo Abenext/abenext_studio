@@ -13,11 +13,15 @@ SRC = ROOT / "frontend/node_modules/lucide-vue-next/dist/esm/icons"
 OUT = ROOT / "abenext_studio/engine/icons.json"
 
 ICONS = """
-arrow-right arrow-up-right arrow-down check circle-check star heart phone mail map-pin clock calendar
-user users shield-check sparkles zap leaf wheat coffee cake-slice croissant cookie truck package gift
-shopping-bag store chef-hat utensils award thumbs-up message-circle globe house building-2 briefcase
-chart-column settings lightbulb rocket target layers palette camera instagram facebook linkedin youtube
-menu x plus minus quote smile sun moon flame snowflake handshake badge-check wallet credit-card
+arrow-down arrow-left arrow-right arrow-up-right award badge-check banknote bell bot boxes
+briefcase building building-2 cake-slice calendar calendar-check camera chart-column chart-line
+check chef-hat chevron-down circle-alert circle-check circle-check-big clipboard-list clock cloud
+coffee compass cookie cpu credit-card croissant database droplet facebook factory file-check
+file-text flame gift git-branch globe handshake headset heart hospital house inbox instagram
+landmark layers leaf lightbulb linkedin lock mail map-pin menu message-circle minus moon package
+palette pencil-ruler phone pill play plus quote receipt-text refresh-cw rocket scan-text send
+server settings settings-2 shield-check shopping-bag smartphone smile snowflake sparkles star store
+sun target thumbs-up tractor truck user users utensils wallet wheat workflow x youtube zap
 """.split()
 
 ATTR = re.compile(r"(?<=[{,\s])([a-zA-Z][a-zA-Z0-9-]*):")

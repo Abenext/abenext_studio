@@ -1,0 +1,17 @@
+{
+	"id": "scene-cycle",
+	"version": "1.0.0",
+	"name": "Scene cycle",
+	"description": "Moves through a set of tabs on its own, with a progress bar on the current tab. Stops for good when the visitor picks a tab, and shows a pause control.",
+	"category": "loop",
+	"targets": ["element"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"interval": { "type": "integer", "minimum": 4000, "maximum": 15000, "default": 7000, "title": "Time per scene (milliseconds)" },
+			"rounds": { "type": "integer", "minimum": 1, "maximum": 5, "default": 2, "title": "Times to go through all scenes" }
+		}
+	},
+	"reduced_motion": "static",
+	"loops": true
+}

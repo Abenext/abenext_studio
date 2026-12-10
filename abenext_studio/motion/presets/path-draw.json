@@ -1,0 +1,21 @@
+{
+	"id": "path-draw",
+	"version": "1.0.0",
+	"name": "Path draw",
+	"description": "Draws an illustration's lines as it comes into view, one after another. Can send a small signal along the main line afterwards, with a pause control.",
+	"category": "entrance",
+	"targets": ["element"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"duration": { "type": "integer", "minimum": 600, "maximum": 2400, "default": 1400, "title": "Time to draw each line (milliseconds)" },
+			"stagger": { "type": "integer", "minimum": 0, "maximum": 600, "default": 180, "title": "Delay between lines (milliseconds)" },
+			"signal": { "type": "boolean", "default": true, "title": "Send a signal along the main line" },
+			"signal_duration": { "type": "integer", "minimum": 2000, "maximum": 9000, "default": 5000, "title": "Time for one signal trip (milliseconds)" },
+			"start": { "type": "number", "minimum": 0, "maximum": 0.5, "default": 0.1, "title": "Start before entering view (share of screen)" }
+		}
+	},
+	"devices": { "mobile": { "duration_factor": 0.75 } },
+	"reduced_motion": "final-state",
+	"loops": true
+}

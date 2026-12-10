@@ -1,0 +1,30 @@
+[data-stu-anim="demo-sequence"] [data-stu-step] {
+	transition: opacity 320ms var(--stu-ease-entrance), transform 320ms var(--stu-ease-entrance), border-color 240ms, background-color 240ms;
+}
+[data-stu-anim="demo-sequence"].stu-ds-run [data-stu-step]:not(.stu-ds-on) { opacity: 0; transform: translateY(6px); }
+[data-stu-anim="demo-sequence"].stu-ds-run [data-stu-step].stu-ds-on:not(.stu-ds-done) { border-color: var(--stu-border-interactive); }
+[data-stu-anim="demo-sequence"].stu-ds-run [data-stu-step]:not(.stu-ds-done) .stu-st__done { display: none; }
+[data-stu-anim="demo-sequence"].stu-ds-run [data-stu-step]:not(.stu-ds-done) .stu-st__wait { display: inline; }
+[data-stu-anim="demo-sequence"].stu-ds-run [data-stu-step]:not(.stu-ds-done) .stu-st {
+	background: var(--stu-surface-alt); color: var(--stu-ink-subtle);
+}
+[data-stu-anim="demo-sequence"].stu-ds-run [data-stu-step]:not(.stu-ds-done) .stu-st::before {
+	content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent;
+	animation: stu-m-demo-sequence-spin 800ms linear infinite;
+}
+[data-stu-anim="demo-sequence"] [data-stu-meter], [data-stu-anim="demo-sequence"] [data-stu-ring] {
+	transition: width 600ms var(--stu-ease-standard), stroke-dasharray 700ms var(--stu-ease-standard);
+}
+[data-stu-anim="demo-sequence"] .stu-ds-caret::after {
+	content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -0.15em;
+	background: currentColor; animation: stu-m-demo-sequence-blink 900ms steps(1) infinite;
+}
+[data-stu-anim="demo-sequence"] .stu-ds-replay {
+	display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px;
+	border: 1px solid var(--stu-border-strong); background: var(--stu-surface); color: var(--stu-ink); font: inherit;
+	font-size: 12px; font-weight: 650; cursor: pointer;
+}
+[data-stu-anim="demo-sequence"] .stu-ds-replay:hover { border-color: var(--stu-border-interactive); background: var(--stu-surface-alt); }
+[data-stu-anim="demo-sequence"] .stu-ds-replay[hidden] { display: none; }
+@keyframes stu-m-demo-sequence-spin { to { transform: rotate(360deg); } }
+@keyframes stu-m-demo-sequence-blink { 50% { opacity: 0; } }

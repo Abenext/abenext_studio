@@ -1,0 +1,20 @@
+{
+	"id": "demo-sequence",
+	"version": "1.0.0",
+	"name": "Demo sequence",
+	"description": "Plays a short scripted demo of a product screen once: rows arrive, statuses resolve, a meter fills and a message types itself. Replays when the scene is shown again, and offers a Replay button.",
+	"category": "interaction",
+	"targets": ["element"],
+	"options_schema": {
+		"type": "object",
+		"properties": {
+			"step": { "type": "integer", "minimum": 250, "maximum": 1500, "default": 650, "title": "Time between steps (milliseconds)" },
+			"typing": { "type": "boolean", "default": true, "title": "Type out messages" },
+			"replay": { "type": "boolean", "default": true, "title": "Show a Replay button" },
+			"start": { "type": "number", "minimum": 0, "maximum": 0.5, "default": 0, "title": "Start before entering view (share of screen)" }
+		}
+	},
+	"devices": { "mobile": { "duration_factor": 0.8 } },
+	"reduced_motion": "final-state",
+	"loops": false
+}
