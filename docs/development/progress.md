@@ -9,6 +9,7 @@
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
 | **Current milestone** | 1.6 Elevate implementation — **In progress (parts 1.6a and 1.6b done)**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
 | **Next milestone** | 1.6c case-study explorer, enquiry form, analytics setting, Templates screen and the abenext.com comparison; 1.7 migration and validation after 1.6 |
+| **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. Integration follows 1.6c |
 | **App version** | 0.1.0.dev5 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
