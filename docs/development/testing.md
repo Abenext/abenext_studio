@@ -24,6 +24,7 @@ bench --site studio.localhost execute abenext_studio.samples.loader.install
 python3 e2e/components_check.py --base http://studio.localhost:8000 --out e2e/output
 python3 e2e/publish_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes and switches the site to serve /
 python3 e2e/content_media_check.py --base http://studio.localhost:8000 --out e2e/output   # uploads images, adds services, publishes
+python3 e2e/forms_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes /talk-to-us and sends the enquiry form
 ```
 
 After changing a component, regenerate its library thumbnail and commit it:

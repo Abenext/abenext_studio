@@ -58,7 +58,11 @@ COMPONENT_KEYS_OPTIONAL = (
 	"a11y",
 	"migrations",
 	"requires",
+	"capabilities",
 )
+# Engine services a component may ask for. Its own script still can't make network requests:
+# "forms" adds the engine's form helper, which posts only to Studio's own enquiry endpoint.
+CAPABILITIES = ("forms",)
 PRESET_KEYS_REQUIRED = (
 	"id",
 	"version",
@@ -111,6 +115,10 @@ class Component:
 	js: str | None
 	preview: str | None
 	_template: object = field(default=None, repr=False)
+
+	@property
+	def capabilities(self) -> tuple:
+		return tuple(self.manifest.get("capabilities") or ())
 
 	@property
 	def major(self) -> int:
@@ -357,6 +365,9 @@ def load_component(app: str, folder: str, presets: dict, icons=None) -> tuple[Co
 		errors.append("tags must be a list of up to 12 lowercase words.")
 
 	props_schema = manifest.get("props_schema")
+	caps = manifest.get("capabilities", [])
+	if not (isinstance(caps, list) and all(c in CAPABILITIES for c in caps)):
+		errors.append(f"capabilities must be a list of: {', '.join(CAPABILITIES)}.")
 	errors += check_schema(props_schema, "props_schema", require_roles=True)
 	style_schema = manifest.get("style_schema", {"type": "object", "properties": {}})
 	errors += check_schema(style_schema, "style_schema")

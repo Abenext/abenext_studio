@@ -32,3 +32,5 @@
 | K28 | 1.6 | Templates | ~~The Elevate hero uses a placeholder illustration until `hero.product-stage` (1.6b)~~ **Closed in 1.6b** | — | — |
 | K29 | 1.6 | Components | Product scenes, demo tabs and the service grid's own cards are edited as lists in the section settings; until the visual editor (Phase 2) they are changed through the API or the package files | Expected | Phase 2 visual editor |
 | K30 | 1.6 | Tests | `e2e/components_check.py` creates a Draft page "/wholesale" when it is missing, because the server tests remove it | Info | — |
+| K31 | 1.6c | Templates | `abenext_website` now has a `/work` page, so on a site with both apps Elevate's `/work` page is refused and "Create website from package" is undone (two template tests fail on such a site; they pass on a Studio-only site). Same family as R38 | Medium | 1.7 cutover decides route takeover |
+| K32 | 1.6c | Tests | `e2e/forms_check.py` sends three messages per run; the form's limit is 10 per hour per address, so repeated runs need the limit's counter cleared on the development site | Info | — |

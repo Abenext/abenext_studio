@@ -1,0 +1,34 @@
+/* Enquiry form: checks the fields and shows the result. Sending is done by the engine's form helper
+   (capability "forms"); this script makes no network requests. Without JavaScript the browser posts the
+   form and the server sends the visitor back to #<section>-sent or #<section>-error. */
+StudioComponents.register("form.enquiry", function (el) {
+	var form = el.querySelector("[data-stu-form]");
+	if (!form) return;
+	var sent = el.querySelector(".stu-c-form-enquiry__done"), error = el.querySelector(".stu-c-form-enquiry__error");
+	var page = form.querySelector("[data-stu-page]");
+	if (page) page.value = window.location.pathname;
+	function show(box, text) {
+		sent.classList.remove("is-shown"); error.classList.remove("is-shown");
+		if (!box) return;
+		if (text && box === error) box.querySelector("[data-stu-error-text]").textContent = text;
+		box.classList.add("is-shown");
+		box.focus();
+	}
+	form.addEventListener("stu:form-check", function (e) {
+		var fields = Array.prototype.slice.call(form.querySelectorAll("[required]"));
+		fields.forEach(function (f) { f.removeAttribute("aria-invalid"); });
+		var missing = fields.filter(function (f) { return !f.value.trim(); });
+		var email = form.querySelector('input[type="email"]');
+		if (email && email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) missing.push(email);
+		if (missing.length) {
+			e.preventDefault();
+			missing.forEach(function (f) { f.setAttribute("aria-invalid", "true"); });
+			show(error, "Please fill in your name, a valid email and your message.");
+			missing[0].focus();
+		} else {
+			show(null);
+		}
+	});
+	form.addEventListener("stu:form-sent", function () { show(sent); });
+	form.addEventListener("stu:form-error", function (e) { show(error, e.detail.message || null); });
+});

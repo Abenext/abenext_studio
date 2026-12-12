@@ -708,6 +708,11 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 			f"window.StudioMotionMeta={_js_json(_motion_meta(ctx))};",
 			_strip_js(_read_engine_file("motion", "core.js")),
 			*preset_js,
+			*(
+				[_strip_js(_read_engine_file("runtime", "forms.js"))]
+				if any("forms" in c.capabilities for c in ctx.used_components.values())
+				else []
+			),
 			*js,
 			"if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',StudioMotion.start);}else{StudioMotion.start();}",
 		]

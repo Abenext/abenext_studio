@@ -1,0 +1,61 @@
+{% set fid = section.id %}
+<div class="stu-c-form-enquiry__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container stu-c-form-enquiry__grid">
+		<div class="stu-c-form-enquiry__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+			{% if variant == 'split' %}
+			<ul class="stu-c-form-enquiry__direct" role="list" data-stu-item>
+				{% if site.email %}<li>{{ icon("mail", size=18) }}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+				{% if site.phone %}<li>{{ icon("phone", size=18) }}<a href="tel:{{ site.phone|replace(' ', '') }}">{{ site.phone }}</a></li>{% endif %}
+				{% if site.address %}<li>{{ icon("map-pin", size=18) }}<span>{{ site.address }}</span></li>{% endif %}
+			</ul>
+			{% endif %}
+		</div>
+		<div class="stu-c-form-enquiry__panel">
+			<div class="stu-c-form-enquiry__done" id="{{ fid }}-sent" role="status" tabindex="-1">
+				{{ icon("check", size=22) }}<p>{{ props.success_text or "Thank you. Your message has been sent." }}</p>
+			</div>
+			<div class="stu-c-form-enquiry__error" id="{{ fid }}-error" role="alert" tabindex="-1">
+				{{ icon("circle-alert", size=22) }}<p data-stu-error-text>We couldn't send your message. Please check the details and try again.</p>
+			</div>
+			<form class="stu-c-form-enquiry__form" method="post" action="/api/method/abenext_studio.api.forms.submit_enquiry" data-stu-form novalidate>
+				<input type="hidden" name="form" value="{{ fid }}">
+				<input type="hidden" name="page" value="" data-stu-page>
+				<div class="stu-c-form-enquiry__field">
+					<label for="{{ fid }}-name">Full name</label>
+					<input id="{{ fid }}-name" name="full_name" type="text" autocomplete="name" maxlength="140" required>
+				</div>
+				<div class="stu-c-form-enquiry__field">
+					<label for="{{ fid }}-email">Email</label>
+					<input id="{{ fid }}-email" name="email" type="email" autocomplete="email" maxlength="140" required>
+				</div>
+				{% if props.show_company %}<div class="stu-c-form-enquiry__field">
+					<label for="{{ fid }}-company">Company <span>(optional)</span></label>
+					<input id="{{ fid }}-company" name="company" type="text" autocomplete="organization" maxlength="140">
+				</div>{% endif %}
+				{% if props.show_phone %}<div class="stu-c-form-enquiry__field">
+					<label for="{{ fid }}-phone">Phone <span>(optional)</span></label>
+					<input id="{{ fid }}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+				</div>{% endif %}
+				{% if props.interests %}<div class="stu-c-form-enquiry__field stu-c-form-enquiry__field--full">
+					<label for="{{ fid }}-interest">I'm interested in</label>
+					<select id="{{ fid }}-interest" name="interest">{% for c in props.interests %}{% if c.label %}<option>{{ c.label }}</option>{% endif %}{% endfor %}</select>
+				</div>{% endif %}
+				<div class="stu-c-form-enquiry__field stu-c-form-enquiry__field--full">
+					<label for="{{ fid }}-message">How can we help?</label>
+					<textarea id="{{ fid }}-message" name="message" rows="5" maxlength="5000" required></textarea>
+				</div>
+				<div class="stu-c-form-enquiry__hp" aria-hidden="true">
+					<label for="{{ fid }}-url">Leave this field empty</label>
+					<input id="{{ fid }}-url" name="url" type="text" tabindex="-1" autocomplete="off">
+				</div>
+				<div class="stu-c-form-enquiry__foot">
+					{% if props.privacy_note %}<p class="stu-muted">{{ props.privacy_note }}</p>{% endif %}
+					<button class="stu-btn stu-btn--primary" type="submit">{{ props.button_label or "Send message" }}{{ icon("arrow-right") }}</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

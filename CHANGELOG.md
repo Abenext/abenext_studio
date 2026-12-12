@@ -4,6 +4,13 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Milestone 1.6, part c)
+- `form.enquiry` (1.0.0): enquiry form (split or centred) with optional company, phone and interest list; sends
+  without JavaScript too; thank-you and error messages that screen readers announce.
+- Studio Enquiry DocType and `api.forms.submit_enquiry`: honeypot, field checks, 10 messages per hour per address,
+  ERPNext Lead created or reused by email, notification to the website's contact email; not affected by licence state.
+- Component manifest key `capabilities` (`forms`) and the engine form helper `runtime/forms.js` (R45).
+
 ### Added (Milestone 1.6, part a)
 - Declarative template packages with validation, a compatibility report and "Create website from package"
   (transactional, idempotent, undone on failure); Studio Template Installation; templates API.
