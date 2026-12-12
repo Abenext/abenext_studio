@@ -66,11 +66,16 @@ def _record_payload(ct: dict, doc) -> dict:
 		for f in ct["fields"]
 		if f["fieldtype"] == "Image"
 	}
+	pictures = {
+		name: _image(name)
+		for name in content.record_images(values["values"], [f for f in ct["fields"] if f["fieldtype"] == "List"])
+	}
 	return {
 		**values,
 		"published_rev": int(doc.get("published_rev") or 0),
 		"modified": str(doc.get("modified")),
 		"images": images,
+		"pictures": pictures,
 		"links": {
 			f["fieldname"]: frappe.db.get_value(
 				_collection(f["options"])["doctype"], values["values"].get(f["fieldname"]), "title"
@@ -95,7 +100,10 @@ def get_collections() -> dict:
 			"description": ct["description"],
 			"is_standard": ct["is_standard"],
 			"doctype": ct["doctype"],
-			"fields": ct["fields"],
+			"fields": [
+				{**f, "list": content.list_schema(f["options"])[0]} if f["fieldtype"] == "List" else f
+				for f in ct["fields"]
+			],
 			"counts": counts,
 			"detail_page": detail,
 		}
@@ -109,8 +117,11 @@ def get_collections() -> dict:
 		for k, d in content.standard_definitions().items()
 		if k not in installed
 	]
+	from abenext_studio.engine.icons import icon_names
+
 	return {
 		"collections": list(installed.values()),
+		"icons": sorted(icon_names()),
 		"available_standard": standard,
 		"can_install": has_capability("administer"),
 		"can_edit": has_capability("edit_content"),

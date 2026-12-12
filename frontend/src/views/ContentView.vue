@@ -11,6 +11,7 @@ import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
 import StudioEmptyState from "@/components/StudioEmptyState.vue";
 import StudioField from "@/components/StudioField.vue";
+import StudioListField from "@/components/StudioListField.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
 
 const STATUS_TONE = { Draft: "neutral", Approved: "success", Archived: "warning" };
@@ -124,14 +125,14 @@ const editor = reactive({ open: false, record: null, form: {}, saving: false, er
 
 function blankForm(c) {
 	const f = { title: "", slug: "", studio_status: "Draft", sort_order: 0, is_sample: false };
-	for (const field of c.fields) f[field.fieldname] = field.fieldtype === "Check" ? false : field.fieldtype === "Select" ? "" : null;
+	for (const field of c.fields) f[field.fieldname] = field.fieldtype === "Check" ? false : field.fieldtype === "Select" ? "" : field.fieldtype === "List" ? [] : null;
 	return f;
 }
 function formFrom(c, r) {
 	const f = { title: r.title, slug: r.slug, studio_status: r.studio_status, sort_order: r.sort_order, is_sample: !!r.is_sample };
 	for (const field of c.fields) {
 		const v = r.values[field.fieldname];
-		f[field.fieldname] = field.fieldtype === "Check" ? !!v : v;
+		f[field.fieldname] = field.fieldtype === "Check" ? !!v : field.fieldtype === "List" ? (Array.isArray(v) ? v.map((x) => ({ ...x })) : []) : v;
 	}
 	return f;
 }
@@ -149,12 +150,12 @@ async function loadLinkOptions(c) {
 }
 function openNew() {
 	const c = collection.value;
-	Object.assign(editor, { open: true, record: null, form: blankForm(c), error: "", conflict: false, images: {} });
+	Object.assign(editor, { open: true, record: null, form: blankForm(c), error: "", conflict: false, images: {}, pictures: {} });
 	loadLinkOptions(c);
 }
 function openRecord(r) {
 	const c = collection.value;
-	Object.assign(editor, { open: true, record: r, form: formFrom(c, r), error: "", conflict: false, images: { ...r.images } });
+	Object.assign(editor, { open: true, record: r, form: formFrom(c, r), error: "", conflict: false, images: { ...r.images }, pictures: { ...(r.pictures || {}) } });
 	loadLinkOptions(c);
 }
 
@@ -169,7 +170,12 @@ function cleanValues() {
 		else if (t === "Float" || t === "Currency") value = v === "" || v === null ? 0 : parseFloat(v) || 0;
 		if (editor.record) {
 			const before = k in editor.record.values ? editor.record.values[k] : editor.record[k];
-			const same = t === "Check" || k === "is_sample" ? !!before === !!value : (before ?? "") === (value ?? "");
+			const same =
+				t === "Check" || k === "is_sample"
+					? !!before === !!value
+					: t === "List"
+						? JSON.stringify(before || []) === JSON.stringify(value || [])
+						: (before ?? "") === (value ?? "");
 			if (same) continue;
 		}
 		out[k] = value;
@@ -242,9 +248,14 @@ async function previewRecord() {
 }
 
 /* ---------------- image picker ---------------- */
-const picker = reactive({ open: false, field: null, assets: [], loading: false, error: "", search: "" });
+const picker = reactive({ open: false, field: null, target: null, assets: [], loading: false, error: "", search: "" });
 async function openPicker(field) {
-	Object.assign(picker, { open: true, field, assets: [], loading: true, error: "", search: "" });
+	Object.assign(picker, { open: true, field, target: null, assets: [], loading: true, error: "", search: "" });
+	await loadPicker();
+}
+// A picture inside a list item: the list editor passes a function that stores the chosen asset.
+async function openPickerFor(target) {
+	Object.assign(picker, { open: true, field: null, target, assets: [], loading: true, error: "", search: "" });
 	await loadPicker();
 }
 async function loadPicker() {
@@ -259,6 +270,12 @@ async function loadPicker() {
 	}
 }
 function choose(a) {
+	if (picker.target) {
+		editor.pictures = { ...editor.pictures, [a.name]: { name: a.name, title: a.title, thumb: a.thumb, alt: a.alt, status: a.status } };
+		picker.target(a);
+		picker.open = false;
+		return;
+	}
 	editor.form[picker.field] = a.name;
 	editor.images = { ...editor.images, [picker.field]: { name: a.name, title: a.title, thumb: a.thumb, alt: a.alt, status: a.status } };
 	picker.open = false;
@@ -446,6 +463,10 @@ function textType(t) {
 								</div>
 							</div>
 						</div>
+						<StudioListField v-else-if="f.fieldtype === 'List' && f.list" v-model="editor.form[f.fieldname]" :label="f.label" :schema="f.list" :hint="f.description"
+							:icons="(overview && overview.icons) || []" :pictures="editor.pictures || {}" :disabled="!canEdit" @pick="openPickerFor" />
+						<StudioField v-else-if="f.fieldtype === 'Icon'" v-model="editor.form[f.fieldname]" :label="f.label" type="select" :hint="f.description" :disabled="!canEdit"
+							:options="[{ value: '', label: 'None' }, ...((overview && overview.icons) || []).map((n) => ({ value: n, label: n }))]" />
 						<StudioField v-else-if="f.fieldtype === 'Check'" v-model="editor.form[f.fieldname]" :label="f.label" type="toggle" :hint="f.description" :disabled="!canEdit" />
 						<StudioField v-else-if="f.fieldtype === 'Select'" v-model="editor.form[f.fieldname]" :label="f.label" type="select"
 							:options="[{ value: '', label: 'None' }, ...f.options.split('\n').filter(Boolean).map((o) => ({ value: o, label: o }))]" :hint="f.description" :disabled="!canEdit" />

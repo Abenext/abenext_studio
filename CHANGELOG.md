@@ -10,6 +10,10 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Studio Enquiry DocType and `api.forms.submit_enquiry`: honeypot, field checks, 10 messages per hour per address,
   ERPNext Lead created or reused by email, notification to the website's contact email; not affected by licence state.
 - Component manifest key `capabilities` (`forms`) and the engine form helper `runtime/forms.js` (R45).
+- `collection.case-study-explorer` (1.0.0): projects as accessible tabs beside or above the chosen project's cover,
+  challenge, numbered steps with kinds, results and pictures; without JavaScript every project is shown in turn.
+- Collection field types Icon and List (R47); the Case Study type gains icon, steps and gallery; the Content screen
+  edits lists (add, remove, reorder, pictures from the media library).
 - Website analytics setting (None by default, Plausible or Google Analytics 4) on the Publish screen, for Studio
   Administrators; applied with the next publication; Overview shows the provider and a link to its reports (R46).
 

@@ -37,11 +37,11 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Type",
-   "options": "Data\nSmall Text\nText Editor\nInt\nFloat\nCurrency\nCheck\nSelect\nDate\nImage\nLink",
+   "options": "Data\nSmall Text\nText Editor\nInt\nFloat\nCurrency\nCheck\nSelect\nDate\nImage\nLink\nIcon\nList",
    "reqd": 1
   },
   {
-   "description": "Select: one choice per line. Link: the key of another collection, for example studio.industry.",
+   "description": "Select: one choice per line. Link: the other collection's key. List: the items' fields as JSON.",
    "fieldname": "options",
    "fieldtype": "Small Text",
    "label": "Options"

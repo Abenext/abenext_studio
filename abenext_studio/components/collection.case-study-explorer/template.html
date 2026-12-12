@@ -1,0 +1,101 @@
+{% set projects = items(props.collection, props.limit) %}
+{% set kind_icon = {"plan": "compass", "set-up": "settings", "build": "layers", "automate": "zap", "report": "file-text", "launch": "rocket"} %}
+{% macro field(c, name) %}{% for f in c.fields if f.name == name %}{{ f.value if f.value is not none else "" }}{% endfor %}{% endmacro %}
+<div class="stu-c-collection-case-study-explorer__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-collection-case-study-explorer__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		{% if projects %}
+		<div class="stu-c-collection-case-study-explorer__explorer stu-c-collection-case-study-explorer__explorer--{{ variant }}" data-stu-tabs>
+			{% if projects | length > 1 %}
+			<div class="stu-c-collection-case-study-explorer__list" role="tablist" aria-label="{{ props.heading or 'Projects' }}"{% if variant == 'side' %} aria-orientation="vertical"{% endif %}>
+				{% for c in projects %}
+				{% set where = field(c, "industry") | trim %}
+				<button class="stu-c-collection-case-study-explorer__tab" type="button" role="tab" id="{{ section.id }}-tab-{{ loop.index }}" aria-controls="{{ section.id }}-p-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>
+					<span class="stu-c-collection-case-study-explorer__thumb" aria-hidden="true">{% if c.image and c.image.src %}{{ img(c.image, "stu-c-collection-case-study-explorer__thumb-img", sizes="56px") }}{% else %}{{ icon(c.icon or "layers", size=22) }}{% endif %}</span>
+					<span class="stu-c-collection-case-study-explorer__tab-text"><b>{{ c.title }}</b>{% if where %}<small>{{ where }}</small>{% endif %}</span>
+				</button>
+				{% endfor %}
+			</div>
+			{% endif %}
+			<div class="stu-c-collection-case-study-explorer__stage">
+				{% for c in projects %}
+				{% set where = field(c, "industry") | trim %}
+				{% set client = field(c, "client") | trim %}
+				{% set year = field(c, "year") | trim %}
+				{% set challenge = field(c, "challenge") | trim %}
+				{% set results = field(c, "results") | trim %}
+				{% set steps = c.lists.steps or [] %}
+				{% set gallery = (c.lists.gallery or []) | selectattr("image") | list %}
+				<article class="stu-c-collection-case-study-explorer__panel" id="{{ section.id }}-p-{{ loop.index }}"{% if projects | length > 1 %} role="tabpanel" aria-labelledby="{{ section.id }}-tab-{{ loop.index }}"{% endif %} tabindex="0" data-stu-panel>
+					<header class="stu-c-collection-case-study-explorer__banner{% if not (c.image and c.image.src) %} is-plain{% endif %}">
+						{% if c.image and c.image.src %}{{ img(c.image, "stu-c-collection-case-study-explorer__cover", sizes="(min-width: 1000px) 60vw, 100vw") }}{% else %}<span class="stu-c-collection-case-study-explorer__ghost" aria-hidden="true">{{ icon(c.icon or "layers", size=160) }}</span>{% endif %}
+						<div class="stu-c-collection-case-study-explorer__banner-text">
+							{% if where or year %}<span class="stu-c-collection-case-study-explorer__chip">{% if c.icon %}{{ icon(c.icon, size=15) }}{% endif %}{{ where }}{% if where and year and year != "0" %} · {% endif %}{% if year and year != "0" %}{{ year }}{% endif %}</span>{% endif %}
+							{% if preview and c.unapproved %}<span class="stu-c-collection-case-study-explorer__draft">Draft: not published yet</span>{% endif %}
+							<h3 class="stu-h3 stu-c-collection-case-study-explorer__title">{{ c.title }}</h3>
+							{% if client %}<p class="stu-c-collection-case-study-explorer__client">{{ client }}</p>{% endif %}
+						</div>
+					</header>
+					<div class="stu-c-collection-case-study-explorer__body">
+						{% if c.summary %}<p class="stu-lead stu-c-collection-case-study-explorer__summary">{{ c.summary }}</p>{% endif %}
+						{% if challenge %}
+						<div class="stu-c-collection-case-study-explorer__challenge">
+							{% if props.challenge_label %}<h4 class="stu-c-collection-case-study-explorer__sub">{{ props.challenge_label }}</h4>{% endif %}
+							<div class="stu-c-collection-case-study-explorer__rich">{{ challenge }}</div>
+						</div>
+						{% endif %}
+						{% if steps %}
+						<div class="stu-c-collection-case-study-explorer__flow">
+							<div class="stu-c-collection-case-study-explorer__flow-head">
+								{% if props.steps_label %}<h4 class="stu-c-collection-case-study-explorer__sub">{{ props.steps_label }}</h4>{% endif %}
+								{% set kinds = steps | map(attribute="kind") | select | unique | list %}
+								{% if kinds %}<ul class="stu-c-collection-case-study-explorer__legend" aria-label="Kinds of step">{% for k in kinds %}<li class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ k | lower | replace(' ', '-') }}">{{ k }}</li>{% endfor %}</ul>{% endif %}
+							</div>
+							<ol class="stu-c-collection-case-study-explorer__steps" role="list" {{ anim("steps") }}>
+								{% for st in steps %}
+								{% set kslug = (st.kind or "") | lower | replace(' ', '-') %}
+								<li class="stu-c-collection-case-study-explorer__step stu-c-collection-case-study-explorer__step--{{ kslug or 'none' }}" data-stu-item>
+									<span class="stu-c-collection-case-study-explorer__step-icon" aria-hidden="true">{{ icon(st.icon or kind_icon.get(kslug) or "check", size=20) }}</span>
+									<div>
+										<p class="stu-c-collection-case-study-explorer__step-top"><span>Step {{ "%02d" | format(loop.index) }}</span>{% if st.kind %}<span class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ kslug }}">{{ st.kind }}</span>{% endif %}</p>
+										<h5 class="stu-c-collection-case-study-explorer__step-title">{{ st.title }}</h5>
+										{% if st.text %}<p class="stu-muted">{{ st.text }}</p>{% endif %}
+									</div>
+								</li>
+								{% endfor %}
+							</ol>
+						</div>
+						{% endif %}
+						{% if results %}
+						<div class="stu-c-collection-case-study-explorer__results">
+							{% if props.results_label %}<h4 class="stu-c-collection-case-study-explorer__sub">{{ icon("check", size=18) }}{{ props.results_label }}</h4>{% endif %}
+							<div class="stu-c-collection-case-study-explorer__rich">{{ results }}</div>
+						</div>
+						{% endif %}
+						{% if gallery %}
+						<div class="stu-c-collection-case-study-explorer__gallery {{ hide_m('gallery') }}">
+							{% if props.gallery_label %}<h4 class="stu-c-collection-case-study-explorer__sub">{{ props.gallery_label }}</h4>{% endif %}
+							<ul class="stu-c-collection-case-study-explorer__pics" role="list">
+								{% for g in gallery %}
+								<li><figure>{{ img(g.image, "stu-c-collection-case-study-explorer__pic", sizes="(min-width: 900px) 20vw, 50vw") }}{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure></li>
+								{% endfor %}
+							</ul>
+						</div>
+						{% endif %}
+						{% if c.href and props.link_label %}<p class="stu-c-collection-case-study-explorer__more"><a class="stu-btn stu-btn--secondary" href="{{ c.href }}">{{ props.link_label }}<span class="stu-c-collection-case-study-explorer__sr">: {{ c.title }}</span>{{ icon("arrow-right") }}</a></p>{% endif %}
+					</div>
+				</article>
+				{% endfor %}
+			</div>
+		</div>
+		{% elif preview %}
+		<p class="stu-c-collection-case-study-explorer__empty">No projects to show yet. Add records to this collection in Studio → Content.</p>
+		{% endif %}
+	</div>
+</div>

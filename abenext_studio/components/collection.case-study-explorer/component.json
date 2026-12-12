@@ -1,0 +1,179 @@
+{
+	"id": "collection.case-study-explorer",
+	"version": "1.0.0",
+	"name": "Case study explorer",
+	"category": "cards",
+	"description": "Projects from a collection, one at a time: a list of projects beside the chosen one's cover, challenge, step-by-step story, results and pictures. Works as accessible tabs; without JavaScript every project is shown in turn.",
+	"tags": [
+		"projects",
+		"portfolio",
+		"work",
+		"collection",
+		"tabs",
+		"steps",
+		"stories"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "side",
+			"name": "List beside the project"
+		},
+		{
+			"id": "top",
+			"name": "List above the project"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"collection"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"collection": {
+				"type": "string",
+				"maxLength": 80,
+				"pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+				"x-role": "design",
+				"x-widget": "collection",
+				"title": "Collection"
+			},
+			"limit": {
+				"type": "integer",
+				"minimum": 1,
+				"maximum": 16,
+				"default": 8,
+				"x-role": "design",
+				"x-widget": "number",
+				"title": "Projects shown at most"
+			},
+			"challenge_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Challenge heading",
+				"default": "The challenge"
+			},
+			"steps_label": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Steps heading",
+				"default": "How we did it"
+			},
+			"results_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Results heading",
+				"default": "Results"
+			},
+			"gallery_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Pictures heading",
+				"default": "Pictures"
+			},
+			"link_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Link to the project's own page",
+				"default": "Read the full story"
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "default",
+				"title": "Background"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"lead": "Introduction",
+			"gallery": "Pictures"
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"steps": {
+				"label": "Steps",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2",
+			"h3"
+		]
+	},
+	"defaults": {
+		"variant": "side",
+		"props": {
+			"eyebrow": "Our work",
+			"heading": "Projects, step by step",
+			"lead": "How each project went, from the first problem to the result.",
+			"collection": "studio.case-study",
+			"limit": 8,
+			"challenge_label": "The challenge",
+			"steps_label": "How we did it",
+			"results_label": "Results",
+			"gallery_label": "Pictures",
+			"link_label": "Read the full story"
+		},
+		"style": {}
+	}
+}

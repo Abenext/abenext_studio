@@ -215,12 +215,12 @@ def _image_refs(pages: list, colls: dict):
 			for image in S.collect(props, comp.props_schema, "studio://image"):
 				if isinstance(image, dict) and image.get("asset"):
 					yield image["asset"], page, s, image, None, None
+	from abenext_studio.engine.content import record_images
+
 	for c in colls.values():
-		image_fields = [f["fieldname"] for f in c["fields"] if f["fieldtype"] == "Image"]
 		for r in c["records"]:
-			for field in image_fields:
-				if r["values"].get(field):
-					yield r["values"][field], None, None, None, r, c
+			for name in record_images(r["values"], c["fields"]):
+				yield name, None, None, None, r, c
 
 
 def _capture_assets(pages: list, colls: dict, revs: dict) -> dict:
@@ -405,6 +405,11 @@ def validate_snapshot(snap: dict) -> dict:
 				if name:
 					for p in _asset_problems(assets.get(name), {"asset": name}, f["label"]):
 						add(errors, f"{where}: {p}")
+			from abenext_studio.engine.content import record_images
+
+			for name in record_images(r["values"], [f for f in c["fields"] if f["fieldtype"] == "List"]):
+				for p in _asset_problems(assets.get(name), {"asset": name}, "A list picture"):
+					add(errors, f"{where}: {p}")
 	for location, items in snap["menus"].items():
 		for it in items:
 			if it.get("link_type") == "Page" and it.get("page") in detail_names:

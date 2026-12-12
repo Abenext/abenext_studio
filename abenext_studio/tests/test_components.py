@@ -31,7 +31,7 @@ EXPECTED_COMPONENTS = {
 	"site.header", "site.footer", "hero.split", "features.grid", "cards.list", "cta.band",
 	"content.rich-text", "content.stats", "media.image", "collection.cards", "collection.detail",
 	"nav.header-mega", "nav.footer-columns", "timeline.progress", "content.split-list",
-	"hero.product-stage", "features.service-grid", "showcase.app-demo-tabs", "form.enquiry",
+	"hero.product-stage", "features.service-grid", "showcase.app-demo-tabs", "form.enquiry", "collection.case-study-explorer",
 }  # fmt: skip
 EXPECTED_PRESETS = {
 	"reveal", "hover-lift", "counter", "rotator", "marquee", "path-draw", "scene-cycle", "demo-sequence",

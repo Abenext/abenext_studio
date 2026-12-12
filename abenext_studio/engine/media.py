@@ -335,9 +335,17 @@ def references(asset: str) -> dict:
 	from abenext_studio.engine import content as collections
 
 	for ct in collections.installed():
+		seen = set()
 		for field in ct["image_fields"]:
 			for r in frappe.get_all(ct["doctype"], filters={field: asset}, fields=["name", "title"]):
+				seen.add(r.name)
 				records.append({"collection": ct["label"], "key": ct["key"], "doctype": ct["doctype"], **r})
+		for field in ct.get("list_fields") or []:
+			# pictures inside list items (stored as JSON): asset names are random hashes, so a quoted match is exact
+			for r in frappe.get_all(ct["doctype"], filters={field: ["like", f'%"{asset}"%']}, fields=["name", "title"]):
+				if r.name not in seen:
+					seen.add(r.name)
+					records.append({"collection": ct["label"], "key": ct["key"], "doctype": ct["doctype"], **r})
 	publications = []
 	for row in frappe.db.sql(
 		"""select distinct p.name, p.seq, p.status from `tabStudio Publication Asset` a

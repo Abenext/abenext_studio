@@ -365,6 +365,7 @@ class RenderContext:
 		ct = self.collections().get(key) or {}
 		values = record.get("values") or {}
 		fields = []
+		lists = {}
 		first_image = None
 		for f in ct.get("fields") or []:
 			value = values.get(f["fieldname"])
@@ -381,6 +382,10 @@ class RenderContext:
 				entry["href"] = self.record_href(target["key"], rec) if rec and target else None
 			elif f["fieldtype"] == "Check":
 				entry["value"] = bool(value)
+			elif f["fieldtype"] == "Icon":
+				entry["value"] = value if value in self.icons else None
+			elif f["fieldtype"] == "List":
+				entry["value"] = lists[f["fieldname"]] = self.list_items(f, value)
 			fields.append(entry)
 		return {
 			"name": record["name"],
@@ -392,9 +397,30 @@ class RenderContext:
 			"image": first_image,
 			"href": self.record_href(key, record),
 			"fields": fields,
+			"lists": lists,
 			"values": values,
 			"unapproved": record.get("studio_status") != "Approved",
 		}
+
+	def list_items(self, field: dict, value) -> list[dict]:
+		"""A List field's items for templates: pictures resolved, unknown icons dropped."""
+		from abenext_studio.engine.content import list_schema
+
+		schema, _errors = list_schema(field.get("options"))
+		out = []
+		for raw in value if isinstance(value, list) else []:
+			if not isinstance(raw, dict):
+				continue
+			item = {}
+			for f in schema.get("fields", []):
+				v = raw.get(f["fieldname"]) or None
+				if f["fieldtype"] == "Image":
+					v = self.resolve_image({"asset": v}) if v else None
+				elif f["fieldtype"] == "Icon":
+					v = v if v in self.icons else None
+				item[f["fieldname"]] = v
+			out.append(item)
+		return out
 
 	def sample_item(self, i: int = 0) -> dict:
 		"""Neutral placeholder record for component library previews (no website data)."""
@@ -425,7 +451,17 @@ class RenderContext:
 					),
 				},
 				{"name": "client", "label": "Detail", "type": "Data", "value": "A short fact"},
+				{"name": "challenge", "label": "Challenge", "type": "Text Editor", "value": Markup("<p>The problem this record solved, in a sentence or two.</p>")},
+				{"name": "results", "label": "Results", "type": "Text Editor", "value": Markup("<p>What changed afterwards.</p>")},
 			],
+			"lists": {
+				"steps": [
+					{"title": "First step", "text": "What happened first.", "kind": "Plan", "icon": None},
+					{"title": "Second step", "text": "What came next.", "kind": "Build", "icon": None},
+					{"title": "Third step", "text": "How it finished.", "kind": "Launch", "icon": None},
+				],
+				"gallery": [],
+			},
 			"values": {},
 			"unapproved": False,
 		}

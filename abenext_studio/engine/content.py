@@ -67,7 +67,14 @@ FIELD_TYPES = {
 	"Date": {"fieldtype": "Date"},
 	"Image": {"fieldtype": "Link", "options": "Studio Asset"},
 	"Link": {"fieldtype": "Link"},
+	"Icon": {"fieldtype": "Data", "length": (40, 40)},
+	# An ordered list of small items (steps, pictures, points). Stored as JSON; its item fields are described in
+	# `options` as {"max_items": n, "fields": [{fieldname, label, fieldtype, options?, reqd?}]}.
+	"List": {"fieldtype": "JSON"},
 }
+LIST_ITEM_TYPES = {"Data": 200, "Small Text": 1000, "Select": 80, "Icon": 40, "Image": 140}
+MAX_LIST_ITEMS = 30
+MAX_LIST_FIELDS = 8
 STANDARD_DEFINITIONS = os.path.join(
 	os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content_types"
 )
@@ -111,6 +118,104 @@ def _rows(ct) -> list[dict]:
 			}
 		)
 	return rows
+
+
+def list_schema(options) -> tuple[dict, list[str]]:
+	"""Parse and check a List field's item description. Returns (schema, problems)."""
+	try:
+		raw = json.loads(options) if isinstance(options, str) else options
+	except ValueError:
+		return {}, [_("the list's items must be described as JSON.")]
+	if not isinstance(raw, dict) or not isinstance(raw.get("fields"), list) or not raw["fields"]:
+		return {}, [_('describe the list\'s items as {"fields": [...]}.')]
+	errors = []
+	try:
+		max_items = int(raw.get("max_items") or 12)
+	except (TypeError, ValueError):
+		max_items = 0
+	if not 1 <= max_items <= MAX_LIST_ITEMS:
+		errors.append(_("a list holds 1 to {0} items.").format(MAX_LIST_ITEMS))
+	if len(raw["fields"]) > MAX_LIST_FIELDS:
+		errors.append(_("a list item has at most {0} fields.").format(MAX_LIST_FIELDS))
+	fields, seen = [], set()
+	for f in raw["fields"]:
+		f = f if isinstance(f, dict) else {}
+		name, ftype = (f.get("fieldname") or "").strip(), f.get("fieldtype")
+		if not FIELDNAME.match(name) or name in seen:
+			errors.append(_("list item field names use lowercase letters, digits and _, each once."))
+			continue
+		seen.add(name)
+		if ftype not in LIST_ITEM_TYPES:
+			errors.append(_("{0}: list items can use {1}.").format(name, ", ".join(LIST_ITEM_TYPES)))
+			continue
+		choices = [c.strip() for c in str(f.get("options") or "").split("\n") if c.strip()]
+		if ftype == "Select" and not 1 <= len(choices) <= MAX_SELECT_OPTIONS:
+			errors.append(_("{0}: a choice list needs 1 to {1} choices.").format(name, MAX_SELECT_OPTIONS))
+		fields.append(
+			{
+				"fieldname": name,
+				"label": (f.get("label") or name).strip()[:40],
+				"fieldtype": ftype,
+				"options": "\n".join(choices) if ftype == "Select" else "",
+				"reqd": 1 if f.get("reqd") else 0,
+			}
+		)
+	return {"max_items": max_items, "fields": fields}, errors
+
+
+def clean_list(value, schema: dict, label: str) -> list[dict]:
+	"""A List field's value made safe: known item fields only, trimmed, checked; raises on real problems."""
+	if value in (None, "", "[]"):
+		return []
+	try:
+		items = json.loads(value) if isinstance(value, str) else value
+	except ValueError:
+		frappe.throw(_("{0}: the list can't be read.").format(label))
+	if not isinstance(items, list):
+		frappe.throw(_("{0}: the list can't be read.").format(label))
+	if len(items) > schema["max_items"]:
+		frappe.throw(_("{0} can have at most {1} items.").format(label, schema["max_items"]))
+	from abenext_studio.engine.icons import icon_names
+
+	out = []
+	for i, item in enumerate(items, 1):
+		item = item if isinstance(item, dict) else {}
+		clean = {}
+		for f in schema["fields"]:
+			v = item.get(f["fieldname"])
+			v = "" if v is None else str(v).strip()
+			limit = LIST_ITEM_TYPES[f["fieldtype"]]
+			if len(v) > limit:
+				frappe.throw(_("{0}, item {1}: {2} is longer than {3} characters.").format(label, i, f["label"], limit))
+			if v and f["fieldtype"] == "Select" and v not in f["options"].split("\n"):
+				frappe.throw(_("{0}, item {1}: choose a {2} from the list.").format(label, i, f["label"]))
+			if v and f["fieldtype"] == "Icon" and v not in icon_names():
+				frappe.throw(_("{0}, item {1}: {2} isn't an icon in the set.").format(label, i, v))
+			if v and f["fieldtype"] == "Image" and not frappe.db.exists("Studio Asset", v):
+				frappe.throw(_("{0}, item {1}: the picture isn't in the media library.").format(label, i))
+			clean[f["fieldname"]] = v
+		if not any(clean.values()):
+			continue  # an empty row is simply left out
+		for f in schema["fields"]:
+			if f["reqd"] and not clean[f["fieldname"]]:
+				frappe.throw(_("{0}, item {1}: add {2}.").format(label, i, f["label"]))
+		out.append(clean)
+	return out
+
+
+def record_images(values: dict, fields: list[dict]) -> list[str]:
+	"""Every media library asset a record uses: Image fields and pictures inside List items."""
+	names = []
+	for f in fields:
+		v = values.get(f["fieldname"])
+		if f["fieldtype"] == "Image" and v:
+			names.append(v)
+		elif f["fieldtype"] == "List" and v:
+			schema, _errors = list_schema(f.get("options"))
+			pics = [x["fieldname"] for x in schema.get("fields", []) if x["fieldtype"] == "Image"]
+			for item in v if isinstance(v, list) else []:
+				names += [item[p] for p in pics if isinstance(item, dict) and item.get(p)]
+	return names
 
 
 def check_definition(ct) -> list[str]:
@@ -172,6 +277,8 @@ def check_definition(ct) -> list[str]:
 						"{0}: a link must point to another collection by its key, for example studio.industry."
 					).format(where)
 				)
+		if f["fieldtype"] == "List":
+			errors += [f"{where}: {e}" for e in list_schema(f["options"])[1]]
 		limits = FIELD_TYPES[f["fieldtype"]].get("length")
 		if limits and f["max_length"] and not 1 <= f["max_length"] <= limits[1]:
 			errors.append(_("{0}: the maximum length is at most {1}.").format(where, limits[1]))
@@ -198,6 +305,8 @@ def _field_spec(f: dict, key: str, doctype_name: str) -> dict:
 		)
 	elif f["fieldtype"] == "Select":
 		spec["options"] = "\n".join(c.strip() for c in f["options"].split("\n") if c.strip())
+	if f["fieldtype"] == "Icon":
+		spec["description"] = spec["description"] or "An icon name from the Studio icon set, for example layers."
 	if kind.get("length") and kind["fieldtype"] == "Data":
 		spec["length"] = f["max_length"] or kind["length"][0]
 	return spec
@@ -536,6 +645,7 @@ def installed(website: str | None = None) -> list[dict]:
 				"is_standard": bool(ct.is_standard),
 				"fields": [dict(r) for r in rows],
 				"image_fields": [r.fieldname for r in rows if r.fieldtype == "Image"],
+				"list_fields": [r.fieldname for r in rows if r.fieldtype == "List"],
 			}
 		)
 	return out
@@ -572,6 +682,22 @@ def on_record_validate(doc, method=None):
 	doc.sort_order = int(doc.sort_order or 0)
 	if not doc.website:
 		doc.website = frappe.db.get_value("Studio Website", {}, "name")
+	from abenext_studio.engine.icons import icon_names
+
+	for f in frappe.get_all(
+		"Studio Content Field",
+		filters={"parent": ct, "parenttype": "Studio Content Type", "fieldtype": ["in", ("List", "Icon")]},
+		fields=["fieldname", "label", "fieldtype", "options"],
+	):
+		if f.fieldtype == "Icon":
+			icon = (doc.get(f.fieldname) or "").strip()
+			if icon and icon not in icon_names():
+				frappe.throw(_("{0}: {1} isn't an icon in the set.").format(f.label, icon))
+			doc.set(f.fieldname, icon or None)
+		else:
+			schema, _errors = list_schema(f.options)
+			items = clean_list(doc.get(f.fieldname), schema, f.label)
+			doc.set(f.fieldname, json.dumps(items, ensure_ascii=False) if items else None)
 	meta = frappe.get_meta(doc.doctype)
 	for f in meta.fields:
 		if f.fieldtype == "Text Editor" and doc.get(f.fieldname):
@@ -616,6 +742,12 @@ def record_values(doc_or_dict, fields: list[dict]) -> dict:
 			value = int(value or 0)
 		elif f["fieldtype"] in ("Float", "Currency"):
 			value = float(value or 0)
+		elif f["fieldtype"] == "List":
+			try:
+				value = json.loads(value) if isinstance(value, str) else (value or [])
+			except ValueError:
+				value = []
+			value = value if isinstance(value, list) else []
 		out["values"][f["fieldname"]] = value
 	return out
 

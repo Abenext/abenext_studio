@@ -4,13 +4,68 @@
 	"plural_label": "Case studies",
 	"description": "Projects and case studies. Only publish client names and results the client agreed to share.",
 	"fields": [
-		{ "fieldname": "client", "label": "Client", "fieldtype": "Data", "in_list_view": 1 },
-		{ "fieldname": "industry", "label": "Industry", "fieldtype": "Link", "options": "studio.industry" },
-		{ "fieldname": "year", "label": "Year", "fieldtype": "Int" },
-		{ "fieldname": "summary", "label": "Summary", "fieldtype": "Small Text", "description": "One or two sentences shown on cards." },
-		{ "fieldname": "cover_image", "label": "Cover image", "fieldtype": "Image" },
-		{ "fieldname": "challenge", "label": "Challenge", "fieldtype": "Text Editor" },
-		{ "fieldname": "solution", "label": "Solution", "fieldtype": "Text Editor" },
-		{ "fieldname": "results", "label": "Results", "fieldtype": "Text Editor" }
+		{
+			"fieldname": "client",
+			"label": "Client",
+			"fieldtype": "Data",
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "industry",
+			"label": "Industry",
+			"fieldtype": "Link",
+			"options": "studio.industry"
+		},
+		{
+			"fieldname": "year",
+			"label": "Year",
+			"fieldtype": "Int"
+		},
+		{
+			"fieldname": "summary",
+			"label": "Summary",
+			"fieldtype": "Small Text",
+			"description": "One or two sentences shown on cards."
+		},
+		{
+			"fieldname": "cover_image",
+			"label": "Cover image",
+			"fieldtype": "Image"
+		},
+		{
+			"fieldname": "challenge",
+			"label": "Challenge",
+			"fieldtype": "Text Editor"
+		},
+		{
+			"fieldname": "solution",
+			"label": "Solution",
+			"fieldtype": "Text Editor"
+		},
+		{
+			"fieldname": "results",
+			"label": "Results",
+			"fieldtype": "Text Editor"
+		},
+		{
+			"fieldname": "icon",
+			"label": "Icon",
+			"fieldtype": "Icon",
+			"description": "Shown when there is no cover image, for example factory."
+		},
+		{
+			"fieldname": "steps",
+			"label": "Steps",
+			"fieldtype": "List",
+			"options": "{\"max_items\": 12, \"fields\": [{\"fieldname\": \"title\", \"label\": \"Step\", \"fieldtype\": \"Data\", \"reqd\": 1}, {\"fieldname\": \"text\", \"label\": \"What happened\", \"fieldtype\": \"Small Text\"}, {\"fieldname\": \"kind\", \"label\": \"Kind\", \"fieldtype\": \"Select\", \"options\": \"Plan\\nSet up\\nBuild\\nAutomate\\nReport\\nLaunch\"}, {\"fieldname\": \"icon\", \"label\": \"Icon\", \"fieldtype\": \"Icon\"}]}",
+			"description": "How the project went, step by step."
+		},
+		{
+			"fieldname": "gallery",
+			"label": "Gallery",
+			"fieldtype": "List",
+			"options": "{\"max_items\": 12, \"fields\": [{\"fieldname\": \"image\", \"label\": \"Picture\", \"fieldtype\": \"Image\", \"reqd\": 1}, {\"fieldname\": \"caption\", \"label\": \"Caption\", \"fieldtype\": \"Data\"}]}",
+			"description": "Screenshots or photos the client agreed to share."
+		}
 	]
 }
