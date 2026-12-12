@@ -32,11 +32,16 @@ MAINTENANCE = (
 )
 
 
-def public_csp(script_hashes) -> str:
+def public_csp(script_hashes, sources=None) -> str:
+	"""Policy for published pages. `sources` adds the analytics provider's hosts (R46) and nothing else;
+	previews leave it out, so they never send analytics."""
+	extra = {k: " " + " ".join(v) for k, v in (sources or {}).items() if v}
 	return (
 		"default-src 'self'; "
-		f"script-src 'self' {' '.join(script_hashes)}; style-src 'self'; img-src 'self' data:; font-src 'self'; "
-		"connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		f"script-src 'self' {' '.join(script_hashes)}{extra.get('script-src', '')}; style-src 'self'; "
+		f"img-src 'self' data:{extra.get('img-src', '')}; font-src 'self'; "
+		f"connect-src 'self'{extra.get('connect-src', '')}; object-src 'none'; base-uri 'self'; "
+		"form-action 'self'; frame-ancestors 'none'"
 	)
 
 
@@ -61,7 +66,7 @@ def live_info() -> dict:
 					"routing": row.public_routing or "Studio pages",
 					"dir": publication_dir(pub.website, pub.seq),
 					"routes": manifest["routes"],
-					"csp": public_csp(manifest.get("csp_script_hashes") or []),
+					"csp": public_csp(manifest.get("csp_script_hashes") or [], manifest.get("csp_sources")),
 				}
 			except Exception:
 				frappe.log_error(title=f"Studio: live publication {pub.name} can't be read")

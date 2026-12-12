@@ -34,3 +34,4 @@
 | K30 | 1.6 | Tests | `e2e/components_check.py` creates a Draft page "/wholesale" when it is missing, because the server tests remove it | Info | — |
 | K31 | 1.6c | Templates | `abenext_website` now has a `/work` page, so on a site with both apps Elevate's `/work` page is refused and "Create website from package" is undone (two template tests fail on such a site; they pass on a Studio-only site). Same family as R38 | Medium | 1.7 cutover decides route takeover |
 | K32 | 1.6c | Tests | `e2e/forms_check.py` sends three messages per run; the form's limit is 10 per hour per address, so repeated runs need the limit's counter cleared on the development site | Info | — |
+| K33 | 1.6c | Analytics | Google Analytics sets cookies and Studio has no consent banner yet; Studio says so where it's chosen. Plausible needs no consent | Medium | Consent banner before Google Analytics is offered to customers |

@@ -9,6 +9,7 @@ from abenext_studio.engine.revisions import StudioDraftDocument
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DESIGN_FIELDS = ("theme", "home_page", "primary_domain")
+ANALYTICS_FIELDS = ("analytics_provider", "analytics_domain", "analytics_host", "analytics_id")
 # Changed only by the publishing engine (SQL) or the Studio Administrator API, never by a document save.
 SYSTEM_FIELDS = (
 	"live_publication",
@@ -49,10 +50,29 @@ class StudioWebsite(StudioDraftDocument):
 					self.set(
 						field, before.get(field)
 					)  # silently keep: these come from publishing, not from forms
+		self.validate_analytics()
 		if not self.is_new() and guard.guard_active(self):
 			changed = guard.changed_fields(self, DESIGN_FIELDS)
 			if changed:
 				guard.refuse(changed, _("the theme, home page or domain"))
+
+	def validate_analytics(self):
+		"""Only a Studio Administrator turns analytics on or changes it (C6), and only valid settings are kept."""
+		from abenext_studio.engine import analytics
+		from abenext_studio.permissions import has_capability
+
+		self.analytics_provider = self.analytics_provider or analytics.NONE
+		before = None if self.is_new() else self.get_doc_before_save()
+		changed = [
+			f for f in ANALYTICS_FIELDS if guard._norm(self.get(f)) != guard._norm(before.get(f) if before else None)
+		]
+		if before is None:
+			changed = [f for f in changed if self.get(f) and self.get(f) != analytics.NONE]
+		if changed and not has_capability("administer"):
+			frappe.throw(_("Only a Studio Administrator can change the analytics settings."), frappe.PermissionError)
+		errors = analytics.validate(analytics.settings_of(self))
+		if errors:
+			frappe.throw("<br>".join(errors), title=_("Analytics settings"))
 
 	def after_insert(self):
 		if self.flags.skip_scaffold:

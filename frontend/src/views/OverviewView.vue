@@ -206,6 +206,13 @@ const quick = [
 					</li>
 				</ul>
 			</StudioCard>
+			<StudioCard v-if="overview && overview.analytics" title="Analytics" class="ov-analytics">
+				<p v-if="overview.analytics.configured" class="ov-analytics__text">
+					<b>{{ overview.analytics.provider }}</b> is set up.
+					<a v-if="overview.analytics.report_url" :href="overview.analytics.report_url" target="_blank" rel="noopener noreferrer">Open reports <StudioIcon name="ExternalLink" :size="13" /></a>
+				</p>
+				<p v-else class="ov-analytics__text">Analytics not set up. <RouterLink to="/publish">Settings</RouterLink></p>
+			</StudioCard>
 			<StudioCard v-if="!site" title="Studio status" subtitle="Live checks on this site" class="ov-status" aria-live="polite">
 				<template #actions>
 					<StudioButton size="sm" variant="ghost" :disabled="loading" @click="load">Refresh</StudioButton>
@@ -745,5 +752,17 @@ const quick = [
 	.ov-preview__toast {
 		animation: none;
 	}
+}
+.ov-analytics__text {
+	margin: 0;
+	font-size: 14px;
+	color: var(--stu-text-2);
+}
+.ov-analytics__text a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: 6px;
+	font-weight: 600;
 }
 </style>

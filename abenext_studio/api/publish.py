@@ -150,7 +150,25 @@ def get_status() -> dict:
 		],
 		"can_publish": has_capability("publish"),
 		"can_administer": has_capability("administer"),
+		"analytics": _analytics_state(website, live),
 	}
+
+
+def _analytics_state(website: str, live) -> dict:
+	"""Draft analytics setting and what the live publication actually sends (C6, R46)."""
+	from abenext_studio.engine import analytics
+
+	doc = frappe.get_doc("Studio Website", website)
+	state = analytics.describe(analytics.settings_of(doc))
+	state["live_provider"] = None
+	if live:
+		try:
+			state["live_provider"] = engine.read_manifest(frappe.get_doc("Studio Publication", live.name)).get(
+				"analytics", analytics.NONE
+			)
+		except Exception:
+			state["live_provider"] = None
+	return state
 
 
 @frappe.whitelist(methods=["POST"])

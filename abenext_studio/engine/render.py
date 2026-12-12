@@ -774,8 +774,11 @@ def public_document(
 	noindex: bool = False,
 	canonical: str | None = None,
 	lang: str = "en",
+	head_extra: str = "",
 ) -> str:
-	"""Published page: external, content-addressed bundles; one hashed inline script; no nonce."""
+	"""Published page: external, content-addressed bundles; hashed inline scripts; no nonce.
+
+	head_extra is trusted engine markup only (the analytics tags from engine/analytics.py)."""
 	extra = '<meta name="robots" content="noindex">' if noindex else ""
 	if canonical:
 		extra += f'<link rel="canonical" href="{escape(canonical)}">'
@@ -785,7 +788,7 @@ def public_document(
 	return (
 		_head(title, description, theme_color, lang, extra)
 		+ f"<script>{HEAD_SCRIPT}</script>"
-		+ f'<link rel="stylesheet" href="{escape(css_url)}"></head>'
+		+ f'<link rel="stylesheet" href="{escape(css_url)}">{head_extra}</head>'
 		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
 		+ f'<script src="{escape(js_url)}" defer></script></body></html>'
 	)

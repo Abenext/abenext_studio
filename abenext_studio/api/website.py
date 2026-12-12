@@ -5,6 +5,7 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api._util import get_website_name, only_keys, parse
+from abenext_studio.engine import analytics
 from abenext_studio.engine.revisions import cas_save
 from abenext_studio.permissions import require_capability
 
@@ -154,6 +155,7 @@ def get_overview() -> dict:
 			"menus": frappe.db.count("Studio Menu", {"website": name}),
 		},
 		"checklist": checklist(doc),
+		"analytics": analytics.describe(analytics.settings_of(doc)),
 	}
 
 
@@ -201,3 +203,50 @@ def save_website(base_rev: int | None, changes) -> dict:
 
 	doc = cas_save("Studio Website", name, base_rev, apply)
 	return website_payload(doc)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_analytics() -> dict:
+	"""The analytics settings and what the shell shows for them (Studio Administrator)."""
+	require_capability("administer")
+	doc = frappe.get_doc("Studio Website", get_website_name())
+	return {
+		**analytics.settings_of(doc),
+		**analytics.describe(analytics.settings_of(doc)),
+		"providers": list(analytics.PROVIDERS),
+		"draft_rev": doc.draft_rev,
+	}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_analytics(
+	base_rev: int | None,
+	provider: str,
+	domain: str | None = None,
+	host: str | None = None,
+	measurement_id: str | None = None,
+) -> dict:
+	"""Turn analytics on, change it or turn it off (Studio Administrator). Takes effect with the next publication;
+	fields for other providers are cleared so nothing unused stays stored."""
+	require_capability("administer")
+	settings = {
+		"provider": provider or analytics.NONE,
+		"domain": (domain or "").strip().lower(),
+		"host": (host or "").strip().rstrip("/"),
+		"id": (measurement_id or "").strip().upper(),
+	}
+	errors = analytics.validate(settings)
+	if errors:
+		frappe.throw("<br>".join(errors), title=_("Analytics settings"))
+	plausible = settings["provider"] == analytics.PLAUSIBLE
+	ga = settings["provider"] == analytics.GA4
+
+	def apply(doc):
+		doc.analytics_provider = settings["provider"]
+		doc.analytics_domain = settings["domain"] if plausible else None
+		doc.analytics_host = settings["host"] if plausible and settings["host"] else None
+		doc.analytics_id = settings["id"] if ga else None
+
+	cas_save("Studio Website", get_website_name(), base_rev, apply)
+	return get_analytics()
+

@@ -142,6 +142,41 @@ async function setRouting(value) {
 	}
 }
 
+// Analytics (C6, R46): administrators choose a provider; it reaches visitors with the next publication.
+const an = reactive({ open: false, loading: false, saving: false, error: null, form: null });
+async function openAnalytics() {
+	an.open = true;
+	an.loading = true;
+	an.error = null;
+	try {
+		const a = await call("abenext_studio.api.website.get_analytics");
+		an.form = { provider: a.provider, domain: a.domain, host: a.host, measurement_id: a.id, base_rev: a.draft_rev, providers: a.providers };
+	} catch (e) {
+		an.error = e.message;
+	} finally {
+		an.loading = false;
+	}
+}
+async function saveAnalytics() {
+	an.saving = true;
+	an.error = null;
+	try {
+		const f = an.form;
+		await call(
+			"abenext_studio.api.website.save_analytics",
+			{ base_rev: f.base_rev, provider: f.provider, domain: f.domain, host: f.host, measurement_id: f.measurement_id },
+			{ http: "POST" },
+		);
+		an.open = false;
+		await load();
+		flash("Analytics setting saved. Publish to apply it to your website.");
+	} catch (e) {
+		an.error = e.message;
+	} finally {
+		an.saving = false;
+	}
+}
+
 function size(bytes) {
 	if (!bytes) return "—";
 	return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -212,6 +247,24 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 								<span class="stu-mono">{{ r }}</span>
 							</li>
 						</ul>
+					</div>
+
+					<div v-if="status.analytics" class="pb-routing pb-analytics">
+						<p class="pb-label">Analytics</p>
+						<p class="pb-meta">
+							<template v-if="status.analytics.provider === 'None'">No analytics. Your website doesn't load any tracking code.</template>
+							<template v-else>
+								<b>{{ status.analytics.provider }}</b>
+								<template v-if="status.analytics.live_provider === status.analytics.provider"> is on for the live website.</template>
+								<template v-else> is chosen; it starts with the next publication.</template>
+								<a v-if="status.analytics.report_url" :href="status.analytics.report_url" target="_blank" rel="noopener noreferrer">Open reports</a>
+							</template>
+						</p>
+						<p v-if="status.analytics.provider === 'None' && status.analytics.live_provider && status.analytics.live_provider !== 'None'" class="pb-meta">
+							The live website still sends {{ status.analytics.live_provider }} until you publish.
+						</p>
+						<p v-for="n in status.analytics.notes" :key="n" class="pb-small">{{ n }}</p>
+						<StudioButton v-if="status.can_administer" size="sm" icon="ChartLine" class="pb-analytics__btn" @click="openAnalytics">Change analytics</StudioButton>
 					</div>
 				</StudioCard>
 
@@ -328,6 +381,23 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 				<StudioButton variant="primary" :disabled="restore.busy" @click="confirmRestore">{{ restore.busy ? "Restoring…" : `Make #${restore.pub ? restore.pub.seq : ""} live` }}</StudioButton>
 			</template>
 		</StudioDialog>
+		<StudioDialog :open="an.open" title="Website analytics" width="520px" @close="an.open = false">
+			<p v-if="an.loading" class="pb-meta">Loading…</p>
+			<template v-else-if="an.form">
+				<p class="pb-small pb-dialog-intro">Optional. Choose none to load no tracking code. Changes reach visitors with the next publication, and previews never send analytics.</p>
+				<StudioField v-model="an.form.provider" label="Provider" type="select" :options="an.form.providers.map((o) => ({ value: o, label: o === 'Plausible' ? 'Plausible (no cookies)' : o }))" />
+				<template v-if="an.form.provider === 'Plausible'">
+					<StudioField v-model="an.form.domain" label="Site domain in Plausible" placeholder="example.com" mono required />
+					<StudioField v-model="an.form.host" label="Plausible address" placeholder="https://plausible.io" hint="Leave empty for plausible.io; enter your own address if you host Plausible yourself." mono />
+				</template>
+				<StudioField v-if="an.form.provider === 'Google Analytics 4'" v-model="an.form.measurement_id" label="Measurement ID" placeholder="G-XXXXXXXXXX" hint="Google Analytics sets cookies; you may need visitors' consent first." mono required />
+			</template>
+			<p v-if="an.error" class="pb-dialog-error" role="alert"><StudioIcon name="CircleAlert" :size="15" />{{ an.error }}</p>
+			<template #footer>
+				<StudioButton @click="an.open = false">Cancel</StudioButton>
+				<StudioButton variant="primary" :disabled="an.saving || an.loading || !an.form" @click="saveAnalytics">{{ an.saving ? "Saving…" : "Save" }}</StudioButton>
+			</template>
+		</StudioDialog>
 	</div>
 </template>
 
@@ -414,6 +484,16 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 	margin-top: 20px;
 	padding-top: 18px;
 	border-top: 1px solid var(--stu-border);
+}
+.pb-analytics .pb-meta a {
+	margin-left: 4px;
+	font-weight: 600;
+}
+.pb-dialog-intro {
+	margin: 0 0 14px;
+}
+.pb-analytics__btn {
+	margin-top: 10px;
 }
 .pb-routes {
 	margin: 12px 0 0;

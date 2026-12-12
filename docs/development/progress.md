@@ -32,7 +32,8 @@ Plan and source review: `docs/elevate/source-review.md`.
 | Elevate 0.2.0: product hero, services with highlight (from the Services collection), product demos section, "Product" menu item | ✅ | Placeholder hero image gone (K28 closed) |
 | 11 more icons (refresh-cw, send, circle-alert, smartphone, inbox, banknote, bell, chart-line, play, scan-text, file-check) | ✅ | `scripts/extract_icons.py` now lists every icon in the set |
 | `form.enquiry` (1.0.0) → Studio Enquiry and ERPNext Lead, email to the website's contact address | ✅ | 1.6c: works without JavaScript, honeypot, 10 messages per hour per address, keeps working when the licence is read-only (R44, R45) |
-| `collection.case-study-explorer`, photo cards, analytics setting (default none) | ⬜ | 1.6c |
+| Analytics setting: None (default), Plausible or Google Analytics 4 | ✅ | 1.6c: Studio Administrator only; part of the publication, so rollback restores it; provider hosts added to that publication's security policy only; previews never track (C6, R46) |
+| `collection.case-study-explorer`, photo cards | ⬜ | 1.6c |
 | abenext.com as site data in the isolated environment, side-by-side screenshots | ⬜ | 1.6c (acceptance) |
 | Templates screen in the shell | ⬜ | 1.6c; API ready |
 | Python tests 128, shell unit tests 13, browser checks 15 + 37 + 35 + 35 | ✅ | After 1.6b |

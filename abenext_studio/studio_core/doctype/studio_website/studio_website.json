@@ -25,6 +25,11 @@
   "address",
   "social_sb",
   "social_links",
+  "analytics_sb",
+  "analytics_provider",
+  "analytics_domain",
+  "analytics_host",
+  "analytics_id",
   "system_sb",
   "publication_seq",
   "idempotency_key",
@@ -146,6 +151,41 @@
    "fieldtype": "Table",
    "label": "Social links",
    "options": "Studio Social Link"
+  },
+  {
+   "fieldname": "analytics_sb",
+   "fieldtype": "Section Break",
+   "label": "Analytics",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "analytics_provider",
+   "fieldtype": "Select",
+   "label": "Analytics provider",
+   "options": "None\nPlausible\nGoogle Analytics 4",
+   "default": "None",
+   "description": "Optional. Takes effect with the next publication. Previews never send analytics."
+  },
+  {
+   "fieldname": "analytics_domain",
+   "fieldtype": "Data",
+   "label": "Plausible site domain",
+   "depends_on": "eval:doc.analytics_provider=='Plausible'",
+   "description": "As set up in Plausible, for example example.com"
+  },
+  {
+   "fieldname": "analytics_host",
+   "fieldtype": "Data",
+   "label": "Plausible address",
+   "depends_on": "eval:doc.analytics_provider=='Plausible'",
+   "description": "Leave empty for https://plausible.io; enter your own address if you host Plausible yourself"
+  },
+  {
+   "fieldname": "analytics_id",
+   "fieldtype": "Data",
+   "label": "Measurement ID",
+   "depends_on": "eval:doc.analytics_provider=='Google Analytics 4'",
+   "description": "G-XXXXXXXXXX"
   },
   {
    "fieldname": "system_sb",

@@ -71,6 +71,7 @@ MENU_ITEM_KEYS = (
 WEBSITE_KEYS = (
 	"name", "website_name", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
+	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id",
 )  # fmt: skip
 
 # Test hooks (tests only): called with the publication name at the named stage.
@@ -516,6 +517,9 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	js_url = ctx.assets.add_bytes(js.encode(), ".js", "js", "bundle")
 	theme_color = snap["tokens"]["colors"]["brand"]
 	domain = (website.get("primary_domain") or "").strip().lower()
+	from abenext_studio.engine import analytics
+
+	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(analytics.settings_of(website))
 
 	tmp = os.path.join(root, f".tmp-{seq}-{secrets.token_hex(4)}")
 	os.makedirs(os.path.join(tmp, "routes"))
@@ -534,6 +538,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				js_url=js_url,
 				noindex=bool(page.get("noindex")),
 				canonical=canonical,
+				head_extra=analytics_tags,
 			).encode()
 			gz = _gzip(html)
 			sha = _sha(html)
@@ -558,6 +563,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			css_url=css_url,
 			js_url=js_url,
 			noindex=True,
+			head_extra=analytics_tags,
 		).encode()
 		nf_gz = _gzip(nf)
 		with open(os.path.join(tmp, "404.html.gz"), "wb") as f:
@@ -580,7 +586,9 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			"snapshot": {"file": "snapshot.json.gz", "gz_sha256": _sha(snapshot_gz)},
 			"bundle": {"css": css_url, "js": js_url},
 			"assets": sorted(ctx.assets.records.values(), key=lambda a: a["url"]),
-			"csp_script_hashes": [head_script_hash()],
+			"csp_script_hashes": [head_script_hash(), *analytics_hashes],
+			"csp_sources": analytics_sources,
+			"analytics": analytics.settings_of(website)["provider"] if analytics_tags else analytics.NONE,
 			"captured_revs": snap["captured_revs"],
 		}
 		manifest_bytes = json.dumps(manifest, sort_keys=True, indent=1).encode()
