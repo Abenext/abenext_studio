@@ -5,11 +5,11 @@
 
 | | |
 |---|---|
-| **Last updated** | 11 Dec 2026 |
+| **Last updated** | 13 Dec 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.6 Elevate implementation — **In progress (parts 1.6a and 1.6b done)**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
+| **Current milestone** | 1.6 Elevate implementation — **built (1.6a, 1.6b and 1.6c done 13 Dec 2026); awaiting your review of the abenext.com comparison**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
 | **Next milestone** | 1.6 complete on 13 Dec 2026, awaiting owner review of the abenext.com comparison. Then 1.7: close the listed layout differences, visual regression, migration plan |
-| **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. Integration follows 1.6c |
+| **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. Integration follows your review of 1.6 |
 | **App version** | 0.1.0.dev5 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
@@ -18,7 +18,7 @@
 
 ✅ Implemented and tested · 🟡 Implemented, not fully tested · 🟠 Partially implemented · ⬜ Planned · ⛔ Blocked
 
-## Milestone 1.6 — Elevate implementation (in progress)
+## Milestone 1.6 — Elevate implementation (built; awaiting owner review)
 
 Plan and source review: `docs/elevate/source-review.md`.
 
@@ -40,6 +40,7 @@ Plan and source review: `docs/elevate/source-review.md`.
 | Templates screen in the shell | ✅ | 1.6c: library with category filter, status, motion level, pages and sample content; review dialog with compatibility (components, animations), where each page will go on this site, colours, licence; "Use this template" with confirmation for administrators on a site without a website, with a plain reason otherwise; template history. Live package preview before installing: 1.8 |
 | Template pages move off taken addresses | ✅ | 1.6c: a page whose first path segment is used by another app or a published Web Page moves with its detail pages to a free one (/work → /our-work); shown before installing (R48). Closes K31 |
 | Python tests 128, shell unit tests 13, browser checks 15 + 37 + 35 + 35 | ✅ | After 1.6b |
+| Python tests 158, shell unit tests 13; browser checks for the enquiry form (17), analytics, case study explorer, photo cards, Templates screen, and abenext.com at 390 / 768 / 1440 | ✅ | After 1.6c (local; CI blocked by billing) |
 
 ## Milestone 1.5 — Content and media management (accepted 1 Dec 2026)
 
@@ -158,7 +159,7 @@ C9 1.4 and 1.5 (done), C10 1.2 and 1.4.
 
 ## Decisions taken during development
 
-See `decisions.md`. New in 1.6: R38–R43 (Elevate contact route, template packages in apps, website-from-package rules, shared product window styles, illustrated sample scenes, bounded scene cycling and one-shot demos). New in 1.5: R32–R37 (private content-addressed media sizes, WebP only for now, one record hook, detail pages as page type, drafts labelled in previews, cache key includes the publication). New in 1.4: R22–R31 (publishing in the request, snapshot instead of pre-publish revisions, restore scope, cache key, SVG uploads refused, serving setting, HTML revalidation, Text can be the page heading, user-bound previews, website deletion cascade); R20 resolved. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
+See `decisions.md`. New in 1.6: R44–R50 (published sites stay up after licence expiry, form capability, analytics, list fields, template route moves, site data packages, menu paths and component options); R38–R43 (Elevate contact route, template packages in apps, website-from-package rules, shared product window styles, illustrated sample scenes, bounded scene cycling and one-shot demos). New in 1.5: R32–R37 (private content-addressed media sizes, WebP only for now, one record hook, detail pages as page type, drafts labelled in previews, cache key includes the publication). New in 1.4: R22–R31 (publishing in the request, snapshot instead of pre-publish revisions, restore scope, cache key, SVG uploads refused, serving setting, HTML revalidation, Text can be the page heading, user-bound previews, website deletion cascade); R20 resolved. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
 role), R3 (roles kept on uninstall), R4 (shell built by Vite into `public/studio`, git-ignored), R5 (dev
 environment in the Claude workspace; reproducible from `setup.md`).
 
@@ -181,7 +182,7 @@ docs/** (architecture v0.3, design + handoff, development, deployment, licences)
 
 ## Known issues
 
-See `known-issues.md`. Fixed: K1, K8, K28. Open: K7 (deleting a website removes its records), K10 (header/footer repeated
+See `known-issues.md`. Fixed: K1, K8, K28, K31. Open: K32 (form check runs hit the rate limit), K33 (consent banner before Google Analytics), K34 (abenext.com layout differences, for 1.7), K7 (deleting a website removes its records), K10 (header/footer repeated
 per page), K11 (rich-text internal links in draft previews open public routes), K12 (desktop header top level only),
 K13/K16 (motion choice and section settings with the editor), K14 (thumbnails regenerated by script), K15 (resolved by Studio Asset in 1.5), K17 (publishing in the request), K18 (links inside a publication preview go live), K19 (overlap
 in browser checks), K20 (forms/data sources), K21 (nginx caching on servers), K22 (no client-review links), K23 (SVG/fonts/video uploads later), K24 (image and collection choice in section settings with the editor), K25 (uploads processed in the request), K26 (browser check adds images on each run), K27 (GitHub website copy behind the live site), K29 (product scenes edited as lists until the editor), K30 (browser check recreates a draft page), K2 (dev
@@ -191,12 +192,12 @@ workspace GitHub downloads).
 
 | # | Blocker | Who |
 |---|---|---|
-| CI | GitHub Actions doesn't start jobs: "recent account payments have failed or your spending limit needs to be increased" (run #13 on 11 Dec). The same suite passes locally (128 server tests, 13 shell tests) | Owners: GitHub Billing & plans |
+| CI | GitHub Actions doesn't start jobs: "recent account payments have failed or your spending limit needs to be increased" (run #13 on 11 Dec). The same suite passes locally (158 server tests, 13 shell tests) | Owners: GitHub Billing & plans |
 
 ## Next recommended action
 
-1. Fix GitHub billing so CI can run again (Billing & plans in the Abenext organisation).
-2. On your bench: publish, break and roll back once (the pending 1.5 check).
-3. Decide K22 (client-review links without a Studio login) when convenient; it doesn't block 1.6.
-4. Push the live `abenext_website` source to GitHub (B5) so the 1.7 comparison has a versioned baseline.
-5. Review the 1.6b screenshots (product hero, services, product demos), then continue 1.6c.
+1. Review the abenext.com comparison: `abenext-platform/docs/studio/2026-12-13-abenext-com-comparison.md` (screenshots alongside). Approve 1.6, or say which of the eleven differences must be closed first.
+2. Fix GitHub billing so CI can run again (Billing & plans in the Abenext organisation).
+3. On your bench: publish, break and roll back once (the pending 1.5 check).
+4. Decide K22 (client-review links without a Studio login) and K33 (consent banner) when convenient.
+5. Then 1.7: close the layout differences, visual regression at 390 / 768 / 1440, draft/publish/rollback on the abenext.com data, fresh and ERPNext installs, and the migration proposal.
