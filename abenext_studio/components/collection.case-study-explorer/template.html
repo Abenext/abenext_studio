@@ -1,5 +1,6 @@
 {% set projects = items(props.collection, props.limit) %}
 {% set kind_icon = {"plan": "compass", "set-up": "settings", "build": "layers", "automate": "zap", "report": "file-text", "launch": "rocket"} %}
+{% macro kname(x) %}{% for k in props.kind_names or [] if k.kind == x %}{% if loop.first %}{{ k.name }}{% endif %}{% else %}{{ x }}{% endfor %}{% endmacro %}
 {% macro field(c, name) %}{% for f in c.fields if f.name == name %}{{ f.value if f.value is not none else "" }}{% endfor %}{% endmacro %}
 <div class="stu-c-collection-case-study-explorer__wrap stu-section-y stu-surface-{{ style.surface }}">
 	<div class="stu-container">
@@ -15,17 +16,18 @@
 			{% if projects | length > 1 %}
 			<div class="stu-c-collection-case-study-explorer__list" role="tablist" aria-label="{{ props.heading or 'Projects' }}"{% if variant == 'side' %} aria-orientation="vertical"{% endif %}>
 				{% for c in projects %}
-				{% set where = field(c, "industry") | trim %}
+				{% set where = (field(c, "industry") | trim) or (field(c, "sector") | trim) %}
+				{% set short = (field(c, "short_title") | trim) or c.title %}
 				<button class="stu-c-collection-case-study-explorer__tab" type="button" role="tab" id="{{ section.id }}-tab-{{ loop.index }}" aria-controls="{{ section.id }}-p-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>
 					<span class="stu-c-collection-case-study-explorer__thumb" aria-hidden="true">{% if c.image and c.image.src %}{{ img(c.image, "stu-c-collection-case-study-explorer__thumb-img", sizes="56px") }}{% else %}{{ icon(c.icon or "layers", size=22) }}{% endif %}</span>
-					<span class="stu-c-collection-case-study-explorer__tab-text"><b>{{ c.title }}</b>{% if where %}<small>{{ where }}</small>{% endif %}</span>
+					<span class="stu-c-collection-case-study-explorer__tab-text"><b>{{ short }}</b>{% if where %}<small>{{ where }}</small>{% endif %}</span>
 				</button>
 				{% endfor %}
 			</div>
 			{% endif %}
 			<div class="stu-c-collection-case-study-explorer__stage">
 				{% for c in projects %}
-				{% set where = field(c, "industry") | trim %}
+				{% set where = (field(c, "industry") | trim) or (field(c, "sector") | trim) %}
 				{% set client = field(c, "client") | trim %}
 				{% set year = field(c, "year") | trim %}
 				{% set challenge = field(c, "challenge") | trim %}
@@ -55,7 +57,7 @@
 							<div class="stu-c-collection-case-study-explorer__flow-head">
 								{% if props.steps_label %}<h4 class="stu-c-collection-case-study-explorer__sub">{{ props.steps_label }}</h4>{% endif %}
 								{% set kinds = steps | map(attribute="kind") | select | unique | list %}
-								{% if kinds %}<ul class="stu-c-collection-case-study-explorer__legend" aria-label="Kinds of step">{% for k in kinds %}<li class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ k | lower | replace(' ', '-') }}">{{ k }}</li>{% endfor %}</ul>{% endif %}
+								{% if kinds %}<ul class="stu-c-collection-case-study-explorer__legend" aria-label="Kinds of step">{% for k in kinds %}<li class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ k | lower | replace(' ', '-') }}">{{ kname(k) }}</li>{% endfor %}</ul>{% endif %}
 							</div>
 							<ol class="stu-c-collection-case-study-explorer__steps" role="list" {{ anim("steps") }}>
 								{% for st in steps %}
@@ -63,7 +65,7 @@
 								<li class="stu-c-collection-case-study-explorer__step stu-c-collection-case-study-explorer__step--{{ kslug or 'none' }}" data-stu-item>
 									<span class="stu-c-collection-case-study-explorer__step-icon" aria-hidden="true">{{ icon(st.icon or kind_icon.get(kslug) or "check", size=20) }}</span>
 									<div>
-										<p class="stu-c-collection-case-study-explorer__step-top"><span>Step {{ "%02d" | format(loop.index) }}</span>{% if st.kind %}<span class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ kslug }}">{{ st.kind }}</span>{% endif %}</p>
+										<p class="stu-c-collection-case-study-explorer__step-top"><span>Step {{ "%02d" | format(loop.index) }}</span>{% if st.kind %}<span class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ kslug }}">{{ kname(st.kind) }}</span>{% endif %}</p>
 										<h5 class="stu-c-collection-case-study-explorer__step-title">{{ st.title }}</h5>
 										{% if st.text %}<p class="stu-muted">{{ st.text }}</p>{% endif %}
 									</div>

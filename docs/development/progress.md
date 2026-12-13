@@ -8,7 +8,7 @@
 | **Last updated** | 11 Dec 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
 | **Current milestone** | 1.6 Elevate implementation — **In progress (parts 1.6a and 1.6b done)**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
-| **Next milestone** | 1.6c case-study explorer, enquiry form, analytics setting, Templates screen and the abenext.com comparison; 1.7 migration and validation after 1.6 |
+| **Next milestone** | 1.6 complete on 13 Dec 2026, awaiting owner review of the abenext.com comparison. Then 1.7: close the listed layout differences, visual regression, migration plan |
 | **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. Integration follows 1.6c |
 | **App version** | 0.1.0.dev5 |
 | **Branch** | `main` |
@@ -35,7 +35,8 @@ Plan and source review: `docs/elevate/source-review.md`.
 | Analytics setting: None (default), Plausible or Google Analytics 4 | ✅ | 1.6c: Studio Administrator only; part of the publication, so rollback restores it; provider hosts added to that publication's security policy only; previews never track (C6, R46) |
 | `collection.case-study-explorer` (1.0.0); collection field types Icon and List; Case Study gains icon, steps and gallery; list editor in Content | ✅ | 1.6c: accessible tabs (list beside or above), every project shown without JavaScript, steps with kinds and icons, results, pictures; list pictures are published, checked and counted as used (R47) |
 | Photo cards variant for `collection.cards` (1.1.0), for industries and similar | ✅ | 1.6c: wide picture or the record's icon on a gradient, overlapping icon badge, bar and arrow on hover; reduced motion respected |
-| abenext.com as site data in the isolated environment, side-by-side screenshots | ⬜ | 1.6c (acceptance) |
+| abenext.com as site data in the isolated environment, side-by-side screenshots | ✅ | 1.6c: built from the live `abenext_website` source by `abenext-platform/tools/build_abenext_site_data.py`; report and screenshots in `abenext-platform/docs/studio/2026-12-13-abenext-com-comparison.md`; 11 layout differences listed for 1.7. **Awaiting owner review** |
+| Site data packages | ✅ | 1.6c: packages with `"kind": "site"` install real content (not samples), bring pictures from `media/` with alt text, install from a folder, and aren't listed as templates (R49) |
 | Templates screen in the shell | ✅ | 1.6c: library with category filter, status, motion level, pages and sample content; review dialog with compatibility (components, animations), where each page will go on this site, colours, licence; "Use this template" with confirmation for administrators on a site without a website, with a plain reason otherwise; template history. Live package preview before installing: 1.8 |
 | Template pages move off taken addresses | ✅ | 1.6c: a page whose first path segment is used by another app or a published Web Page moves with its detail pages to a free one (/work → /our-work); shown before installing (R48). Closes K31 |
 | Python tests 128, shell unit tests 13, browser checks 15 + 37 + 35 + 35 | ✅ | After 1.6b |

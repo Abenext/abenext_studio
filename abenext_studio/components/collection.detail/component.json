@@ -1,39 +1,135 @@
 {
 	"id": "collection.detail",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"name": "Record details",
 	"category": "content",
 	"description": "The main content of a collection detail page: the record's title, summary, image, text fields and key facts. Use it on a page whose type is Collection detail.",
-	"tags": ["detail", "project", "service", "collection"],
+	"tags": [
+		"detail",
+		"project",
+		"service",
+		"collection"
+	],
 	"engine": ">=1.0.0 <2.0.0",
 	"variants": [
-		{ "id": "stacked", "name": "Image below the title" },
-		{ "id": "split", "name": "Image beside the title" }
+		{
+			"id": "stacked",
+			"name": "Image below the title"
+		},
+		{
+			"id": "split",
+			"name": "Image beside the title"
+		}
 	],
 	"props_schema": {
 		"type": "object",
 		"properties": {
-			"back_label": { "type": "string", "maxLength": 40, "x-role": "content", "x-widget": "text", "title": "Back link text" },
-			"back": { "$ref": "studio://link", "x-role": "content", "x-widget": "link", "title": "Back link" },
-			"show_facts": { "type": "boolean", "default": true, "x-role": "design", "x-widget": "toggle", "title": "Show key facts" }
+			"back_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Back link text"
+			},
+			"back": {
+				"$ref": "studio://link",
+				"x-role": "content",
+				"x-widget": "link",
+				"title": "Back link"
+			},
+			"show_facts": {
+				"type": "boolean",
+				"default": true,
+				"x-role": "design",
+				"x-widget": "toggle",
+				"title": "Show key facts"
+			},
+			"kind_names": {
+				"type": "array",
+				"maxItems": 6,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Names for kinds of step",
+				"x-help": "Optional: show a kind of step under your own name, for example Set up as Standard ERPNext.",
+				"items": {
+					"type": "object",
+					"required": [
+						"kind",
+						"name"
+					],
+					"properties": {
+						"kind": {
+							"enum": [
+								"Plan",
+								"Set up",
+								"Build",
+								"Automate",
+								"Report",
+								"Launch"
+							],
+							"x-widget": "select",
+							"title": "Kind"
+						},
+						"name": {
+							"type": "string",
+							"maxLength": 30,
+							"x-widget": "text",
+							"title": "Shown as"
+						}
+					}
+				}
+			}
 		}
 	},
 	"style_schema": {
 		"type": "object",
 		"properties": {
-			"surface": { "enum": ["default", "alt", "tint"], "default": "default", "title": "Background" }
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "default",
+				"title": "Background"
+			}
 		}
 	},
 	"animations": {
 		"targets": {
-			"intro": { "label": "Title entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" },
-			"media": { "label": "Image entrance", "kind": "element", "allowed": ["reveal", "none"], "default": "reveal" }
+			"intro": {
+				"label": "Title entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"media": {
+				"label": "Image entrance",
+				"kind": "element",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
 		}
 	},
-	"a11y": { "landmark": "none", "heading_levels": ["h1", "h2"] },
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h1",
+			"h2"
+		]
+	},
 	"defaults": {
 		"variant": "stacked",
-		"props": { "back_label": "Back", "show_facts": true },
+		"props": {
+			"back_label": "Back",
+			"show_facts": true
+		},
 		"style": {}
 	}
 }

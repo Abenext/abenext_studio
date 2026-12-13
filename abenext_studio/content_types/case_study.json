@@ -5,6 +5,13 @@
 	"description": "Projects and case studies. Only publish client names and results the client agreed to share.",
 	"fields": [
 		{
+			"fieldname": "short_title",
+			"label": "Short name",
+			"fieldtype": "Data",
+			"max_length": 40,
+			"description": "Shown in lists and tabs, for example the client's name. The title is used when empty."
+		},
+		{
 			"fieldname": "client",
 			"label": "Client",
 			"fieldtype": "Data",
@@ -66,6 +73,13 @@
 			"fieldtype": "List",
 			"options": "{\"max_items\": 12, \"fields\": [{\"fieldname\": \"image\", \"label\": \"Picture\", \"fieldtype\": \"Image\", \"reqd\": 1}, {\"fieldname\": \"caption\", \"label\": \"Caption\", \"fieldtype\": \"Data\"}]}",
 			"description": "Screenshots or photos the client agreed to share."
+		},
+		{
+			"fieldname": "sector",
+			"label": "Sector",
+			"fieldtype": "Data",
+			"max_length": 60,
+			"description": "The client's line of business in your own words, when it isn't one of your industries."
 		}
 	]
 }

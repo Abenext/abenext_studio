@@ -143,6 +143,7 @@
 	"a11y": {
 		"landmark": "none",
 		"heading_levels": [
+			"h1",
 			"h2"
 		]
 	},

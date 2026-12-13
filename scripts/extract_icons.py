@@ -22,6 +22,7 @@ landmark layers leaf lightbulb linkedin lock mail map-pin menu message-circle mi
 palette pencil-ruler phone pill play plus quote receipt-text refresh-cw rocket scan-text send
 server settings settings-2 shield-check shopping-bag smartphone smile snowflake sparkles star store
 sun target thumbs-up tractor truck user users utensils wallet wheat workflow x youtube zap
+calculator shopping-cart clipboard-check egg flask-conical hammer printer scissors split stethoscope tag cloud-upload
 """.split()
 
 ATTR = re.compile(r"(?<=[{,\s])([a-zA-Z][a-zA-Z0-9-]*):")

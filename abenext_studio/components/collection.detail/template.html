@@ -1,6 +1,8 @@
+{% macro kname(x) %}{% for k in props.kind_names or [] if k.kind == x %}{% if loop.first %}{{ k.name }}{% endif %}{% else %}{{ x }}{% endfor %}{% endmacro %}
 {% if record %}
-{% set facts = record.fields | selectattr("type", "in", ["Data", "Int", "Float", "Currency", "Date", "Select", "Link"]) | rejectattr("name", "in", ["icon", "summary"]) | selectattr("value") | list %}
+{% set facts = record.fields | selectattr("type", "in", ["Data", "Int", "Float", "Currency", "Date", "Select", "Link"]) | rejectattr("name", "in", ["icon", "summary", "short_title"]) | selectattr("value") | list %}
 {% set texts = record.fields | selectattr("type", "equalto", "Text Editor") | selectattr("value") | list %}
+{% set lists = record.fields | selectattr("type", "equalto", "List") | selectattr("value") | list %}
 <article class="stu-c-collection-detail__wrap stu-section-y stu-surface-{{ style.surface }}">
 	<div class="stu-container">
 		{% set back = link(props.back) %}
@@ -19,7 +21,7 @@
 			</figure>
 			{% endif %}
 		</div>
-		{% if (props.show_facts and facts) or texts %}
+		{% if (props.show_facts and facts) or texts or lists %}
 		<div class="stu-c-collection-detail__content{% if not (props.show_facts and facts) %} stu-c-collection-detail__content--single{% endif %}">
 			{% if props.show_facts and facts %}
 			<dl class="stu-c-collection-detail__facts">
@@ -31,6 +33,30 @@
 				<section class="stu-c-collection-detail__text">
 					{% if texts | length > 1 %}<h2 class="stu-h3">{{ t.label }}</h2>{% endif %}
 					<div class="stu-c-collection-detail__body">{{ t.value }}</div>
+				</section>
+				{% endfor %}
+				{% for l in lists %}
+				<section class="stu-c-collection-detail__text">
+					<h2 class="stu-h3">{{ l.label }}</h2>
+					{% set pics = l.value | selectattr("image") | list %}
+					{% if pics %}
+					<ul class="stu-c-collection-detail__pics" role="list">
+						{% for g in pics %}<li><figure>{{ img(g.image, "stu-c-collection-detail__pic", sizes="(min-width: 900px) 25vw, 50vw") }}{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure></li>{% endfor %}
+					</ul>
+					{% else %}
+					<ol class="stu-c-collection-detail__steps" role="list">
+						{% for st in l.value %}
+						<li>
+							<span class="stu-c-collection-detail__step-icon" aria-hidden="true">{{ icon(st.icon or "check", size=18) }}</span>
+							<div>
+								{% if st.kind %}<p class="stu-c-collection-detail__step-kind">{{ kname(st.kind) }}</p>{% endif %}
+								<h3 class="stu-c-collection-detail__step-title">{{ st.title }}</h3>
+								{% if st.text %}<p class="stu-muted">{{ st.text }}</p>{% endif %}
+							</div>
+						</li>
+						{% endfor %}
+					</ol>
+					{% endif %}
 				</section>
 				{% endfor %}
 			</div>

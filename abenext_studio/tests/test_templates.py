@@ -193,3 +193,104 @@ class TestTemplates(StudioTestCase):
 		with self.assertRaises(frappe.DoesNotExistError):
 			templates_api.get_template("no-such-template")
 
+
+
+def _site_package(folder, alt="A test picture", ref="pics/one.png"):
+	"""A small site-data package: one page, one industry record with a picture from the package's media."""
+	import io
+
+	from PIL import Image
+
+	os.makedirs(os.path.join(folder, "pages"))
+	os.makedirs(os.path.join(folder, "content"))
+	os.makedirs(os.path.join(folder, "media", "pics"))
+	buf = io.BytesIO()
+	Image.new("RGB", (64, 48), (200, 20, 80)).save(buf, "PNG")
+	with open(os.path.join(folder, "media", "pics", "one.png"), "wb") as f:
+		f.write(buf.getvalue())
+
+	def write(path, data):
+		with open(os.path.join(folder, path), "w") as f:
+			json.dump(data, f)
+
+	write("manifest.json", {
+		"format": "abenext-studio-template", "format_version": 1, "kind": "site", "id": "test-site", "name": "Test site",
+		"version": "1.0.0", "summary": "Test", "status": "production", "engine": ">=1.0.0 <2.0.0",
+		"requires": {"components": {"collection.cards": "^1.1.0", "nav.header-mega": "^1.0.0"}, "presets": {},
+			"content_types": ["studio.industry"]},
+		"pages": ["home"],
+	})  # fmt: skip
+	write("theme.json", {"theme_name": "Test"})
+	write("website.json", {"website_name": "Test site", "company_name": "Test site"})
+	write("menus.json", {"Header": [{"label": "Pricing", "url": "/pricing"}], "Footer": []})
+	write("media.json", {ref: {"alt": alt, "title": "One"}} if alt is not None else {})
+	write("pages/home.json", {"key": "home", "title": "Home", "route": "/", "status": "Included", "sections": [
+		{"key": "header", "component": "nav.header-mega", "variant": "split",
+			"props": {"brand_text": "Test", "logo": {"asset": f"media:{ref}", "alt": "Test"}}},
+		{"key": "cards", "component": "collection.cards", "variant": "photo", "props": {"collection": "studio.industry"}},
+	]})  # fmt: skip
+	write("content/studio.industry.json", [
+		{"title": "Bakeries", "slug": "bakeries", "studio_status": "Approved", "values": {"icon": "layers", "image": f"media:{ref}"}}
+	])  # fmt: skip
+
+
+class TestSitePackages(StudioTestCase):
+	@classmethod
+	def tearDownClass(cls):
+		drop_website()
+		reset_website()
+		frappe.db.commit()
+		super().tearDownClass()
+
+	def setUp(self):
+		super().setUp()
+		import tempfile
+
+		self.tmp = tempfile.mkdtemp()
+		drop_website()
+
+	def tearDown(self):
+		import shutil
+
+		shutil.rmtree(self.tmp, ignore_errors=True)
+		super().tearDown()
+
+	def test_site_package_brings_media_and_real_content(self):
+		folder = os.path.join(self.tmp, "site")
+		_site_package(folder)
+		self.assertNotIn("test-site", [t["id"] for t in packages.list_packages()], "site data isn't a template")
+		result = packages.create_website_from_folder(folder)
+		self.assertEqual(result["status"], "Installed")
+		rec = frappe.get_all("Studio Industry", filters={"slug": "bakeries"}, fields=["image", "is_sample"])[0]
+		self.assertEqual(rec.is_sample, 0, "site data is real content, not samples")
+		asset = frappe.get_doc("Studio Asset", rec.image)
+		self.assertEqual((asset.alt, asset.website), ("A test picture", result["website"]))
+		home = frappe.get_doc("Studio Page", frappe.db.get_value("Studio Website", result["website"], "home_page"))
+		self.assertEqual(json.loads(home.sections[0].props)["logo"]["asset"], rec.image, "props get the imported asset")
+		menu = frappe.get_doc("Studio Menu", {"website": result["website"], "location": "Header"})
+		self.assertEqual(menu.items[0].url, "/pricing", "a path on this site is a valid menu link")
+
+	def test_media_references_are_checked(self):
+		for alt, ref, expect in ((None, "pics/one.png", "alt text"), ("x", "../../etc/passwd.png", "isn't a picture"), ("x", "pics/missing.png", "missing")):
+			folder = os.path.join(self.tmp, f"p{len(expect)}")
+			_site_package(folder, alt=alt, ref=ref)
+			errors = packages.check(packages.load_folder(folder))["errors"]
+			self.assertTrue(any(expect in e for e in errors), (ref, errors))
+
+	def test_menu_links_stay_on_safe_targets(self):
+		from abenext_studio.engine.sanitize import is_safe_url
+
+		for good in ("/pricing", "/login#top", "https://example.com/a"):
+			self.assertTrue(is_safe_url(good), good)
+		for bad in ("//evil.example", "javascript:alert(1)", "/a b", "/\\\\evil"):
+			self.assertFalse(is_safe_url(bad), bad)
+
+	def test_collections_outlive_their_website(self):
+		website = reset_website()
+		content.install_standard(["studio.industry"])
+		frappe.db.set_value("Studio Content Type", "studio.industry", "website", website)
+		drop_website()
+		frappe.db.delete("Studio Content Field", {"parent": "studio.industry", "fieldname": "icon"})
+		frappe.clear_document_cache("Studio Content Type", "studio.industry")
+		self.assertIn("studio.industry", content.install_standard(["studio.industry"]), "re-adds the field without failing")
+		self.assertIsNone(frappe.db.get_value("Studio Content Type", "studio.industry", "website"))

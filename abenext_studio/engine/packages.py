@@ -10,7 +10,14 @@ Package folder (shipped inside an app, ``<app>/packages/<id>/``)::
     website.json    sample business details (fictional)
     menus.json      Header / Footer items; "@page" references, optional anchor, icon, description, children
     pages/<key>.json        title, route (detail pages: /prefix/{slug}), status, SEO, sections
-    content/<type>.json     sample records for each collection (always installed with is_sample = 1)
+    content/<type>.json     sample records for each collection (installed with is_sample = 1)
+    media.json + media/     optional pictures, referenced anywhere as "media:<file>"; imported into the media
+                            library on install. media.json gives each file's alt text and title.
+
+A package with "kind": "site" (default "template") carries one real website's data rather than a template:
+its records install as real content (not samples), it isn't listed in the template library, and it is
+installed from a folder path by an administrator (``create_website_from_folder``), so a business's own
+content can live outside the product (C5).
 
 "Create website from package" works only on a site without a Studio website (one website per site, D6). It
 runs step by step, records every created record, and on any failure removes what it created, so a failed
@@ -40,8 +47,12 @@ ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 KEY = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 MANIFEST_KEYS = {
 	"format", "format_version", "id", "name", "version", "summary", "author", "licence", "categories",
-	"motion_level", "status", "engine", "requires", "pages",
+	"motion_level", "status", "engine", "requires", "pages", "kind",
 }  # fmt: skip
+KINDS = ("template", "site")
+MEDIA_PREFIX = "media:"
+MEDIA_TYPES = (".png", ".jpg", ".jpeg", ".webp")
+MAX_MEDIA_FILES = 200
 MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badge", "new_tab", "children"}
 RECORD_KEYS = {"title", "slug", "studio_status", "sort_order", "values"}
 WEBSITE_KEYS = {
@@ -83,6 +94,13 @@ def load(package_id: str) -> dict:
 	folder = package_dirs().get(package_id)
 	if not folder:
 		raise PackageError(_("The template {0} isn't installed on this site.").format(package_id))
+	return load_folder(folder)
+
+
+def load_folder(folder: str) -> dict:
+	folder = os.path.realpath(folder)
+	if not os.path.isfile(os.path.join(folder, "manifest.json")):
+		raise PackageError(_("{0} isn't a Studio package folder (no manifest.json).").format(folder))
 	manifest = _read_json(os.path.join(folder, "manifest.json"))
 	pkg = {
 		"folder": folder,
@@ -92,6 +110,7 @@ def load(package_id: str) -> dict:
 		"menus": _read_json(os.path.join(folder, "menus.json")),
 		"pages": {},
 		"content": {},
+		"media": _read_json(os.path.join(folder, "media.json")) if os.path.isfile(os.path.join(folder, "media.json")) else {},
 	}
 	for key in manifest.get("pages") or []:
 		path = os.path.join(folder, "pages", f"{key}.json")
@@ -142,6 +161,60 @@ def _refs(value, found: set):
 			_refs(v, found)
 
 
+def _media_refs(value, found: set):
+	if isinstance(value, dict):
+		for v in value.values():
+			_media_refs(v, found)
+	elif isinstance(value, list):
+		for v in value:
+			_media_refs(v, found)
+	elif isinstance(value, str) and value.startswith(MEDIA_PREFIX):
+		found.add(value[len(MEDIA_PREFIX) :])
+
+
+def _media_subst(value, assets: dict):
+	if isinstance(value, dict):
+		return {k: _media_subst(v, assets) for k, v in value.items()}
+	if isinstance(value, list):
+		return [_media_subst(v, assets) for v in value]
+	if isinstance(value, str) and value.startswith(MEDIA_PREFIX):
+		return assets.get(value[len(MEDIA_PREFIX) :], value)
+	return value
+
+
+class _MediaPlaceholder(dict):
+	"""Stands in for imported assets while a package is checked (a valid asset name for every reference)."""
+
+	def get(self, _key, _default=None):
+		return "pkgmedia01"
+
+
+def media_files(pkg: dict) -> set[str]:
+	"""Every media file the package refers to."""
+	found = set()
+	_media_refs(pkg["pages"], found)
+	_media_refs(pkg["content"], found)
+	_media_refs(pkg["website"], found)
+	return found
+
+
+def _check_media(pkg: dict) -> list[str]:
+	errors = []
+	refs = media_files(pkg)
+	if len(refs) > MAX_MEDIA_FILES:
+		errors.append(_("A package can bring at most {0} pictures.").format(MAX_MEDIA_FILES))
+	base = os.path.realpath(os.path.join(pkg["folder"], "media"))
+	for ref in sorted(refs):
+		path = os.path.realpath(os.path.join(base, ref))
+		if not path.startswith(base + os.sep) or os.path.splitext(ref)[1].lower() not in MEDIA_TYPES:
+			errors.append(_("media:{0} isn't a picture inside the package's media folder.").format(ref))
+		elif not os.path.isfile(path):
+			errors.append(_("media:{0} is missing from the media folder.").format(ref))
+		elif "alt" not in (pkg["media"].get(ref) or {}):
+			errors.append(_("media.json: give media:{0} alt text (an empty alt marks it decorative).").format(ref))
+	return errors
+
+
 def _resolve_refs(value, pages: dict):
 	if isinstance(value, dict):
 		out = {k: _resolve_refs(v, pages) for k, v in value.items()}
@@ -168,6 +241,9 @@ def check(pkg: dict) -> dict:
 		errors.append(_("The package version must look like 1.0.0."))
 	if m.get("status") not in ("production", "concept"):
 		errors.append(_("The status must be production or concept."))
+	if m.get("kind", "template") not in KINDS:
+		errors.append(_("The kind must be template or site."))
+	errors += _check_media(pkg)
 	try:
 		semver.check_range(m.get("engine") or "")
 		if not semver.satisfies(ENGINE_VERSION, m["engine"]):
@@ -232,7 +308,10 @@ def check(pkg: dict) -> dict:
 			for r in refs - page_keys:
 				errors.append(_("{0} ({1}): links to an unknown page @{2}.").format(where, skey, r))
 			props = S.apply_defaults(
-				_resolve_refs(copy.deepcopy(s.get("props") or {}), {k: "x" for k in page_keys}),
+				_media_subst(
+					_resolve_refs(copy.deepcopy(s.get("props") or {}), {k: "x" for k in page_keys}),
+					_MediaPlaceholder(),
+				),
 				comp.props_schema,
 			)
 			for p in S.validate(props, comp.props_schema, "props", icons=None):
@@ -386,10 +465,14 @@ def summary(pkg: dict) -> dict:
 
 
 def list_packages() -> list[dict]:
+	"""Templates in installed apps (site data packages aren't templates and aren't listed)."""
 	out = []
 	for pid in package_dirs():
 		try:
-			out.append(summary(load(pid)))
+			pkg = load(pid)
+			if pkg["manifest"].get("kind", "template") != "template":
+				continue
+			out.append(summary(pkg))
 		except Exception as e:
 			out.append({"id": pid, "name": pid, "errors": [str(e)], "missing": [], "installable": False})
 	return out
@@ -427,6 +510,22 @@ def create_website(package_id: str, idempotency_key: str | None = None) -> dict:
 
 	require_capability("administer")
 	pkg = load(package_id)
+	if pkg["manifest"].get("kind", "template") != "template":
+		raise PackageError(_("{0} is site data, not a template.").format(package_id))
+	return _create(pkg, idempotency_key)
+
+
+def create_website_from_folder(folder: str, idempotency_key: str | None = None) -> dict:
+	"""Create this site's Studio website from a package folder on the server, such as a business's own site
+	data kept outside the product (Studio Administrator; run from the bench)."""
+	from abenext_studio.permissions import require_capability
+
+	require_capability("administer")
+	return _create(load_folder(folder), idempotency_key)
+
+
+def _create(pkg: dict, idempotency_key: str | None = None) -> dict:
+	package_id = pkg["manifest"].get("id")
 	info = summary(pkg)
 	if info["errors"] or info["missing"]:
 		raise PackageError(
@@ -561,6 +660,24 @@ def _install(pkg: dict, log: _Log) -> str:
 		theme.flags.ignore_studio_guard = True
 		theme.save(ignore_permissions=True)
 
+		assets = {}
+		if media_files(pkg):
+			log.step("media")
+			from abenext_studio.engine import media as media_engine
+
+			for ref in sorted(media_files(pkg)):
+				meta = pkg["media"].get(ref) or {}
+				with open(os.path.join(pkg["folder"], "media", ref), "rb") as f:
+					asset = media_engine.create_asset(
+						f.read(), os.path.basename(ref), title=meta.get("title"), alt=meta.get("alt") or None, website=website.name
+					)
+				if meta.get("credit") and asset.meta.has_field("credit"):
+					asset.db_set("credit", meta["credit"][:140])
+				assets[ref] = asset.name
+				log.add("Studio Asset", asset.name)
+		pkg = {**pkg, "pages": _media_subst(pkg["pages"], assets), "content": _media_subst(pkg["content"], assets)}
+		sample = 0 if m.get("kind") == "site" else 1
+
 		log.step("pages")
 		names = {}
 		scaffold_home = website.home_page
@@ -624,7 +741,7 @@ def _install(pkg: dict, log: _Log) -> str:
 		website.flags.ignore_studio_guard = True
 		website.save(ignore_permissions=True)
 
-		log.step("sample content")
+		log.step("content")
 		created_records = {}
 		for key in keys:
 			ct = collections.get(key)
@@ -644,7 +761,7 @@ def _install(pkg: dict, log: _Log) -> str:
 						"slug": r["slug"],
 						"studio_status": r.get("studio_status", "Draft"),
 						"sort_order": r.get("sort_order", 0),
-						"is_sample": 1,
+						"is_sample": sample,
 						"origin_id": f"{pid}:{key}:{r['slug']}",
 						**values,
 					}

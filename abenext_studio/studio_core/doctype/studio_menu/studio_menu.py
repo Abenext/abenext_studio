@@ -4,10 +4,10 @@ import frappe
 from frappe import _
 
 from abenext_studio.engine.ids import is_item_id, new_item_id
+from abenext_studio.engine.sanitize import is_safe_url
 from abenext_studio.engine.revisions import StudioDraftDocument
 
 ANCHOR = re.compile(r"^[a-z][a-z0-9-]{0,62}$")
-SAFE_URL = re.compile(r"^(https?://[^\s<>\"']+|mailto:[^\s<>\"']+|tel:\+?[0-9 ()-]{3,30})$", re.I)
 
 
 class StudioMenu(StudioDraftDocument):
@@ -33,9 +33,9 @@ class StudioMenu(StudioDraftDocument):
 				if not ANCHOR.match(item.anchor):
 					frappe.throw(_("{0}: enter an anchor such as industries.").format(label))
 			elif item.link_type == "External URL":
-				if not SAFE_URL.match((item.url or "").strip()):
+				if not is_safe_url(item.url):
 					frappe.throw(
-						_("{0}: links must start with https://, http://, mailto: or tel:.").format(label)
+						_("{0}: links must be a path on this site (/pricing) or start with https://, http://, mailto: or tel:.").format(label)
 					)
 				item.url = item.url.strip()
 				item.page = None

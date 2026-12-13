@@ -559,6 +559,9 @@ def install_standard(keys=None, website: str | None = None) -> list[str]:
 			ct = frappe.get_doc("Studio Content Type", key)
 			have = {f.fieldname for f in ct.fields}
 			added = not ct.doctype_name  # saving again finishes an interrupted install
+			if ct.get("website") and not frappe.db.exists("Studio Website", ct.website):
+				ct.website = website  # the website it was made for was deleted; collections outlive websites
+				added = True
 			for f in d["fields"]:
 				if f["fieldname"] not in have:
 					ct.append("fields", f)

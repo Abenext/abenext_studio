@@ -12,6 +12,11 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Component manifest key `capabilities` (`forms`) and the engine form helper `runtime/forms.js` (R45).
 - `collection.case-study-explorer` (1.0.0): projects as accessible tabs beside or above the chosen project's cover,
   challenge, numbered steps with kinds, results and pictures; without JavaScript every project is shown in turn.
+- Site data packages (`"kind": "site"`), package pictures from `media/`, installation from a folder (R49).
+- `collection.detail` 1.1.0 shows list fields (steps, pictures); `showcase.app-demo-tabs` 1.1.0 allows 8 tabs;
+  `collection.case-study-explorer` 1.1.0 shows short names, sectors and a site's own names for kinds of step.
+- Case Study: Short name and Sector fields. Menus: links to paths on the same site. 12 more icons.
+- Fix: installing standard collections no longer fails when the website that created them was deleted.
 - Templates screen: template library, review dialog with compatibility, where each page will go and colours,
   "Use this template" for administrators, template history.
 - Template installation moves pages off addresses already used on the site (R48; closes K31).

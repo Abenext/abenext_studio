@@ -25,3 +25,14 @@
 @media (max-width: 899.98px) {
 	.stu-c-collection-detail--v-split .stu-c-collection-detail__head, .stu-c-collection-detail__content { grid-template-columns: minmax(0, 1fr); }
 }
+.stu-c-collection-detail__steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.stu-c-collection-detail__steps > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.stu-c-collection-detail__step-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--stu-surface-tint); color: var(--stu-brand); }
+.stu-c-collection-detail__step-icon .stu-icon { width: 18px; height: 18px; }
+.stu-c-collection-detail__step-kind { margin: 0 0 2px; color: var(--stu-brand); font-size: var(--stu-fs-label); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.stu-c-collection-detail__step-title { margin: 0; font-family: var(--stu-font-heading); font-size: var(--stu-fs-body); font-weight: 700; color: var(--stu-ink); }
+.stu-c-collection-detail__steps p.stu-muted { margin: 4px 0 0; }
+.stu-c-collection-detail__pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.stu-c-collection-detail__pics figure { margin: 0; }
+.stu-c-collection-detail__pic { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--stu-border); border-radius: var(--stu-r-md); }
+.stu-c-collection-detail__pics figcaption { margin-top: 6px; color: var(--stu-ink-muted); font-size: 13px; }
