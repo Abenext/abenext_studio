@@ -129,7 +129,7 @@ class TestExplorer(ContentMediaCase):
 		page.save()
 		super().tearDown()
 
-	def add_explorer(self, variant="side"):
+	def add_explorer(self, variant="side", component=EXPLORER, props=None):
 		doc = frappe.get_doc("Studio Page", self.home)
 		footer = doc.sections[-1].as_dict()
 		doc.sections = doc.sections[:-1]
@@ -137,10 +137,10 @@ class TestExplorer(ContentMediaCase):
 			"sections",
 			{
 				"section_id": "s_cse" + frappe.generate_hash(length=6),
-				"component": EXPLORER,
-				"component_version": "1.0.0",
+				"component": component,
+				"component_version": get_registry().latest(component).version,
 				"variant": variant,
-				"props": json.dumps({"heading": "Our projects", "collection": "studio.case-study"}),
+				"props": json.dumps(props or {"heading": "Our projects", "collection": "studio.case-study"}),
 			},
 		)
 		keep = ("section_id", "label", "mode", "component", "component_version", "variant", "anchor", "visibility",
@@ -197,3 +197,17 @@ class TestExplorer(ContentMediaCase):
 		html = html_of(serve("/")).decode()
 		self.assertNotIn('role="tab"', html)
 		self.assertIn("Only one", html)
+
+	def test_photo_cards_variant(self):
+		pic = self.upload()
+		content_api.save_record("studio.industry", {"title": "With photo", "icon": "factory", "image": pic.name, "studio_status": "Approved", "sort_order": 1})
+		content_api.save_record("studio.industry", {"title": "Icon only", "icon": "layers", "studio_status": "Approved", "sort_order": 2})
+		self.assertEqual(get_registry().latest("collection.cards").version, "1.1.0")
+		self.add_explorer("photo", "collection.cards", {"heading": "Industries", "collection": "studio.industry"})
+		engine.publish(self.website)
+		html = html_of(serve("/")).decode()
+		main = html[html.index("<main") : html.index("</main>")]
+		self.assertEqual(main.count("stu-c-collection-cards__badge"), 2)
+		self.assertEqual(main.count("stu-c-collection-cards__photo-img"), 1)
+		self.assertEqual(main.count("stu-c-collection-cards__ghost"), 1, "no photo: the icon on a gradient")
+		self.assertNotRegex(html, r"\sstyle=\"")

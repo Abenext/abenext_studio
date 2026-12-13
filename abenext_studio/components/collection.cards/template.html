@@ -11,6 +11,20 @@
 		{% if cards %}
 		<ul class="stu-c-collection-cards__list" role="list" {{ anim("cards") }}>
 			{% for c in cards %}
+			{% if variant == 'photo' %}
+			<li class="stu-c-collection-cards__card stu-c-collection-cards__photo-card" data-stu-item>
+				<div class="stu-c-collection-cards__photo{% if not (c.image and c.image.src) %} is-plain{% endif %}">
+					{% if c.image and c.image.src %}{{ img(c.image, "stu-c-collection-cards__photo-img", sizes="(min-width: 900px) 33vw, 100vw") }}{% else %}<span class="stu-c-collection-cards__ghost" aria-hidden="true">{{ icon(c.icon or "layers", size=160) }}</span>{% endif %}
+				</div>
+				<div class="stu-c-collection-cards__photo-body">
+					<span class="stu-c-collection-cards__badge" aria-hidden="true">{{ icon(c.icon or "layers", size=26) }}</span>
+					{% if preview and c.unapproved %}<span class="stu-c-collection-cards__draft">Draft: not published yet</span>{% endif %}
+					<h3 class="stu-h4 stu-c-collection-cards__title">{% if c.href %}<a class="stu-c-collection-cards__cover" href="{{ c.href }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</h3>
+					{% if c.summary %}<p class="stu-muted {{ hide_m('summary') }}">{{ c.summary }}</p>{% endif %}
+					<div class="stu-c-collection-cards__foot" aria-hidden="true"><span class="stu-c-collection-cards__bar"></span>{% if c.href %}<span class="stu-c-collection-cards__go">{{ icon("arrow-right", size=20) }}</span>{% endif %}</div>
+				</div>
+			</li>
+			{% else %}
 			<li class="stu-c-collection-cards__card" data-stu-item>
 				{% if variant != 'icons' and c.image and c.image.src %}<div class="stu-c-collection-cards__media">{{ img(c.image, "stu-c-collection-cards__img", sizes="(min-width: 900px) 33vw, 100vw") }}</div>{% endif %}
 				<div class="stu-c-collection-cards__body">
@@ -21,6 +35,7 @@
 					{% if c.href and props.link_label %}<span class="stu-c-collection-cards__more" aria-hidden="true">{{ props.link_label }}{{ icon("arrow-right", size=18) }}</span>{% endif %}
 				</div>
 			</li>
+			{% endif %}
 			{% endfor %}
 		</ul>
 		{% elif preview %}

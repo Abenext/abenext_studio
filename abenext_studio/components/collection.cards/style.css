@@ -39,3 +39,34 @@
 .stu-c-collection-cards__draft { justify-self: start; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--stu-border); font-size: var(--stu-fs-label); font-weight: 600; color: var(--stu-ink-muted); }
 .stu-c-collection-cards__empty { padding: 28px; border: 1px dashed var(--stu-border); border-radius: var(--stu-r-lg); color: var(--stu-ink-muted); text-align: center; }
 .stu-c-collection-cards--v-icons .stu-c-collection-cards__body { padding-top: 26px; }
+/* Photo variant: wide picture, overlapping icon badge, growing bar and arrow on hover */
+.stu-c-collection-cards__photo { position: relative; aspect-ratio: 16 / 8.2; overflow: hidden; background: linear-gradient(135deg, var(--stu-surface-dark), var(--stu-surface-dark-elevated)); }
+.stu-c-collection-cards--s-image-ratio-square .stu-c-collection-cards__photo { aspect-ratio: 4 / 3; }
+.stu-c-collection-cards--s-image-ratio-portrait .stu-c-collection-cards__photo { aspect-ratio: 1 / 1; }
+.stu-c-collection-cards__photo-img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform 900ms var(--stu-ease-standard); }
+.stu-c-collection-cards__photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, transparent, var(--stu-surface)); pointer-events: none; }
+.stu-c-collection-cards__wrap.stu-surface-dark .stu-c-collection-cards__photo::after { background: linear-gradient(180deg, transparent, var(--stu-surface-dark-elevated)); }
+.stu-c-collection-cards__ghost { position: absolute; right: 8%; top: 8%; color: var(--stu-ink-inverse); opacity: 0.2; }
+.stu-c-collection-cards__ghost .stu-icon { width: 160px; height: 160px; stroke-width: 1.2; }
+.stu-c-collection-cards__photo-body { position: relative; display: flex; flex: 1; flex-direction: column; gap: 8px; margin-top: -34px; padding: 0 26px 22px; }
+.stu-c-collection-cards__badge {
+	position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 8px; border-radius: 18px;
+	border: 1px solid var(--stu-border); background: linear-gradient(145deg, var(--stu-surface), var(--stu-surface-tint)); color: var(--stu-brand); box-shadow: var(--stu-shadow-lg);
+	transition: transform 500ms var(--stu-ease-standard), background-color 200ms, color 200ms;
+}
+.stu-c-collection-cards__badge .stu-icon { width: 26px; height: 26px; }
+.stu-c-collection-cards__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; }
+.stu-c-collection-cards__bar { width: 44px; height: 3px; border-radius: 3px; background: var(--stu-brand); transition: width 500ms var(--stu-ease-standard); }
+.stu-c-collection-cards__go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--stu-brand); transition: background-color 200ms, color 200ms, transform 400ms var(--stu-ease-standard); }
+.stu-c-collection-cards__go .stu-icon { width: 20px; height: 20px; }
+.stu-c-collection-cards__photo-card { box-shadow: var(--stu-shadow-sm); transition: transform 450ms var(--stu-ease-standard), box-shadow 200ms; }
+.stu-c-collection-cards__photo-card:hover, .stu-c-collection-cards__photo-card:focus-within { transform: translateY(-4px); box-shadow: var(--stu-shadow-lg); }
+.stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__photo-img { transform: scale(1.07); }
+.stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__badge { background: var(--stu-brand); color: var(--stu-ink-inverse); transform: rotate(-8deg) scale(1.06); }
+.stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__bar { width: 110px; }
+.stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__go, .stu-c-collection-cards__photo-card:focus-within .stu-c-collection-cards__go { background: var(--stu-brand); color: var(--stu-ink-inverse); transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+	.stu-c-collection-cards__photo-card, .stu-c-collection-cards__photo-card:hover { transform: none; transition: none; }
+	.stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__photo-img, .stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__badge { transform: none; }
+	.stu-c-collection-cards__photo-img, .stu-c-collection-cards__badge, .stu-c-collection-cards__bar, .stu-c-collection-cards__go { transition: none; }
+}

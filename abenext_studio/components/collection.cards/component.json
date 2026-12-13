@@ -1,34 +1,107 @@
 {
 	"id": "collection.cards",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"name": "Collection cards",
 	"category": "cards",
-	"description": "Cards filled from a collection, such as services, industries or case studies. Approved records appear automatically, each linking to its own page when the collection has a detail page.",
-	"tags": ["services", "industries", "projects", "portfolio", "collection"],
+	"description": "Cards filled from a collection, such as services, industries or case studies. Approved records appear automatically, each linking to its own page when there is one. Variants: grid, rows, icons, or photo cards with an icon badge.",
+	"tags": [
+		"services",
+		"industries",
+		"projects",
+		"portfolio",
+		"collection"
+	],
 	"engine": ">=1.0.0 <2.0.0",
 	"variants": [
-		{ "id": "grid", "name": "Grid" },
-		{ "id": "rows", "name": "Rows, image beside text" },
-		{ "id": "icons", "name": "Icons, no images" }
+		{
+			"id": "grid",
+			"name": "Grid"
+		},
+		{
+			"id": "rows",
+			"name": "Rows, image beside text"
+		},
+		{
+			"id": "icons",
+			"name": "Icons, no images"
+		},
+		{
+			"id": "photo",
+			"name": "Photo cards with an icon"
+		}
 	],
 	"props_schema": {
 		"type": "object",
-		"required": ["collection"],
+		"required": [
+			"collection"
+		],
 		"properties": {
-			"eyebrow": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Small heading above" },
-			"heading": { "type": "string", "maxLength": 120, "x-role": "content", "x-widget": "textarea", "title": "Heading" },
-			"lead": { "type": "string", "maxLength": 320, "x-role": "content", "x-widget": "textarea", "title": "Introduction" },
-			"collection": { "type": "string", "maxLength": 80, "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$", "x-role": "design", "x-widget": "collection", "title": "Collection" },
-			"limit": { "type": "integer", "minimum": 1, "maximum": 24, "default": 6, "x-role": "design", "x-widget": "number", "title": "Cards shown at most" },
-			"link_label": { "type": "string", "maxLength": 40, "x-role": "content", "x-widget": "text", "title": "Link text on each card" },
-			"more": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Button below the cards" }
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"collection": {
+				"type": "string",
+				"maxLength": 80,
+				"pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+				"x-role": "design",
+				"x-widget": "collection",
+				"title": "Collection"
+			},
+			"limit": {
+				"type": "integer",
+				"minimum": 1,
+				"maximum": 24,
+				"default": 6,
+				"x-role": "design",
+				"x-widget": "number",
+				"title": "Cards shown at most"
+			},
+			"link_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Link text on each card"
+			},
+			"more": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Button below the cards"
+			}
 		},
 		"$defs": {
 			"cta": {
 				"type": "object",
 				"properties": {
-					"label": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Label" },
-					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
 				}
 			}
 		}
@@ -36,19 +109,71 @@
 	"style_schema": {
 		"type": "object",
 		"properties": {
-			"surface": { "enum": ["default", "alt", "tint", "dark"], "default": "default", "title": "Background" },
-			"columns": { "enum": ["2", "3"], "default": "3", "title": "Columns on large screens" },
-			"image_ratio": { "enum": ["landscape", "square", "portrait"], "default": "landscape", "title": "Image shape" }
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "default",
+				"title": "Background"
+			},
+			"columns": {
+				"enum": [
+					"2",
+					"3"
+				],
+				"default": "3",
+				"title": "Columns on large screens"
+			},
+			"image_ratio": {
+				"enum": [
+					"landscape",
+					"square",
+					"portrait"
+				],
+				"default": "landscape",
+				"title": "Image shape"
+			}
 		}
 	},
-	"responsive": { "hideable": { "lead": "Introduction", "summary": "Card summaries" } },
+	"responsive": {
+		"hideable": {
+			"lead": "Introduction",
+			"summary": "Card summaries"
+		}
+	},
 	"animations": {
 		"targets": {
-			"intro": { "label": "Introduction entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" },
-			"cards": { "label": "Cards", "kind": "group", "allowed": ["reveal", "hover-lift", "none"], "default": "reveal" }
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"cards": {
+				"label": "Cards",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"hover-lift",
+					"none"
+				],
+				"default": "reveal"
+			}
 		}
 	},
-	"a11y": { "landmark": "none", "heading_levels": ["h2", "h3"] },
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2",
+			"h3"
+		]
+	},
 	"defaults": {
 		"variant": "grid",
 		"props": {

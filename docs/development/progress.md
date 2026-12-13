@@ -34,7 +34,7 @@ Plan and source review: `docs/elevate/source-review.md`.
 | `form.enquiry` (1.0.0) → Studio Enquiry and ERPNext Lead, email to the website's contact address | ✅ | 1.6c: works without JavaScript, honeypot, 10 messages per hour per address, keeps working when the licence is read-only (R44, R45) |
 | Analytics setting: None (default), Plausible or Google Analytics 4 | ✅ | 1.6c: Studio Administrator only; part of the publication, so rollback restores it; provider hosts added to that publication's security policy only; previews never track (C6, R46) |
 | `collection.case-study-explorer` (1.0.0); collection field types Icon and List; Case Study gains icon, steps and gallery; list editor in Content | ✅ | 1.6c: accessible tabs (list beside or above), every project shown without JavaScript, steps with kinds and icons, results, pictures; list pictures are published, checked and counted as used (R47) |
-| Photo cards variant for `collection.cards` (Industries) | ⬜ | 1.6c |
+| Photo cards variant for `collection.cards` (1.1.0), for industries and similar | ✅ | 1.6c: wide picture or the record's icon on a gradient, overlapping icon badge, bar and arrow on hover; reduced motion respected |
 | abenext.com as site data in the isolated environment, side-by-side screenshots | ⬜ | 1.6c (acceptance) |
 | Templates screen in the shell | ⬜ | 1.6c; API ready |
 | Python tests 128, shell unit tests 13, browser checks 15 + 37 + 35 + 35 | ✅ | After 1.6b |
