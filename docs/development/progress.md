@@ -36,7 +36,8 @@ Plan and source review: `docs/elevate/source-review.md`.
 | `collection.case-study-explorer` (1.0.0); collection field types Icon and List; Case Study gains icon, steps and gallery; list editor in Content | ✅ | 1.6c: accessible tabs (list beside or above), every project shown without JavaScript, steps with kinds and icons, results, pictures; list pictures are published, checked and counted as used (R47) |
 | Photo cards variant for `collection.cards` (1.1.0), for industries and similar | ✅ | 1.6c: wide picture or the record's icon on a gradient, overlapping icon badge, bar and arrow on hover; reduced motion respected |
 | abenext.com as site data in the isolated environment, side-by-side screenshots | ⬜ | 1.6c (acceptance) |
-| Templates screen in the shell | ⬜ | 1.6c; API ready |
+| Templates screen in the shell | ✅ | 1.6c: library with category filter, status, motion level, pages and sample content; review dialog with compatibility (components, animations), where each page will go on this site, colours, licence; "Use this template" with confirmation for administrators on a site without a website, with a plain reason otherwise; template history. Live package preview before installing: 1.8 |
+| Template pages move off taken addresses | ✅ | 1.6c: a page whose first path segment is used by another app or a published Web Page moves with its detail pages to a free one (/work → /our-work); shown before installing (R48). Closes K31 |
 | Python tests 128, shell unit tests 13, browser checks 15 + 37 + 35 + 35 | ✅ | After 1.6b |
 
 ## Milestone 1.5 — Content and media management (accepted 1 Dec 2026)

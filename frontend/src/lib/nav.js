@@ -7,7 +7,7 @@ export const NAV_GROUPS = [
 			{ key: "overview", label: "Overview", icon: "LayoutDashboard", path: "/", status: "ready" },
 			{ key: "pages", label: "Pages", icon: "FileText", path: "/pages", status: "ready" },
 			{ key: "editor", label: "Visual editor", icon: "PanelsTopLeft", path: "/editor", status: "planned", milestone: "Phase 2", capability: "edit_content" },
-			{ key: "templates", label: "Templates", icon: "LayoutGrid", path: "/templates", status: "planned", milestone: "1.6", capability: "manage_templates" },
+			{ key: "templates", label: "Templates", icon: "LayoutGrid", path: "/templates", status: "ready", capability: "manage_templates" },
 		],
 	},
 	{

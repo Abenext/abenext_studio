@@ -97,8 +97,11 @@ class TestTemplates(StudioTestCase):
 				"Studio Page", fields=["name", "route", "page_type", "content_type", "origin_id"]
 			)
 		}
-		self.assertEqual(set(pages), {"/", "/work", "/work/{slug}", "/services/{slug}", "/contact-us"})
-		self.assertEqual(pages["/work/{slug}"].page_type, "Collection detail")
+		plan = packages.plan_routes(packages.load("elevate"))
+		work = plan["work-detail"]["route"]
+		self.assertEqual(set(pages), {r["route"] for r in plan.values()})
+		self.assertEqual(plan["work"]["route"].rstrip("/") + "/{slug}", work, "a moved listing keeps its detail pages below it")
+		self.assertEqual(pages[work].page_type, "Collection detail")
 		self.assertEqual(pages["/"].origin_id, "elevate:home")
 		home = frappe.get_doc("Studio Page", w.home_page)
 		self.assertEqual(home.sections[0].origin_id, "elevate:home:header")
@@ -163,3 +166,30 @@ class TestTemplates(StudioTestCase):
 		self.assertIn("disk full", inst.error)
 		retry = packages.create_website("elevate")
 		self.assertEqual(retry["status"], "Installed", "the same key can be retried")
+
+	def test_taken_routes_move_with_their_detail_pages(self):
+		from unittest.mock import patch
+
+		from abenext_studio.engine import routing
+
+		pkg = packages.load("elevate")
+		taken = {"/work": "another_app", "/our-work": "another_app"}
+		with patch.object(routing, "reserved_owner", lambda r: taken.get("/" + r.strip("/").split("/")[0])):
+			plan = packages.plan_routes(pkg)
+		self.assertEqual((plan["work"]["route"], plan["work-detail"]["route"]), ("/work-2", "/work-2/{slug}"))
+		self.assertIn("another_app", plan["work"]["reason"])
+		self.assertEqual(plan["contact"]["route"], plan["contact"]["wanted"], "free routes stay as they are")
+		self.assertEqual(plan["home"]["route"], "/")
+
+	def test_template_detail_api(self):
+		from abenext_studio.api import templates as templates_api
+
+		info = templates_api.get_template("elevate")
+		self.assertEqual(info["id"], "elevate")
+		self.assertEqual(set(info["route_plan"]), {"home", "work", "work-detail", "service-detail", "contact"})
+		self.assertTrue(all(c["have"] for c in info["components"]), info["components"])
+		self.assertEqual(info["collection_labels"]["studio.case-study"], "Case Study")
+		self.assertIn("installations", info)
+		with self.assertRaises(frappe.DoesNotExistError):
+			templates_api.get_template("no-such-template")
+

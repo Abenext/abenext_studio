@@ -290,9 +290,63 @@ def check(pkg: dict) -> dict:
 	return {"errors": errors, "missing": missing, "ok": not errors and not missing}
 
 
+def _segment_free(segment: str, taken: set) -> bool:
+	from abenext_studio.engine import routing
+
+	if segment in taken:
+		return False
+	try:
+		routing.check_route("/" + segment)
+		return True
+	except routing.RouteError:
+		return False
+
+
+def plan_routes(pkg: dict) -> dict:
+	"""Where each template page will live on this site. A page whose first path segment is already served by
+	another app or a published Web Page moves, with every page below it, to a free segment (/work becomes
+	/our-work, then /work-2…). Template links point at pages, not routes, so they follow (R48)."""
+	from abenext_studio.engine import routing
+
+	pages = {k: p for k, p in pkg["pages"].items() if p}
+	firsts = {str(p.get("route", "/")).strip("/").split("/")[0] for k, p in pages.items() if k != "home"} - {""}
+	moved, taken = {}, set(firsts)
+	for seg in sorted(firsts):
+		probe = "/" + seg
+		try:
+			routing.check_route(probe)
+			continue
+		except routing.RouteError as e:
+			reason = str(e)
+		for candidate in [f"our-{seg}", *[f"{seg}-{i}" for i in range(2, 10)]]:
+			if _segment_free(candidate, taken):
+				moved[seg] = (candidate, reason)
+				taken.add(candidate)
+				break
+		else:
+			moved[seg] = (None, reason)
+	plan = {}
+	for key, p in pages.items():
+		wanted = str(p.get("route") or "/")
+		seg = wanted.strip("/").split("/")[0]
+		if key == "home" or seg not in moved:
+			plan[key] = {"title": p.get("title"), "route": wanted, "wanted": wanted, "reason": None}
+			continue
+		new, reason = moved[seg]
+		route = ("/" + new + wanted[len(seg) + 1 :]) if new else None
+		plan[key] = {"title": p.get("title"), "route": route, "wanted": wanted, "reason": reason}
+	return plan
+
+
 def summary(pkg: dict) -> dict:
 	m = pkg["manifest"]
 	report = check(pkg)
+	reg = get_registry()
+	routes = plan_routes(pkg)
+	blocked = [r["wanted"] for r in routes.values() if r["route"] is None]
+	if blocked:
+		report["missing"].append(_("A free address for {0}.").format(", ".join(blocked)))
+		report["ok"] = False
 	return {
 		"id": m.get("id"),
 		"name": m.get("name"),
@@ -306,7 +360,24 @@ def summary(pkg: dict) -> dict:
 			{"key": k, "title": (p or {}).get("title"), "route": (p or {}).get("route")}
 			for k, p in pkg["pages"].items()
 		],
+		"route_plan": routes,
+		"components": [
+			{"id": cid, "wants": spec, "have": (reg.latest(cid).version if reg.latest(cid) else None)}
+			for cid, spec in sorted(((m.get("requires") or {}).get("components") or {}).items())
+		],
+		"presets": [
+			{"id": pid, "wants": spec, "have": (reg.preset(pid).version if reg.preset(pid) else None)}
+			for pid, spec in sorted(((m.get("requires") or {}).get("presets") or {}).items())
+		],
+		"licence": m.get("licence") or {},
+		"swatches": {
+			k: v for k, v in theme_tokens(pkg)["colors"].items() if k in ("brand", "action", "ink", "surface-tint", "surface-dark")
+		},
 		"collections": {k: len(v) for k, v in pkg["content"].items()},
+		"collection_labels": {
+			k: ((collections.standard_definitions().get(k) or collections.get(k) or {}).get("label") or k)
+			for k in pkg["content"]
+		},
 		"sha256": pkg["sha256"],
 		"errors": report["errors"],
 		"missing": report["missing"],
@@ -493,6 +564,7 @@ def _install(pkg: dict, log: _Log) -> str:
 		log.step("pages")
 		names = {}
 		scaffold_home = website.home_page
+		routes = plan_routes(pkg)
 		for key, spec in pkg["pages"].items():
 			if key == "home":
 				names[key] = scaffold_home
@@ -502,7 +574,7 @@ def _install(pkg: dict, log: _Log) -> str:
 					"doctype": "Studio Page",
 					"website": website.name,
 					"title": spec["title"],
-					"route": spec["route"],
+					"route": routes[key]["route"],
 					"page_type": spec.get("page_type", "Standard"),
 					"content_type": spec.get("content_type"),
 					"status": "Draft",
