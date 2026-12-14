@@ -5,12 +5,12 @@
 
 | | |
 |---|---|
-| **Last updated** | 13 Dec 2026 |
+| **Last updated** | 14 Dec 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
-| **Current milestone** | 1.6 Elevate implementation — **built (1.6a, 1.6b and 1.6c done 13 Dec 2026); awaiting your review of the abenext.com comparison**. 1.5 accepted on 1 Dec 2026 (local publish/rollback check still pending on your bench) |
-| **Next milestone** | 1.6 complete on 13 Dec 2026, awaiting owner review of the abenext.com comparison. Then 1.7: close the listed layout differences, visual regression, migration plan |
+| **Current milestone** | 1.7 Migration and validation — **1.7a done 14 Dec 2026** (abenext.com rebuilt from the architecture v2 website: 33 pages, 7 new components, branch `milestone-1.7a`). 1.6 approved by the owner on 14 Dec 2026 |
+| **Next milestone** | 1.7b visual regression at 390 / 768 / 1440 and the eight open differences; 1.7c route, SEO, form, security, performance, publish/rollback checks and fresh/ERPNext installs; 1.7d migration proposal |
 | **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. Integration follows your review of 1.6 |
-| **App version** | 0.1.0.dev5 |
+| **App version** | 0.1.0.dev6 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
 
