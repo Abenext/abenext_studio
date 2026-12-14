@@ -97,6 +97,8 @@ def theme_css(tokens: dict) -> str:
 	lines.append(f"--stu-speed:{tokens['motion']['speed']};")
 	for key, value in tokens["motion"]["easing"].items():
 		lines.append(f"--stu-ease-{key}:{value};")
+	if (tokens.get("details") or {}).get("eyebrow") == "dash":
+		lines.append("--stu-eyebrow-ink:var(--stu-ink);--stu-eyebrow-dash:28px;--stu-eyebrow-gap:12px;")
 	return ":root{" + "".join(lines) + "}"
 
 

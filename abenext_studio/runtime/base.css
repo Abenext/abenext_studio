@@ -38,9 +38,10 @@ a:hover { color: var(--stu-link-hover); }
 .stu-container { width: 100%; max-width: var(--stu-container); margin-inline: auto; padding-inline: var(--stu-gutter); }
 .stu-section-y { padding-block: var(--stu-section-y); }
 .stu-eyebrow {
-	display: inline-block; font-size: var(--stu-fs-label); font-weight: 700; letter-spacing: 0.12em;
-	text-transform: uppercase; color: var(--stu-brand);
+	display: inline-flex; align-items: center; gap: var(--stu-eyebrow-gap, 0); font-size: var(--stu-fs-label); font-weight: 700;
+	letter-spacing: 0.12em; text-transform: uppercase; color: var(--stu-eyebrow-ink, var(--stu-brand));
 }
+.stu-eyebrow::before { content: ""; flex: none; width: var(--stu-eyebrow-dash, 0); height: 2px; background: var(--stu-brand); }
 .stu-lead { font-size: calc(var(--stu-fs-body) * 1.15); color: var(--stu-ink-muted); line-height: 1.65; }
 .stu-muted { color: var(--stu-ink-muted); }
 

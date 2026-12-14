@@ -1,6 +1,6 @@
 {
 	"id": "timeline.progress",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"name": "Process steps",
 	"category": "content",
 	"description": "Numbered steps joined by a line that draws itself as the section comes into view. Good for how you work, from first call to go-live. The Screens layout shows a screenshot above each step, with optional larger pictures below.",
@@ -23,6 +23,10 @@
 		{
 			"id": "screens",
 			"name": "Screenshot above each step"
+		},
+		{
+			"id": "beside-checklist",
+			"name": "Steps beside a checklist"
 		}
 	],
 	"props_schema": {
@@ -88,6 +92,56 @@
 						}
 					}
 				}
+			},
+			"checklist_heading": {
+				"type": "string",
+				"maxLength": 80,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Checklist heading (Steps beside a checklist)"
+			},
+			"checklist": {
+				"type": "array",
+				"maxItems": 10,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Checklist",
+				"items": {
+					"type": "string",
+					"maxLength": 160
+				}
+			},
+			"checklist_cta": {
+				"type": "object",
+				"x-role": "content",
+				"title": "Button below the checklist",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			},
+			"note_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Note label"
+			},
+			"note": {
+				"type": "string",
+				"maxLength": 300,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Note above the steps"
 			}
 		},
 		"$defs": {

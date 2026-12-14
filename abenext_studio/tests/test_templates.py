@@ -309,6 +309,21 @@ class TestSitePackages(StudioTestCase):
 		self.assertNotIn("<tags>", html, "FAQ data is escaped")
 		self.assertIn('"@type": "Service"', html)
 
+	def test_theme_details_are_optional_and_checked(self):
+		from abenext_studio.engine.render import theme_css
+		from abenext_studio.engine.theme import collect_errors, default_tokens
+
+		tokens = default_tokens()
+		self.assertEqual(collect_errors(tokens), [], "themes without details stay valid")
+		self.assertNotIn("--stu-eyebrow-dash", theme_css(tokens))
+		tokens["details"] = {"eyebrow": "dash"}
+		self.assertEqual(collect_errors(tokens), [])
+		self.assertIn("--stu-eyebrow-dash:28px", theme_css(tokens))
+		tokens["details"] = {"eyebrow": "sparkle"}
+		self.assertTrue(any("details.eyebrow" in e for e in collect_errors(tokens)))
+		tokens["details"] = {"shadow_glow": "on"}
+		self.assertTrue(any("details may only contain" in e for e in collect_errors(tokens)))
+
 	def test_media_references_are_checked(self):
 		for alt, ref, expect in ((None, "pics/one.png", "alt text"), ("x", "../../etc/passwd.png", "isn't a picture"), ("x", "pics/missing.png", "missing")):
 			folder = os.path.join(self.tmp, f"p{len(expect)}")

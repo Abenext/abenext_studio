@@ -1,7 +1,15 @@
 <div class="stu-c-cta-band__outer">
 	<div class="stu-c-cta-band__panel{% if style.surface == 'dark' %} stu-surface-dark{% elif style.surface == 'tint' %} stu-surface-tint{% endif %}">
+		{% if style.lines %}
+		<svg class="stu-c-cta-band__lines" viewBox="0 0 520 300" fill="none" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" {{ anim("lines") }}>
+			<path d="M20 280 C 160 280, 220 190, 290 120 S 410 20, 510 18" class="stu-c-cta-band__line" data-stu-draw data-stu-track/>
+			<path d="M90 300 C 220 290, 290 210, 340 150 S 440 70, 520 70" class="stu-c-cta-band__line stu-c-cta-band__line--soft" data-stu-draw/>
+			<circle class="stu-c-cta-band__signal" r="4" cx="20" cy="280" data-stu-signal/>
+		</svg>
+		{% endif %}
 		<div class="stu-c-cta-band__inner" {{ anim("entrance") }}>
 			<div class="stu-c-cta-band__text" data-stu-item>
+				{% if props.eyebrow %}<p class="stu-eyebrow stu-c-cta-band__eyebrow">{{ props.eyebrow }}</p>{% endif %}
 				<{{ section.heading }} class="stu-h2 stu-c-cta-band__heading">{{ props.heading }}</{{ section.heading }}>
 				{% if props.text %}<p class="stu-c-cta-band__copy">{{ props.text }}</p>{% endif %}
 			</div>

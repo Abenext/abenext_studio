@@ -60,3 +60,4 @@
 	.stu-c-showcase-app-demo-tabs__tab[aria-selected="true"]::before { left: 12px; right: 12px; top: auto; bottom: -1px; width: auto; height: 3px; }
 	.stu-c-showcase-app-demo-tabs__copy { padding: 4px; }
 }
+.stu-c-showcase-app-demo-tabs__code { padding: 6px 10px; border: 1px solid var(--stu-border); border-radius: var(--stu-r-sm); background: var(--stu-surface); font: 500 12px / 1.4 var(--stu-font-mono); color: var(--stu-ink); overflow-x: auto; max-width: 100%; white-space: nowrap; }

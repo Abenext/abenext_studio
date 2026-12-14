@@ -20,3 +20,11 @@
 @media (max-width: 767.98px) {
 	.stu-c-cta-band--v-split .stu-c-cta-band__inner { grid-template-columns: minmax(0, 1fr); }
 }
+.stu-c-cta-band__panel { position: relative; overflow: hidden; isolation: isolate; }
+.stu-c-cta-band__lines { position: absolute; z-index: -1; right: 0; top: 0; width: min(60%, 520px); height: 100%; pointer-events: none; }
+.stu-c-cta-band__line { stroke: var(--stu-brand); stroke-width: 2; stroke-linecap: round; }
+.stu-c-cta-band__line--soft { stroke-width: 1.2; opacity: 0.45; }
+.stu-c-cta-band__signal { fill: var(--stu-brand); opacity: 0; }
+.stu-c-cta-band__panel.stu-surface-dark .stu-c-cta-band__eyebrow { color: var(--stu-brand); opacity: 1; }
+.stu-c-cta-band--s-button-action .stu-c-cta-band__primary { background: var(--stu-action); color: var(--stu-action-on); }
+.stu-c-cta-band--s-button-action .stu-c-cta-band__primary:hover { background: var(--stu-action-hover); color: var(--stu-action-on); }

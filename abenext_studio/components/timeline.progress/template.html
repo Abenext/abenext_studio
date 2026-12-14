@@ -1,5 +1,15 @@
 <div class="stu-c-timeline-progress__wrap stu-section-y stu-surface-{{ style.surface }}">
-	<div class="stu-container">
+	<div class="stu-container{% if variant == 'beside-checklist' %} stu-c-timeline-progress__split{% endif %}">
+		{% if variant == 'beside-checklist' %}
+		{% set c_href = link(props.checklist_cta.target) if props.checklist_cta and props.checklist_cta.target else none %}
+		<div class="stu-c-timeline-progress__check" {{ anim("intro") }}>
+			{% if props.checklist_heading %}<h2 class="stu-h3" data-stu-item>{{ props.checklist_heading }}</h2>{% endif %}
+			{% if props.checklist %}<ul role="list" data-stu-item>{% for c in props.checklist %}<li>{{ icon("check", size=18) }}<span>{{ c }}</span></li>{% endfor %}</ul>{% endif %}
+			{% if c_href and props.checklist_cta.label %}<p data-stu-item><a class="stu-btn stu-btn--primary" {{ link_attrs(props.checklist_cta.target) }}>{{ props.checklist_cta.label }}{{ icon("arrow-right", size=18) }}</a></p>{% endif %}
+		</div>
+		<div>
+		{% if props.note %}<div class="stu-c-timeline-progress__note">{% if props.note_label %}<p class="stu-eyebrow">{{ props.note_label }}</p>{% endif %}<p>{{ props.note }}</p></div>{% endif %}
+		{% endif %}
 		{% if props.eyebrow or props.heading or props.lead %}
 		<div class="stu-c-timeline-progress__intro" {{ anim("intro") }}>
 			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
@@ -19,6 +29,7 @@
 			</li>
 			{% endfor %}
 		</ol>
+		{% if variant == 'beside-checklist' %}</div>{% endif %}
 		{% if variant == 'screens' and props.figures %}
 		<div class="stu-c-timeline-progress__figures" {{ anim("steps") }}>
 			{% for f in props.figures %}{% if f.image and f.image.src %}<figure data-stu-item>{{ img(f.image, "stu-c-timeline-progress__fig-img", sizes="(min-width: 760px) 50vw, 100vw") }}{% if f.caption %}<figcaption class="stu-muted">{{ f.caption }}</figcaption>{% endif %}</figure>{% endif %}{% endfor %}

@@ -4,6 +4,13 @@
 {% set has_contact = props.show_contact and (site.email or site.phone or site.address) %}
 <footer class="stu-c-nav-footer-columns__bar">
 	<div class="stu-container">
+		{% set b_href = link(props.band_cta.target) if props.band_cta and props.band_cta.target else none %}
+		{% if props.band_text %}
+		<div class="stu-c-nav-footer-columns__band">
+			<p class="stu-c-nav-footer-columns__band-text">{{ props.band_text }}{% if props.band_accent %} <span>{{ props.band_accent }}</span>{% endif %}</p>
+			{% if b_href and props.band_cta.label %}<a class="stu-btn stu-btn--primary" {{ link_attrs(props.band_cta.target) }}>{{ props.band_cta.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+		</div>
+		{% endif %}
 		<div class="stu-c-nav-footer-columns__top">
 			<div class="stu-c-nav-footer-columns__brand">
 				{% if props.logo and props.logo.src %}{{ img(props.logo, "stu-c-nav-footer-columns__logo") }}{% else %}<p class="stu-c-nav-footer-columns__name">{{ site.company }}</p>{% endif %}

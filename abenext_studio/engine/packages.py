@@ -146,7 +146,7 @@ def theme_tokens(pkg: dict) -> dict:
 		tokens["type"]["families"].update(theme["type"]["families"])
 	if theme.get("type", {}).get("scale"):
 		tokens["type"]["scale"].update(theme["type"]["scale"])
-	for group in ("space", "motion"):
+	for group in ("space", "motion", "details"):
 		if isinstance(theme.get(group), dict):
 			tokens.setdefault(group, {}).update(theme[group])
 	return tokens
