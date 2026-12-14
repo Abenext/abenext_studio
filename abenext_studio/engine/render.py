@@ -270,6 +270,8 @@ class RenderContext:
 				href = self.page_href(it.page, it.anchor)
 			elif it.link_type == "Anchor":
 				href = "#" + (it.anchor or "").lstrip("#") if it.anchor else None
+			elif it.link_type == "Heading":
+				href = None
 			else:
 				href = it.url if is_safe_url(it.url) else None
 			entry = {
@@ -279,6 +281,7 @@ class RenderContext:
 				"description": it.description,
 				"badge": it.get("badge_text"),
 				"icon": it.get("icon") if it.get("icon") in self.icons else None,
+				"heading": it.link_type == "Heading",
 				"children": [],
 			}
 			by_id[it.item_id] = entry

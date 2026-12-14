@@ -2,6 +2,8 @@
 {% set brand = props.brand_text or site.name %}
 {% set cta_href = link(props.cta.target) if props.cta and props.cta.target else none %}
 {% set note_href = link(props.panel_link.target) if props.panel_link and props.panel_link.target else none %}
+{% set live = props.live_badges or ["Available", "Live"] %}
+{% set cards = props.card_menus or [] %}
 <header class="stu-c-nav-header-mega__bar stu-surface-{{ style.surface }}" data-stu-mega>
 	<div class="stu-container stu-c-nav-header-mega__inner">
 		<a class="stu-c-nav-header-mega__brand" href="{{ site.home or '#main' }}">
@@ -20,18 +22,30 @@
 					{% if it.children %}
 					<details class="stu-c-nav-header-mega__menu">
 						<summary class="stu-c-nav-header-mega__link">{{ it.label }}{{ icon("chevron-down", "stu-c-nav-header-mega__chev", size=16) }}</summary>
-						<div class="stu-c-nav-header-mega__panel">
+						{% set as_cards = it.label in cards %}
+						{% set grouped = it.children | selectattr("heading") | list | length > 0 %}
+						{% set foot = (props.menu_footers or []) | selectattr("menu", "equalto", it.label) | first %}
+						<div class="stu-c-nav-header-mega__panel{% if as_cards %} is-cards{% elif grouped %} is-grouped{% endif %}">
 							<ul class="stu-c-nav-header-mega__grid" role="list">
 								{% for ch in it.children %}
+								{% if ch.heading %}
+								<li class="stu-c-nav-header-mega__group" role="presentation">{{ ch.label }}</li>
+								{% else %}
 								<li>
-									<a class="stu-c-nav-header-mega__entry" href="{{ ch.href or '#main' }}"{% if ch.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+									<a class="stu-c-nav-header-mega__entry{% if as_cards %} stu-c-nav-header-mega__card{% endif %}" href="{{ ch.href or '#main' }}"{% if ch.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>
 										{% if ch.icon %}<span class="stu-c-nav-header-mega__icon">{{ icon(ch.icon, size=20) }}</span>{% endif %}
-										<span class="stu-c-nav-header-mega__text"><strong>{{ ch.label }}{% if ch.badge %}<span class="stu-c-nav-header-mega__badge">{{ ch.badge }}</span>{% endif %}</strong>{% if ch.description %}<small>{{ ch.description }}</small>{% endif %}</span>
+										<span class="stu-c-nav-header-mega__text"><strong>{{ ch.label }}{% if ch.badge and not as_cards %}<span class="stu-c-nav-header-mega__badge{% if ch.badge in live %} is-live{% else %} is-dev{% endif %}">{{ ch.badge }}</span>{% endif %}</strong>{% if ch.badge and as_cards %}<span class="stu-c-nav-header-mega__badge{% if ch.badge in live %} is-live{% else %} is-dev{% endif %}">{{ ch.badge }}</span>{% endif %}{% if ch.description %}<small>{{ ch.description }}</small>{% endif %}</span>
 									</a>
 								</li>
+								{% endif %}
 								{% endfor %}
 							</ul>
-							{% if props.panel_note or (note_href and props.panel_link.label) %}
+							{% if foot %}
+							<div class="stu-c-nav-header-mega__foot">
+								{% if foot.note %}<span>{{ foot.note }}</span>{% endif %}
+								{% if foot.links %}<span class="stu-c-nav-header-mega__foot-links">{% for l in foot.links %}<a {{ link_attrs(l.target) }}>{{ l.label }}{% if loop.last and not foot.note %}{% endif %}</a>{% endfor %}</span>{% endif %}
+							</div>
+							{% elif props.panel_note or (note_href and props.panel_link.label) %}
 							<div class="stu-c-nav-header-mega__foot">
 								{% if props.panel_note %}<span>{{ props.panel_note }}</span>{% endif %}
 								{% if note_href and props.panel_link.label %}<a {{ link_attrs(props.panel_link.target) }}>{{ props.panel_link.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
@@ -62,7 +76,7 @@
 						{% if it.href and not it.children %}<a class="stu-c-nav-header-mega__sheet-link" href="{{ it.href }}">{{ it.label }}</a>{% else %}<p class="stu-c-nav-header-mega__sheet-head">{{ it.label }}</p>{% endif %}
 						{% if it.children %}
 						<ul role="list" class="stu-c-nav-header-mega__sheet-sub">
-							{% for ch in it.children %}<li><a href="{{ ch.href or '#main' }}">{% if ch.icon %}{{ icon(ch.icon, size=18) }}{% endif %}<span>{{ ch.label }}</span>{% if ch.badge %}<span class="stu-c-nav-header-mega__badge">{{ ch.badge }}</span>{% endif %}</a></li>{% endfor %}
+							{% for ch in it.children %}{% if not ch.heading %}<li><a href="{{ ch.href or '#main' }}">{% if ch.icon %}{{ icon(ch.icon, size=18) }}{% endif %}<span>{{ ch.label }}</span>{% if ch.badge %}<span class="stu-c-nav-header-mega__badge{% if ch.badge in live %} is-live{% else %} is-dev{% endif %}">{{ ch.badge }}</span>{% endif %}</a></li>{% endif %}{% endfor %}
 						</ul>
 						{% endif %}
 					</li>

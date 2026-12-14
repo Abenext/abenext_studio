@@ -1,6 +1,6 @@
 {
 	"id": "form.enquiry",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"name": "Enquiry form",
 	"category": "contact",
 	"description": "A contact form that saves each message as a Studio Enquiry and, with ERPNext, adds it to a Lead. Works without JavaScript and keeps working when the Studio licence lapses.",
@@ -50,7 +50,7 @@
 			},
 			"interests": {
 				"type": "array",
-				"maxItems": 10,
+				"maxItems": 20,
 				"x-role": "content",
 				"x-widget": "list",
 				"title": "Choices for \"I'm interested in\" (leave empty to hide)",

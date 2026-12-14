@@ -1,31 +1,162 @@
 {
 	"id": "nav.header-mega",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"name": "Header with menus",
 	"category": "site",
 	"description": "Logo, a main menu whose items can open a panel of links with icons and short descriptions, and a call-to-action button. The menu comes from the website's Header menu; on phones it becomes a full-height menu.",
-	"tags": ["navigation", "menu", "logo", "megamenu"],
+	"tags": [
+		"navigation",
+		"menu",
+		"logo",
+		"megamenu"
+	],
 	"engine": ">=1.0.0 <2.0.0",
 	"variants": [
-		{ "id": "split", "name": "Menu in the middle" },
-		{ "id": "right", "name": "Menu beside the button" }
+		{
+			"id": "split",
+			"name": "Menu in the middle"
+		},
+		{
+			"id": "right",
+			"name": "Menu beside the button"
+		}
 	],
 	"props_schema": {
 		"type": "object",
 		"properties": {
-			"brand_text": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Brand name", "x-help": "Shown when there is no logo, and read out to screen readers. Leave empty to use the website name." },
-			"logo": { "$ref": "studio://image", "x-role": "content", "x-widget": "image", "title": "Logo" },
-			"cta": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Button" },
-			"panel_note": { "type": "string", "maxLength": 80, "x-role": "content", "x-widget": "text", "title": "Text at the bottom of menu panels" },
-			"panel_link": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Link at the bottom of menu panels" },
-			"menu_label": { "type": "string", "maxLength": 30, "default": "Menu", "x-role": "content", "x-widget": "text", "title": "Phone menu label" }
+			"brand_text": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Brand name",
+				"x-help": "Shown when there is no logo, and read out to screen readers. Leave empty to use the website name."
+			},
+			"logo": {
+				"$ref": "studio://image",
+				"x-role": "content",
+				"x-widget": "image",
+				"title": "Logo"
+			},
+			"cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Button"
+			},
+			"panel_note": {
+				"type": "string",
+				"maxLength": 80,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Text at the bottom of menu panels"
+			},
+			"panel_link": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Link at the bottom of menu panels"
+			},
+			"menu_label": {
+				"type": "string",
+				"maxLength": 30,
+				"default": "Menu",
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Phone menu label"
+			},
+			"card_menus": {
+				"type": "array",
+				"maxItems": 4,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Menus shown as cards (by label)",
+				"items": {
+					"type": "string",
+					"maxLength": 40
+				}
+			},
+			"live_badges": {
+				"type": "array",
+				"maxItems": 6,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Badges shown in green (others in amber)",
+				"items": {
+					"type": "string",
+					"maxLength": 30
+				}
+			},
+			"menu_footers": {
+				"type": "array",
+				"maxItems": 8,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Footer row for a menu",
+				"items": {
+					"$ref": "#/$defs/menu_footer"
+				}
+			}
 		},
 		"$defs": {
 			"cta": {
 				"type": "object",
 				"properties": {
-					"label": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Label" },
-					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			},
+			"menu_footer": {
+				"type": "object",
+				"required": [
+					"menu"
+				],
+				"properties": {
+					"menu": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Menu label"
+					},
+					"note": {
+						"type": "string",
+						"maxLength": 80,
+						"x-widget": "text",
+						"title": "Note"
+					},
+					"links": {
+						"type": "array",
+						"maxItems": 6,
+						"x-widget": "list",
+						"title": "Links",
+						"items": {
+							"type": "object",
+							"required": [
+								"label",
+								"target"
+							],
+							"properties": {
+								"label": {
+									"type": "string",
+									"maxLength": 40,
+									"x-widget": "text",
+									"title": "Label"
+								},
+								"target": {
+									"$ref": "studio://link",
+									"x-widget": "link",
+									"title": "Link"
+								}
+							}
+						}
+					}
 				}
 			}
 		}
@@ -33,20 +164,55 @@
 	"style_schema": {
 		"type": "object",
 		"properties": {
-			"surface": { "enum": ["default", "alt"], "default": "default", "title": "Background" },
-			"sticky": { "type": "boolean", "default": true, "title": "Stay at the top while scrolling" },
-			"shadow_on_scroll": { "type": "boolean", "default": true, "title": "Soft shadow after scrolling" }
+			"surface": {
+				"enum": [
+					"default",
+					"alt"
+				],
+				"default": "default",
+				"title": "Background"
+			},
+			"sticky": {
+				"type": "boolean",
+				"default": true,
+				"title": "Stay at the top while scrolling"
+			},
+			"shadow_on_scroll": {
+				"type": "boolean",
+				"default": true,
+				"title": "Soft shadow after scrolling"
+			}
 		}
 	},
-	"responsive": { "hideable": { "cta": "Button" } },
-	"animations": { "targets": {} },
-	"a11y": { "landmark": "banner" },
+	"responsive": {
+		"hideable": {
+			"cta": "Button"
+		}
+	},
+	"animations": {
+		"targets": {}
+	},
+	"a11y": {
+		"landmark": "banner"
+	},
 	"defaults": {
 		"variant": "split",
 		"props": {
-			"cta": { "label": "Book a consultation", "target": { "type": "anchor", "anchor": "contact" } },
+			"cta": {
+				"label": "Book a consultation",
+				"target": {
+					"type": "anchor",
+					"anchor": "contact"
+				}
+			},
 			"panel_note": "Not sure where to start?",
-			"panel_link": { "label": "Talk to us", "target": { "type": "anchor", "anchor": "contact" } }
+			"panel_link": {
+				"label": "Talk to us",
+				"target": {
+					"type": "anchor",
+					"anchor": "contact"
+				}
+			}
 		},
 		"style": {}
 	}

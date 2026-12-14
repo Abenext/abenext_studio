@@ -10,6 +10,7 @@
 		<ol class="stu-c-timeline-progress__list" {{ anim("steps") }}>
 			{% for s in props.steps %}
 			<li class="stu-c-timeline-progress__step" data-stu-item>
+				{% if variant == 'screens' and s.image and s.image.src %}<figure class="stu-c-timeline-progress__shot">{{ img(s.image, "stu-c-timeline-progress__shot-img", sizes="(min-width: 1080px) 25vw, (min-width: 760px) 50vw, 100vw") }}</figure>{% endif %}
 				<span class="stu-c-timeline-progress__marker">{% if s.icon %}{{ icon(s.icon, size=22) }}{% else %}{{ loop.index }}{% endif %}</span>
 				<div class="stu-c-timeline-progress__body">
 					<h3 class="stu-h4">{% if style.numbers %}<span class="stu-c-timeline-progress__num">{{ "%02d" | format(loop.index) }}</span>{% endif %}{{ s.title }}</h3>
@@ -18,5 +19,10 @@
 			</li>
 			{% endfor %}
 		</ol>
+		{% if variant == 'screens' and props.figures %}
+		<div class="stu-c-timeline-progress__figures" {{ anim("steps") }}>
+			{% for f in props.figures %}{% if f.image and f.image.src %}<figure data-stu-item>{{ img(f.image, "stu-c-timeline-progress__fig-img", sizes="(min-width: 760px) 50vw, 100vw") }}{% if f.caption %}<figcaption class="stu-muted">{{ f.caption }}</figcaption>{% endif %}</figure>{% endif %}{% endfor %}
+		</div>
+		{% endif %}
 	</div>
 </div>

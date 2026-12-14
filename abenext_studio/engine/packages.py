@@ -53,7 +53,7 @@ KINDS = ("template", "site")
 MEDIA_PREFIX = "media:"
 MEDIA_TYPES = (".png", ".jpg", ".jpeg", ".webp")
 MAX_MEDIA_FILES = 200
-MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badge", "new_tab", "children"}
+MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badge", "new_tab", "children", "heading"}
 RECORD_KEYS = {"title", "slug", "studio_status", "sort_order", "values"}
 WEBSITE_KEYS = {
 	"website_name", "company_name", "tagline", "contact_email", "contact_phone", "whatsapp", "address",
@@ -144,6 +144,11 @@ def theme_tokens(pkg: dict) -> dict:
 		tokens[group][sub].update((theme.get(group) or {}).get(sub) or {})
 	if theme.get("type", {}).get("families"):
 		tokens["type"]["families"].update(theme["type"]["families"])
+	if theme.get("type", {}).get("scale"):
+		tokens["type"]["scale"].update(theme["type"]["scale"])
+	for group in ("space", "motion"):
+		if isinstance(theme.get(group), dict):
+			tokens.setdefault(group, {}).update(theme[group])
 	return tokens
 
 
@@ -777,7 +782,9 @@ def _install(pkg: dict, log: _Log) -> str:
 def _menu_item(menu, it: dict, names: dict, parent_id):
 	item_id = new_item_id()
 	page = it.get("page")
-	if page:
+	if it.get("heading"):
+		link_type, url = "Heading", None
+	elif page:
 		link_type, url = "Page", None
 	elif it.get("url"):
 		link_type, url = "External URL", it["url"]

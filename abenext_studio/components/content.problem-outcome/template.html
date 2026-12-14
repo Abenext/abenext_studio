@@ -1,0 +1,24 @@
+<div class="P__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		
+{% if props.eyebrow or props.heading or props.lead %}
+<div class="stu-c-content-problem-outcome__intro" {{ anim("intro") }}>
+	<div>
+		{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+		{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+		{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+	</div>
+	{% if props.more and props.more.target and props.more.label %}<a class="stu-btn stu-btn--link stu-c-content-problem-outcome__more" data-stu-item {{ link_attrs(props.more.target) }}>{{ props.more.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+</div>
+{% endif %}
+
+		<ul class="stu-c-content-problem-outcome__list" role="list" {{ anim("pairs") }}>
+			{% for p in props.pairs %}
+			<li class="stu-c-content-problem-outcome__pair" data-stu-item>
+				<p class="stu-c-content-problem-outcome__problem">{{ icon("circle-alert", size=20) }}<span><span class="stu-sr">Problem: </span>{{ p.problem }}</span></p>
+				<p class="stu-c-content-problem-outcome__outcome">{{ icon("circle-check", size=20) }}<span><span class="stu-sr">Outcome: </span>{{ p.outcome }}</span></p>
+			</li>
+			{% endfor %}
+		</ul>
+	</div>
+</div>

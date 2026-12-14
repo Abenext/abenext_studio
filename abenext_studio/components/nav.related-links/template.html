@@ -1,0 +1,10 @@
+<nav class="stu-c-nav-related-links__wrap stu-section-y stu-surface-{{ style.surface }}" aria-label="Related pages">
+	<div class="stu-container stu-c-nav-related-links__grid" {{ anim("columns") }}>
+		{% for col in props.columns %}
+		<div class="stu-c-nav-related-links__col" data-stu-item>
+			<{{ section.heading }} class="stu-c-nav-related-links__title">{{ col.title }}</{{ section.heading }}>
+			<ul role="list">{% for l in col.links %}<li><a {{ link_attrs(l.target) }}>{% if l.icon %}{{ icon(l.icon, size=18) }}{% endif %}<span>{{ l.label }}</span></a></li>{% endfor %}</ul>
+		</div>
+		{% endfor %}
+	</div>
+</nav>

@@ -32,6 +32,9 @@ class StudioMenu(StudioDraftDocument):
 				item.anchor = (item.anchor or "").strip().lower().lstrip("#")
 				if not ANCHOR.match(item.anchor):
 					frappe.throw(_("{0}: enter an anchor such as industries.").format(label))
+			elif item.link_type == "Heading":
+				# A label without a link: names a menu with sub-items, or a group inside one.
+				item.page = item.url = item.anchor = None
 			elif item.link_type == "External URL":
 				if not is_safe_url(item.url):
 					frappe.throw(

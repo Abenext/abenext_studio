@@ -1,0 +1,17 @@
+<div class="stu-c-content-faq__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container stu-c-content-faq__grid">
+		<div class="stu-c-content-faq__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		<div class="stu-c-content-faq__list" {{ anim("questions") }}>
+			{% for q in props.questions %}
+			<details class="stu-c-content-faq__q" data-stu-item><summary>{{ q.question }}</summary><p>{{ q.answer }}</p></details>
+			{% endfor %}
+		</div>
+	</div>
+	{% if props.structured_data != false %}
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for q in props.questions %}{% if not loop.first %}, {% endif %}{"@type": "Question", "name": {{ q.question | tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ q.answer | tojson }}}}{% endfor %}]}</script>
+	{% endif %}
+</div>

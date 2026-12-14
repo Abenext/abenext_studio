@@ -1,0 +1,141 @@
+{
+	"id": "content.problem-outcome",
+	"version": "1.0.0",
+	"name": "Problems and outcomes",
+	"category": "content",
+	"description": "Pairs of a problem your customers have and the outcome you deliver, side by side.",
+	"tags": [
+		"problems",
+		"outcomes",
+		"benefits"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "grid",
+			"name": "Two columns"
+		},
+		{
+			"id": "stack",
+			"name": "One column"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"pairs"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 140,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 500,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"pairs": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 8,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Problems and outcomes",
+				"items": {
+					"$ref": "#/$defs/pair"
+				}
+			}
+		},
+		"$defs": {
+			"pair": {
+				"type": "object",
+				"required": [
+					"problem",
+					"outcome"
+				],
+				"properties": {
+					"problem": {
+						"type": "string",
+						"maxLength": 200,
+						"x-widget": "textarea",
+						"title": "Problem"
+					},
+					"outcome": {
+						"type": "string",
+						"maxLength": 240,
+						"x-widget": "textarea",
+						"title": "Outcome"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "default",
+				"title": "Background"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"pairs": {
+				"label": "Pairs",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "grid",
+		"props": {
+			"heading": "What changes",
+			"pairs": [
+				{
+					"problem": "Matching bank lines by hand",
+					"outcome": "Statements read and matched for you."
+				}
+			]
+		},
+		"style": {}
+	}
+}

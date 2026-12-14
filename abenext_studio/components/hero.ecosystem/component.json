@@ -1,0 +1,371 @@
+{
+	"id": "hero.ecosystem",
+	"version": "1.0.0",
+	"name": "Products and services hero",
+	"category": "hero",
+	"description": "A home-page hero that introduces a whole business: heading with a coloured ending, buttons, an illustrated business-system window with the products floating beside it, a bar of services below, a drawn decorative line and a curved edge.",
+	"tags": [
+		"home",
+		"products",
+		"services",
+		"ecosystem",
+		"erp"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "stage-right",
+			"name": "Window on the right"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"heading"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 100,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"heading_accent": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Coloured ending of the heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 400,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"primary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Main button"
+			},
+			"secondary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Second button"
+			},
+			"window": {
+				"$ref": "#/$defs/window",
+				"x-role": "content",
+				"title": "Illustrated window"
+			},
+			"chips": {
+				"type": "array",
+				"maxItems": 6,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Products beside the window",
+				"items": {
+					"$ref": "#/$defs/chip"
+				}
+			},
+			"caps": {
+				"type": "array",
+				"maxItems": 6,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Bar below the hero",
+				"items": {
+					"$ref": "#/$defs/cap"
+				}
+			},
+			"caps_label": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Name of the bar for screen readers"
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			},
+			"window": {
+				"type": "object",
+				"properties": {
+					"path": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Address shown in the bar"
+					},
+					"nav": {
+						"type": "array",
+						"maxItems": 8,
+						"x-widget": "list",
+						"title": "Side menu",
+						"items": {
+							"type": "string",
+							"maxLength": 24
+						}
+					},
+					"active": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 7,
+						"x-widget": "number",
+						"title": "Highlighted menu entry (from 0)"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Title"
+					},
+					"kpis": {
+						"type": "array",
+						"maxItems": 3,
+						"x-widget": "list",
+						"title": "Figures",
+						"items": {
+							"type": "object",
+							"properties": {
+								"label": {
+									"type": "string",
+									"maxLength": 24,
+									"x-widget": "text",
+									"title": "Label"
+								},
+								"value": {
+									"type": "string",
+									"maxLength": 20,
+									"x-widget": "text",
+									"title": "Value"
+								}
+							}
+						}
+					},
+					"bars": {
+						"type": "array",
+						"maxItems": 10,
+						"x-widget": "list",
+						"title": "Chart bars (10 to 100)",
+						"items": {
+							"type": "integer",
+							"minimum": 5,
+							"maximum": 100
+						}
+					}
+				}
+			},
+			"chip": {
+				"type": "object",
+				"required": [
+					"name"
+				],
+				"properties": {
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"name": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Name"
+					},
+					"status": {
+						"type": "string",
+						"maxLength": 30,
+						"x-widget": "text",
+						"title": "Status"
+					},
+					"tone": {
+						"enum": [
+							"live",
+							"dev",
+							"neutral"
+						],
+						"x-widget": "select",
+						"title": "Badge colour"
+					}
+				}
+			},
+			"cap": {
+				"type": "object",
+				"required": [
+					"title"
+				],
+				"properties": {
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Title"
+					},
+					"text": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Short line"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "tint",
+				"title": "Background"
+			},
+			"path": {
+				"type": "boolean",
+				"default": true,
+				"title": "Decorative line"
+			},
+			"divider": {
+				"type": "boolean",
+				"default": true,
+				"title": "Curved bottom edge"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"entrance": {
+				"label": "Text entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"stage": {
+				"label": "Window entrance",
+				"kind": "element",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"path": {
+				"label": "Decorative line",
+				"kind": "element",
+				"allowed": [
+					"path-draw",
+					"reveal",
+					"none"
+				],
+				"default": "path-draw"
+			},
+			"divider": {
+				"label": "Curved edge line",
+				"kind": "element",
+				"allowed": [
+					"path-draw",
+					"none"
+				],
+				"default": "path-draw"
+			},
+			"caps": {
+				"label": "Services bar",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h1"
+		]
+	},
+	"defaults": {
+		"variant": "stage-right",
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Your products and services,",
+			"heading_accent": "in one place.",
+			"lead": "A sentence or two about what the business offers.",
+			"window": {
+				"path": "app / overview",
+				"nav": [
+					"Home",
+					"Sales",
+					"Stock"
+				],
+				"active": 1,
+				"title": "Overview",
+				"kpis": [
+					{
+						"label": "Orders",
+						"value": "128"
+					}
+				],
+				"bars": [
+					30,
+					55,
+					40,
+					70,
+					60,
+					85
+				]
+			},
+			"chips": [
+				{
+					"icon": "sparkles",
+					"name": "Product one",
+					"status": "Available",
+					"tone": "live"
+				}
+			]
+		},
+		"style": {}
+	}
+}

@@ -1,0 +1,36 @@
+<div class="stu-c-cards-icon-grid__wrap stu-section-y stu-surface-{{ style.surface }}"><div class="stu-container">
+{% if props.eyebrow or props.heading or props.lead %}
+<div class="stu-c-cards-icon-grid__intro" {{ anim("intro") }}>
+	<div>
+		{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+		{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+		{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+	</div>
+	{% if props.more and props.more.target and props.more.label %}<a class="stu-btn stu-btn--link stu-c-cards-icon-grid__more" data-stu-item {{ link_attrs(props.more.target) }}>{{ props.more.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+</div>
+{% endif %}
+
+{% set grouped = props.groups | length > 1 %}
+<div class="stu-c-cards-icon-grid__groups{% if grouped %} is-grouped{% endif %}">
+{% for g in props.groups %}
+<div class="stu-c-cards-icon-grid__group">
+	{% if g.label %}<h3 class="stu-c-cards-icon-grid__group-label">{{ g.label }}</h3>{% endif %}
+	<ul class="stu-c-cards-icon-grid__list" role="list" {{ anim("cards") }}>
+		{% for it in g["items"] %}
+		{% set href = link(it.target) if it.target else none %}
+		<li class="stu-c-cards-icon-grid__card{% if it.badge_tone == 'live' %} is-live{% endif %}" data-stu-item>
+			<div class="stu-c-cards-icon-grid__top">
+				{% if it.icon %}<span class="stu-c-cards-icon-grid__icon" aria-hidden="true">{{ icon(it.icon, size=24) }}</span>{% endif %}
+				{% if it.badge %}<span class="stu-st {{ 'stu-st--ok' if it.badge_tone == 'live' else ('stu-st--review' if it.badge_tone == 'dev' else 'stu-st--info') }} stu-c-cards-icon-grid__badge">{{ it.badge }}</span>{% endif %}
+			</div>
+			{% if grouped or not props.heading %}<h4 class="stu-h4 stu-c-cards-icon-grid__title">{% else %}<h3 class="stu-h4 stu-c-cards-icon-grid__title">{% endif %}{% if href %}<a class="stu-c-cards-icon-grid__cover" {{ link_attrs(it.target) }}>{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}{% if grouped or not props.heading %}</h4>{% else %}</h3>{% endif %}
+			{% if it.text %}<p class="stu-muted stu-c-cards-icon-grid__text">{{ it.text }}</p>{% endif %}
+			{% if it.points %}<ul class="stu-c-cards-icon-grid__points" role="list">{% for pt in it.points %}<li>{{ icon("clock" if it.point_style == 'planned' else "check", size=16) }}<span>{{ pt }}</span></li>{% endfor %}</ul>{% endif %}
+			{% if href and it.link_label %}<span class="stu-c-cards-icon-grid__go" aria-hidden="true">{{ it.link_label }}{{ icon("arrow-right", size=18) }}</span>{% endif %}
+		</li>
+		{% endfor %}
+	</ul>
+</div>
+{% endfor %}
+</div>
+</div></div>

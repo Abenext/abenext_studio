@@ -1,0 +1,36 @@
+{% set p1 = link(props.primary_cta.target) if props.primary_cta and props.primary_cta.target else none %}
+{% set p2 = link(props.secondary_cta.target) if props.secondary_cta and props.secondary_cta.target else none %}
+<div class="stu-c-hero-page__wrap stu-surface-{{ style.surface }}">
+	<div class="stu-container stu-c-hero-page__grid">
+		<div class="stu-c-hero-page__text" {{ anim("entrance") }}>
+			{% if props.breadcrumbs %}
+			<nav class="stu-c-hero-page__crumbs" aria-label="Breadcrumb" data-stu-item><ol>
+				{% for c in props.breadcrumbs %}<li>{% if c.target and not loop.last %}<a {{ link_attrs(c.target) }}>{{ c.label }}</a>{% else %}<span{% if loop.last %} aria-current="page"{% endif %}>{{ c.label }}</span>{% endif %}</li>{% endfor %}
+			</ol></nav>
+			{% endif %}
+			{% if props.eyebrow or props.tags %}<p class="stu-eyebrow stu-c-hero-page__eyebrow" data-stu-item>{% for t in props.tags %}<span class="stu-st {{ 'stu-st--ok' if t.tone == 'live' else ('stu-st--review' if t.tone == 'dev' else 'stu-st--info') }}">{{ t.label }}</span>{% endfor %}{% if props.eyebrow %}<span>{{ props.eyebrow }}</span>{% endif %}</p>{% endif %}
+			<{{ section.heading }} class="stu-h1 stu-c-hero-page__h" data-stu-item>{{ props.heading }}</{{ section.heading }}>
+			{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+			{% if props.text %}<p class="stu-muted stu-c-hero-page__more" data-stu-item>{{ props.text }}</p>{% endif %}
+			{% if (p1 and props.primary_cta.label) or (p2 and props.secondary_cta.label) %}
+			<div class="stu-btns" data-stu-item>
+				{% if p1 and props.primary_cta.label %}<a class="stu-btn stu-btn--primary" {{ link_attrs(props.primary_cta.target) }}>{{ props.primary_cta.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+				{% if p2 and props.secondary_cta.label %}<a class="stu-btn stu-btn--secondary" {{ link_attrs(props.secondary_cta.target) }}>{{ props.secondary_cta.label }}</a>{% endif %}
+			</div>
+			{% endif %}
+		</div>
+		{% if variant == 'card' and props.card and (props.card.title or props.card.points) %}
+		<aside class="stu-c-hero-page__card" aria-label="At a glance" {{ anim("aside") }}>
+			{% if props.card.icon %}<span class="stu-c-hero-page__icon" aria-hidden="true">{{ icon(props.card.icon, size=34) }}</span>{% endif %}
+			{% if props.card.title %}<h2 class="stu-h4">{{ props.card.title }}</h2>{% endif %}
+			{% if props.card.points %}<ul role="list">{% for pt in props.card.points %}<li>{{ icon("check", size=18) }}<span>{{ pt }}</span></li>{% endfor %}</ul>{% endif %}
+			{% if props.card.note %}<p class="stu-muted stu-c-hero-page__note">{{ props.card.note }}</p>{% endif %}
+		</aside>
+		{% elif variant == 'photo' and props.image and props.image.src %}
+		<div class="stu-c-hero-page__photo" {{ anim("aside") }}>{{ img(props.image, "stu-c-hero-page__img", eager=true, sizes="(min-width: 900px) 45vw, 100vw") }}</div>
+		{% endif %}
+	</div>
+	{% if props.schema_type and props.schema_type != 'none' %}
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": {{ props.schema_type | tojson }}, "name": {{ props.heading | tojson }}, "description": {{ (props.lead or "") | tojson }}{% if props.schema_type == 'SoftwareApplication' %}, "applicationCategory": "BusinessApplication", "operatingSystem": "Frappe / ERPNext"{% else %}, "provider": {"@type": "Organization", "name": {{ site.name | tojson }}}{% endif %}}</script>
+	{% endif %}
+</div>
