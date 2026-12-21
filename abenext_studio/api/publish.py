@@ -117,7 +117,7 @@ def get_status() -> dict:
 	w = frappe.db.get_value(
 		"Studio Website",
 		website,
-		["live_publication", "live_seq", "public_routing", "website_name"],
+		["live_publication", "live_seq", "public_routing", "website_name", "primary_domain"],
 		as_dict=True,
 	)
 	pubs = frappe.get_all(
@@ -140,6 +140,7 @@ def get_status() -> dict:
 		"website_name": w.website_name,
 		"live": _summary(live) if live else None,
 		"routing": w.public_routing or "Studio pages",
+		"domain": (w.primary_domain or frappe.local.site).strip().lower(),
 		"routing_options": ROUTING_OPTIONS,
 		"public_routes": routes,
 		"pending": _pending_changes(website),

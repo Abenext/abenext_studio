@@ -177,6 +177,31 @@ async function saveAnalytics() {
 	}
 }
 
+// Domain check (§17.4, R62): Studio looks and explains; DNS, nginx and certificates stay with the administrator.
+const dom = reactive({ open: false, loading: false, error: null, result: null, copied: "" });
+async function checkDomain(domain) {
+	dom.open = true;
+	dom.loading = true;
+	dom.error = null;
+	try {
+		dom.result = await call("abenext_studio.api.domains.check", domain ? { domain } : {}, { http: "POST" });
+	} catch (e) {
+		dom.error = e.message;
+	} finally {
+		dom.loading = false;
+	}
+}
+async function copy(text, key) {
+	try {
+		await navigator.clipboard.writeText(text);
+		dom.copied = key;
+		setTimeout(() => (dom.copied = ""), 1600);
+	} catch {
+		dom.copied = "";
+	}
+}
+const CHECK_ICON = { ok: "CircleCheck", warn: "TriangleAlert", fail: "CircleX", skip: "Info" };
+
 function size(bytes) {
 	if (!bytes) return "—";
 	return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -265,6 +290,13 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						</p>
 						<p v-for="n in status.analytics.notes" :key="n" class="pb-small">{{ n }}</p>
 						<StudioButton v-if="status.can_administer" size="sm" icon="ChartLine" class="pb-analytics__btn" @click="openAnalytics">Change analytics</StudioButton>
+					</div>
+
+					<div class="pb-routing pb-analytics">
+						<p class="pb-label">Domain</p>
+						<p class="pb-meta"><span class="stu-mono">{{ status.domain }}</span></p>
+						<p class="pb-small">Check that the domain points to this server and has a working HTTPS certificate. Studio shows what to set up; it never changes your DNS or server.</p>
+						<StudioButton v-if="status.can_publish" size="sm" icon="Globe" class="pb-analytics__btn" @click="checkDomain()">Check domain</StudioButton>
 					</div>
 				</StudioCard>
 
@@ -381,6 +413,51 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 				<StudioButton variant="primary" :disabled="restore.busy" @click="confirmRestore">{{ restore.busy ? "Restoring…" : `Make #${restore.pub ? restore.pub.seq : ""} live` }}</StudioButton>
 			</template>
 		</StudioDialog>
+		<StudioDialog :open="dom.open" title="Domain check" width="640px" @close="dom.open = false">
+			<div v-if="dom.loading" class="pb-small" role="status" aria-live="polite">Checking DNS, the web server and HTTPS… this takes a few seconds.</div>
+			<p v-else-if="dom.error" class="pb-dialog-error" role="alert">{{ dom.error }}</p>
+			<div v-else-if="dom.result" class="pb-domain">
+				<p class="pb-domain__lead">
+					<b class="stu-mono">{{ dom.result.domain }}</b>
+					<StudioBadge :tone="dom.result.ok ? 'success' : 'warning'">{{ dom.result.ok ? "Ready" : "Needs setting up" }}</StudioBadge>
+				</p>
+				<ul class="pb-domain__checks" aria-label="Checks">
+					<li v-for="c in dom.result.checks" :key="c.key" :class="`is-${c.status}`">
+						<StudioIcon :name="CHECK_ICON[c.status]" :size="18" />
+						<div>
+							<b>{{ c.title }}</b>
+							<p v-if="c.detail">{{ c.detail }}</p>
+						</div>
+					</li>
+				</ul>
+				<template v-if="!dom.result.ok">
+					<h3>1. DNS records at your domain provider</h3>
+					<table class="pb-domain__table">
+						<thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+						<tbody>
+							<tr v-for="r in dom.result.records" :key="r.type + r.name">
+								<td class="stu-mono">{{ r.type }}</td>
+								<td class="stu-mono">{{ r.name }}</td>
+								<td class="stu-mono">{{ r.value }}</td>
+							</tr>
+						</tbody>
+					</table>
+					<p class="pb-small">“@” means the domain itself. Remove other A or AAAA records for the same names. Some providers can't use a CNAME for www; use an A record with the same address instead.</p>
+					<h3>2. On the server, from the bench folder</h3>
+					<div class="pb-domain__cmds">
+						<code class="stu-mono">{{ dom.result.commands.join("\n") }}</code>
+						<StudioButton size="sm" icon="Copy" @click="copy(dom.result.commands.join('\n'), 'cmds')">{{ dom.copied === "cmds" ? "Copied" : "Copy" }}</StudioButton>
+					</div>
+					<p class="pb-small">Run the certificate command once the DNS check passes. Then check again.</p>
+				</template>
+				<p class="pb-small">Checked {{ timeAgo(dom.result.checked_at) }} from this server.</p>
+			</div>
+			<template #footer>
+				<StudioButton @click="dom.open = false">Close</StudioButton>
+				<StudioButton variant="primary" icon="RefreshCw" :disabled="dom.loading" @click="checkDomain(dom.result && dom.result.domain)">Check again</StudioButton>
+			</template>
+		</StudioDialog>
+
 		<StudioDialog :open="an.open" title="Website analytics" width="520px" @close="an.open = false">
 			<p v-if="an.loading" class="pb-meta">Loading…</p>
 			<template v-else-if="an.form">
@@ -491,6 +568,85 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 }
 .pb-dialog-intro {
 	margin: 0 0 14px;
+}
+.pb-domain__lead {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+}
+.pb-domain__checks {
+	list-style: none;
+	margin: 0 0 18px;
+	padding: 0;
+	display: grid;
+	gap: 10px;
+}
+.pb-domain__checks li {
+	display: grid;
+	grid-template-columns: 20px 1fr;
+	gap: 10px;
+	align-items: start;
+}
+.pb-domain__checks p {
+	margin: 2px 0 0;
+	color: var(--stu-text-2);
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+.pb-domain__checks .is-ok svg {
+	color: var(--stu-success);
+}
+.pb-domain__checks .is-warn svg {
+	color: var(--stu-warning);
+}
+.pb-domain__checks .is-fail svg {
+	color: var(--stu-error);
+}
+.pb-domain__checks .is-skip svg {
+	color: var(--stu-text-3);
+}
+.pb-domain h3 {
+	font-size: 14px;
+	margin: 16px 0 8px;
+}
+.pb-domain__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+.pb-domain__table th,
+.pb-domain__table td {
+	text-align: left;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--stu-border);
+	overflow-wrap: anywhere;
+}
+.pb-domain__table td:not(:last-child),
+.pb-domain__table th:not(:last-child) {
+	white-space: nowrap;
+	overflow-wrap: normal;
+}
+.pb-domain__cmds {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+}
+@media (max-width: 560px) {
+	.pb-domain__cmds {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+.pb-domain__cmds code {
+	flex: 1;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: var(--stu-canvas);
+	border: 1px solid var(--stu-border);
+	border-radius: 8px;
+	padding: 10px 12px;
+	font-size: 12px;
 }
 .pb-analytics__btn {
 	margin-top: 10px;

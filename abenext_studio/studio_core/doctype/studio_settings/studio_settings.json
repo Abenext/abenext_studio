@@ -17,6 +17,8 @@
   "media_max_upload_mb",
   "col_media",
   "media_quota_mb",
+  "domains_sb",
+  "server_addresses",
   "features_sb",
   "erpnext_capabilities_enabled",
   "allowed_embed_providers"
@@ -83,6 +85,17 @@
    "label": "Media storage limit (MB)"
   },
   {
+   "fieldname": "domains_sb",
+   "fieldtype": "Section Break",
+   "label": "Domains"
+  },
+  {
+   "fieldname": "server_addresses",
+   "fieldtype": "Small Text",
+   "label": "This server's public IP addresses",
+   "description": "One per line (IPv4 and IPv6). The domain check uses them to tell whether a domain points here, and shows them in the DNS records to add. Empty: worked out from this site's own name."
+  },
+  {
    "fieldname": "features_sb",
    "fieldtype": "Section Break",
    "label": "Features"
@@ -106,7 +119,7 @@
  "issingle": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-01 10:00:00.000000",
+ "modified": "2026-12-21 16:38:04.254269",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Settings",
