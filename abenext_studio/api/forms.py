@@ -102,8 +102,13 @@ def _to_lead(values, page):
 	if not frappe.db.exists("DocType", "Lead"):
 		return None
 	try:
-		note = "Website enquiry from {0}{1}:\n\n{2}".format(
-			page, f" (interested in {values['interest']})" if values["interest"] else "", values["message"]
+		# Company and phone go in the note too: an existing Lead keeps its own details.
+		note = "Website enquiry from {0}{1}:\n{2}\n{3}\n\n{4}".format(
+			page,
+			f" (interested in {values['interest']})" if values["interest"] else "",
+			f"Company: {values['company'] or '-'}",
+			f"Phone: {values['phone'] or '-'}",
+			values["message"],
 		)
 		name = frappe.db.get_value("Lead", {"email_id": values["email"]})
 		if not name:
@@ -115,7 +120,8 @@ def _to_lead(values, page):
 					"last_name": last,
 					"email_id": values["email"],
 					"company_name": values["company"] or None,
-					"phone": values["phone"] or None,
+					"mobile_no": values["phone"] or None,
+					"source": "Website" if frappe.db.exists("Lead Source", "Website") else None,
 				}
 			)
 			lead.flags.ignore_mandatory = True

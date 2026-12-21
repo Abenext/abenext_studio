@@ -113,21 +113,27 @@ class TestEnquiryEndpoint(StudioTestCase):
 		return forms.submit_enquiry(**args)
 
 	def test_enquiry_saved_and_lead_created_then_reused(self):
+		if frappe.db.exists("DocType", "Lead Source") and not frappe.db.exists("Lead Source", "Website"):
+			frappe.get_doc({"doctype": "Lead Source", "source_name": "Website"}).insert(ignore_permissions=True)
 		request()
-		out = self.send(company="Example Traders", interest="Support")
+		out = self.send(company="Example Traders", interest="Support", phone="+92 300 0000000")
 		self.assertEqual(out["ok"], True)
 		enq = frappe.get_all("Studio Enquiry", filters={"email": self.email}, fields=["name", "lead", "page_route", "status", "interest"])
 		self.assertEqual(len(enq), 1)
 		self.assertEqual((enq[0].page_route, enq[0].status, enq[0].interest), ("/contact-us", "New", "Support"))
 		if frappe.db.exists("DocType", "Lead"):
 			self.assertTrue(enq[0].lead)
-			self.assertEqual(frappe.db.get_value("Lead", enq[0].lead, "company_name"), "Example Traders")
+			lead = frappe.db.get_value("Lead", enq[0].lead, ["company_name", "mobile_no", "source"], as_dict=True)
+			self.assertEqual((lead.company_name, lead.mobile_no), ("Example Traders", "+92 300 0000000"))
+			self.assertEqual(lead.source, "Website", "as the abenext.com website records its enquiries")
 			request(ip="10.1.2.4")
 			self.send(message="A second question.")
 			leads = frappe.get_all("Lead", filters={"email_id": self.email}, pluck="name")
 			self.assertEqual(len(leads), 1, "same email, same Lead")
 			comments = frappe.get_all("Comment", filters={"reference_doctype": "Lead", "reference_name": leads[0], "comment_type": "Comment"})
 			self.assertEqual(len(comments), 2)
+			first = frappe.db.get_value("Comment", comments[-1].name, "content")
+			self.assertIn("Company: Example Traders", first)
 
 	def test_honeypot_pretends_success_and_saves_nothing(self):
 		request(ip="10.1.2.5")
