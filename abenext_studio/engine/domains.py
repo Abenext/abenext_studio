@@ -230,7 +230,7 @@ def check(domain: str) -> dict:
 		checks.append(_item("reach", "skip", _("Reaching this site: checked once the domain points here")))
 	elif fingerprint() in (reached.get("body") or ""):
 		checks.append(_item("reach", "ok", _("Visitors reach this site"), _("{0} answers as {1}.").format(domain, site)))
-		if checks[0]["status"] != "ok":
+		if checks[0]["status"] == "fail":  # none of its addresses is ours, yet this site answered
 			checks[0] = _item("dns", "ok", _("The domain reaches this server through a proxy"),
 				_("{0} resolves to {1}, a proxy or CDN in front of this server (for example Cloudflare).").format(domain, ", ".join(public)))  # fmt: skip
 	elif reached.get("redirect_only"):
