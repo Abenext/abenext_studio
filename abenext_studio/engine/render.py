@@ -816,16 +816,21 @@ def public_document(
 	canonical: str | None = None,
 	lang: str = "en",
 	head_extra: str = "",
+	structured_data: str = "",
 ) -> str:
 	"""Published page: external, content-addressed bundles; hashed inline scripts; no nonce.
 
-	head_extra is trusted engine markup only (the analytics tags from engine/analytics.py)."""
+	head_extra and structured_data are trusted engine markup only (analytics tags from engine/analytics.py,
+	JSON-LD from engine/seo.py)."""
 	extra = '<meta name="robots" content="noindex">' if noindex else ""
 	if canonical:
 		extra += f'<link rel="canonical" href="{escape(canonical)}">'
 	extra += f'<meta property="og:title" content="{escape(title)}">'
 	if description:
 		extra += f'<meta property="og:description" content="{escape(description)}">'
+	if canonical:
+		extra += f'<meta property="og:url" content="{escape(canonical)}">'
+	extra += structured_data
 	return (
 		_head(title, description, theme_color, lang, extra)
 		+ f"<script>{HEAD_SCRIPT}</script>"
@@ -836,11 +841,9 @@ def public_document(
 
 
 def page_title(page, website) -> str:
-	if page.get("seo_title"):
-		return page["seo_title"]
-	if page.get("route") == "/":
-		return website.website_name + (f" · {website.tagline}" if website.get("tagline") else "")
-	return f"{page['title']} · {website.website_name}"
+	from abenext_studio.engine.seo import page_title as seo_page_title
+
+	return seo_page_title(page, website)
 
 
 def render_sections(ctx: RenderContext, rows) -> str:

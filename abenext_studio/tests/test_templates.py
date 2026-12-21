@@ -283,6 +283,7 @@ class TestSitePackages(StudioTestCase):
 				json.dump(data, f)
 
 		rw("theme.json", lambda t: t.update({"space": {"container": 1328}, "type": {"scale": {"h4": [17, 17]}}}))
+		rw("website.json", lambda w: w.update({"title_suffix": " | Test", "organization_logo": "media:pics/one.png"}))
 		rw("menus.json", lambda m: m.update({"Header": [{"label": "Services", "heading": True, "children": [
 			{"label": "Build", "heading": True}, {"label": "Pricing", "url": "/pricing"}]}]}))  # fmt: skip
 		def pages(man):
@@ -308,6 +309,17 @@ class TestSitePackages(StudioTestCase):
 		self.assertIn('"@type": "FAQPage"', html)
 		self.assertNotIn("<tags>", html, "FAQ data is escaped")
 		self.assertIn('"@type": "Service"', html)
+		w = frappe.db.get_value("Studio Website", result["website"], ["title_suffix", "organization_logo"], as_dict=True)
+		self.assertEqual(w.title_suffix, " | Test")
+		self.assertTrue(frappe.db.exists("Studio Asset", w.organization_logo), "the package logo became a media library asset")
+
+	def test_package_organization_logo_must_be_a_package_picture(self):
+		folder = os.path.join(self.tmp, "site3")
+		_site_package(folder)
+		with open(os.path.join(folder, "website.json"), "w") as f:
+			json.dump({"website_name": "Test site", "organization_logo": "https://elsewhere.example/logo.png"}, f)
+		report = packages.check(packages.load_folder(folder))
+		self.assertTrue(any("organization_logo" in e for e in report["errors"]))
 
 	def test_theme_details_are_optional_and_checked(self):
 		from abenext_studio.engine.render import theme_css

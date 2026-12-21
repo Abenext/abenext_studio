@@ -35,6 +35,7 @@ from frappe.utils import now_datetime
 
 from abenext_studio.engine import leases
 from abenext_studio.engine import schema as S
+from abenext_studio.engine import seo
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
 from abenext_studio.engine.assets import verify as verify_asset
 from abenext_studio.engine.registry import ENGINE_VERSION, get_registry
@@ -71,7 +72,7 @@ MENU_ITEM_KEYS = (
 WEBSITE_KEYS = (
 	"name", "website_name", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
-	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id",
+	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id", "title_suffix", "organization_logo",
 )  # fmt: skip
 
 # Test hooks (tests only): called with the publication name at the named stage.
@@ -170,13 +171,18 @@ def capture(website_name: str) -> dict:
 	website = {k: w.get(k) for k in WEBSITE_KEYS}
 	website["social_links"] = [{"network": s.network, "url": s.url} for s in w.social_links]
 	colls = _capture_collections(revs)
+	assets = _capture_assets(pages, colls, revs)
+	if w.organization_logo and w.organization_logo not in assets and frappe.db.exists("Studio Asset", w.organization_logo):
+		a = frappe.get_doc("Studio Asset", w.organization_logo)
+		assets[a.name] = asset_snapshot(a)
+		revs[f"Studio Asset:{a.name}"] = a.draft_rev or 0
 	return {
 		"website": website,
 		"tokens": tokens,
 		"pages": pages,
 		"menus": {k: [dict(i) for i in v] for k, v in menus.items()},
 		"collections": colls,
-		"assets": _capture_assets(pages, colls, revs),
+		"assets": assets,
 		"captured_revs": revs,
 	}
 
@@ -483,12 +489,13 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			for r in c["records"]:
 				ctx.record = ctx.item(page["content_type"], r)
 				body = render_sections(ctx, page["sections"])
+				seo_title, seo_description = seo.record_seo(r, page, website)
 				detail = {
 					**page,
 					"route": detail_route(page["route"], r["slug"]),
 					"title": r["title"],
-					"seo_title": f"{r['title']} · {website['website_name']}",
-					"seo_description": (r["values"].get("summary") or page.get("seo_description") or None),
+					"seo_title": seo_title,
+					"seo_description": seo_description,
 					"canonical_override": None,
 					"record": r["name"],
 				}
@@ -526,14 +533,22 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 
 	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(analytics.settings_of(website))
 
+	base = f"https://{domain}" if domain else None
+	org_ld, titles = "", {p["route"]: p["title"] for p, _body in rendered}
+	if base:
+		logo = None
+		if website.get("organization_logo"):
+			resolved = ctx.resolve_image({"asset": website["organization_logo"]})
+			logo = resolved.get("src")
+		org_ld = seo.organization(website, base, logo)
+
 	tmp = os.path.join(root, f".tmp-{seq}-{secrets.token_hex(4)}")
 	os.makedirs(os.path.join(tmp, "routes"))
 	try:
 		routes, size = {}, 0
 		for page, body in rendered:
-			canonical = page.get("canonical_override") or (
-				f"https://{domain}{page['route']}" if domain else None
-			)
+			canonical = page.get("canonical_override") or (f"{base}{page['route']}" if base else None)
+			structured = (org_ld + seo.breadcrumbs(page["route"], titles, base)) if base and not page.get("noindex") else ""
 			html = public_document(
 				body,
 				title=page_title(page, frappe._dict(website)),
@@ -544,6 +559,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				noindex=bool(page.get("noindex")),
 				canonical=canonical,
 				head_extra=analytics_tags,
+				structured_data=structured,
 			).encode()
 			gz = _gzip(html)
 			sha = _sha(html)
@@ -557,6 +573,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				"gz_sha256": _sha(gz),
 				"page": page["name"],
 				"title": page["title"],
+				"noindex": bool(page.get("noindex")),
 			}
 			if page.get("record"):
 				routes[page["route"]]["record"] = page["record"]

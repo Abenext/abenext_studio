@@ -25,6 +25,9 @@
   "address",
   "social_sb",
   "social_links",
+  "search_sb",
+  "title_suffix",
+  "organization_logo",
   "analytics_sb",
   "analytics_provider",
   "analytics_domain",
@@ -153,6 +156,26 @@
    "options": "Studio Social Link"
   },
   {
+   "fieldname": "search_sb",
+   "fieldtype": "Section Break",
+   "label": "Search engines",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "title_suffix",
+   "fieldtype": "Data",
+   "label": "Title ending",
+   "length": 60,
+   "description": "Added after each page's title in search results and browser tabs, for example \" | Abenext\". Empty: \" · \" and the website name."
+  },
+  {
+   "fieldname": "organization_logo",
+   "fieldtype": "Link",
+   "options": "Studio Asset",
+   "label": "Organisation logo",
+   "description": "The logo search engines show for your business. Used with the business name and social links in the site's structured data; the published site needs its primary domain."
+  },
+  {
    "fieldname": "analytics_sb",
    "fieldtype": "Section Break",
    "label": "Analytics",
@@ -274,7 +297,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-11-29 16:00:00.000000",
+ "modified": "2026-12-21 13:11:24.579495",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",

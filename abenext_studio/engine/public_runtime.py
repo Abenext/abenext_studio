@@ -18,7 +18,11 @@ import os
 import frappe
 from werkzeug.wrappers import Response
 
+from abenext_studio.engine import seo
 from abenext_studio.engine.publish import publication_dir, read_manifest
+
+# Search engine files Studio answers on a site where no installed app replaces Frappe's own (engine/seo.py).
+SEO_FILES = {"/sitemap.xml": "sitemap.xml", "/robots.txt": "robots.txt"}
 
 LIVE_TTL = 10
 HTML_TTL = 3600
@@ -53,7 +57,7 @@ def live_info() -> dict:
 	data = {"none": True}
 	if frappe.db.table_exists("Studio Publication"):
 		row = frappe.db.get_value(
-			"Studio Website", {}, ["name", "live_publication", "public_routing"], as_dict=True
+			"Studio Website", {}, ["name", "live_publication", "public_routing", "primary_domain"], as_dict=True
 		)
 		if row and row.live_publication:
 			pub = frappe.get_doc("Studio Publication", row.live_publication)
@@ -66,6 +70,8 @@ def live_info() -> dict:
 					"routing": row.public_routing or "Studio pages",
 					"dir": publication_dir(pub.website, pub.seq),
 					"routes": manifest["routes"],
+					"published_on": str(pub.finished_at or pub.creation)[:10],
+					"domain": (row.primary_domain or "").strip().lower(),
 					"csp": public_csp(manifest.get("csp_script_hashes") or [], manifest.get("csp_sources")),
 				}
 			except Exception:
@@ -99,6 +105,12 @@ class StudioPublicRenderer:
 		if not route or route.startswith(("/studio", "/api/", "/app", "/assets/", "/files/", "/private/")):
 			return False
 		info = live_info()
+		if route in SEO_FILES:
+			# Only where Frappe's own page would answer; another app's sitemap or robots.txt stays theirs.
+			if info.get("none") or info["routing"] == "Off" or not seo.frappe_owns(SEO_FILES[route]):
+				return False
+			self.info, self.route = info, route
+			return True
 		if info.get("none") or route not in info["routes"]:
 			return False
 		if info["routing"] == "Off":
@@ -109,6 +121,17 @@ class StudioPublicRenderer:
 		return True
 
 	def render(self) -> Response:
+		if self.route in SEO_FILES:
+			if self.route == "/sitemap.xml":
+				body, mimetype = seo.sitemap_xml(self.info), "application/xml"
+			else:
+				body, mimetype = seo.robots_txt(self.info), "text/plain"
+			return Response(
+				body,
+				status=200,
+				mimetype=mimetype,
+				headers={"Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff"},
+			)
 		info, entry = self.info, self.info["routes"][self.route]
 		key = f"studio:html:{info['publication']}:{self.route}"
 		gz = frappe.cache.get_value(key)

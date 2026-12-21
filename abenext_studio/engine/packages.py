@@ -57,7 +57,7 @@ MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badg
 RECORD_KEYS = {"title", "slug", "studio_status", "sort_order", "values"}
 WEBSITE_KEYS = {
 	"website_name", "company_name", "tagline", "contact_email", "contact_phone", "whatsapp", "address",
-	"social_links",
+	"social_links", "title_suffix", "organization_logo",
 }  # fmt: skip
 
 
@@ -280,6 +280,9 @@ def check(pkg: dict) -> dict:
 	unknown = set(pkg["website"]) - WEBSITE_KEYS
 	if unknown:
 		errors.append(_("website.json: unknown keys {0}.").format(", ".join(sorted(unknown))))
+	logo = pkg["website"].get("organization_logo")
+	if logo is not None and not (isinstance(logo, str) and logo.startswith(MEDIA_PREFIX)):
+		errors.append(_("website.json: organization_logo must be a picture from the package, for example media:logo.png."))
 
 	page_keys = set(pkg["pages"])
 	if "home" not in page_keys:
@@ -681,6 +684,7 @@ def _install(pkg: dict, log: _Log) -> str:
 				assets[ref] = asset.name
 				log.add("Studio Asset", asset.name)
 		pkg = {**pkg, "pages": _media_subst(pkg["pages"], assets), "content": _media_subst(pkg["content"], assets)}
+		data = _media_subst(data, assets)
 		sample = 0 if m.get("kind") == "site" else 1
 
 		log.step("pages")
