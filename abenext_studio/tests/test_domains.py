@@ -74,7 +74,11 @@ class TestDomainCheck(DomainCase):
 		_out, c = self.run_check({"example.com": [ELSEWHERE]})
 		self.assertEqual(c["dns"]["status"], "fail")
 		self.assertIn(ELSEWHERE, c["dns"]["detail"])
-		self.assertEqual(c["reach"]["status"], "skip", "never contacts a server that isn't this one")
+		self.assertEqual(c["reach"]["status"], "fail", "another server answered, or nothing did")
+		# A proxy in front of this server (Cloudflare): its addresses aren't ours, but this site answers.
+		_out, c = self.run_check({"example.com": [ELSEWHERE]}, {True: self.ours(cert(["example.com"]))})
+		self.assertEqual((c["dns"]["status"], c["reach"]["status"]), ("ok", "ok"))
+		self.assertIn("proxy", c["dns"]["title"])
 		_out, c = self.run_check({"example.com": [SERVER, ELSEWHERE]}, {True: self.ours(cert(["example.com"]))})
 		self.assertEqual(c["dns"]["status"], "warn")
 

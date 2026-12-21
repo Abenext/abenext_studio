@@ -218,7 +218,9 @@ def check(domain: str) -> dict:
 
 	# 3 and 4. reach the site over HTTPS (and HTTP when there's no certificate yet)
 	reached, https = None, None
-	target = next((a for a in public if not expected or a in expected), None)
+	# This server's address when the domain has it; otherwise the domain's own public address, which may be a
+	# proxy or CDN in front of this server (Cloudflare): the fingerprint answer decides.
+	target = next((a for a in public if a in expected), None) or (public[0] if public else None)
 	if target:
 		https = request(target, domain, WHOAMI, tls=True)
 		reached = https if https.get("status") else request(target, domain, WHOAMI, tls=False)
@@ -228,6 +230,9 @@ def check(domain: str) -> dict:
 		checks.append(_item("reach", "skip", _("Reaching this site: checked once the domain points here")))
 	elif fingerprint() in (reached.get("body") or ""):
 		checks.append(_item("reach", "ok", _("Visitors reach this site"), _("{0} answers as {1}.").format(domain, site)))
+		if checks[0]["status"] != "ok":
+			checks[0] = _item("dns", "ok", _("The domain reaches this server through a proxy"),
+				_("{0} resolves to {1}, a proxy or CDN in front of this server (for example Cloudflare).").format(domain, ", ".join(public)))  # fmt: skip
 	elif reached.get("redirect_only"):
 		checks.append(_item("reach", "warn", _("The domain only redirects (no HTTPS yet)"),
 			_("HTTP sends visitors to {0}. Set up the certificate below.").format(reached.get("location") or "HTTPS")))  # fmt: skip
