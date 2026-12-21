@@ -138,6 +138,10 @@ def asset_snapshot(a) -> dict:
 	}
 
 
+# Record fields that only feed the page's search engine title and description (engine/seo.py).
+SEO_FIELDS = ("seo_title", "seo_description")
+
+
 @dataclass
 class RenderContext:
 	website: object
@@ -373,6 +377,8 @@ class RenderContext:
 		lists = {}
 		first_image = None
 		for f in ct.get("fields") or []:
+			if f["fieldname"] in SEO_FIELDS:  # page details for search engines, never shown on the page
+				continue
 			value = values.get(f["fieldname"])
 			entry = {"name": f["fieldname"], "label": f["label"], "type": f["fieldtype"], "value": value}
 			if f["fieldtype"] == "Image":
