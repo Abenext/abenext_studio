@@ -62,3 +62,4 @@ bench --site studio-clean.localhost run-tests --app abenext_studio
 | 1 Dec 2026 | 1.5 | 117/117 pass (test site and brand-new site) | 13/13 pass | 34/34 (1.5) + 35/35 (1.4) + 37/37 (1.3) + 15/15 (1.2) + 19/19 (1.1) | install ✓, 117/117, uninstall removes every Studio DocType incl. generated collections ✓, reinstall ✓ |
 | 22 Dec 2026 | 1.8b | 197/197 pass (test site and brand-new site; local, not CI) | 14/14 pass | 23/23 (redirects and robots.txt) + 15/15 (1.2) | install ✓, 197/197, uninstall ✓ |
 | 22 Dec 2026 | 1.8c | 203/203 pass (test site; local, not CI) | 14/14 (unchanged) | visual regression 0 of 30 changed on repeat runs (the home page at 1440 px is intermittent, K42); 11 of 11 demo case studies checked | — |
+| 22 Dec 2026 | release kit | 211/211 pass (test site; local, not CI) | 14/14 | update rehearsed from the 1 Dec version; nginx + gunicorn: pages, redirects, sitemap, robots.txt, caching; backup restored on a second site ✓ | — |

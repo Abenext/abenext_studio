@@ -7,7 +7,7 @@ Publish
     website exactly as it was.
 
 Artifact (private, never served as static files)
-    sites/<site>/private/studio/publications/<website>/<seq>/
+    sites/<site>/private/files/studio/publications/<website>/<seq>/
         manifest.json           routes, checksums, bundle and asset list, engine and component versions
         routes/<sha>.html.gz    one pre-rendered page per route (gzip with a fixed timestamp: deterministic)
         404.html.gz             the not-found page
@@ -35,7 +35,7 @@ from frappe.utils import now_datetime
 
 from abenext_studio.engine import leases, redirects, robots
 from abenext_studio.engine import schema as S
-from abenext_studio.engine import seo
+from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
 from abenext_studio.engine.assets import verify as verify_asset
 from abenext_studio.engine.registry import ENGINE_VERSION, get_registry
@@ -93,7 +93,7 @@ class PublicationIntegrityError(frappe.ValidationError):
 
 
 def publications_root() -> str:
-	return frappe.get_site_path("private", "studio", "publications")
+	return os.path.join(storage.private_root(), "publications")
 
 
 def publication_dir(website: str, seq: int) -> str:
