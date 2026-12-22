@@ -7,6 +7,7 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api._util import get_readable, get_website_name, only_keys, parse
+from abenext_studio.engine import blocks
 from abenext_studio.engine.public_runtime import live_info
 from abenext_studio.engine.revisions import cas_save, create_revision, lock_and_check
 from abenext_studio.engine.routing import check_route, registered_owner, slugify
@@ -25,7 +26,7 @@ PAGE_FIELDS = (
 )
 SECTION_FIELDS = (
 	"section_id", "label", "component", "component_version", "variant", "anchor",
-	"visibility", "hidden", "props", "style", "animation", "responsive",
+	"visibility", "hidden", "props", "style", "animation", "responsive", "block",
 )  # fmt: skip
 
 
@@ -40,8 +41,8 @@ def _json(value):
 
 
 def _component_name(reg, section) -> str:
-	comp = reg.resolve(section.component, section.component_version)
-	return comp.manifest["name"] if comp else section.component
+	comp = reg.resolve(section["component"], section["component_version"])
+	return comp.manifest["name"] if comp else section["component"]
 
 
 def page_payload(doc, with_sections: bool = True) -> dict:
@@ -83,9 +84,10 @@ def page_payload(doc, with_sections: bool = True) -> dict:
 				"animation": _json(s.animation),
 				"responsive": _json(s.responsive),
 				"component_name": _component_name(reg, s),
+				"block": s.block or None,
 				"available": reg.resolve(s.component, s.component_version) is not None,
 			}
-			for s in doc.sections
+			for s in map(frappe._dict, blocks.page_rows(doc))
 		]
 	return data
 
@@ -155,6 +157,11 @@ def create_page(title: str, route: str | None = None, status: str = "Draft") -> 
 			"title": (title or "").strip(),
 			"route": route or "/" + slugify(title),
 			"status": status if status in ("Draft", "Included", "Excluded") else "Draft",
+			# a new page starts with the website's shared header and footer
+			"sections": [
+				{"label": b["title"], "component": b["component"], "block": b["name"], "visibility": "All"}
+				for b in sorted(blocks.load(website).values(), key=lambda b: b["area"] != "Header")
+			],
 		}
 	).insert()
 	create_revision(doc, "Created")

@@ -45,6 +45,24 @@ def list_menus() -> list[dict]:
 	return [menu_payload(frappe.get_doc("Studio Menu", n)) for n in names]
 
 
+@frappe.whitelist(methods=["GET"])
+def menu_choices() -> dict:
+	"""What a menu item can point to and show: pages with their link names, and icons."""
+	from abenext_studio.api.pages import list_pages
+	from abenext_studio.engine import canvas
+
+	require_capability("open_studio")
+	website = get_website_name(required=False)
+	anchors = canvas.anchors_by_page(website) if website else {}
+	return {
+		"pages": [
+			{**{k: p[k] for k in ("name", "title", "route", "status", "is_home")}, "anchors": anchors.get(p["name"], [])}
+			for p in list_pages()
+		],
+		"icons": canvas.icon_shapes(),
+	}
+
+
 @frappe.whitelist(methods=["POST"])
 @licensed
 def save_menu(name: str, base_rev: int | None, items) -> dict:

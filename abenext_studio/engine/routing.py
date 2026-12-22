@@ -41,6 +41,11 @@ class RouteError(frappe.ValidationError):
 	pass
 
 
+# Frappe has a standard page at these addresses. A business wants its own there, so Studio may use them; when an
+# installed app serves one of them itself, that app keeps it.
+FRAPPE_GIVES_WAY = ("/about", "/contact")
+
+
 def normalize_route(route: str | None) -> str:
 	"""Trim, lowercase and add the leading slash. '' and '/' both mean the home page."""
 	route = (route or "").strip().lower()
@@ -99,7 +104,7 @@ def get_reserved_routes() -> dict[str, str]:
 		if app == "abenext_studio":
 			continue
 		for r in _www_routes(app):
-			if r != "/":
+			if r != "/" and not (app == "frappe" and r in FRAPPE_GIVES_WAY):
 				reserved.setdefault(r, app)
 		for rule in frappe.get_hooks("website_route_rules", app_name=app) or []:
 			prefix = (rule.get("from_route") or "").split("<")[0]

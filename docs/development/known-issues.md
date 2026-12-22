@@ -11,7 +11,7 @@
 | K7 | 1.2 | Data model | Deleting a Studio Website deletes all its pages, menus, themes, routes and revisions (Studio Administrator only; Desk asks for confirmation) | Medium | Phase 2 adds a Studio confirmation that lists what will be deleted |
 | K8 | 1.2 | Permissions | ~~The content/design guard treats every section property as content (R10)~~ **Fixed in 1.3**: per-property `x-role`, field paths in the refusal | — | — |
 | K9 | 1.2 | Tests | `test_data_model.py` deletes the site's Studio website (R12) | Info | Run on test sites only |
-| K10 | 1.3 | Rendering | Header and footer are repeated as sections on each page (R19) | Low | Reusable blocks (Studio Block) |
+| K10 | 1.3 | Rendering | Header and footer are repeated as sections on each page (R19) | Low | Fixed in 2.2 (shared header and footer) |
 | K11 | 1.3 | Preview | Internal links typed into rich text (e.g. `/about-us`) point at the public route, which doesn't exist until publishing (1.4); component links and menus already move between previews | Low | 1.4 |
 | K12 | 1.3 | Components | The desktop header shows top-level menu items only; children appear in the phone menu | Low | Dropdown navigation with Elevate (1.6) |
 | K13 | 1.3 | Shell | Motion screen settings are for trying presets; choosing motion per section comes with the visual editor | Expected | Fixed in 2.1 (visual editor) |
@@ -40,11 +40,11 @@
 | K36 | 1.7c | Tests | Four tests use `/services` and `/work` as Studio routes; on a site where another app owns them (the abenext.com website app) they fail with a RouteError. They pass on Studio-only sites | Low | Pick routes no installed app owns |
 | K37 | 1.7c | abenext.com | Studio never captures another app's routes, so with `abenext_website` installed every marketing page moves to `/our-…`. Closed by R61: abenext.com stays on the website app | Closed |
 | K38 | 1.7c | Upgrades | Sites that already have Studio need doctype reloads after this branch (Studio Menu Item, Studio Website, Studio Settings, Studio Redirect, standard collections); without them installs fail with "Link type cannot be Heading" | Release notes of the next Studio release |
-| K39 | 1.8b | Routing | `/about` and `/contact` belong to Frappe's own pages, so Studio can't use or redirect them (§17.2). Client websites often have both | Medium | Owner decides whether Studio may take over these two on a client's website |
+| K39 | 1.8b | Routing | `/about` and `/contact` belong to Frappe's own pages, so Studio can't use or redirect them (§17.2). Client websites often have both | Medium | Decided by the owner: Studio may use both (R74) |
 | K40 | 1.8b | Redirects | Old addresses that differ only after `?` (such as `/?page_id=12`) can't be redirected one by one, and there are no pattern redirects | Low | When a migration needs them |
 | K41 | 1.4 | Publish screen | After a rollback, a page or record that was only in the newer publication isn't listed under unpublished changes (redirects are). The next publish still includes it | Low | Compare with what the live publication captured, as redirects do |
 | K42 | 1.8c | Tests | The visual regression check sometimes reports the demo's home page at 1440 px (about 0.5% changed) with identical content: the screenshot catches an animation at a different moment | Info | Wait for the animation to finish before the screenshot |
 | K43 | licensing | Licensing | abenext.com's public signing key isn't shipped with the app yet, so it's taken from abenext.com over HTTPS at activation | Medium | Add it to `SHIPPED_KEYS` in `licensing/licence.py` before the first release (the owner reads it from the `keys` endpoint) |
 | K44 | licensing | Shell | While view-only, edit buttons outside the visual editor stay visible; the server refuses with the reason and a banner explains it | Low | Disable them on the other screens |
-| K45 | 2.1 | Editor | Header and footer belong to each page (K10), so a change has to be repeated on every page. The editor says so | Medium | Shared header and footer blocks, next in Phase 2 |
+| K45 | 2.1 | Editor | Header and footer belong to each page (K10), so a change has to be repeated on every page. The editor says so | Medium | Fixed in 2.2 (shared header and footer) |
 | K46 | 2.1 | Editor | Someone else editing the same page isn't shown until one of you saves; the second save is then stopped as a conflict | Low | Presence ("Ayesha is editing this page") |

@@ -8,7 +8,7 @@ import { pathText } from "@/lib/editor/sections";
 import SchemaField from "./SchemaField.vue";
 
 const props = defineProps({ ed: { type: Object, required: true }, design: Boolean, focusPath: { type: Array, default: null } });
-const emit = defineEmits(["focused"]);
+const emit = defineEmits(["focused", "share"]);
 const ed = props.ed;
 const tab = ref("content");
 const root = ref(null);
@@ -46,7 +46,9 @@ function tabKey(e) {
 }
 
 const set = (path, value, opts) => ed.setValue(id.value, path, value, opts);
-const landmark = computed(() => ed.landmarkOf(s.value));
+const area = computed(() => (ed.areaOf(s.value) || "").toLowerCase()); // "header", "footer" or nothing
+const block = computed(() => ed.blocks[s.value.block] || null);
+const shared = computed(() => ed.sharedFor(s.value));
 const mobileVariants = computed(() => ((schema.value && schema.value.responsive.mobile_variants) || []).map((v) => ({ value: v, label: (schema.value.variants.find((x) => x.id === v) || {}).name || v })));
 const hideable = computed(() => Object.entries((schema.value && schema.value.responsive.hideable) || {}));
 const hiddenOnPhone = computed(() => (s.value.responsive && s.value.responsive.hide_on_mobile) || []);
@@ -97,7 +99,20 @@ watch(
 
 			<p v-if="!s.available || !schema" class="ed-note is-bad"><StudioIcon name="CircleAlert" :size="16" /><span>This component isn't installed. The section is kept, but the page can't be published until it's replaced or deleted.</span></p>
 			<template v-else>
-				<p v-if="landmark !== 'none' && design" class="ed-note"><StudioIcon name="Info" :size="16" /><span>Each page has its own {{ landmark === "banner" ? "header" : "footer" }}. Changes here apply to this page only.</span></p>
+				<div v-if="area" class="ed-note si-shared">
+					<StudioIcon :name="block ? 'Layers' : 'Info'" :size="16" />
+					<div>
+						<p v-if="block"><b>Shared {{ area }}.</b> A change here shows on {{ block.pages === 1 ? "the 1 page" : `all ${block.pages} pages` }} that use it.</p>
+						<p v-else-if="shared">This page has its own {{ area }}. Other pages use the shared one.</p>
+						<p v-else>Each page has its own {{ area }}, so a change here applies to this page only.</p>
+						<div v-if="design" class="ed-row">
+							<StudioButton v-if="block" size="sm" @click="ed.useOwn(id)">Make a separate {{ area }} for this page</StudioButton>
+							<StudioButton v-else-if="shared" size="sm" @click="ed.useShared(id)">Use the shared {{ area }}</StudioButton>
+							<StudioButton v-else size="sm" variant="primary" icon="Layers" @click="emit('share', id)">Use this {{ area }} on every page</StudioButton>
+							<StudioButton size="sm" variant="ghost" icon="Menu" to="/menus">Edit menus</StudioButton>
+						</div>
+					</div>
+				</div>
 				<div v-if="tabs.length > 1" class="si-tabs" role="tablist" aria-label="Settings" @keydown="tabKey">
 					<button v-for="t in tabs" :id="`ed-tab-${t.key}`" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key ? 'true' : 'false'" :tabindex="tab === t.key ? 0 : -1" aria-controls="ed-tabpanel" @click="tab = t.key">
 						{{ t.label }}<span v-if="countFor(t.key)" class="si-dot"><span class="stu-sr-only"> needs attention</span></span>
@@ -169,6 +184,7 @@ h2 { margin-top: 6px; font-size: 21px; font-weight: 800; overflow-wrap: anywhere
 .si-tabs button[aria-selected="true"] { border-color: var(--stu-action); color: var(--stu-action); font-weight: 600; }
 .si-dot { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--stu-error); vertical-align: 1px; }
 .si-body { display: grid; gap: 18px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.si-shared p { margin-bottom: 8px; }
 .si-variants { display: grid; gap: 6px; }
 .si-variants label, .si-checks label { display: flex; align-items: center; gap: 9px; font-size: 13.5px; cursor: pointer; }
 .si-variants label { padding: 9px 11px; border: 1px solid var(--stu-border); border-radius: 9px; }

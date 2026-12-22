@@ -19,6 +19,7 @@ export function usePageEditor(name) {
 	const page = shallowRef(null);
 	const sections = shallowRef([]);
 	const schemas = reactive({});
+	const blocks = reactive({}); // shared header and footer as last known on the server, by name
 	const selectedId = ref(null);
 	const hoveredId = ref(null);
 	const problems = ref({}); // section id -> [{path, message}]
@@ -73,6 +74,8 @@ export function usePageEditor(name) {
 			if (closed) return;
 			data.value = r;
 			Object.assign(schemas, r.schemas);
+			for (const k of Object.keys(blocks)) delete blocks[k];
+			for (const b of r.blocks) blocks[b.name] = b;
 			adopt(r.page);
 			history.clear();
 			historyTick.value++;
@@ -180,6 +183,28 @@ export function usePageEditor(name) {
 		announce.value = `${schema.name} added`;
 		return section;
 	}
+	// ---- shared header and footer
+
+	const AREAS = { banner: "Header", contentinfo: "Footer" };
+	const areaOf = (s) => AREAS[landmarkOf(s)] || null;
+	const sharedFor = (s) => Object.values(blocks).find((b) => b.area === areaOf(s)) || null;
+	/** Show the website's shared header or footer here instead of the page's own. */
+	function useShared(id) {
+		const b = sharedFor(sections.value[indexOf(id)]);
+		if (b) patchSection(id, (s) => ({ ...s, ...S.clone(b.values), label: b.title, component_name: (schemas[S.schemaKey(b.values)] || {}).name || s.component_name, block: b.name }));
+	}
+	/** Give this page its own copy, which starts as the shared one is now. */
+	function useOwn(id) {
+		const b = blocks[sections.value[indexOf(id)].block];
+		patchSection(id, (s) => ({ ...s, ...S.clone(b ? b.values : {}), label: s.component_name, block: null }));
+	}
+	async function share(id) {
+		if (!(await save())) throw new Error("Save this page first: a setting on it needs attention.");
+		await call("abenext_studio.api.blocks.share_section", { page: name, base_rev: rev, section_id: id }, { http: "POST" });
+		await load();
+		selectedId.value = id;
+	}
+
 	function replay(id) {
 		playNext = id;
 		delete known[id];
@@ -267,6 +292,30 @@ export function usePageEditor(name) {
 		clearTimeout(saveTimer);
 		saveTimer = setTimeout(save, Math.max(SAVE_AFTER, lastSave + SAVE_GAP - Date.now()));
 	}
+	/** Take over what the server stored, except in sections edited again meanwhile. */
+	function takeOver(sent, stored) {
+		sections.value = sections.value.map((s) => (sent.get(s.section_id) === s && stored.has(s.section_id) ? stored.get(s.section_id) : s));
+	}
+	async function pushAll() {
+		let sent = sections.value;
+		for (const row of sent) {
+			const b = blocks[row.block];
+			if (!b || S.same(S.blockValues(row), b.values)) continue;
+			const r = await call("abenext_studio.api.blocks.save_block", { name: b.name, base_rev: b.draft_rev, values: S.blockValues(row) }, { http: "POST" });
+			blocks[b.name] = r;
+			const stored = { ...row, ...r.values };
+			const wasSent = new Map([[row.section_id, row]]);
+			takeOver(wasSent, new Map([[row.section_id, stored]]));
+			sent = sent.map((s) => (s === row ? stored : s));
+			saved = saved.map((s) => (s.block === b.name ? { ...s, ...r.values } : s));
+		}
+		if (S.same(S.forPage(sent), S.forPage(saved))) return;
+		const payload = await call("abenext_studio.api.pages.save_page", { name, base_rev: rev, changes: { sections: S.forPage(sent) } }, { http: "POST" });
+		rev = payload.draft_rev;
+		saved = payload.sections;
+		page.value = payload;
+		takeOver(new Map(sent.map((s) => [s.section_id, s])), new Map(payload.sections.map((s) => [s.section_id, s])));
+	}
 	async function save() {
 		clearTimeout(saveTimer);
 		clearTimeout(retryTimer);
@@ -275,19 +324,11 @@ export function usePageEditor(name) {
 			return dirty.value && status.value === "unsaved" ? save() : status.value === "saved";
 		}
 		if (status.value === "conflict" || status.value === "saved") return status.value === "saved";
-		const sent = sections.value;
 		status.value = "saving";
 		lastSave = Date.now();
-		saving = call("abenext_studio.api.pages.save_page", { name, base_rev: rev, changes: { sections: S.forSaving(sent) } }, { http: "POST" })
-			.then((payload) => {
-				rev = payload.draft_rev;
-				saved = payload.sections;
-				page.value = payload;
+		saving = pushAll()
+			.then(() => {
 				saveError.value = "";
-				const byId = new Map(payload.sections.map((s) => [s.section_id, s]));
-				const wasSent = new Map(sent.map((s) => [s.section_id, s]));
-				// take over what the server cleaned up, except in sections edited again meanwhile
-				sections.value = sections.value.map((s) => (wasSent.get(s.section_id) === s && byId.has(s.section_id) ? byId.get(s.section_id) : s));
 				if (S.same(S.forSaving(sections.value), S.forSaving(saved))) {
 					status.value = "saved";
 					forget(user, name);
@@ -310,7 +351,12 @@ export function usePageEditor(name) {
 					saveError.value = e.fieldErrors.length ? "Some settings need attention before this page can be saved." : e.message;
 					if (e.fieldErrors.length) {
 						const found = {};
-						for (const p of e.fieldErrors) (found[p.section_id] = found[p.section_id] || []).push({ path: p.path, message: p.message });
+						for (const p of e.fieldErrors) {
+							// a shared block reports problems under its own name
+							const shows = sections.value.find((s) => s.block === p.section_id);
+							const id = shows ? shows.section_id : p.section_id;
+							(found[id] = found[id] || []).push({ path: p.path, message: p.message });
+						}
 						problems.value = found;
 					}
 				}
@@ -347,6 +393,6 @@ export function usePageEditor(name) {
 		restorable, record, canvasUrl, announce, can, dirty, canUndo, canRedo, range,
 		load, setValue, patchSection, undo, redo, moveTo, moveBy, duplicate, toggleHidden, remove, add, replay,
 		connect, select, hover, canvasReady, reloadCanvas, showRecord, save, restoreKept, discardKept, close,
-		schemaOf, landmarkOf, nameOf, indexOf,
+		schemaOf, landmarkOf, nameOf, indexOf, blocks, areaOf, sharedFor, useShared, useOwn, share,
 	};
 }

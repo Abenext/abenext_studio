@@ -8,7 +8,7 @@
 | **Last updated** | 23 Dec 2026 |
 | **Current phase** | Phase 2 — Studio UI (isolated development). Phase 1 is built; milestone 1.8 waits for the owner's review |
 | **Current milestone** | 1.8 Launch readiness for client websites — **1.8a domain check done 21 Dec 2026, 1.8b redirects and robots.txt and 1.8c case-study structured data done 22 Dec 2026** (branch `milestone-1.7a`). 1.7 closed 21 Dec 2026: abenext.com stays on the website app (R61) |
-| **Next milestone** | 2.2 Shared header and footer (Studio Block) and the menu editor |
+| **Next milestone** | 2.3 Branding: logo, colours and fonts |
 | **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. **Built 22 Dec 2026 on branch `studio-licensing`** (R66), tested against `abenext_server` running locally; the server needed no change. Before merging: a Studio plan and licence on abenext.com, and activation of every site in use |
 | **App version** | 0.1.0.dev6 |
 | **Branch** | `main` |
@@ -23,7 +23,7 @@
 | Item | Status | Notes |
 |---|---|---|
 | 2.1 Visual editor: structure panel, live canvas, settings from component schemas, media, link and icon pickers, autosave, undo, conflicts, offline, desktop to phone | ✅ | R70–R72. Python tests 229, shell 28, browser 35 (local) |
-| 2.2 Shared header and footer (Studio Block) and menu editor | ⬜ | K10, K45 |
+| 2.2 Shared header and footer (Studio Block), menu editor, `/about` and `/contact` | ✅ | R73, R74. Python tests 240, shell 32, browser 15 (local) |
 | 2.3 Branding: logo, colours, fonts, with a live preview and contrast checks | ⬜ | |
 | 2.4 Revision history screen; settings; integrations | ⬜ | |
 
@@ -193,7 +193,7 @@ C9 1.4 and 1.5 (done), C10 1.2 and 1.4.
 
 ## Decisions taken during development
 
-See `decisions.md`. New in 1.8: R62 (domain check), R63 (redirects), R64 (robots.txt), R65 (case study structured data), R66 (licensing), R67 (backups include publications), R68 (upgrade command), R69 (template preview). New in Phase 2: R70–R72 (visual editor). New in 1.7: R61 (abenext.com stays on the website app), R57–R60 (titles, structured data, sitemap, enquiry Leads); R51–R56 (abenext.com detail pages as ordinary pages, menu headings, package theme spacing and type scale, query links, compare against the v2 site). New in 1.6: R44–R50 (published sites stay up after licence expiry, form capability, analytics, list fields, template route moves, site data packages, menu paths and component options); R38–R43 (Elevate contact route, template packages in apps, website-from-package rules, shared product window styles, illustrated sample scenes, bounded scene cycling and one-shot demos). New in 1.5: R32–R37 (private content-addressed media sizes, WebP only for now, one record hook, detail pages as page type, drafts labelled in previews, cache key includes the publication). New in 1.4: R22–R31 (publishing in the request, snapshot instead of pre-publish revisions, restore scope, cache key, SVG uploads refused, serving setting, HTML revalidation, Text can be the page heading, user-bound previews, website deletion cascade); R20 resolved. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
+See `decisions.md`. New in 1.8: R62 (domain check), R63 (redirects), R64 (robots.txt), R65 (case study structured data), R66 (licensing), R67 (backups include publications), R68 (upgrade command), R69 (template preview). New in Phase 2: R70–R72 (visual editor), R73 (shared header and footer), R74 (/about and /contact). New in 1.7: R61 (abenext.com stays on the website app), R57–R60 (titles, structured data, sitemap, enquiry Leads); R51–R56 (abenext.com detail pages as ordinary pages, menu headings, package theme spacing and type scale, query links, compare against the v2 site). New in 1.6: R44–R50 (published sites stay up after licence expiry, form capability, analytics, list fields, template route moves, site data packages, menu paths and component options); R38–R43 (Elevate contact route, template packages in apps, website-from-package rules, shared product window styles, illustrated sample scenes, bounded scene cycling and one-shot demos). New in 1.5: R32–R37 (private content-addressed media sizes, WebP only for now, one record hook, detail pages as page type, drafts labelled in previews, cache key includes the publication). New in 1.4: R22–R31 (publishing in the request, snapshot instead of pre-publish revisions, restore scope, cache key, SVG uploads refused, serving setting, HTML revalidation, Text can be the page heading, user-bound previews, website deletion cascade); R20 resolved. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
 role), R3 (roles kept on uninstall), R4 (shell built by Vite into `public/studio`, git-ignored), R5 (dev
 environment in the Claude workspace; reproducible from `setup.md`).
 
@@ -226,12 +226,12 @@ workspace GitHub downloads).
 
 | # | Blocker | Who |
 |---|---|---|
-| CI | GitHub Actions doesn't start jobs: "recent account payments have failed or your spending limit needs to be increased" (run #13 on 11 Dec). The same suite passes locally (257 server tests, 32 shell tests) | Owners: GitHub Billing & plans |
+| CI | GitHub Actions doesn't start jobs: "recent account payments have failed or your spending limit needs to be increased" (run #13 on 11 Dec). The same suite passes locally (268 server tests, 36 shell tests) | Owners: GitHub Billing & plans |
 
 ## Next recommended action
 
 1. Deploy website #11 (Connect and Engage titles).
-2. Review milestone 1.8 and `studio-licensing`, and try the visual editor. Decide K39 (/about and /contact on client websites).
+2. Review milestone 1.8 and `studio-licensing`, and try the visual editor.
 3. Fix GitHub billing so CI can run again (Billing & plans in the Abenext organisation).
 4. On your bench: publish, break and roll back once (the pending 1.5 check).
 5. Decide K22 (client-review links without a Studio login) and K33 (consent banner) when convenient.

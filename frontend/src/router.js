@@ -15,7 +15,9 @@ const TemplatesView = () => import("./views/TemplatesView.vue");
 const EditorIndexView = () => import("./views/EditorIndexView.vue");
 const EditorView = () => import("./views/EditorView.vue");
 
-const VIEWS = { licence: LicenceView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
+const MenusView = () => import("./views/MenusView.vue");
+
+const VIEWS = { licence: LicenceView, menus: MenusView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
 const NotFoundView = () => import("./views/NotFoundView.vue");
 
 const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];

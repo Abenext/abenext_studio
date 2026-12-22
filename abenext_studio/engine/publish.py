@@ -33,7 +33,7 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from abenext_studio.engine import leases, redirects, robots
+from abenext_studio.engine import blocks, leases, redirects, robots
 from abenext_studio.engine import schema as S
 from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
@@ -134,6 +134,9 @@ def capture(website_name: str) -> dict:
 		theme = frappe.get_doc("Studio Theme", w.theme)
 		revs[f"Studio Theme:{theme.name}"] = theme.draft_rev
 		tokens = json.loads(theme.tokens) if theme.tokens else tokens
+	shared = blocks.load(w.name)
+	for b in shared.values():
+		revs[f"Studio Block:{b['name']}"] = b["draft_rev"]
 	pages = []
 	for name in frappe.get_all(
 		"Studio Page", filters={"website": w.name, "status": "Included"}, pluck="name", order_by="route asc"
@@ -151,7 +154,10 @@ def capture(website_name: str) -> dict:
 				"noindex": int(p.noindex or 0),
 				"page_type": p.page_type or "Standard",
 				"content_type": p.content_type if p.page_type == "Collection detail" else None,
-				"sections": [{k: s.get(k) for k in SECTION_KEYS} for s in p.sections],
+				"sections": [
+					{k: s.get(k) for k in SECTION_KEYS}
+					for s in blocks.resolve([s.as_dict() for s in p.sections], shared)
+				],
 			}
 		)
 	menus = {}

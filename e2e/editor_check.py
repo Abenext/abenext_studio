@@ -104,7 +104,13 @@ async def run(page, ctx, browser, api, name, base, out):
 	await page.wait_for_selector(".sp h2:has-text('Editor check')")
 	check("the editor opens from Pages", "/editor/" in page.url)
 	await canvas.locator(".stu-ed-empty").wait_for()
-	check("an empty page says what to do", True)
+	check("a page without content says what to do", True)
+	# work on this page's own header and footer, so the website's shared ones aren't touched
+	while await rows.count():
+		await rows.first.click()
+		await page.click("button[aria-label='Delete section']")
+		await page.click(".stu-dlg__foot >> text=Delete section")
+		await page.wait_for_selector(".stu-dlg", state="detached")
 
 	for c in ("Hero", "Feature grid", "Text", "Site footer", "Site header"):
 		await add(c)

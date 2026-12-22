@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 import frappe
 from markupsafe import Markup, escape
 
+from abenext_studio.engine import blocks
 from abenext_studio.engine import schema as S
 from abenext_studio.engine.icons import icon_names, render_icon
 from abenext_studio.engine.registry import NONE_PRESET, Component, get_registry
@@ -913,7 +914,7 @@ def render_page(page, mode: str = "preview", link_token=None, record: str | None
 
 	A collection detail page shows `record` (or the collection's first record) in place of {slug}."""
 	ctx, title = page_context(page, mode, link_token, record)
-	rows = [s.as_dict() for s in page.sections]
+	rows = blocks.page_rows(page)
 	body = render_sections(ctx, rows)
 	return assemble(ctx, body, title=title, description=page.seo_description)
 

@@ -109,7 +109,7 @@ class StudioWebsite(StudioDraftDocument):
 
 		_rmtree(os.path.join(publications_root(), self.name))
 		frappe.db.set_value("Studio Website", self.name, "live_publication", None, update_modified=False)
-		for doctype in ("Studio Menu", "Studio Page", "Studio Theme", "Studio Redirect", "Studio Route"):
+		for doctype in ("Studio Menu", "Studio Page", "Studio Block", "Studio Theme", "Studio Redirect", "Studio Route"):
 			for name in frappe.get_all(doctype, filters={"website": self.name}, pluck="name"):
 				frappe.delete_doc(doctype, name, ignore_permissions=True, force=True, delete_permanently=True)
 		from abenext_studio.engine import content as collections

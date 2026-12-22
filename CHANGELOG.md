@@ -4,6 +4,12 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (shared header and footer, menus)
+- One header and one footer for the whole website, edited from any page. A page can still have its own (R73).
+- Menus screen: add, reorder and nest items; link to pages, sections of a page or web addresses; icons, descriptions
+  and badges.
+- `/about` and `/contact` can be Studio pages (R74). Elevate 0.2.2 uses `/contact`.
+
 ### Added (visual editor)
 - Edit a page on the page itself: click text or a picture to open its setting and see the change while typing (R70).
 - Add, reorder (drag or Alt + arrows), duplicate, hide and delete sections; undo and redo.

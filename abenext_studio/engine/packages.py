@@ -649,6 +649,41 @@ def _section_rows(pkg_id, page_key, sections, names, existing=None):
 	return rows
 
 
+def _shared_sections(pkg: dict) -> dict:
+	"""{area: section} for the header and footer that every page having one has with the same settings."""
+	from abenext_studio.engine import blocks
+
+	out = {}
+	for area in ("Header", "Footer"):
+		found = [row for row in (blocks.edge_row(p["sections"], area) for p in pkg["pages"].values()) if row]
+		settings = [json.dumps({**row, "key": None}, sort_keys=True) for row in found]
+		if len(found) > 1 and len(set(settings)) == 1:
+			out[area] = found[0]
+	return out
+
+
+def _install_blocks(pkg: dict, names: dict, website: str, log: _Log) -> dict:
+	"""Create the shared header and footer. Returns {area: block name}."""
+	pid, out = pkg["manifest"]["id"], {}
+	for area, section in _shared_sections(pkg).items():
+		row = _section_rows(pid, "shared", [section], names)[0]
+		doc = frappe.get_doc(
+			{
+				"doctype": "Studio Block",
+				"website": website,
+				"title": _("Shared header") if area == "Header" else _("Shared footer"),
+				"area": area,
+				"origin_id": f"{pid}:shared:{area.lower()}",
+				**{k: row.get(k) for k in ("component", "variant", "props", "style", "animation", "responsive")},
+			}
+		)
+		doc.flags.ignore_studio_guard = True
+		doc.insert(ignore_permissions=True)
+		log.add("Studio Block", doc.name)
+		out[area] = doc.name
+	return out
+
+
 def _install(pkg: dict, log: _Log) -> str:
 	from abenext_studio.api import website as website_api
 	from abenext_studio.engine.revisions import create_revision
@@ -720,6 +755,9 @@ def _install(pkg: dict, log: _Log) -> str:
 			doc.insert(ignore_permissions=True)
 			names[key] = doc.name
 			log.add("Studio Page", doc.name)
+		from abenext_studio.engine import blocks
+
+		shared = _install_blocks(pkg, names, website.name, log)
 		for key, spec in pkg["pages"].items():
 			doc = frappe.get_doc("Studio Page", names[key])
 			doc.title = spec["title"]
@@ -728,6 +766,10 @@ def _install(pkg: dict, log: _Log) -> str:
 			doc.seo_description = spec.get("seo_description")
 			doc.origin_id = f"{pid}:{key}"
 			doc.set("sections", _section_rows(pid, key, spec["sections"], names))
+			for area, block in shared.items():
+				edge = blocks.edge_row(doc.sections, area)
+				if edge:
+					blocks.reference(edge, block)
 			doc.flags.ignore_studio_guard = True
 			doc.save(ignore_permissions=True)
 			create_revision(doc, "Template install")

@@ -114,6 +114,30 @@ function confirmRemove() {
 	removing.value = null;
 }
 
+// ---------------------------------------------------------------- one header or footer for every page
+const sharing = reactive({ id: null, plan: null, busy: false, error: "" });
+const changing = computed(() => (sharing.plan ? sharing.plan.pages.filter((p) => p.state === "different") : []));
+async function openShare(id) {
+	Object.assign(sharing, { id, plan: null, busy: false, error: "" });
+	try {
+		if (!(await ed.save())) throw new Error("This page has a setting that needs attention first.");
+		sharing.plan = await call("abenext_studio.api.blocks.sharing_plan", { page: props.page, section_id: id });
+	} catch (e) {
+		sharing.error = e.message;
+	}
+}
+async function confirmShare() {
+	Object.assign(sharing, { busy: true, error: "" });
+	try {
+		await ed.share(sharing.id);
+		sharing.id = null;
+	} catch (e) {
+		sharing.error = e.message;
+	} finally {
+		sharing.busy = false;
+	}
+}
+
 // ---------------------------------------------------------------- status
 const STATUS = {
 	saved: { icon: "CircleCheck", text: "Saved", tone: "ok" },
@@ -298,7 +322,7 @@ onBeforeUnmount(() => {
 				<div v-if="ed.status.value === 'conflict'" class="ev-notice is-bad">
 					<StudioIcon name="TriangleAlert" :size="16" />
 					<div>
-						<b>{{ (ed.conflict.value && ed.conflict.value.modified_by_name) || "Someone" }} saved a newer version of this page.</b> Your changes are still here but aren't saved. Copy what you need, then open the newer version.
+						<b>{{ (ed.conflict.value && ed.conflict.value.modified_by_name) || "Someone" }} saved a newer version of {{ ed.conflict.value && ed.conflict.value.doctype === "Studio Block" ? "the shared header or footer" : "this page" }}.</b> Your changes are still here but aren't saved. Copy what you need, then open the newer version.
 						<ul v-if="showDiff" class="ev-diff"><li v-for="d in diff" :key="d.id"><b>{{ d.name }}</b>: {{ d.what }}</li><li v-if="!diff.length">The sections are the same.</li></ul>
 					</div>
 					<StudioButton size="sm" @click="compare">{{ showDiff ? "Hide" : "Compare" }}</StudioButton>
@@ -321,7 +345,7 @@ onBeforeUnmount(() => {
 					<EditorCanvas :ed="ed" :width="current.width" :label="current.label" :fit="fit" @select="onCanvasSelect" @shortcut="shortcut" />
 				</main>
 				<aside v-show="right" id="ev-right" class="ev-side ev-side--right" aria-label="Section settings">
-					<SectionInspector :ed="ed" :design="design" :focus-path="focusPath" @focused="focusPath = null" />
+					<SectionInspector :ed="ed" :design="design" :focus-path="focusPath" @focused="focusPath = null" @share="openShare" />
 					<p v-if="isPhone && ed.can.value.design" class="ev-larger">Layout, style and motion are available on a larger screen.</p>
 				</aside>
 			</div>
@@ -343,10 +367,26 @@ onBeforeUnmount(() => {
 		<MediaPicker :open="picker.open" @close="picker.open = false" @pick="picked" />
 		<StudioDialog :open="!!removing" title="Delete this section?" width="440px" @close="removing = null">
 			<p v-if="removingSection">“{{ ed.nameOf(removingSection) }}” and its content are removed from this draft. The live website doesn't change until you publish, and Undo brings the section back while the editor is open.</p>
+			<p v-if="removingSection && removingSection.block" class="ev-linked">Only this page loses it. Other pages keep the shared one.</p>
 			<p v-if="removingSection && removingSection.anchor" class="ev-linked">Links to #{{ removingSection.anchor }} will open the top of the page instead.</p>
 			<template #footer>
 				<StudioButton @click="removing = null">Keep it</StudioButton>
 				<StudioButton variant="primary" icon="Trash2" @click="confirmRemove">Delete section</StudioButton>
+			</template>
+		</StudioDialog>
+		<StudioDialog :open="!!sharing.id" :title="sharing.plan ? `Use this ${sharing.plan.area.toLowerCase()} on every page?` : 'Use on every page?'" width="480px" @close="sharing.id = null">
+			<p v-if="sharing.error" class="ed-error" role="alert">{{ sharing.error }}</p>
+			<template v-if="sharing.plan">
+				<p>Every page with a {{ sharing.plan.area.toLowerCase() }} will show this one. From then on you edit it once, from any page.</p>
+				<template v-if="changing.length">
+					<p class="ev-linked">{{ changing.length === 1 ? "One page has a different one now, which will be replaced:" : "These pages have a different one now, which will be replaced:" }}</p>
+					<ul class="ev-diff"><li v-for="p in changing" :key="p.name">{{ p.title }}</li></ul>
+				</template>
+				<p class="ev-linked">Each page's current version is saved first, and you can restore it from Pages. The live website doesn't change until you publish.</p>
+			</template>
+			<template #footer>
+				<StudioButton @click="sharing.id = null">Cancel</StudioButton>
+				<StudioButton variant="primary" icon="Layers" :disabled="!sharing.plan || sharing.busy" @click="confirmShare">{{ sharing.busy ? "Working…" : "Use on every page" }}</StudioButton>
 			</template>
 		</StudioDialog>
 		<StudioDialog :open="leaving.open" title="Your changes aren't saved" width="460px" @close="stay">

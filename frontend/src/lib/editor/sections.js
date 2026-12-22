@@ -2,8 +2,11 @@
 
 export const SECTION_KEYS = [
 	"section_id", "label", "component", "component_version", "variant", "anchor",
-	"visibility", "hidden", "props", "style", "animation", "responsive",
+	"visibility", "hidden", "props", "style", "animation", "responsive", "block",
 ];
+// A shared header or footer keeps these settings itself; the page only keeps the section's place.
+export const BLOCK_KEYS = ["component", "component_version", "variant", "props", "style", "animation", "responsive"];
+const OWN_KEYS = SECTION_KEYS.filter((k) => !["variant", "props", "style", "animation", "responsive"].includes(k));
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz234567";
 
 export function newSectionId() {
@@ -31,6 +34,15 @@ export function same(a, b) {
 /** What the server is sent for each section (display-only keys removed). */
 export function forSaving(sections) {
 	return sections.map((s) => Object.fromEntries(SECTION_KEYS.filter((k) => s[k] !== undefined).map((k) => [k, s[k]])));
+}
+
+/** What is saved with the page: sections that show a shared block go without the block's settings. */
+export function forPage(sections) {
+	return sections.map((s) => Object.fromEntries((s.block ? OWN_KEYS : SECTION_KEYS).filter((k) => s[k] !== undefined).map((k) => [k, s[k]])));
+}
+
+export function blockValues(section) {
+	return Object.fromEntries(BLOCK_KEYS.map((k) => [k, section[k] ?? null]));
 }
 
 export function schemaKey(section) {
@@ -91,7 +103,7 @@ export function insertAt(sections, position, section, landmarkOf) {
 }
 
 export function duplicateOf(section) {
-	return { ...clone(section), section_id: newSectionId(), label: `${section.label || section.component_name || "Section"} copy`.slice(0, 120), anchor: null };
+	return { ...clone(section), section_id: newSectionId(), label: `${section.label || section.component_name || "Section"} copy`.slice(0, 120), anchor: null, block: null };
 }
 
 export function sectionFromSchema(schema, variant = null) {
@@ -144,7 +156,7 @@ export function fieldFor(props, { text = "", image = false } = {}) {
 
 // ---- comparing two versions of a page
 
-const PARTS = { props: "content", variant: "layout", style: "style", animation: "motion", responsive: "phone settings", anchor: "link name", visibility: "visibility", hidden: "visibility", label: "name", component: "type" };
+const PARTS = { props: "content", variant: "layout", style: "style", animation: "motion", responsive: "phone settings", anchor: "link name", visibility: "visibility", hidden: "visibility", label: "name", component: "type", block: "shared setting" };
 
 export function differences(mine, theirs) {
 	const theirById = new Map(theirs.map((s) => [s.section_id, s]));
