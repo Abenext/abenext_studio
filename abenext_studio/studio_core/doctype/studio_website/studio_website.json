@@ -28,6 +28,7 @@
   "search_sb",
   "title_suffix",
   "organization_logo",
+  "robots_txt",
   "analytics_sb",
   "analytics_provider",
   "analytics_domain",
@@ -176,6 +177,12 @@
    "description": "The logo search engines show for your business. Used with the business name and social links in the site's structured data; the published site needs its primary domain."
   },
   {
+   "fieldname": "robots_txt",
+   "fieldtype": "Code",
+   "label": "robots.txt",
+   "description": "Optional. Rules for search engine crawlers, changed by a Studio Administrator and applied with the next publication. Empty: the site's standard rules. The sitemap is added automatically."
+  },
+  {
    "fieldname": "analytics_sb",
    "fieldtype": "Section Break",
    "label": "Analytics",
@@ -297,7 +304,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-21 13:11:24.579495",
+ "modified": "2026-12-22 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",

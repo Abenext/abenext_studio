@@ -31,3 +31,12 @@ export function fileSize(bytes) {
 	if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 	return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
+
+// How a redirect stands compared with the live website (api/redirects.py `state`).
+export const REDIRECT_STATE = {
+	live: { label: "Live", tone: "success" },
+	new: { label: "Not published yet", tone: "neutral" },
+	changed: { label: "Changed, not published", tone: "warning" },
+	off: { label: "Off", tone: "neutral" },
+	off_pending: { label: "Off after publishing", tone: "warning" },
+};

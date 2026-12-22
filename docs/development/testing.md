@@ -25,6 +25,7 @@ python3 e2e/components_check.py --base http://studio.localhost:8000 --out e2e/ou
 python3 e2e/publish_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes and switches the site to serve /
 python3 e2e/content_media_check.py --base http://studio.localhost:8000 --out e2e/output   # uploads images, adds services, publishes
 python3 e2e/forms_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes /talk-to-us and sends the enquiry form
+python3 e2e/redirects_check.py --base http://studio.localhost:8000 --password '<admin password>' --out e2e/output   # adds, publishes and removes /e2e-… pages and redirects
 ```
 
 After changing a component, regenerate its library thumbnail and commit it:
@@ -59,3 +60,4 @@ bench --site studio-clean.localhost run-tests --app abenext_studio
 | 29 Nov 2026 | 1.3 | 79/79 pass (test site and brand-new site) | 13/13 pass | 36/36 (1.3) + 15/15 (1.2) + 19/19 (1.1) | new site ✓ (install, registry loads 9 components + 5 presets, 79/79) |
 | 29 Nov 2026 | 1.4 | 98/98 pass (test site and brand-new site) | 13/13 pass | 35/35 (1.4) + 37/37 (1.3) + 15/15 (1.2) + 19/19 (1.1) | new site ✓ (install, 14 DocTypes, publish, 98/98) |
 | 1 Dec 2026 | 1.5 | 117/117 pass (test site and brand-new site) | 13/13 pass | 34/34 (1.5) + 35/35 (1.4) + 37/37 (1.3) + 15/15 (1.2) + 19/19 (1.1) | install ✓, 117/117, uninstall removes every Studio DocType incl. generated collections ✓, reinstall ✓ |
+| 22 Dec 2026 | 1.8b | 197/197 pass (test site and brand-new site; local, not CI) | 14/14 pass | 23/23 (redirects and robots.txt) + 15/15 (1.2) | install ✓, 197/197, uninstall ✓ |

@@ -177,6 +177,39 @@ async function saveAnalytics() {
 	}
 }
 
+// robots.txt (§17.5, R64): administrators can replace the standard rules; applied with the next publication.
+const rob = reactive({ open: false, loading: false, saving: false, error: null, data: null, text: "" });
+function fillRobots(data) {
+	rob.data = data;
+	rob.text = data.text;
+}
+async function openRobots() {
+	Object.assign(rob, { open: true, loading: true, error: null, data: null });
+	try {
+		fillRobots(await call("abenext_studio.api.website.get_robots"));
+	} catch (e) {
+		rob.error = e.message;
+	} finally {
+		rob.loading = false;
+	}
+}
+async function saveRobots() {
+	rob.saving = true;
+	rob.error = null;
+	try {
+		fillRobots(await call("abenext_studio.api.website.save_robots", { base_rev: rob.data.draft_rev, text: rob.text }, { http: "POST" }));
+		await load();
+		if (!rob.data.warnings.length) {
+			rob.open = false;
+			flash("robots.txt saved. Publish to apply it to your website.");
+		}
+	} catch (e) {
+		rob.error = e.type === "conflict" ? "Someone else changed the website settings in the meantime. Close this and open it again." : e.message;
+	} finally {
+		rob.saving = false;
+	}
+}
+
 // Domain check (§17.4, R62): Studio looks and explains; DNS, nginx and certificates stay with the administrator.
 const dom = reactive({ open: false, loading: false, error: null, result: null, copied: "" });
 async function checkDomain(domain) {
@@ -292,6 +325,21 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						<StudioButton v-if="status.can_administer" size="sm" icon="ChartLine" class="pb-analytics__btn" @click="openAnalytics">Change analytics</StudioButton>
 					</div>
 
+					<div v-if="status.robots" class="pb-routing pb-analytics">
+						<p class="pb-label">Search engines</p>
+						<p v-if="status.robots.other_app" class="pb-meta">
+							<span class="stu-mono">robots.txt</span> is answered by another app on this site ({{ status.robots.other_app }}), so it's changed there.
+						</p>
+						<template v-else>
+							<p class="pb-meta">
+								<span class="stu-mono">robots.txt</span>
+								{{ status.robots.custom ? "uses your own rules." : "uses the standard rules: every published page can be found." }}
+							</p>
+							<p v-if="status.live && !status.robots.is_live" class="pb-small">The live website changes with the next publication.</p>
+							<StudioButton v-if="status.can_administer" size="sm" icon="Search" class="pb-analytics__btn" @click="openRobots">Edit robots.txt</StudioButton>
+						</template>
+					</div>
+
 					<div class="pb-routing pb-analytics">
 						<p class="pb-label">Domain</p>
 						<p class="pb-meta"><span class="stu-mono">{{ status.domain }}</span></p>
@@ -306,7 +354,7 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 					<h2>{{ status.pending.length ? `${status.pending.length} unpublished change${status.pending.length === 1 ? "" : "s"}` : status.live ? "Everything is published" : "Ready for a first publish" }}</h2>
 					<ul v-if="status.pending.length" class="pb-pending">
 						<li v-for="c in status.pending.slice(0, 6)" :key="c.doctype + c.name">
-							<StudioIcon :name="c.doctype === 'Studio Page' ? 'FileText' : c.doctype === 'Studio Theme' ? 'Palette' : c.doctype === 'Studio Menu' ? 'Menu' : 'Globe'" :size="15" />{{ c.label }}
+							<StudioIcon :name="c.doctype === 'Studio Page' ? 'FileText' : c.doctype === 'Studio Theme' ? 'Palette' : c.doctype === 'Studio Menu' ? 'Menu' : c.doctype === 'Studio Redirect' ? 'ArrowRight' : 'Globe'" :size="15" />{{ c.label }}
 						</li>
 						<li v-if="status.pending.length > 6" class="pb-more">and {{ status.pending.length - 6 }} more</li>
 					</ul>
@@ -455,6 +503,31 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 			<template #footer>
 				<StudioButton @click="dom.open = false">Close</StudioButton>
 				<StudioButton variant="primary" icon="RefreshCw" :disabled="dom.loading" @click="checkDomain(dom.result && dom.result.domain)">Check again</StudioButton>
+			</template>
+		</StudioDialog>
+
+		<StudioDialog :open="rob.open" title="robots.txt" subtitle="Tells search engine crawlers which addresses to leave alone." width="600px" @close="rob.open = false">
+			<p v-if="rob.loading" class="pb-meta">Loading…</p>
+			<div v-else-if="rob.data" class="pb-robots">
+				<StudioField
+					v-model="rob.text"
+					label="Your own rules"
+					type="textarea"
+					mono
+					:placeholder="rob.data.standard"
+					hint="Leave empty for the standard rules, shown in grey. The sitemap line is added for you. It isn't a way to keep a page private."
+				/>
+				<div v-if="rob.data.warnings.length && rob.text.trim() === rob.data.text" class="pb-report is-warn" role="alert">
+					<p class="pb-report__title"><StudioIcon name="TriangleAlert" :size="16" />Saved. Please check this before publishing</p>
+					<ul>
+						<li v-for="w in rob.data.warnings" :key="w" class="is-warning">{{ w }}</li>
+					</ul>
+				</div>
+			</div>
+			<p v-if="rob.error" class="pb-dialog-error" role="alert"><StudioIcon name="CircleAlert" :size="15" />{{ rob.error }}</p>
+			<template #footer>
+				<StudioButton @click="rob.open = false">Close</StudioButton>
+				<StudioButton variant="primary" :disabled="rob.saving || rob.loading || !rob.data || rob.text.trim() === rob.data.text" @click="saveRobots">{{ rob.saving ? "Saving…" : "Save" }}</StudioButton>
 			</template>
 		</StudioDialog>
 
@@ -704,6 +777,14 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 .pb-report.is-bad {
 	background: var(--stu-error-bg);
 	border-color: transparent;
+}
+.pb-report.is-warn {
+	background: var(--stu-warning-bg);
+	border-color: transparent;
+}
+.pb-robots :deep(textarea) {
+	min-height: 180px;
+	font: 400 13px/1.55 var(--stu-font-mono);
 }
 .pb-report__title {
 	display: flex;

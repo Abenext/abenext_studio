@@ -4,6 +4,17 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Milestone 1.8, part b)
+- Redirects (Studio Redirect): permanent or temporary, to an address on the site or another website; published, checked
+  and rolled back with the website. Managed on the Pages screen, which offers a redirect when a live page moves or is
+  deleted (R63).
+- Editable robots.txt for Studio Administrators on the Publish screen, with line-by-line checks and warnings about what
+  it hides (R64).
+
+### Fixed
+- Pages whose address only starts like a system address (`/apparel`, `/apply`, `/studios`) were accepted but never
+  served; the standard robots.txt also hid them from search engines.
+
 ### Added (Milestone 1.6, part c)
 - `form.enquiry` (1.0.0): enquiry form (split or centred) with optional company, phone and interest list; sends
   without JavaScript too; thank-you and error messages that screen readers announce.

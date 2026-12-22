@@ -9,6 +9,7 @@ abenext.com website app does), Studio leaves them alone and that app lists the r
 """
 
 import json
+import re
 from xml.sax.saxutils import escape as xml_escape
 
 import frappe
@@ -79,12 +80,24 @@ def breadcrumbs(route: str, titles: dict, base: str) -> str:
 # ---------------------------------------------------------------- sitemap and robots.txt
 
 
+# The Desk, but not pages whose address only starts with the same letters (/apparel).
+DEFAULT_ROBOTS = "User-agent: *\nDisallow: /app$\nDisallow: /app/"
+
+
 def frappe_owns(page_name: str) -> bool:
 	"""True when Frappe's own www page answers this address (no installed app replaces it)."""
 	from frappe.website.page_renderers.template_page import TemplatePage
 
 	page = TemplatePage(page_name)
 	return getattr(page, "app", None) == "frappe"
+
+
+def other_owner(page_name: str) -> str | None:
+	"""The installed app that answers this address instead of Studio, if any."""
+	from frappe.website.page_renderers.template_page import TemplatePage
+
+	app = getattr(TemplatePage(page_name), "app", None)
+	return app if app and app != "frappe" else None
 
 
 def sitemap_routes(info: dict) -> list[str]:
@@ -131,7 +144,10 @@ def site_url(info: dict, path: str) -> str:
 
 
 def robots_txt(info: dict) -> str:
-	text = (frappe.get_single_value("Website Settings", "robots_txt") or "").strip()
-	if "sitemap:" not in text.lower():
-		text = (text + "\n\n" if text else "User-agent: *\nDisallow: /app\n\n") + f"Sitemap: {site_url(info, '/sitemap.xml')}"
+	"""The website's own text as published (R64), else the one in Website Settings, else the standard rules;
+	always with the sitemap."""
+	text = (info.get("robots_txt") or frappe.get_single_value("Website Settings", "robots_txt") or "").strip()
+	text = text or DEFAULT_ROBOTS
+	if not re.search(r"^\s*sitemap\s*:", text, re.I | re.M):
+		text += f"\n\nSitemap: {site_url(info, '/sitemap.xml')}"
 	return text + "\n"

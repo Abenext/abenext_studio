@@ -33,7 +33,7 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from abenext_studio.engine import leases
+from abenext_studio.engine import leases, redirects, robots
 from abenext_studio.engine import schema as S
 from abenext_studio.engine import seo
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
@@ -73,6 +73,7 @@ WEBSITE_KEYS = (
 	"name", "website_name", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
 	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id", "title_suffix", "organization_logo",
+	"robots_txt",
 )  # fmt: skip
 
 # Test hooks (tests only): called with the publication name at the named stage.
@@ -176,8 +177,12 @@ def capture(website_name: str) -> dict:
 		a = frappe.get_doc("Studio Asset", w.organization_logo)
 		assets[a.name] = asset_snapshot(a)
 		revs[f"Studio Asset:{a.name}"] = a.draft_rev or 0
+	redirect_rows = redirects.active_rows(w.name)
+	for r in redirect_rows:
+		revs[f"Studio Redirect:{r['name']}"] = r.pop("draft_rev") or 0
 	return {
 		"website": website,
+		"redirects": [dict(r) for r in redirect_rows],
 		"tokens": tokens,
 		"pages": pages,
 		"menus": {k: [dict(i) for i in v] for k, v in menus.items()},
@@ -429,6 +434,16 @@ def validate_snapshot(snap: dict) -> dict:
 					errors,
 					f"{location} menu: “{it.get('label')}” links to “{title}”, which isn't included in the website.",
 				)
+	redirect_errors, redirect_warnings = redirects.check_rows(
+		snap.get("redirects") or [], seen_routes, snap["website"]["name"]
+	)
+	robots_txt = snap["website"].get("robots_txt") or ""
+	for message in redirect_errors + robots.validate(robots_txt):
+		add(errors, message)
+	hidden = {p["route"] for p in pages if p.get("noindex")}
+	indexable = [r for r in sorted(seen_routes) if r not in hidden]
+	for message in redirect_warnings + [f"robots.txt: {m}" for m in robots.warnings(robots_txt, indexable)]:
+		add(warnings, message)
 	return {"errors": errors, "warnings": warnings, "ok": not errors}
 
 
@@ -604,6 +619,8 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			"components": {c.id: c.version for c in ctx.used_components.values()},
 			"presets": {pid: reg.preset(pid).version for pid in sorted(ctx.used_presets)},
 			"routes": routes,
+			"redirects": redirects.resolve(snap.get("redirects") or [])[0],
+			"robots_txt": website.get("robots_txt") or "",
 			"not_found": {"file": "404.html.gz", "sha256": _sha(nf), "gz_sha256": _sha(nf_gz)},
 			"snapshot": {"file": "snapshot.json.gz", "gz_sha256": _sha(snapshot_gz)},
 			"bundle": {"css": css_url, "js": js_url},

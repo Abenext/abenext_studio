@@ -3,6 +3,7 @@
 * It answers only routes listed in the live publication's manifest, and only as the website's
   "Serve the published website" setting allows (home page `/` only when explicitly enabled), so Frappe,
   ERPNext and other apps keep every other route.
+* Redirects come from the same manifest, for addresses no published page uses (engine/redirects.py).
 * It never reads drafts. The live pointer is cached for at most 10 s and dropped on every switch;
   page HTML is cached under a key that includes the publication number, so a stale entry can never
   mix two versions.
@@ -18,11 +19,14 @@ import os
 import frappe
 from werkzeug.wrappers import Response
 
-from abenext_studio.engine import seo
+from abenext_studio.engine import redirects, seo
 from abenext_studio.engine.publish import publication_dir, read_manifest
 
 # Search engine files Studio answers on a site where no installed app replaces Frappe's own (engine/seo.py).
 SEO_FILES = {"/sitemap.xml": "sitemap.xml", "/robots.txt": "robots.txt"}
+
+# Never answered here, whatever a manifest says. Whole path segments: /app and /app/x, but not /apparel.
+NEVER_SERVED = ("studio", "studio-preview", "api", "app", "assets", "files", "private")
 
 LIVE_TTL = 10
 HTML_TTL = 3600
@@ -70,6 +74,8 @@ def live_info() -> dict:
 					"routing": row.public_routing or "Studio pages",
 					"dir": publication_dir(pub.website, pub.seq),
 					"routes": manifest["routes"],
+					"redirects": manifest.get("redirects") or {},
+					"robots_txt": manifest.get("robots_txt") or "",
 					"published_on": str(pub.finished_at or pub.creation)[:10],
 					"domain": (row.primary_domain or "").strip().lower(),
 					"csp": public_csp(manifest.get("csp_script_hashes") or [], manifest.get("csp_sources")),
@@ -97,12 +103,13 @@ class StudioPublicRenderer:
 		self.http_status_code = http_status_code
 		self.info = None
 		self.route = None
+		self.redirect = None
 
 	def can_render(self) -> bool:
 		if self.http_status_code not in (None, 200):
 			return False
 		route = _request_route()
-		if not route or route.startswith(("/studio", "/api/", "/app", "/assets/", "/files/", "/private/")):
+		if not route or route.split("/")[1] in NEVER_SERVED:
 			return False
 		info = live_info()
 		if route in SEO_FILES:
@@ -111,16 +118,28 @@ class StudioPublicRenderer:
 				return False
 			self.info, self.route = info, route
 			return True
-		if info.get("none") or route not in info["routes"]:
+		if info.get("none") or info["routing"] == "Off":
 			return False
-		if info["routing"] == "Off":
-			return False
+		if route not in info["routes"]:
+			self.redirect = (info.get("redirects") or {}).get(redirects.address_key(route))
+			self.info, self.route = info, route
+			return self.redirect is not None
 		if route == "/" and info["routing"] != "Studio pages and home page":
 			return False
 		self.info, self.route = info, route
 		return True
 
 	def render(self) -> Response:
+		if self.redirect:
+			# no-cache: browsers would otherwise keep a 301 for good, and a rollback couldn't take it back.
+			return Response(
+				status=self.redirect["status"],
+				headers={
+					"Location": redirects.location(self.redirect["to"], frappe.local.request.query_string),
+					"Cache-Control": "no-cache",
+					"X-Studio-Publication": str(self.info["seq"]),
+				},
+			)
 		if self.route in SEO_FILES:
 			if self.route == "/sitemap.xml":
 				body, mimetype = seo.sitemap_xml(self.info), "application/xml"

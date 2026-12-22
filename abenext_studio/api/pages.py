@@ -7,8 +7,9 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api._util import get_readable, get_website_name, only_keys, parse
+from abenext_studio.engine.public_runtime import live_info
 from abenext_studio.engine.revisions import cas_save, create_revision, lock_and_check
-from abenext_studio.engine.routing import check_route, slugify
+from abenext_studio.engine.routing import check_route, registered_owner, slugify
 from abenext_studio.permissions import require_capability
 
 PAGE_FIELDS = (
@@ -131,15 +132,12 @@ def check_page_route(route: str, name: str | None = None) -> dict:
 	except frappe.ValidationError as e:
 		return {"ok": False, "route": route, "message": str(e)}
 	website = get_website_name(required=False)
-	owner = frappe.db.get_value(
-		"Studio Route", {"website": website, "route": normalized}, ["ref_name"], as_dict=True
-	)
-	if owner and owner.ref_name != name:
-		title = frappe.db.get_value("Studio Page", owner.ref_name, "title")
+	owner = registered_owner(website, normalized, "Studio Page", name)
+	if owner:
 		return {
 			"ok": False,
 			"route": normalized,
-			"message": _("{0} is already used by {1}.").format(normalized, title),
+			"message": _("{0} is already used by {1}.").format(normalized, owner),
 		}
 	return {"ok": True, "route": normalized, "message": None}
 
@@ -200,15 +198,28 @@ def save_page(name: str, base_rev: int | None, changes) -> dict:
 			else:
 				doc.set(key, value)
 
-	return page_payload(cas_save("Studio Page", name, base_rev, apply))
+	old_route = frappe.db.get_value("Studio Page", name, "route")
+	doc = cas_save("Studio Page", name, base_rev, apply)
+	return {**page_payload(doc), "redirect_suggestion": _redirect_suggestion(old_route, doc.route)}
+
+
+def _redirect_suggestion(old_route: str | None, new_route: str | None) -> dict | None:
+	"""Offer a redirect when a published page's address is given up, so existing links keep working."""
+	if not old_route or old_route in ("/", new_route):
+		return None
+	info = live_info()
+	if info.get("none") or info["routing"] == "Off" or old_route not in info["routes"]:
+		return None
+	return {"from_path": old_route, "to_path": new_route}
 
 
 @frappe.whitelist(methods=["POST"])
 def delete_page(name: str, base_rev: int | None) -> dict:
 	require_capability("design")
 	lock_and_check("Studio Page", name, base_rev)
+	old_route = frappe.db.get_value("Studio Page", name, "route")
 	frappe.delete_doc("Studio Page", name)
-	return {"deleted": name}
+	return {"deleted": name, "redirect_suggestion": _redirect_suggestion(old_route, None)}
 
 
 @frappe.whitelist(methods=["POST"])

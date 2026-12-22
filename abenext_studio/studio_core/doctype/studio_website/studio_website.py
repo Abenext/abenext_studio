@@ -51,6 +51,7 @@ class StudioWebsite(StudioDraftDocument):
 						field, before.get(field)
 					)  # silently keep: these come from publishing, not from forms
 		self.validate_analytics()
+		self.validate_robots()
 		if not self.is_new() and guard.guard_active(self):
 			changed = guard.changed_fields(self, DESIGN_FIELDS)
 			if changed:
@@ -74,6 +75,21 @@ class StudioWebsite(StudioDraftDocument):
 		if errors:
 			frappe.throw("<br>".join(errors), title=_("Analytics settings"))
 
+	def validate_robots(self):
+		"""Only a Studio Administrator changes robots.txt: one line there can hide the website from search engines."""
+		from abenext_studio.engine import robots
+		from abenext_studio.permissions import has_capability
+
+		self.robots_txt = robots.normalise(self.robots_txt) or None
+		before = None if self.is_new() else self.get_doc_before_save()
+		if guard._norm(self.robots_txt) == guard._norm(before.get("robots_txt") if before else None):
+			return
+		if not has_capability("administer"):
+			frappe.throw(_("Only a Studio Administrator can change robots.txt."), frappe.PermissionError)
+		errors = robots.validate(self.robots_txt or "")
+		if errors:
+			frappe.throw("<br>".join(frappe.utils.escape_html(e) for e in errors), title=_("robots.txt"))
+
 	def after_insert(self):
 		if self.flags.skip_scaffold:
 			return
@@ -93,7 +109,7 @@ class StudioWebsite(StudioDraftDocument):
 
 		_rmtree(os.path.join(publications_root(), self.name))
 		frappe.db.set_value("Studio Website", self.name, "live_publication", None, update_modified=False)
-		for doctype in ("Studio Menu", "Studio Page", "Studio Theme", "Studio Route"):
+		for doctype in ("Studio Menu", "Studio Page", "Studio Theme", "Studio Redirect", "Studio Route"):
 			for name in frappe.get_all(doctype, filters={"website": self.name}, pluck="name"):
 				frappe.delete_doc(doctype, name, ignore_permissions=True, force=True, delete_permanently=True)
 		from abenext_studio.engine import content as collections

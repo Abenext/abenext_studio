@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api._util import get_website_name, only_keys, parse
-from abenext_studio.engine import analytics
+from abenext_studio.engine import analytics, robots, seo
 from abenext_studio.engine.revisions import cas_save
 from abenext_studio.permissions import require_capability
 
@@ -250,3 +250,39 @@ def save_analytics(
 	cas_save("Studio Website", get_website_name(), base_rev, apply)
 	return get_analytics()
 
+
+
+def _indexable_routes(website: str) -> list[str]:
+	"""Addresses of the pages that will be published and aren't hidden from search engines."""
+	return frappe.get_all(
+		"Studio Page",
+		filters={"website": website, "status": "Included", "noindex": 0, "page_type": ["!=", "Collection detail"]},
+		pluck="route",
+		order_by="route asc",
+	)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_robots() -> dict:
+	"""The website's own robots.txt text, the standard text it replaces and what visitors get after publishing."""
+	require_capability("administer")
+	doc = frappe.get_doc("Studio Website", get_website_name())
+	text = doc.robots_txt or ""
+	info = {"domain": (doc.primary_domain or "").strip().lower()}
+	return {
+		"text": text,
+		"standard": seo.robots_txt(info),
+		"result": seo.robots_txt({**info, "robots_txt": text}),
+		"warnings": robots.warnings(text, _indexable_routes(doc.name)),
+		"other_app": seo.other_owner("robots.txt"),
+		"draft_rev": doc.draft_rev,
+	}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_robots(base_rev: int | None, text: str | None = None) -> dict:
+	"""Save the website's own robots.txt text; empty goes back to the standard text. Takes effect with the next
+	publication (Studio Administrator)."""
+	require_capability("administer")
+	cas_save("Studio Website", get_website_name(), base_rev, lambda doc: doc.set("robots_txt", text or None))
+	return get_robots()

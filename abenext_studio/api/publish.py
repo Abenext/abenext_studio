@@ -77,7 +77,29 @@ def _pending_changes(website: str) -> list[dict]:
 				)
 	if (w.draft_rev or 0) != (w.published_rev or 0):
 		changes.append({"doctype": "Studio Website", "name": website, "label": _("Website details")})
+	changes += _pending_redirects(website, revs)
 	changes += _pending_content(website, revs if w.live_publication else {})
+	return changes
+
+
+def _pending_redirects(website: str, live_revs: dict) -> list[dict]:
+	"""Redirects that differ from the live publication, compared with what it captured (so also after a rollback)."""
+	from abenext_studio.engine.redirects import active_rows
+
+	changes, active = [], set()
+	for r in active_rows(website):
+		key = f"Studio Redirect:{r.name}"
+		active.add(key)
+		if live_revs.get(key) != (r.draft_rev or 0):
+			changes.append(
+				{"doctype": "Studio Redirect", "name": r.name, "label": _("Redirect from {0}").format(r.from_path)}
+			)
+	for key in live_revs:
+		if key.startswith("Studio Redirect:") and key not in active:
+			name = key.partition(":")[2]
+			source = frappe.db.get_value("Studio Redirect", name, "from_path")
+			label = _("Redirect from {0} (will be removed)").format(source) if source else _("A deleted redirect (will be removed)")
+			changes.append({"doctype": "Studio Redirect", "name": name, "label": label})
 	return changes
 
 
@@ -152,6 +174,20 @@ def get_status() -> dict:
 		"can_publish": has_capability("publish"),
 		"can_administer": has_capability("administer"),
 		"analytics": _analytics_state(website, live),
+		"robots": _robots_state(website, info),
+	}
+
+
+def _robots_state(website: str, info: dict) -> dict:
+	"""Whether the website has its own robots.txt text, whether it's live, and whether another app answers instead."""
+	from abenext_studio.engine import seo
+
+	text = frappe.db.get_value("Studio Website", website, "robots_txt") or ""
+	return {
+		"custom": bool(text),
+		"live_custom": bool(info.get("robots_txt")),
+		"is_live": text == (info.get("robots_txt") or ""),
+		"other_app": seo.other_owner("robots.txt"),
 	}
 
 
