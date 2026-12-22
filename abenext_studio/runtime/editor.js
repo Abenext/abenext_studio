@@ -113,12 +113,12 @@
 	}
 	function empty() {
 		var note = main.querySelector(".stu-ed-empty");
-		var has = document.querySelector("[data-stu-section]");
+		var has = main.querySelector("[data-stu-section]");
 		if (has && note) note.remove();
 		else if (!has && !note) {
 			note = document.createElement("p");
 			note.className = "stu-ed-empty";
-			note.textContent = "This page has no visible sections yet. Add one from the panel on the left.";
+			note.textContent = "This page has no content yet. Add a section from the panel on the left.";
 			main.appendChild(note);
 		}
 	}
