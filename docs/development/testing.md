@@ -25,6 +25,7 @@ python3 e2e/components_check.py --base http://studio.localhost:8000 --out e2e/ou
 python3 e2e/publish_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes and switches the site to serve /
 python3 e2e/content_media_check.py --base http://studio.localhost:8000 --out e2e/output   # uploads images, adds services, publishes
 python3 e2e/forms_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes /talk-to-us and sends the enquiry form
+python3 e2e/template_preview_check.py --base http://studio.localhost:8000 --out e2e/output   # changes nothing
 python3 e2e/redirects_check.py --base http://studio.localhost:8000 --password '<admin password>' --out e2e/output   # adds, publishes and removes /e2e-… pages and redirects
 ```
 
@@ -64,3 +65,4 @@ bench --site studio-clean.localhost run-tests --app abenext_studio
 | 22 Dec 2026 | 1.8c | 203/203 pass (test site; local, not CI) | 14/14 (unchanged) | visual regression 0 of 30 changed on repeat runs (the home page at 1440 px is intermittent, K42); 11 of 11 demo case studies checked | — |
 | 22 Dec 2026 | licensing | 229/229 pass (test site; local, not CI) | 18/18 pass | 13/13 (`e2e/licence_check.py`, against abenext_server running locally) | install and uninstall without a licence ✓ |
 | 22 Dec 2026 | release kit | 211/211 pass (test site; local, not CI) | 14/14 | update rehearsed from the 1 Dec version; nginx + gunicorn: pages, redirects, sitemap, robots.txt, caching; backup restored on a second site ✓ | — |
+| 23 Dec 2026 | 1.8d | 219/219 pass (test site; local, not CI) | 16/16 | 8/8 (`e2e/template_preview_check.py`); visual regression 0 of 30 changed | — |

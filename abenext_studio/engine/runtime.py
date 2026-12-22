@@ -12,12 +12,14 @@ Paths:
                                                 (&theme=default: engine theme, for thumbnails)
   /studio-preview/thumb/<id>                    a component's library thumbnail (preview.webp)
   /studio-preview/motion/<preset>?options=<json> a live demo of an animation preset
+  /studio-preview/template/<id>?page=<key>&record=<slug>  a page of a template package, before installing it
+  /studio-preview/template-media/<id>?file=<name>         a picture that template uses
   /studio-preview/media/<asset>?w=<width>       a media library image size (drafts, previews, the shell)
 
 A collection detail page previews `&record=<record name>` (or the collection's first record).
 
 Draft pages and publications additionally need a signed, expiring link issued to the same user; component
-and motion demos contain no website content and need only the session.
+and motion demos and templates contain no website content and need only the session.
 """
 
 import json
@@ -125,6 +127,10 @@ class StudioPreviewRenderer:
 				return self.motion(ident)
 			if kind == "media":
 				return self.media(ident)
+			if kind == "template":
+				return self.template(ident)
+			if kind == "template-media":
+				return self.template_media(ident)
 		except frappe.DoesNotExistError:
 			pass
 		return _not_found()
@@ -145,6 +151,35 @@ class StudioPreviewRenderer:
 				link_token=lambda page: preview_tokens.make("draft", page, user=user),
 				record=frappe.form_dict.get("record"),
 			)
+		)
+
+	def template(self, template_id: str) -> Response:
+		from abenext_studio.engine import template_preview
+
+		pkg = template_preview.load(template_id)
+		if not pkg:
+			return _not_found()
+		rendered = template_preview.render(
+			pkg, frappe.form_dict.get("page") or "home", frappe.form_dict.get("record")
+		)
+		return _html(rendered) if rendered else _not_found()
+
+	def template_media(self, template_id: str) -> Response:
+		from abenext_studio.engine import template_preview
+
+		pkg = template_preview.load(template_id)
+		path = template_preview.picture_path(pkg, frappe.form_dict.get("file") or "") if pkg else None
+		if not path:
+			return _not_found()
+		with open(path, "rb") as f:
+			data = f.read()
+		return Response(
+			data,
+			status=200,
+			mimetype=template_preview.CONTENT_TYPES[path[path.rindex(".") :].lower()],
+			headers=_headers(
+				{"Cache-Control": "private, max-age=300", "Content-Security-Policy": "default-src 'none'; sandbox"}
+			),
 		)
 
 	def media(self, name: str) -> Response:

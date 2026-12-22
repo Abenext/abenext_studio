@@ -435,6 +435,11 @@ def validate_snapshot(snap: dict) -> dict:
 					errors,
 					f"{location} menu: “{it.get('label')}” links to “{title}”, which isn't included in the website.",
 				)
+			elif it.get("link_type") == "Page" and it.get("anchor") and it["anchor"] not in anchors[it["page"]]:
+				add(
+					warnings,
+					f"{location} menu: “{it.get('label')}” points to #{it['anchor']}, which doesn't exist on that page. Visitors land at the top.",
+				)
 	redirect_errors, redirect_warnings = redirects.check_rows(
 		snap.get("redirects") or [], seen_routes, snap["website"]["name"]
 	)

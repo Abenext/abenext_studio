@@ -10,6 +10,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from abenext_studio.api import menus as menus_api
+from abenext_studio.engine import publish as engine_publish
 from abenext_studio.api import pages as pages_api
 from abenext_studio.api import shell
 from abenext_studio.api import theme as theme_api
@@ -398,12 +399,15 @@ class TestMenus(StudioTestCase):
 			m["name"],
 			m["draft_rev"],
 			[
-				{"label": "Home", "link_type": "Page", "page": home},
+				{"label": "Home", "link_type": "Page", "page": home, "anchor": "#Services"},
 				{"label": "Industries", "link_type": "Anchor", "anchor": "#Industries"},
 				{"label": "Email", "link_type": "External URL", "url": "mailto:hi@example.com"},
 			],
 		)
 		self.assertEqual(saved["items"][1]["anchor"], "industries")
+		self.assertEqual(saved["items"][0]["anchor"], "services", "a page link can point to a section")
+		report = engine_publish.validate_snapshot(engine_publish.capture(self.website))
+		self.assertTrue(any("#services" in w["message"] for w in report["warnings"]), report["warnings"])
 		parent = saved["items"][0]["item_id"]
 		nested = menus_api.save_menu(
 			m["name"],

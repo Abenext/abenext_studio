@@ -346,6 +346,13 @@ def check(pkg: dict) -> dict:
 				errors.append(
 					_("menus.json {0}: “{1}” can't link to a detail page.").format(location, it.get("label"))
 				)
+			sections = (pkg["pages"].get(page[1:]) or {}).get("sections") or [] if page else []
+			if sections and it.get("anchor") and it["anchor"] not in {s.get("anchor") for s in sections}:
+				errors.append(
+					_("menus.json {0}: “{1}” points to #{2}, which isn't on that page.").format(
+						location, it.get("label"), it["anchor"]
+					)
+				)
 			if it.get("children"):
 				if depth:
 					errors.append(_("menus.json {0}: menus have one level of children.").format(location))
