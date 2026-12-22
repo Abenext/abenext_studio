@@ -12,6 +12,7 @@ Paths:
   /studio-preview/component/<id>?variant=<v>    a component with its default content
                                                 (&theme=default: engine theme, for thumbnails)
   /studio-preview/thumb/<id>                    a component's library thumbnail (preview.webp)
+  /studio-preview/brand/sample                  the Branding screen's sample page
   /studio-preview/motion/<preset>?options=<json> a live demo of an animation preset
   /studio-preview/template/<id>?page=<key>&record=<slug>  a page of a template package, before installing it
   /studio-preview/template-media/<id>?file=<name>         a picture that template uses
@@ -128,6 +129,8 @@ class StudioPreviewRenderer:
 				return self.motion(ident)
 			if kind == "media":
 				return self.media(ident)
+			if kind == "brand" and ident == "sample":
+				return self.brand_sample()
 			if kind == "template":
 				return self.template(ident)
 			if kind == "template-media":
@@ -155,6 +158,22 @@ class StudioPreviewRenderer:
 				frappe.get_doc("Studio Page", name),
 				link_token=lambda page: preview_tokens.make("draft", page, user=user),
 				record=frappe.form_dict.get("record"),
+			)
+		)
+
+	def brand_sample(self) -> Response:
+		from abenext_studio.engine import brand_sample, canvas
+
+		website_name = frappe.db.get_value("Studio Website", {}, "name")
+		ctx = RenderContext.for_website(frappe.get_doc("Studio Website", website_name) if website_name else None)
+		return _html(
+			assemble(
+				ctx,
+				brand_sample.body(),
+				title="Brand sample",
+				description=None,
+				extra_css=brand_sample.CSS,
+				extra_js=canvas.script({}),
 			)
 		)
 

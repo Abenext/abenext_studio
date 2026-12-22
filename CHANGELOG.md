@@ -4,6 +4,15 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (branding)
+- Branding screen: logo, logo for dark headers, browser icon, colours, fonts, text size, corners and spacing, with a
+  live preview of the home page (R76, R77).
+- A readable palette from one or two colours, contrast checks in plain words and a one-click fix.
+
+### Fixed (fonts)
+- Published websites now deliver their fonts. Before, visitors without the font installed saw a standard one (R75).
+  Publish existing websites again to include them.
+
 ### Added (shared header and footer, menus)
 - One header and one footer for the whole website, edited from any page. A page can still have its own (R73).
 - Menus screen: add, reorder and nest items; link to pages, sections of a page or web addresses; icons, descriptions

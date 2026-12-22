@@ -1,7 +1,7 @@
 /*
  * Visual editor canvas. Talks to Studio (the parent window) with a small closed set of messages.
  *   to Studio:   ready, hover, select, shortcut
- *   from Studio: update, select, hover
+ *   from Studio: update, select, hover, theme
  * Messages are accepted only from the parent window and only from this site.
  */
 (function () {
@@ -125,7 +125,18 @@
 
 	/* ---------------------------------------------------------------- messages */
 
+	var themeSheet = null;
 	var handlers = {
+		/* An unsaved theme: its variables and fonts replace the page's own. */
+		theme: function (msg) {
+			if (typeof msg.css !== "string" || !window.CSSStyleSheet) return;
+			if (!themeSheet) {
+				themeSheet = new CSSStyleSheet();
+				document.adoptedStyleSheets = document.adoptedStyleSheets.concat(themeSheet);
+			}
+			themeSheet.replaceSync(msg.css);
+			draw();
+		},
 		update: update,
 		select: function (msg) {
 			selected = msg.id || null;

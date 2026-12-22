@@ -33,7 +33,7 @@ from dataclasses import dataclass, field
 import frappe
 from markupsafe import Markup, escape
 
-from abenext_studio.engine import blocks
+from abenext_studio.engine import blocks, fonts
 from abenext_studio.engine import schema as S
 from abenext_studio.engine.icons import icon_names, render_icon
 from abenext_studio.engine.registry import NONE_PRESET, Component, get_registry
@@ -163,6 +163,7 @@ class RenderContext:
 	_assets_info: dict = field(default_factory=dict)
 	_collections: dict | None = None
 	_resolved: set = field(default_factory=set)
+	_brand: dict = field(default_factory=dict)
 
 	@classmethod
 	def for_website(cls, website, mode="preview"):
@@ -515,7 +516,19 @@ class RenderContext:
 			"address": w.address,
 			"socials": socials,
 			"year": datetime.date.today().year,
+			"logo": self._brand_image("organization_logo", w),
+			"logo_on_dark": self._brand_image("logo_on_dark", w),
 		}
+
+	def _brand_image(self, field: str, w):
+		"""The website's own logo, for headers and footers without one of theirs."""
+		if field not in self._brand:
+			name = w.get(field)
+			image = self.resolve_image({"asset": name}) if name and self.asset_info(name) else None
+			if image and image.get("src"):
+				image["alt"] = image.get("alt") or w.website_name
+			self._brand[field] = image
+		return self._brand[field]
 
 
 # ---------------------------------------------------------------- sections
@@ -733,6 +746,7 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 	"""(css, js) for everything the context rendered: theme, base, components, presets, runtime."""
 	reg = get_registry()
 	css = [
+		fonts.css(ctx.tokens, ctx.assets),
 		theme_css(ctx.tokens),
 		_read_engine_file("runtime", "base.css"),
 		_read_engine_file("motion", "core.css"),
@@ -768,14 +782,14 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 	return css_text, js_text
 
 
-def _head(title: str, description: str | None, theme_color: str, lang: str, extra: str = "") -> str:
+def _head(title: str, description: str | None, theme_color: str, lang: str, extra: str = "", icons: str = "") -> str:
 	desc = f'<meta name="description" content="{escape(description)}">' if description else ""
 	return (
 		f'<!doctype html><html lang="{escape(lang)}"><head><meta charset="utf-8">'
 		'<meta name="viewport" content="width=device-width, initial-scale=1">'
 		f"<title>{escape(title)}</title>{desc}{extra}"
-		'<link rel="icon" href="data:,">'
-		f'<meta name="theme-color" content="{escape(theme_color)}">'
+		+ (icons or '<link rel="icon" href="data:,">')
+		+ f'<meta name="theme-color" content="{escape(theme_color)}">'
 	)
 
 
@@ -825,6 +839,7 @@ def public_document(
 	lang: str = "en",
 	head_extra: str = "",
 	structured_data: str = "",
+	icon_tags: str = "",
 ) -> str:
 	"""Published page: external, content-addressed bundles; hashed inline scripts; no nonce.
 
@@ -840,7 +855,7 @@ def public_document(
 		extra += f'<meta property="og:url" content="{escape(canonical)}">'
 	extra += structured_data
 	return (
-		_head(title, description, theme_color, lang, extra)
+		_head(title, description, theme_color, lang, extra, icon_tags)
 		+ f"<script>{HEAD_SCRIPT}</script>"
 		+ f'<link rel="stylesheet" href="{escape(css_url)}">{head_extra}</head>'
 		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'

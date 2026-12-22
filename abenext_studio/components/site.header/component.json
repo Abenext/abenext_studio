@@ -1,6 +1,6 @@
 {
 	"id": "site.header",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Site header",
 	"category": "site",
 	"description": "Brand, main menu and an optional button. The menu comes from the website's Header menu and collapses on phones.",
@@ -14,7 +14,7 @@
 		"type": "object",
 		"properties": {
 			"brand_text": { "type": "string", "maxLength": 60, "x-role": "content", "x-widget": "text", "title": "Brand name", "x-help": "Leave empty to use the website name." },
-			"logo": { "$ref": "studio://image", "x-role": "content", "x-widget": "image", "title": "Logo" },
+			"logo": { "$ref": "studio://image", "x-role": "content", "x-widget": "image", "title": "Logo", "x-help": "Leave empty to use the logo from Branding." },
 			"cta": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Button" },
 			"menu_label": { "type": "string", "maxLength": 30, "default": "Menu", "x-role": "content", "x-widget": "text", "title": "Phone menu label" }
 		},

@@ -8,7 +8,7 @@ from abenext_studio.engine import guard
 from abenext_studio.engine.revisions import StudioDraftDocument
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-DESIGN_FIELDS = ("theme", "home_page", "primary_domain")
+DESIGN_FIELDS = ("theme", "home_page", "primary_domain", "organization_logo", "logo_on_dark", "favicon")
 ANALYTICS_FIELDS = ("analytics_provider", "analytics_domain", "analytics_host", "analytics_id")
 # Changed only by the publishing engine (SQL) or the Studio Administrator API, never by a document save.
 SYSTEM_FIELDS = (
@@ -55,7 +55,7 @@ class StudioWebsite(StudioDraftDocument):
 		if not self.is_new() and guard.guard_active(self):
 			changed = guard.changed_fields(self, DESIGN_FIELDS)
 			if changed:
-				guard.refuse(changed, _("the theme, home page or domain"))
+				guard.refuse(changed, _("the theme, logo, home page or domain"))
 
 	def validate_analytics(self):
 		"""Only a Studio Administrator turns analytics on or changes it (C6), and only valid settings are kept."""

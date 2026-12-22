@@ -25,6 +25,7 @@ python3 e2e/components_check.py --base http://studio.localhost:8000 --out e2e/ou
 python3 e2e/publish_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes and switches the site to serve /
 python3 e2e/content_media_check.py --base http://studio.localhost:8000 --out e2e/output   # uploads images, adds services, publishes
 python3 e2e/forms_check.py --base http://studio.localhost:8000 --out e2e/output   # publishes /talk-to-us and sends the enquiry form
+python3 e2e/branding_check.py --base http://studio.localhost:8000 --out e2e/output   # needs a published website; puts the old theme back
 python3 e2e/menus_blocks_check.py --base http://studio.localhost:8000 --out e2e/output   # changes the header and menu, then puts them back
 python3 e2e/editor_check.py --base http://studio.localhost:8000 --out e2e/output   # creates a page and deletes it again
 python3 e2e/template_preview_check.py --base http://studio.localhost:8000 --out e2e/output   # changes nothing
@@ -69,3 +70,4 @@ bench --site studio-clean.localhost run-tests --app abenext_studio
 | 23 Dec 2026 | 1.8d | 219/219 pass (test site; local, not CI) | 16/16 | 8/8 (`e2e/template_preview_check.py`); visual regression 0 of 30 changed (home page at 1440 px differs on some runs, K42) | — |
 | 23 Dec 2026 | 2.1 visual editor | 229/229 pass (test site; local, not CI) | 28/28 | 35/35 (`e2e/editor_check.py`), template preview 8/8; visual regression 0 of 30 changed (K42 on some runs) | — |
 | 23 Dec 2026 | 2.2 shared header and footer, menus | 240/240 pass (test site; local, not CI) | 32/32 | 15/15 (`e2e/menus_blocks_check.py`), editor 35/35; visual regression 0 of 30 changed | — |
+| 23 Dec 2026 | 2.3 branding | 254/254 pass (test site; local, not CI) | 36/36 | 13/13 (`e2e/branding_check.py`), editor 35/35, menus 15/15, template preview 8/8; reference screenshots renewed because pages now show their real fonts, then 0 of 30 changed | — |

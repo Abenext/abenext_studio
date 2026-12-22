@@ -336,6 +336,12 @@ def references(asset: str) -> dict:
 	for b in frappe.get_all("Studio Block", filters={"props": ["like", like]}, fields=["name", "title", "component", "component_version", "props"]):
 		if _uses(b, asset):
 			pages.append(frappe._dict(name=b.name, title=b.title, route=""))
+	for w in frappe.get_all(
+		"Studio Website",
+		or_filters={"organization_logo": asset, "logo_on_dark": asset, "favicon": asset},
+		fields=["name", "website_name"],
+	):
+		pages.append(frappe._dict(name=w.name, title=f"Branding of {w.website_name}", route=""))
 	records = []
 	from abenext_studio.engine import content as collections
 

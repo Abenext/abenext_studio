@@ -49,9 +49,13 @@ def document(page, record: str | None = None) -> RenderedPage:
 		title=title,
 		description=None,
 		extra_css=_read_engine_file("runtime", "editor.css"),
-		extra_js=f"\nwindow.StudioEditorHashes={_js_json(hashes)};\n"
-		+ _strip_js(_read_engine_file("runtime", "editor.js")),
+		extra_js=script(hashes),
 	)
+
+
+def script(hashes: dict) -> str:
+	"""The canvas script, which also takes an unsaved theme from the Branding screen."""
+	return f"\nwindow.StudioEditorHashes={_js_json(hashes)};\n" + _strip_js(_read_engine_file("runtime", "editor.js"))
 
 
 def check_rows(page, rows: list[dict]) -> dict:

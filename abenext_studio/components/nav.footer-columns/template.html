@@ -1,3 +1,4 @@
+{% set logo = props.logo if props.logo and props.logo.src else site.logo %}
 {% set items = menu("Footer") %}
 {% set columns = items | selectattr("children") | list %}
 {% set loose = items | rejectattr("children") | list %}
@@ -13,7 +14,7 @@
 		{% endif %}
 		<div class="stu-c-nav-footer-columns__top">
 			<div class="stu-c-nav-footer-columns__brand">
-				{% if props.logo and props.logo.src %}{{ img(props.logo, "stu-c-nav-footer-columns__logo") }}{% else %}<p class="stu-c-nav-footer-columns__name">{{ site.company }}</p>{% endif %}
+				{% if logo and logo.src %}{{ img(logo, "stu-c-nav-footer-columns__logo") }}{% else %}<p class="stu-c-nav-footer-columns__name">{{ site.company }}</p>{% endif %}
 				{% if props.blurb %}<p class="stu-c-nav-footer-columns__blurb">{{ props.blurb }}</p>{% endif %}
 				{% if props.show_social and site.socials %}
 				<ul class="stu-c-nav-footer-columns__social" role="list">
