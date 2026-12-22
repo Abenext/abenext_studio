@@ -4,6 +4,15 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (template preview)
+- Preview a template's real pages, links and animations at desktop, tablet and phone size before creating a website
+  from it (R69).
+
+### Fixed (menus)
+- Menu links to a section of a page (`/#services`) lost the section when a menu was saved or a template installed, so
+  they opened the top of the page. Save such links again on existing websites. Publishing warns when the section doesn't
+  exist.
+
 ### Added (release kit)
 - `abenext_studio.upgrade.run`: updates a site for a new Studio version without `bench migrate`; and
   `abenext_studio.upgrade.readiness`: what's still missing before visitors arrive (R68).

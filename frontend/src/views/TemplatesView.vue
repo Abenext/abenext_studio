@@ -9,6 +9,7 @@ import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
+import TemplatePreview from "@/components/TemplatePreview.vue";
 
 const router = useRouter();
 const data = ref(null);
@@ -47,6 +48,13 @@ function heroStyle(t) {
 	return { background: `linear-gradient(135deg, ${s["surface-dark"] || "#0b1530"} 0%, ${s.brand || "#4f46e5"} 120%)` };
 }
 const motionLabel = { none: "No motion", low: "Calm motion", medium: "Standard motion", high: "Expressive motion" };
+
+// ---------------------------------------------------------------- preview
+const previewing = ref(null);
+const canPreview = (t) => !(t.errors || []).length && (t.pages || []).length > 0;
+function openPreview(t) {
+	previewing.value = t;
+}
 
 // ---------------------------------------------------------------- detail
 const detail = reactive({ open: false, loading: false, error: "", t: null, confirm: false, installing: false, installError: "" });
@@ -130,7 +138,10 @@ function when(s) {
 							<p class="tp-summary">{{ t.summary }}</p>
 							<p class="tp-small">{{ (t.pages || []).length }} pages<template v-for="(n, k) in t.collections" :key="k"> · {{ n }} {{ (t.collection_labels || {})[k] || k }} {{ n === 1 ? "record" : "records" }}</template></p>
 							<ul v-if="(t.categories || []).length" class="tp-cats" role="list"><li v-for="c in t.categories" :key="c">{{ c }}</li></ul>
-							<StudioButton class="tp-open" icon="PanelsTopLeft" @click="openDetail(t)">Review template</StudioButton>
+							<div class="tp-open">
+								<StudioButton v-if="canPreview(t)" variant="primary" icon="Eye" :aria-label="`Preview ${t.name}`" @click="openPreview(t)">Preview</StudioButton>
+								<StudioButton icon="PanelsTopLeft" :aria-label="`Review ${t.name}`" @click="openDetail(t)">Review template</StudioButton>
+							</div>
 						</div>
 					</article>
 				</li>
@@ -213,10 +224,13 @@ function when(s) {
 			</template>
 			<template #footer>
 				<StudioButton @click="detail.open = false">Close</StudioButton>
+				<StudioButton v-if="detail.t && !detail.loading && !detail.confirm && canPreview(detail.t)" icon="Eye" @click="openPreview(detail.t); detail.open = false">Preview</StudioButton>
 				<StudioButton v-if="detail.t && !blockReason && !detail.confirm" variant="primary" icon="WandSparkles" :disabled="detail.loading" @click="detail.confirm = true">Use this template</StudioButton>
 				<StudioButton v-if="detail.confirm" variant="primary" :disabled="detail.installing" @click="install">{{ detail.installing ? "Creating your website…" : "Create website" }}</StudioButton>
 			</template>
 		</StudioDialog>
+
+		<TemplatePreview v-if="previewing" :template="previewing" @close="previewing = null" @review="openDetail(previewing); previewing = null" />
 	</div>
 </template>
 
@@ -250,7 +264,7 @@ function when(s) {
 .tp-summary--detail { margin-bottom: 14px; }
 .tp-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .tp-cats li { padding: 2px 8px; border-radius: 6px; background: var(--stu-canvas); font-size: 12px; font-weight: 600; color: var(--stu-text-2); }
-.tp-open { justify-self: start; margin-top: 6px; }
+.tp-open { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .tp-empty { color: var(--stu-text-2); }
 .tp-history { margin-top: 28px; }
 .tp-hist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }

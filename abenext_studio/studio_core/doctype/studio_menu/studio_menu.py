@@ -27,7 +27,10 @@ class StudioMenu(StudioDraftDocument):
 					frappe.throw(_("{0}: choose a page.").format(label))
 				if frappe.db.get_value("Studio Page", item.page, "website") != self.website:
 					frappe.throw(_("{0}: the page must belong to this website.").format(label))
-				item.url = item.anchor = None
+				item.url = None
+				item.anchor = (item.anchor or "").strip().lower().lstrip("#") or None  # a section of that page
+				if item.anchor and not ANCHOR.match(item.anchor):
+					frappe.throw(_("{0}: enter an anchor such as industries.").format(label))
 			elif item.link_type == "Anchor":
 				item.anchor = (item.anchor or "").strip().lower().lstrip("#")
 				if not ANCHOR.match(item.anchor):
