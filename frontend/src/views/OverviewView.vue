@@ -62,6 +62,7 @@ const CHECK_LABEL = { done: "Done", todo: "To do", later: "Coming later" };
 const CHECK_TONE = { done: "success", todo: "warning", later: "neutral" };
 
 const quick = [
+	{ to: "/editor", icon: "PanelsTopLeft", title: "Edit website", text: "Text, images and layout, on the page itself" },
 	{ to: "/pages", icon: "FileText", title: "Manage pages", text: "Pages, addresses and search settings" },
 	{ to: "/branding", icon: "Palette", title: "Edit branding", text: "Logo, colours and fonts" },
 	{ to: "/templates", icon: "LayoutGrid", title: "Explore templates", text: "Elevate, Canvas and Forge" },
@@ -108,7 +109,8 @@ const quick = [
 						{{ overview.counts.pages }} pages · {{ overview.counts.included_pages }} in the website ·
 						{{ overview.counts.sections }} sections · edited by {{ site.modified_by_name }} {{ timeAgo(site.modified) }}
 					</span>
-					<StudioButton to="/pages" variant="primary" icon="FileText">Manage pages</StudioButton>
+					<StudioButton to="/pages" icon="FileText">Manage pages</StudioButton>
+					<StudioButton to="/editor" variant="primary" icon="PanelsTopLeft">Edit website</StudioButton>
 				</footer>
 			</StudioCard>
 			<StudioCard title="Studio status" subtitle="Live checks on this site" class="ov-status" aria-live="polite">

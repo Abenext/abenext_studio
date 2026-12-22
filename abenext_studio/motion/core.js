@@ -184,6 +184,43 @@
 		}
 	}
 
+	/* Sections that arrive after the page has loaded (the editor's canvas). `still` shows final states. */
+	function settle(el) {
+		el.setAttribute("data-stu-bound", "");
+		var impl = presets[el.getAttribute("data-stu-anim")];
+		if (impl && impl.final) {
+			try {
+				impl.final(el, readOptions(el));
+			} catch (e) {}
+		}
+		reveal(el);
+	}
+	function mount(section, still) {
+		Array.prototype.forEach.call(section.querySelectorAll("[data-stu-anim]"), still ? settle : setup);
+		var behaviour = components[section.getAttribute("data-stu-component")];
+		if (behaviour) {
+			try {
+				behaviour(section);
+			} catch (e) {}
+		}
+		sweep();
+	}
+	function dispose(section) {
+		watchers = watchers.filter(function (w) {
+			if (!section.contains(w.el)) return true;
+			if (observer) observer.unobserve(w.el);
+			return false;
+		});
+		var entry = loopsBySection.get(section);
+		if (entry) {
+			entry.paused = true;
+			entry.loops.forEach(function (l) {
+				l.pause();
+			});
+			loopsBySection.delete(section);
+		}
+	}
+
 	function start() {
 		if (window.StudioMotion.started) return;
 		window.StudioMotion.started = true;
@@ -221,6 +258,8 @@
 		},
 		start: start,
 		reveal: reveal,
+		mount: mount,
+		dispose: dispose,
 	};
 	window.StudioComponents = {
 		register: function (id, fn) {

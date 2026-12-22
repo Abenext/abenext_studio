@@ -88,15 +88,42 @@ def check_responsive(comp: Component, responsive: dict) -> list[str]:
 	return errors
 
 
+def page_names(website: str, own: str | None = None) -> set:
+	names = set(frappe.get_all("Studio Page", filters={"website": website}, pluck="name"))
+	return names | ({own} if own else set())
+
+
+def check_settings(comp: Component, values: dict, pages: set, icons=None) -> tuple[dict, list[str]]:
+	"""Check one section's layout and settings. Returns the cleaned settings and 'path: problem' strings."""
+	errors = []
+	if values.get("variant") not in comp.variant_ids:
+		errors.append(f"variant: choose one of {', '.join(comp.variant_ids)}.")
+	try:
+		props = S.transform(_obj(values.get("props")), comp.props_schema, "studio://rich-text", sanitize_rich_text)
+	except Exception:  # a value of the wrong shape: the check below says which
+		props = _obj(values.get("props"))
+	errors += S.validate(props, comp.props_schema, "props", icons=icons or icon_names())
+	for target in S.collect(props, comp.props_schema, "studio://link"):
+		if isinstance(target, dict) and target.get("type") == "page" and target.get("page") not in pages:
+			errors.append(
+				f"props: a link points to the page '{target.get('page')}', which isn't part of this website."
+			)
+	style = _obj(values.get("style"))
+	errors += S.validate(style, comp.style_schema, "style")
+	animation = _obj(values.get("animation"))
+	errors += check_animation(comp, animation)
+	responsive = _obj(values.get("responsive"))
+	errors += check_responsive(comp, responsive)
+	return {"props": props, "style": style, "animation": animation, "responsive": responsive}, errors
+
+
 def validate_page_sections(page) -> None:
 	"""Validate and normalise page.sections in place; raise SectionValidationError with every problem."""
 	reg = get_registry()
 	icons = icon_names()
 	before = page.get_doc_before_save() if not page.is_new() else None
 	before_by_id = {s.section_id: s for s in before.sections} if before else {}
-	page_names = set(frappe.get_all("Studio Page", filters={"website": page.website}, pluck="name"))
-	if page.name:
-		page_names.add(page.name)
+	pages = page_names(page.website, page.name)
 	problems: list[dict] = []
 
 	for s in page.sections:
@@ -120,34 +147,12 @@ def validate_page_sections(page) -> None:
 		s.component_version = comp.version
 		if not s.variant:
 			s.variant = comp.manifest["defaults"].get("variant") or comp.variant_ids[0]
-		errors = []
-		if s.variant not in comp.variant_ids:
-			errors.append(f"variant: choose one of {', '.join(comp.variant_ids)}.")
-
-		props = _obj(s.props)
-		if is_new_use and not props:
-			props = comp.default_section()["props"]
-		props = S.transform(props, comp.props_schema, "studio://rich-text", sanitize_rich_text)
-		errors += S.validate(props, comp.props_schema, "props", icons=icons)
-		for target in S.collect(props, comp.props_schema, "studio://link"):
-			if (
-				isinstance(target, dict)
-				and target.get("type") == "page"
-				and target.get("page") not in page_names
-			):
-				errors.append(
-					f"props: a link points to the page '{target.get('page')}', which isn't part of this website."
-				)
-
-		style = _obj(s.style)
-		if is_new_use and not style:
-			style = comp.default_section()["style"]
-		errors += S.validate(style, comp.style_schema, "style")
-
-		animation = _obj(s.animation)
-		errors += check_animation(comp, animation)
-		responsive = _obj(s.responsive)
-		errors += check_responsive(comp, responsive)
+		values = {k: s.get(k) for k in ("variant", "props", "style", "animation", "responsive")}
+		if is_new_use:
+			for key in ("props", "style"):
+				if not _obj(values[key]):
+					values[key] = comp.default_section()[key]
+		clean, errors = check_settings(comp, values, pages, icons)
 
 		for e in errors:
 			path, _sep, message = e.partition(": ")
@@ -155,10 +160,10 @@ def validate_page_sections(page) -> None:
 				{"section_id": s.section_id, "idx": s.idx, "label": label, "path": path, "message": message}
 			)
 		s.props, s.style, s.animation, s.responsive = (
-			_dump(props),
-			_dump(style),
-			_dump(animation),
-			_dump(responsive),
+			_dump(clean["props"]),
+			_dump(clean["style"]),
+			_dump(clean["animation"]),
+			_dump(clean["responsive"]),
 		)
 
 	if problems:

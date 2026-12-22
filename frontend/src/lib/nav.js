@@ -6,7 +6,7 @@ export const NAV_GROUPS = [
 		items: [
 			{ key: "overview", label: "Overview", icon: "LayoutDashboard", path: "/", status: "ready" },
 			{ key: "pages", label: "Pages", icon: "FileText", path: "/pages", status: "ready" },
-			{ key: "editor", label: "Visual editor", icon: "PanelsTopLeft", path: "/editor", status: "planned", milestone: "Phase 2", capability: "edit_content" },
+			{ key: "editor", label: "Visual editor", icon: "PanelsTopLeft", path: "/editor", status: "ready", capability: "edit_content" },
 			{ key: "templates", label: "Templates", icon: "LayoutGrid", path: "/templates", status: "ready", capability: "manage_templates" },
 		],
 	},

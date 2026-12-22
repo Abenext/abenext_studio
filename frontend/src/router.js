@@ -12,7 +12,10 @@ const ContentView = () => import("./views/ContentView.vue");
 const LicenceView = () => import("./views/LicenceView.vue");
 const TemplatesView = () => import("./views/TemplatesView.vue");
 
-const VIEWS = { licence: LicenceView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
+const EditorIndexView = () => import("./views/EditorIndexView.vue");
+const EditorView = () => import("./views/EditorView.vue");
+
+const VIEWS = { licence: LicenceView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
 const NotFoundView = () => import("./views/NotFoundView.vue");
 
 const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];
@@ -27,6 +30,8 @@ for (const group of NAV_GROUPS) {
 		});
 	}
 }
+// The editor fills the screen, without the shell's menu.
+routes.push({ path: "/editor/:page", name: "editor-page", component: EditorView, props: true, meta: { title: "Visual editor", full: true } });
 routes.push({ path: "/:pathMatch(.*)*", name: "not-found", component: NotFoundView, meta: { title: "Not found" } });
 
 export const router = createRouter({

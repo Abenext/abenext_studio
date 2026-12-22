@@ -54,6 +54,7 @@ const shown = computed(() =>
 		@close="emit('close')"
 	>
 		<p class="lib-eyebrow">Component library</p>
+		<slot />
 		<div v-if="loadError" class="lib-error" role="alert">
 			<StudioIcon name="CircleAlert" :size="16" />{{ loadError }}
 			<StudioButton size="sm" @click="load">Try again</StudioButton>

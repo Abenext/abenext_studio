@@ -4,6 +4,15 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (visual editor)
+- Edit a page on the page itself: click text or a picture to open its setting and see the change while typing (R70).
+- Add, reorder (drag or Alt + arrows), duplicate, hide and delete sections; undo and redo.
+- Content, Layout, Style and Motion settings for every component, with pickers for images (including upload), links,
+  icons and collections. Content Editors see content settings only.
+- True desktop, tablet and phone previews. On phones, text and images can be edited.
+- Automatic saving, with problems shown next to the field. Edits survive a lost connection or a closed tab, and two
+  people can't overwrite each other (R71, R72).
+
 ### Added (template preview)
 - Preview a template's real pages, links and animations at desktop, tablet and phone size before creating a website
   from it (R69).

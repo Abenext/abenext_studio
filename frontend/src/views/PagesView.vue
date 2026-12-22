@@ -419,7 +419,7 @@ const designLock = "Needs the Website Designer role";
 							{{ p.modified_by_name }}<span>{{ timeAgo(p.modified) }}</span>
 						</td>
 						<td class="pg-actions">
-							<StudioIcon name="ArrowRight" :size="16" />
+							<StudioButton size="sm" icon="PanelsTopLeft" :to="`/editor/${encodeURIComponent(p.name)}`" :aria-label="`${canEdit ? 'Edit' : 'Open'} ${p.title} in the visual editor`" @click.stop>{{ canEdit ? "Edit page" : "Open" }}</StudioButton>
 						</td>
 					</tr>
 					<tr v-if="!pages.length">
@@ -528,6 +528,7 @@ const designLock = "Needs the Website Designer role";
 					<StudioIcon name="TriangleAlert" :size="14" />A component used on this page isn't installed. The section is kept in the draft, but this page can't be published until it's replaced.
 				</p>
 				<div class="pg-sec-actions">
+					<StudioButton v-if="edit.page" size="sm" variant="primary" icon="PanelsTopLeft" :to="`/editor/${encodeURIComponent(edit.page.name)}`">Edit in the visual editor</StudioButton>
 					<StudioButton size="sm" icon="Eye" :href="edit.previewUrl" :disabled="!edit.previewUrl" target="_blank" rel="noopener">Preview draft</StudioButton>
 					<StudioButton v-if="canDesign" size="sm" icon="Plus" :disabled="dirtyFields.length > 0" @click="openLibrary">Add a section</StudioButton>
 				</div>

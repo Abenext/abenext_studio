@@ -37,6 +37,7 @@ from abenext_studio.tests.test_publishing import PublishingCase, serve
 # Endpoints that aren't GET and still work while Studio is view-only, each with its reason.
 ALLOWED_READ_ONLY = {
 	"components.validate_section": "checks only",
+	"editor.render_draft": "checks only",  # draws unsaved sections; saves nothing
 	"domains.check": "checks only",
 	"publish.check": "checks only",
 	"publish.set_public_routing": "what the site serves stays the owner's choice",
@@ -233,6 +234,17 @@ class TestViewOnly(PublishingCase):
 		doc = frappe.get_doc({"doctype": "Studio Enquiry", "website": self.website, "full_name": "A", "email": "a@x.example", "message": "Hi"})
 		doc.insert(ignore_permissions=True)
 		doc.delete(ignore_permissions=True)
+
+	def test_the_editor_opens_to_look_only(self):
+		from abenext_studio.api import editor
+
+		page = pages_api.list_pages()[0]["name"]
+		self.assertTrue(editor.open_page(page)["can"]["edit_content"])
+		self.expire()
+		data = editor.open_page(page)
+		self.assertEqual(set(data["can"].values()), {False})
+		editor.render_draft(page, json.dumps(data["page"]["sections"]))
+		self.refused(pages_api.save_page, page, data["page"]["draft_rev"], {"title": "x"})
 
 	def test_viewing_and_serving_choice_still_work(self):
 		self.publish()
