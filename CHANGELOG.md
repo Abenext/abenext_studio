@@ -8,6 +8,10 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Preview a template's real pages, links and animations at desktop, tablet and phone size before creating a website
   from it (R69).
 
+### Fixed (templates)
+- Elevate 0.2.1: the Projects page has a main heading (`h1`). A test now checks every template page for exactly one.
+- Page header: the small heading lines up with the main heading in themes without a dash.
+
 ### Fixed (menus)
 - Menu links to a section of a page (`/#services`) lost the section when a menu was saved or a template installed, so
   they opened the top of the page. Save such links again on existing websites. Publishing warns when the section doesn't
