@@ -41,7 +41,7 @@ async def main(base, chrome, out):
 		check("the preview shows the template's home page", await frame.locator("[data-stu-section]").count() >= 8)
 
 		await page.select_option(".tv-page select", "work")
-		await frame.locator("h1", has_text="").first.wait_for()
+		await frame.locator("h1", has_text="Projects, step by step").wait_for()
 		await page.wait_for_function("document.querySelector('.tv-stage').getAttribute('aria-busy') === 'false'")
 		link = frame.locator("main a[href*='record=']").first
 		await link.scroll_into_view_if_needed()

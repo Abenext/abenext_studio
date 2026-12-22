@@ -67,6 +67,7 @@ class TestTemplatePreview(StudioTestCase):
 			self.assertEqual(rendered.problems, [], key)
 			self.assertNotIn('class="stu-unavailable"', rendered.html, key)
 			self.assertIn("noindex", rendered.html)
+			self.assertEqual(len(re.findall(r"<h1[ >]", rendered.html)), 1, f"{key}: one main heading")
 		self.assertEqual(count(), rows)
 		self.assertEqual(pkg, before, "the package isn't changed while rendering")
 		self.assertIsNone(template_preview.render(pkg, "nope"))

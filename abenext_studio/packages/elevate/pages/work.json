@@ -29,13 +29,20 @@
    }
   },
   {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "eyebrow": "Projects",
+    "heading": "Projects, step by step",
+    "lead": "Every approved case study appears here and on its own page."
+   }
+  },
+  {
    "key": "list",
    "component": "collection.cards",
    "variant": "grid",
    "props": {
-    "eyebrow": "Projects",
-    "heading": "Projects, step by step",
-    "lead": "Every approved case study appears here and on its own page.",
     "collection": "studio.case-study",
     "limit": 24,
     "link_label": "Read the case study"

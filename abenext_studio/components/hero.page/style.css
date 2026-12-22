@@ -11,7 +11,9 @@
 .stu-c-hero-page__crumbs a { color: var(--stu-ink-muted); text-decoration: none; }
 .stu-c-hero-page__crumbs a:hover { color: var(--stu-link); }
 .stu-c-hero-page__crumbs [aria-current] { color: var(--stu-ink); font-weight: 600; }
-.stu-c-hero-page__eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stu-c-hero-page__eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; }
+.stu-c-hero-page__eyebrow::before { margin-right: min(8px, var(--stu-eyebrow-dash, 0px)); } /* no space when the theme has no dash */
+.stu-c-hero-page__eyebrow > * + * { margin-left: 8px; }
 .stu-c-hero-page__h { margin: 0; }
 .stu-c-hero-page__card { display: grid; gap: 14px; padding: clamp(24px, 3vw, 36px); background: var(--stu-surface); border: 1px solid var(--stu-border); border-radius: var(--stu-r-2xl); box-shadow: var(--stu-shadow-lg); }
 .stu-c-hero-page__card h2 { margin: 0; }
