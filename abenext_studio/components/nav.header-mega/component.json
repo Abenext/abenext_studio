@@ -1,6 +1,6 @@
 {
 	"id": "nav.header-mega",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"name": "Header with menus",
 	"category": "site",
 	"description": "Logo, a main menu whose items can open a panel of links with icons and short descriptions, and a call-to-action button. The menu comes from the website's Header menu; on phones it becomes a full-height menu.",
@@ -36,7 +36,7 @@
 				"$ref": "studio://image",
 				"x-role": "content",
 				"x-widget": "image",
-				"title": "Logo"
+				"title": "Logo", "x-help": "Leave empty to use the logo from Branding."
 			},
 			"cta": {
 				"$ref": "#/$defs/cta",

@@ -37,6 +37,7 @@ from abenext_studio.tests.test_publishing import PublishingCase, serve
 # Endpoints that aren't GET and still work while Studio is view-only, each with its reason.
 ALLOWED_READ_ONLY = {
 	"components.validate_section": "checks only",
+	"branding.check_tokens": "draws unsaved colours; saves nothing",
 	"editor.render_draft": "checks only",  # draws unsaved sections; saves nothing
 	"domains.check": "checks only",
 	"publish.check": "checks only",

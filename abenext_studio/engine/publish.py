@@ -33,7 +33,7 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from abenext_studio.engine import blocks, leases, redirects, robots
+from abenext_studio.engine import blocks, brand, fonts, leases, redirects, robots
 from abenext_studio.engine import schema as S
 from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
@@ -74,6 +74,7 @@ WEBSITE_KEYS = (
 	"name", "website_name", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
 	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id", "title_suffix", "organization_logo",
+	"logo_on_dark", "favicon",
 	"robots_txt",
 )  # fmt: skip
 
@@ -180,8 +181,10 @@ def capture(website_name: str) -> dict:
 	website["social_links"] = [{"network": s.network, "url": s.url} for s in w.social_links]
 	colls = _capture_collections(revs)
 	assets = _capture_assets(pages, colls, revs)
-	if w.organization_logo and w.organization_logo not in assets and frappe.db.exists("Studio Asset", w.organization_logo):
-		a = frappe.get_doc("Studio Asset", w.organization_logo)
+	for name in (w.get("organization_logo"), w.get("logo_on_dark"), w.get("favicon")):
+		if not name or name in assets or not frappe.db.exists("Studio Asset", name):
+			continue
+		a = frappe.get_doc("Studio Asset", name)
 		assets[a.name] = asset_snapshot(a)
 		revs[f"Studio Asset:{a.name}"] = a.draft_rev or 0
 	redirect_rows = redirects.active_rows(w.name)
@@ -282,6 +285,8 @@ def validate_snapshot(snap: dict) -> dict:
 			if not c["pass"]:
 				msg = f"Theme contrast: {c['fg']} on {c['bg']} is {c['ratio']}:1, needs {c['required']}:1."
 				add(errors if c["blocking"] else warnings, msg)
+		for name in fonts.missing(tokens):
+			add(warnings, f"The font {name} isn't part of Studio, so visitors without it see a standard font. Choose one in Branding.")
 
 	pages = snap["pages"]
 	by_name = {p["name"]: p for p in pages}
@@ -553,6 +558,9 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 		raise PublishError("; ".join(p["message"] for p in ctx.problems[:5]))
 
 	css, js = build_bundle(ctx)
+	font_tags = fonts.preload_tags(ctx.tokens, ctx.assets)
+	icon = (snap.get("assets") or {}).get(website.get("favicon"))
+	icon_tags = brand.icon_tags(icon, ctx.assets) if icon else ""
 	css_url = ctx.assets.add_bytes(css.encode(), ".css", "css", "bundle")
 	js_url = ctx.assets.add_bytes(js.encode(), ".js", "js", "bundle")
 	theme_color = snap["tokens"]["colors"]["brand"]
@@ -588,8 +596,9 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				js_url=js_url,
 				noindex=bool(page.get("noindex")),
 				canonical=canonical,
-				head_extra=analytics_tags,
+				head_extra=font_tags + analytics_tags,
 				structured_data=structured,
+				icon_tags=icon_tags,
 			).encode()
 			gz = _gzip(html)
 			sha = _sha(html)
@@ -615,7 +624,8 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			css_url=css_url,
 			js_url=js_url,
 			noindex=True,
-			head_extra=analytics_tags,
+			head_extra=font_tags + analytics_tags,
+			icon_tags=icon_tags,
 		).encode()
 		nf_gz = _gzip(nf)
 		with open(os.path.join(tmp, "404.html.gz"), "wb") as f:

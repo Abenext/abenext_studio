@@ -23,11 +23,14 @@
   "contact_phone",
   "whatsapp",
   "address",
+  "brand_sb",
+  "organization_logo",
+  "logo_on_dark",
+  "favicon",
   "social_sb",
   "social_links",
   "search_sb",
   "title_suffix",
-  "organization_logo",
   "robots_txt",
   "analytics_sb",
   "analytics_provider",
@@ -146,6 +149,33 @@
    "label": "Address"
   },
   {
+   "fieldname": "brand_sb",
+   "fieldtype": "Section Break",
+   "label": "Logo and icon",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "organization_logo",
+   "fieldtype": "Link",
+   "options": "Studio Asset",
+   "label": "Logo",
+   "description": "Shown in headers and footers that have no logo of their own, and by search engines for your business."
+  },
+  {
+   "fieldname": "logo_on_dark",
+   "fieldtype": "Link",
+   "options": "Studio Asset",
+   "label": "Logo for dark backgrounds",
+   "description": "Used where the header is dark. Without it, the name is shown there."
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Link",
+   "options": "Studio Asset",
+   "label": "Browser icon",
+   "description": "The small picture in browser tabs and on phone home screens. A square image of at least 180 x 180 pixels works best."
+  },
+  {
    "fieldname": "social_sb",
    "fieldtype": "Section Break",
    "label": "Social links"
@@ -167,14 +197,7 @@
    "fieldtype": "Data",
    "label": "Title ending",
    "length": 60,
-   "description": "Added after each page's title in search results and browser tabs, for example \" | Abenext\". Empty: \" · \" and the website name."
-  },
-  {
-   "fieldname": "organization_logo",
-   "fieldtype": "Link",
-   "options": "Studio Asset",
-   "label": "Organisation logo",
-   "description": "The logo search engines show for your business. Used with the business name and social links in the site's structured data; the published site needs its primary domain."
+   "description": "Added after each page's title in search results and browser tabs, for example \" | Abenext\". Empty: \" \u00b7 \" and the website name."
   },
   {
    "fieldname": "robots_txt",
@@ -304,7 +327,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-22 18:00:00.000000",
+ "modified": "2026-12-23 05:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",

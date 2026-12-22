@@ -35,5 +35,11 @@
    "xl": 22,
    "2xl": 30
   }
+ },
+ "type": {
+  "families": {
+   "heading": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  }
  }
 }

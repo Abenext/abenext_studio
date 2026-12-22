@@ -1,12 +1,13 @@
+{% set logo = props.logo if props.logo and props.logo.src else (site.logo_on_dark if style.surface == 'dark' else site.logo) %}
 {% set items = menu("Header") %}
 {% set brand = props.brand_text or site.name %}
 {% set cta_href = link(props.cta.target) if props.cta and props.cta.target else none %}
 <header class="stu-c-site-header__bar stu-surface-{{ style.surface }}">
 	<div class="stu-container stu-c-site-header__inner">
 		<a class="stu-c-site-header__brand" href="{{ site.home or '#main' }}">
-			{%- if props.logo and props.logo.src -%}
-				{{ img(props.logo, "stu-c-site-header__logo", eager=true) }}
-				{%- if props.logo.decorative or not props.logo.alt %}<span class="stu-sr">{{ brand }}</span>{% endif -%}
+			{%- if logo and logo.src -%}
+				{{ img(logo, "stu-c-site-header__logo", eager=true) }}
+				{%- if logo.decorative or not logo.alt %}<span class="stu-sr">{{ brand }}</span>{% endif -%}
 			{%- else -%}
 				<span class="stu-c-site-header__name">{{ brand }}</span>
 			{%- endif -%}
