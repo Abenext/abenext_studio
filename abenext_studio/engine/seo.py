@@ -3,11 +3,13 @@
 Titles: a page's own search engine title, or its title followed by the website's title ending.
 Structured data: every published page of a website with a primary domain carries an Organization (business name,
 home page, logo, social links) and, below the home page, a BreadcrumbList built from the routes above it that are
-published. Components add their own types (FAQPage, Service, SoftwareApplication).
+published. A case study's page adds a CreativeWork (R65). Components add their own types (FAQPage, Service,
+SoftwareApplication).
 Sitemap and robots.txt: Studio serves them only where Frappe's own pages would; when another app owns them (the
 abenext.com website app does), Studio leaves them alone and that app lists the routes itself.
 """
 
+import html
 import json
 import re
 from xml.sax.saxutils import escape as xml_escape
@@ -75,6 +77,59 @@ def breadcrumbs(route: str, titles: dict, base: str) -> str:
 			],
 		}
 	)
+
+
+CASE_STUDY = "studio.case-study"
+MAX_LD_IMAGES = 6
+
+
+def _page_text(body: str) -> str:
+	"""The words a visitor can read in rendered sections."""
+	body = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", str(body), flags=re.S | re.I)
+	return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split())
+
+
+def case_study(item: dict, body: str, url: str, website, base: str) -> str:
+	"""CreativeWork for a case study's page, made by the website's business (R65).
+
+	Search engines only accept details that visitors can see, so the summary, year, industry and pictures are left
+	out when the page doesn't show them. The client is never named here: it's often a description ("Textile
+	manufacturer"), which would be wrong as the name of an organisation. Illustrative pictures are left out too."""
+	text = _page_text(body)
+
+	def shown(value) -> str | None:
+		value = " ".join(str(value or "").split())
+		return value if value and re.search(rf"(?<!\w){re.escape(value)}(?!\w)", text) else None
+
+	fields = {f["name"]: f.get("value") for f in item.get("fields") or []}
+	work = {
+		"@type": "CreativeWork",
+		"name": item["title"],
+		"url": url,
+		"mainEntityOfPage": url,
+		"creator": {
+			"@type": "Organization",
+			"name": website.get("company_name") or website.get("website_name"),
+			"url": base + "/",
+		},
+	}
+	description = shown(item.get("summary")) or shown((item.get("values") or {}).get("seo_description"))
+	if description:
+		work["description"] = description
+	if shown(fields.get("year")) and 1900 <= int(fields["year"]) <= 2999:
+		work["dateCreated"] = str(fields["year"])
+	topics = [t for t in dict.fromkeys(shown(fields.get(n)) for n in ("industry", "sector")) if t]
+	if topics:
+		work["about"] = [{"@type": "Thing", "name": t} for t in topics]
+	pictures = [fields.get("cover_image")] + [p.get("image") for p in fields.get("gallery") or []]
+	images = []
+	for p in pictures:
+		src = p.get("src") if isinstance(p, dict) and not p.get("illustrative") else None
+		if src and src in body and base + src not in images:
+			images.append(base + src)
+	if images:
+		work["image"] = images[:MAX_LD_IMAGES]
+	return _ld(work)
 
 
 # ---------------------------------------------------------------- sitemap and robots.txt

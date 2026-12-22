@@ -102,7 +102,7 @@ class TestListFields(ContentMediaCase):
 			ct.save()
 
 
-class TestExplorer(ContentMediaCase):
+class CaseStudyCase(ContentMediaCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
@@ -151,6 +151,8 @@ class TestExplorer(ContentMediaCase):
 	def project(self, title, **values):
 		return content_api.save_record("studio.case-study", {"title": title, "studio_status": "Approved", **values})
 
+
+class TestExplorer(CaseStudyCase):
 	def test_component_is_registered_cleanly(self):
 		comp = get_registry().latest(EXPLORER)
 		self.assertIsNotNone(comp)

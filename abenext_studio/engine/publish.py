@@ -513,6 +513,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 					"seo_description": seo_description,
 					"canonical_override": None,
 					"record": r["name"],
+					"record_item": ctx.record,
 				}
 				rendered.append((detail, body))
 			ctx.record = None
@@ -564,6 +565,8 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 		for page, body in rendered:
 			canonical = page.get("canonical_override") or (f"{base}{page['route']}" if base else None)
 			structured = (org_ld + seo.breadcrumbs(page["route"], titles, base)) if base and not page.get("noindex") else ""
+			if structured and page.get("record") and page.get("content_type") == seo.CASE_STUDY:
+				structured += seo.case_study(page["record_item"], body, canonical, website, base)
 			html = public_document(
 				body,
 				title=page_title(page, frappe._dict(website)),

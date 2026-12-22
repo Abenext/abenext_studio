@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Milestone 1.8, part c)
+- Case study pages carry CreativeWork structured data, built only from what the page shows; the client isn't named (R65).
+
 ### Added (Milestone 1.8, part b)
 - Redirects (Studio Redirect): permanent or temporary, to an address on the site or another website; published, checked
   and rolled back with the website. Managed on the Pages screen, which offers a redirect when a live page moves or is
