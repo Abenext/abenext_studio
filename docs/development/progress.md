@@ -24,7 +24,7 @@
 |---|---|---|
 | 2.1 Visual editor: structure panel, live canvas, settings from component schemas, media, link and icon pickers, autosave, undo, conflicts, offline, desktop to phone | ✅ | R70–R72. Python tests 229, shell 28, browser 35 (local) |
 | 2.2 Shared header and footer (Studio Block), menu editor, `/about` and `/contact` | ✅ | R73, R74. Python tests 240, shell 32, browser 15 (local) |
-| 2.3 Branding: logo, browser icon, colours, fonts, shape, live preview, contrast checks; fonts delivered to visitors | ✅ | R75–R77. Python tests 254, shell 36, browser 13 (local) |
+| 2.3 Branding: logo, browser icon, colours, fonts, shape, live preview, contrast checks; fonts delivered to visitors | ✅ | R75–R77. Python tests 254, shell 36, browser 14 (local) |
 | 2.4 Revision history screen; settings; integrations | ⬜ | |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)

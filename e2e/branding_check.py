@@ -120,12 +120,16 @@ async def run(page, api, browser, start, base, out):
 	await api2.login(CONTENT)
 	p2 = await c2.new_page()
 	await p2.goto(f"{base}/studio/branding")
-	name = p2.get_by_label("Tagline")
-	if await name.count() or await p2.locator("text=Website Designer").count():
-		locked = not await name.count() or await p2.get_by_label("Headings").is_disabled()
-	else:
-		locked = False
-	check("a content editor can't change colours and fonts", locked)
+	await p2.get_by_label("Tagline").wait_for()
+	disabled = [await p2.get_by_label("Headings").is_disabled(), await p2.get_by_role("textbox", name="Main colour", exact=True).first.is_disabled(), await p2.get_by_role("button", name="Square").is_disabled()]
+	check("a content editor can edit words but not colours, fonts or shape", all(disabled) and await p2.get_by_label("Tagline").is_enabled(), disabled)
+	now = await api2.get("branding.get_branding")
+	refused = False
+	try:
+		await api2.post("branding.save_branding", theme_rev=now["theme"]["draft_rev"], tokens=now["theme"]["tokens"])
+	except AssertionError:
+		refused = True
+	check("and the server refuses it too", refused)
 
 
 if __name__ == "__main__":
