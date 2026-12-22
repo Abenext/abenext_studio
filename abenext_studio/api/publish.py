@@ -47,6 +47,7 @@ def _pending_changes(website: str) -> list[dict]:
 		("Studio Page", "title", {"website": website, "status": "Included"}),
 		("Studio Theme", "theme_name", {"website": website}),
 		("Studio Menu", "menu_name", {"website": website}),
+		("Studio Block", "title", {"website": website}),
 	):
 		for r in frappe.get_all(
 			doctype, filters=filters, fields=["name", label, "draft_rev", "published_rev"]

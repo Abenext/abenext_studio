@@ -9,6 +9,7 @@ from frappe import _
 from abenext_studio.api._util import get_readable, only_keys, parse
 from abenext_studio.api.components import get_component_schema, list_presets
 from abenext_studio.api.pages import SECTION_DISPLAY_KEYS, SECTION_FIELDS, get_preview_link, list_pages, page_payload
+from abenext_studio.api.blocks import list_blocks
 from abenext_studio.engine import canvas
 from abenext_studio.engine import content as C
 from abenext_studio.engine.registry import get_registry
@@ -34,6 +35,11 @@ def open_page(name: str) -> dict:
 		if comp:
 			key = schema_key(comp.id, s["component_version"] or comp.version)
 			schemas.setdefault(key, get_component_schema(comp.id, comp.version))
+	shared = list_blocks()
+	for b in shared:
+		comp = reg.resolve(b["values"]["component"], b["values"]["component_version"])
+		if comp:
+			schemas.setdefault(schema_key(comp.id, comp.version), get_component_schema(comp.id, comp.version))
 	collections = C.installed()
 	records = []
 	if doc.page_type == "Collection detail" and doc.content_type:
@@ -52,6 +58,7 @@ def open_page(name: str) -> dict:
 		],
 		"collections": [{"key": c["key"], "label": c["label"]} for c in collections],
 		"records": records,
+		"blocks": shared,
 		"can": {k: has_capability(k) for k in ("edit_content", "design", "publish", "manage_media")},
 	}
 

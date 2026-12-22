@@ -253,6 +253,7 @@ def create_detail_page(key: str, route: str | None = None) -> dict:
 					"animation",
 					"responsive",
 					"visibility",
+					"block",
 				)
 			}
 			row["section_id"] = new_section_id()

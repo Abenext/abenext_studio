@@ -10,6 +10,7 @@
   "section_id",
   "label",
   "mode",
+  "block",
   "component",
   "component_version",
   "variant",
@@ -41,11 +42,19 @@
   },
   {
    "default": "Inline",
-   "description": "Block references arrive with Studio Block.",
+   "description": "Block reference: the section shows the website's shared header or footer.",
    "fieldname": "mode",
    "fieldtype": "Select",
    "label": "Mode",
-   "options": "Inline"
+   "options": "Inline\nBlock reference"
+  },
+  {
+   "fieldname": "block",
+   "fieldtype": "Link",
+   "label": "Shared block",
+   "options": "Studio Block",
+   "depends_on": "eval:doc.mode=='Block reference'",
+   "description": "The header or footer this section shows. Its settings are kept there."
   },
   {
    "description": "Registry id, e.g. hero.split",
@@ -122,7 +131,7 @@
  "issingle": 0,
  "istable": 1,
  "links": [],
- "modified": "2026-11-29 15:00:00.000000",
+ "modified": "2026-12-23 03:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Page Section",

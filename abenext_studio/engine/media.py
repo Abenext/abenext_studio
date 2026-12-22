@@ -333,6 +333,9 @@ def references(asset: str) -> dict:
 		page = frappe.db.get_value("Studio Page", row[0], ["name", "title", "route"], as_dict=True)
 		if page and _page_uses(page.name, asset):
 			pages.append(page)
+	for b in frappe.get_all("Studio Block", filters={"props": ["like", like]}, fields=["name", "title", "component", "component_version", "props"]):
+		if _uses(b, asset):
+			pages.append(frappe._dict(name=b.name, title=b.title, route=""))
 	records = []
 	from abenext_studio.engine import content as collections
 
@@ -361,28 +364,34 @@ def references(asset: str) -> dict:
 
 
 def _page_uses(page: str, asset: str) -> bool:
+	return any(
+		_uses(s, asset)
+		for s in frappe.get_all(
+			"Studio Page Section",
+			filters={"parent": page, "parenttype": "Studio Page"},
+			fields=["component", "component_version", "props"],
+		)
+	)
+
+
+def _uses(row, asset: str) -> bool:
+	"""Does this section's (or shared block's) settings show the image?"""
 	import json
 
 	from abenext_studio.engine import schema as S
 	from abenext_studio.engine.registry import get_registry
 
-	reg = get_registry()
-	for s in frappe.get_all(
-		"Studio Page Section",
-		filters={"parent": page, "parenttype": "Studio Page"},
-		fields=["component", "component_version", "props"],
-	):
-		comp = reg.resolve(s.component, s.component_version)
-		if not comp or not s.props:
-			continue
-		try:
-			props = json.loads(s.props)
-		except ValueError:
-			continue
-		for image in S.collect(props, comp.props_schema, "studio://image"):
-			if isinstance(image, dict) and image.get("asset") == asset:
-				return True
-	return False
+	comp = get_registry().resolve(row.component, row.component_version)
+	if not comp or not row.props:
+		return False
+	try:
+		props = json.loads(row.props)
+	except ValueError:
+		return False
+	return any(
+		isinstance(image, dict) and image.get("asset") == asset
+		for image in S.collect(props, comp.props_schema, "studio://image")
+	)
 
 
 def asset_payload(asset, with_references: bool = False) -> dict:

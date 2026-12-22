@@ -1,7 +1,7 @@
 {
  "key": "contact",
  "title": "Contact",
- "route": "/contact-us",
+ "route": "/contact",
  "status": "Included",
  "seo_description": "Sample contact page.",
  "sections": [

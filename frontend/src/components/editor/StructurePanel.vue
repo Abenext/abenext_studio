@@ -98,6 +98,7 @@ function dragEnd() {
 				<button type="button" class="sp-row" :data-id="row.s.section_id" :aria-current="row.s.section_id === ed.selectedId.value ? 'true' : undefined" @click="choose(row.s.section_id)" @keydown="onKey($event, row)">
 					<StudioIcon :name="row.fixed ? 'PanelsTopLeft' : 'GripVertical'" :size="16" class="sp-grip" />
 					<span class="sp-text"><span class="sp-name">{{ ed.nameOf(row.s) }}</span><small v-if="headingOf(row.s)">{{ headingOf(row.s) }}</small></span>
+					<span v-if="row.s.block" class="sp-shared" title="Shared by all pages that use it"><StudioIcon name="Layers" :size="15" /><span class="stu-sr-only">shared by all pages</span></span>
 					<StudioIcon v-if="row.bad" name="CircleAlert" :size="15" class="ed-bad" />
 					<span v-if="row.bad" class="stu-sr-only">needs attention</span>
 					<template v-if="row.s.hidden"><StudioIcon name="EyeOff" :size="15" /><span class="stu-sr-only">hidden</span></template>
@@ -145,5 +146,6 @@ h2 { margin: 6px 0 14px; font-size: 19px; font-weight: 800; overflow-wrap: anywh
 .sp-add { width: 100%; }
 .sp-tip { display: flex; gap: 9px; margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--stu-frost); color: var(--stu-text-2); font-size: 12.5px; }
 .sp-tip :deep(svg) { flex: none; margin-top: 1px; }
+.sp-shared { display: grid; color: var(--stu-text-3); }
 .ed-bad { color: var(--stu-error); }
 </style>

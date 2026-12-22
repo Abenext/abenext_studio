@@ -13,6 +13,7 @@ import json
 
 import frappe
 
+from abenext_studio.engine import blocks
 from abenext_studio.engine.icons import icon_names
 from abenext_studio.engine.registry import get_registry
 from abenext_studio.engine.render import (
@@ -37,7 +38,7 @@ def document(page, record: str | None = None) -> RenderedPage:
 	"""The saved draft as an editable page."""
 	reg = get_registry()
 	ctx, title = page_context(page, record=record)
-	rendered = place_sections(ctx, [s.as_dict() for s in page.sections])
+	rendered = place_sections(ctx, blocks.page_rows(page))
 	for comp in reg.list_latest():
 		ctx.used_components.setdefault(f"{comp.id}@{comp.major}", comp)
 	ctx.used_presets.update(reg.presets)

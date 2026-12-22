@@ -165,6 +165,7 @@ def add_section(
 			"style",
 			"animation",
 			"responsive",
+			"block",
 			"origin_id",
 		)
 		rows = [{k: r.get(k) for k in keep} for r in rows]

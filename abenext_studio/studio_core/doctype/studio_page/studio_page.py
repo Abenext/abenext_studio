@@ -24,7 +24,7 @@ SECTION_DESIGN_FIELDS = (
 	"anchor",
 	"visibility",
 	"hidden",
-	"mode",
+	"block",
 )
 
 
@@ -148,7 +148,9 @@ class StudioPage(StudioDraftDocument):
 		old_by_id = {s.section_id: s for s in before.sections}
 		for s in self.sections:
 			prev = old_by_id.get(s.section_id)
-			diff = [f for f in SECTION_DESIGN_FIELDS if guard._norm(s.get(f)) != guard._norm(prev.get(f))]
+			# a section that shows a shared block has no settings of its own to compare
+			fields = ("block", "anchor", "visibility", "hidden") if s.get("block") else SECTION_DESIGN_FIELDS
+			diff = [f for f in fields if guard._norm(s.get(f)) != guard._norm(prev.get(f))]
 			if diff:
 				guard.refuse(diff, _("a section's layout, style or motion"))
 		guard_props(self, before)

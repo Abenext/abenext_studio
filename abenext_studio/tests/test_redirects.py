@@ -42,7 +42,7 @@ class TestAddresses(FrappeTestCase):
 		for raw in (
 			"", "/", "/index.html", "https://x.example/a", "//x.example", "/a?b=1", "/a#b", "/blog/*", "/a//b",
 			"/a/../b", "/a/%2e%2e/b", "/<script>", "/a\nb", "/a\\b", "/" + "a" * 200,
-			"/app", "/App/todo", "/about.html", "/api/method/x", "/login", "/studio/pages", "/files/x.pdf", "/robots.txt",
+			"/app", "/App/todo", "/login.html", "/api/method/x", "/login", "/studio/pages", "/files/x.pdf", "/robots.txt",
 		):  # fmt: skip
 			with self.assertRaises(routing.RouteError, msg=repr(raw)):
 				redirects.check_source(raw)

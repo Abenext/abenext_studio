@@ -18,6 +18,7 @@ import json
 import frappe
 from frappe import _
 
+from abenext_studio.engine import blocks
 from abenext_studio.engine import schema as S
 from abenext_studio.engine.icons import icon_names
 from abenext_studio.engine.registry import NONE_PRESET, Component, get_registry
@@ -124,11 +125,24 @@ def validate_page_sections(page) -> None:
 	before = page.get_doc_before_save() if not page.is_new() else None
 	before_by_id = {s.section_id: s for s in before.sections} if before else {}
 	pages = page_names(page.website, page.name)
+	shared = blocks.load(page.website) if any(s.get("block") for s in page.sections) else {}
 	problems: list[dict] = []
 
 	for s in page.sections:
 		label = s.label or s.component or _("Section")
 		prev = before_by_id.get(s.section_id)
+		if s.get("block"):
+			block = shared.get(s.get("block"))
+			if not block:
+				problems.append(
+					{"section_id": s.section_id, "idx": s.idx, "label": label, "path": "block", "message": "the shared header or footer doesn't exist any more."}
+				)
+				continue
+			s.mode = "Block reference"
+			s.component, s.component_version = block["component"], block["component_version"]
+			s.variant = s.props = s.style = s.animation = s.responsive = None
+			continue
+		s.mode = "Inline"
 		comp = reg.resolve(s.component, s.component_version)
 		if not comp:
 			if prev is None or prev.component != s.component:
@@ -186,7 +200,7 @@ def guard_props(page, before) -> None:
 	old_by_id = {s.section_id: s for s in before.sections}
 	for s in page.sections:
 		prev = old_by_id.get(s.section_id)
-		if not prev:
+		if not prev or s.get("block"):
 			continue
 		old, new = _obj(prev.props), _obj(s.props)
 		changed = sorted(k for k in set(old) | set(new) if guard._norm(old.get(k)) != guard._norm(new.get(k)))

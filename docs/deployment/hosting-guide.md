@@ -89,6 +89,7 @@ before the first client goes live.
 ## 7. Limits to know
 
 - One website per site.
-- `/about` and `/contact` belong to Frappe's own pages. Studio moves a template's pages to addresses such as
-  `/our-about` (known issue K39).
+- `/about` and `/contact`: Studio may use both (R74). Frappe's own pages show there until a Studio page with that
+  address is published. If another installed app serves one of them, that app keeps it and Studio offers a
+  different address.
 - Publishing runs inside the web request. nginx and gunicorn stop requests after 120 seconds.
