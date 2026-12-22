@@ -6,3 +6,4 @@
 # Patches added in this folder will be executed after doctypes are migrated
 abenext_studio.patches.ensure_studio_roles
 abenext_studio.patches.add_route_unique_index
+abenext_studio.patches.move_private_files

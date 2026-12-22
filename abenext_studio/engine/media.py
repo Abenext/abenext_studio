@@ -8,7 +8,7 @@ Upload
 
 Storage (nothing here is public)
     original   a private Frappe File attached to the Studio Asset (/private/files/…)
-    sizes      sites/<site>/private/studio/media/<sha256>.webp, named by their content, written once
+    sizes      sites/<site>/private/files/studio/media/<sha256>.webp, named by their content, written once
 
 Drafts and previews show sizes through /studio-preview/media/<asset>, which needs a Studio login. A
 publication copies only the sizes it uses to /files/studio/a/<sha256>.webp (engine/assets.py), so a draft
@@ -27,6 +27,7 @@ import warnings
 import frappe
 from frappe import _
 
+from abenext_studio.engine import storage
 from abenext_studio.licensing.licence import licensed
 
 WIDTHS = (480, 960, 1600, 2400)
@@ -171,7 +172,7 @@ def process(data: bytes) -> dict:
 
 
 def private_dir() -> str:
-	return frappe.get_site_path("private", "studio", "media")
+	return os.path.join(storage.private_root(), "media")
 
 
 def private_path(sha: str) -> str | None:

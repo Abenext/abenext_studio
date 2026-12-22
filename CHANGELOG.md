@@ -4,6 +4,16 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (release kit)
+- `abenext_studio.upgrade.run`: updates a site for a new Studio version without `bench migrate`; and
+  `abenext_studio.upgrade.readiness`: what's still missing before visitors arrive (R68).
+- Guides: updating, a separate bench for client websites, client launch checklist.
+
+### Fixed
+- **Backups were incomplete.** `bench backup --with-files` never contained published pages and picture sizes. They now
+  live in `private/files/studio` (R67). Update, then make a new backup.
+- The deployment guide's nginx caching rule gave 404 for every style and script.
+
 ### Added (licensing)
 - Studio licence through the shared licensing API v2: activation code, six-hourly refresh, seven days offline, grace
   period with reminders, and view-only afterwards. Published websites and enquiry forms are never affected (R44, R66).
