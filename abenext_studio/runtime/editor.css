@@ -1,0 +1,14 @@
+/* Visual editor canvas: selection and hover outlines. Never part of a published page. */
+.stu-ed-box {
+	position: fixed; z-index: 2147483000; box-sizing: border-box; pointer-events: none;
+	border: 1px solid #f2115c; opacity: 0;
+}
+.stu-ed-box.is-on { opacity: 1; }
+.stu-ed-box.is-selected { border-width: 2px; }
+.stu-ed-box > span {
+	position: absolute; left: -2px; top: -2px; padding: 5px 9px; border-radius: 0 0 6px 0;
+	background: #c20d49; color: #fff; font: 600 12px/1 Inter, system-ui, sans-serif; white-space: nowrap;
+}
+.stu-ed-box:not(.is-selected) > span { display: none; }
+.stu-ed-empty { padding: 96px 24px; text-align: center; color: #526178; font: 500 16px/1.6 Inter, system-ui, sans-serif; }
+[data-stu-section] { cursor: default; }

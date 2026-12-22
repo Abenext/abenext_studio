@@ -7,6 +7,7 @@ only from this site, and the page can be framed only by Studio itself.
 
 Paths:
   /studio-preview/page/<page name>?t=<token>    a draft page (signed link, see engine/preview_tokens.py)
+                                                (&editor=1: the visual editor's canvas)
   /studio-preview/pub/<seq>?route=/x&t=<token>  a page of a retained publication, exactly as published
   /studio-preview/component/<id>?variant=<v>    a component with its default content
                                                 (&theme=default: engine theme, for thumbnails)
@@ -144,6 +145,10 @@ class StudioPreviewRenderer:
 			preview_tokens.verify(frappe.form_dict.get("t"), "draft", name)
 		except (preview_tokens.PreviewTokenInvalid, preview_tokens.PreviewTokenExpired) as e:
 			return _token_error(e)
+		if frappe.form_dict.get("editor"):
+			from abenext_studio.engine import canvas
+
+			return _html(canvas.document(frappe.get_doc("Studio Page", name), frappe.form_dict.get("record")))
 		user = frappe.session.user
 		return _html(
 			render_page(

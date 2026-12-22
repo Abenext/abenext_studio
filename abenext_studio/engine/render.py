@@ -786,6 +786,7 @@ def assemble(
 	description: str | None,
 	lang: str = "en",
 	extra_css: str = "",
+	extra_js: str = "",
 ) -> RenderedPage:
 	"""Draft preview document: the CSS/JS the page uses, inlined under a per-response nonce."""
 	nonce = secrets.token_urlsafe(18)
@@ -804,7 +805,7 @@ def assemble(
 		+ "</style></head>"
 		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
 		+ f'<script nonce="{nonce}">'
-		+ js.replace("</script", "<\\/script")
+		+ (js + extra_js).replace("</script", "<\\/script")
 		+ "</script></body></html>"
 	)
 	return RenderedPage(html=html, nonce=nonce, problems=ctx.problems)
@@ -852,8 +853,9 @@ def page_title(page, website) -> str:
 	return seo_page_title(page, website)
 
 
-def render_sections(ctx: RenderContext, rows) -> str:
-	"""Render rows, placing banner sections before <main> and contentinfo sections after it."""
+def place_sections(ctx: RenderContext, rows, skip=frozenset()) -> list[dict]:
+	"""Render rows in order: [{section_id, place, html}]. Banner sections at the top go before <main> and
+	contentinfo sections at the end go after it. Sections in `skip` keep their place but aren't rendered."""
 	reg = get_registry()
 	rendered = []
 	first_heading_done = False
@@ -869,23 +871,30 @@ def render_sections(ctx: RenderContext, rows) -> str:
 			and "h1" in ((comp.manifest.get("a11y") or {}).get("heading_levels") or [])
 		):
 			heading, first_heading_done = "h1", True
-		rendered.append((landmark, render_section(ctx, row, i, heading)))
+		html = None if row.get("section_id") in skip else render_section(ctx, row, i, heading)
+		rendered.append({"section_id": row.get("section_id"), "place": "main", "html": html, "landmark": landmark})
 	start = 0
-	while start < len(rendered) and rendered[start][0] == "banner":
+	while start < len(rendered) and rendered[start]["landmark"] == "banner":
+		rendered[start]["place"] = "before"
 		start += 1
 	end = len(rendered)
-	while end > start and rendered[end - 1][0] == "contentinfo":
+	while end > start and rendered[end - 1]["landmark"] == "contentinfo":
+		rendered[end - 1]["place"] = "after"
 		end -= 1
-	before = "".join(h for _l, h in rendered[:start])
-	main = "".join(h for _l, h in rendered[start:end])
-	after = "".join(h for _l, h in rendered[end:])
-	return f'{before}<main id="main" tabindex="-1">{main}</main>{after}'
+	return rendered
 
 
-def render_page(page, mode: str = "preview", link_token=None, record: str | None = None) -> RenderedPage:
-	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py).
+def join_sections(rendered: list[dict]) -> str:
+	parts = {place: "".join(r["html"] or "" for r in rendered if r["place"] == place) for place in ("before", "main", "after")}
+	return f'{parts["before"]}<main id="main" tabindex="-1">{parts["main"]}</main>{parts["after"]}'
 
-	A collection detail page shows `record` (or the collection's first record) in place of {slug}."""
+
+def render_sections(ctx: RenderContext, rows) -> str:
+	return join_sections(place_sections(ctx, rows))
+
+
+def page_context(page, mode: str = "preview", link_token=None, record: str | None = None) -> tuple:
+	"""(render context, page title) for a page document."""
 	website = frappe.get_doc("Studio Website", page.website)
 	ctx = RenderContext.for_website(website, mode=mode)
 	ctx.link_token = link_token
@@ -896,6 +905,14 @@ def render_page(page, mode: str = "preview", link_token=None, record: str | None
 		if chosen:
 			ctx.record = ctx.item(page.content_type, chosen)
 			title = f"{chosen['title']} · {website.website_name}"
+	return ctx, title
+
+
+def render_page(page, mode: str = "preview", link_token=None, record: str | None = None) -> RenderedPage:
+	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py).
+
+	A collection detail page shows `record` (or the collection's first record) in place of {slug}."""
+	ctx, title = page_context(page, mode, link_token, record)
 	rows = [s.as_dict() for s in page.sections]
 	body = render_sections(ctx, rows)
 	return assemble(ctx, body, title=title, description=page.seo_description)
