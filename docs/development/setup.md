@@ -101,6 +101,15 @@ git remote set-url origin git@github.com:Abenext/abenext_studio.git
 git push -u origin main
 ```
 
+## Comparison site (ERPNext and the abenext.com website app)
+
+`studio-clean.localhost` needs the website app's Help Center once after installing, or its sitemap page fails:
+
+```bash
+bench --site studio-clean.localhost execute abenext_website.help.setup
+bench --site studio-clean.localhost execute abenext_website.help.sync_content
+```
+
 ## Installing on your own bench (for example the `Abenext-Dev` WSL bench)
 
 Tested on a fresh Frappe 15 site. Running the sample install again is safe; it updates the same pages.
