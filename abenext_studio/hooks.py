@@ -33,7 +33,11 @@ page_renderer = [
 ]
 
 # Daily clean-up of old publications and unreferenced public files (keeps live, pinned, recent).
-scheduler_events = {"daily": ["abenext_studio.engine.retention.daily"]}
+# Hourly: renews the licence's signed entitlement when it's due (every six hours).
+scheduler_events = {
+	"daily": ["abenext_studio.engine.retention.daily"],
+	"hourly": ["abenext_studio.licensing.licence.scheduled_refresh"],
+}
 
 # Generated collection DocTypes have no controller of their own (architecture §11.1): one hook validates
 # their records. It returns at once for every other DocType.
@@ -46,3 +50,6 @@ doc_events = {
 
 # Rebuild the component and animation registries after `bench clear-cache`.
 clear_cache = "abenext_studio.engine.registry.clear_registry"
+
+# Tests run with a licence signed by a key made for that run (tests/licence_for_tests.py).
+before_tests = "abenext_studio.tests.licence_for_tests.use_active_licence"

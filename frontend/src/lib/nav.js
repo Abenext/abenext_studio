@@ -25,6 +25,7 @@ export const NAV_GROUPS = [
 			{ key: "integrations", label: "Integrations", icon: "Plug", path: "/integrations", status: "planned", milestone: "Phase 2", capability: "manage_integrations" },
 			{ key: "publish", label: "Publish & domains", icon: "Globe", path: "/publish", status: "ready" },
 			{ key: "revisions", label: "Revision history", icon: "History", path: "/revisions", status: "planned", milestone: "Phase 2", capability: "edit_content" },
+			{ key: "licence", label: "Licence", icon: "KeyRound", path: "/licence", status: "ready" },
 			{ key: "access", label: "Access & roles", icon: "ShieldCheck", path: "/access", status: "ready" },
 		],
 	},

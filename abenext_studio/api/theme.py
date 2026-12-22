@@ -6,6 +6,7 @@ import frappe
 
 from abenext_studio.api._util import get_readable, get_website_name, parse
 from abenext_studio.engine.revisions import cas_save
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
 
@@ -33,6 +34,7 @@ def get_theme() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_theme(base_rev: int | None, tokens=None, theme_name: str | None = None) -> dict:
 	require_capability("design")
 	website = get_website_name()

@@ -27,6 +27,8 @@ import warnings
 import frappe
 from frappe import _
 
+from abenext_studio.licensing.licence import licensed
+
 WIDTHS = (480, 960, 1600, 2400)
 MAX_PIXELS = 40_000_000  # about 7700 x 5200
 MAX_SIDE = 12_000
@@ -268,6 +270,7 @@ def _apply(asset, data: bytes, filename: str, info: dict):
 	asset.status = "Ready"
 
 
+@licensed
 def create_asset(data: bytes, filename: str, title: str | None = None, alt: str | None = None, website=None):
 	info = process(data)
 	_check_quota(len(data) + sum(s["bytes"] for s in info["sizes"]))
@@ -283,6 +286,7 @@ def create_asset(data: bytes, filename: str, title: str | None = None, alt: str 
 	return asset
 
 
+@licensed
 def replace_asset(asset, data: bytes, filename: str):
 	"""New image for the same asset: drafts show it at once, publications keep their own copies."""
 	info = process(data)

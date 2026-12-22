@@ -7,6 +7,7 @@ from abenext_studio.api._util import get_readable, parse
 from abenext_studio.engine.ids import new_section_id
 from abenext_studio.engine.registry import ENGINE_VERSION, NONE_PRESET, get_registry
 from abenext_studio.engine.revisions import cas_save
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
 
 CATEGORY_LABELS = {
@@ -128,6 +129,7 @@ def list_presets() -> list[dict]:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def add_section(
 	page: str, base_rev: int | None, component: str, variant: str | None = None, position: int | None = None
 ) -> dict:

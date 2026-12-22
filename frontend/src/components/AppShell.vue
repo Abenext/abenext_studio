@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { trapFocus } from "@/lib/focusTrap";
 import { useRoute } from "vue-router";
 import { boot } from "@/lib/boot";
+import LicenceBanner from "./LicenceBanner.vue";
 import SideNav from "./SideNav.vue";
 import StudioBadge from "./StudioBadge.vue";
 import StudioIcon from "./StudioIcon.vue";
@@ -107,6 +108,7 @@ const crumb = computed(() => route.meta.title || "Overview");
 					<UserMenu />
 				</div>
 			</header>
+			<LicenceBanner />
 			<main id="stu-main" class="stu-main" tabindex="-1">
 				<router-view v-slot="{ Component }">
 					<transition name="stu-page" mode="out-in">

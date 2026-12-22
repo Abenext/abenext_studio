@@ -12,6 +12,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_to_date, now_datetime
 
+from abenext_studio.licensing.licence import LicensedDocument
+
 
 class StudioConflictError(frappe.ValidationError):
 	"""The document changed since the client loaded it. HTTP 409."""
@@ -19,7 +21,7 @@ class StudioConflictError(frappe.ValidationError):
 	http_status_code = 409
 
 
-class StudioDraftDocument(Document):
+class StudioDraftDocument(LicensedDocument):
 	"""Base controller for Studio draft DocTypes: increments draft_rev on every save, from any entry point."""
 
 	def before_insert(self):

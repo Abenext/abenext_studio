@@ -51,6 +51,7 @@ from abenext_studio.engine.render import (
 from abenext_studio.engine.routing import RouteError, check_route, detail_route, validate_route_format
 from abenext_studio.engine.sections import check_animation, check_responsive
 from abenext_studio.engine.theme import collect_errors, contrast_report, default_tokens
+from abenext_studio.licensing.licence import licensed
 
 SECTION_KEYS = (
 	"section_id", "label", "component", "component_version", "variant", "anchor", "visibility", "hidden",
@@ -740,6 +741,7 @@ def _mark_published_revs(captured_revs: dict):
 # ---------------------------------------------------------------- publish
 
 
+@licensed
 def publish(website: str, note: str | None = None) -> str:
 	"""Publish the website's current drafts. Returns the new live publication's name."""
 	lease = leases.acquire(website, "publish")
@@ -847,6 +849,7 @@ def _set(name: str, **values):
 # ---------------------------------------------------------------- rollback, pin
 
 
+@licensed
 def rollback(website: str, target: str, base: str | None) -> str:
 	"""Make a retained publication live again, without re-rendering it."""
 	pub = frappe.get_doc("Studio Publication", target)

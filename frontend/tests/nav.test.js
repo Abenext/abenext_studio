@@ -19,6 +19,7 @@ describe("navigation", () => {
 	it("finds items by key", () => {
 		expect(findNavItem("motion").capability).toBe("design");
 		expect(findNavItem("publish").status).toBe("ready"); // every Studio role can see publishing status
+		expect(findNavItem("licence").capability).toBeUndefined(); // reachable for everyone in every licence state
 		expect(findNavItem("nope")).toBeNull();
 		expect(findNavItem("media").status).toBe("ready");
 		expect(findNavItem("content").status).toBe("ready");

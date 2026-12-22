@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-22 19:00:00.000000",
+ "description": "This site's Abenext Studio licence. Managed on Studio's licence page.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-22 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Studio Licence",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Studio Administrator",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 0,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 0,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "fields": [
+  {
+   "fieldname": "licence_id",
+   "fieldtype": "Data",
+   "label": "Licence",
+   "read_only": 1
+  },
+  {
+   "fieldname": "site_domain",
+   "fieldtype": "Data",
+   "label": "Site",
+   "read_only": 1
+  },
+  {
+   "fieldname": "installation_id",
+   "fieldtype": "Data",
+   "label": "Installation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_checked",
+   "fieldtype": "Datetime",
+   "label": "Last checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last problem",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entitlement",
+   "fieldtype": "Code",
+   "label": "Signed entitlement",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "trusted_keys",
+   "fieldtype": "Code",
+   "label": "Public keys",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "last_issued_at",
+   "fieldtype": "Data",
+   "label": "Newest entitlement",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "signing_secret",
+   "fieldtype": "Password",
+   "label": "Signing secret",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "field_order": [
+  "licence_id",
+  "site_domain",
+  "installation_id",
+  "col1",
+  "last_checked",
+  "last_error",
+  "entitlement",
+  "trusted_keys",
+  "last_issued_at",
+  "signing_secret"
+ ]
+}

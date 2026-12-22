@@ -8,8 +8,8 @@
 | **Last updated** | 22 Dec 2026 |
 | **Current phase** | Phase 1 — Core engine + Elevate (isolated development) |
 | **Current milestone** | 1.8 Launch readiness for client websites — **1.8a domain check done 21 Dec 2026, 1.8b redirects and robots.txt and 1.8c case-study structured data done 22 Dec 2026** (branch `milestone-1.7a`). 1.7 closed 21 Dec 2026: abenext.com stays on the website app (R61) |
-| **Next milestone** | Studio licensing (shared API v2); release kit; 1.8d live template preview before installing |
-| **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. Integration follows your review of 1.6 |
+| **Next milestone** | Release kit; 1.8d live template preview before installing |
+| **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. **Built 22 Dec 2026 on branch `studio-licensing`** (R66), tested against `abenext_server` running locally; the server needed no change. Before merging: a Studio plan and licence on abenext.com, and activation of every site in use |
 | **App version** | 0.1.0.dev6 |
 | **Branch** | `main` |
 | **Environment** | Isolated Frappe v15 dev bench (see `setup.md`) and your WSL bench `Abenext-Dev` (port 8001). Nothing deployed to abenext.com or any client site |
@@ -183,7 +183,7 @@ C9 1.4 and 1.5 (done), C10 1.2 and 1.4.
 
 ## Decisions taken during development
 
-See `decisions.md`. New in 1.8: R62 (domain check), R63 (redirects), R64 (robots.txt), R65 (case study structured data). New in 1.7: R61 (abenext.com stays on the website app), R57–R60 (titles, structured data, sitemap, enquiry Leads); R51–R56 (abenext.com detail pages as ordinary pages, menu headings, package theme spacing and type scale, query links, compare against the v2 site). New in 1.6: R44–R50 (published sites stay up after licence expiry, form capability, analytics, list fields, template route moves, site data packages, menu paths and component options); R38–R43 (Elevate contact route, template packages in apps, website-from-package rules, shared product window styles, illustrated sample scenes, bounded scene cycling and one-shot demos). New in 1.5: R32–R37 (private content-addressed media sizes, WebP only for now, one record hook, detail pages as page type, drafts labelled in previews, cache key includes the publication). New in 1.4: R22–R31 (publishing in the request, snapshot instead of pre-publish revisions, restore scope, cache key, SVG uploads refused, serving setting, HTML revalidation, Text can be the page heading, user-bound previews, website deletion cascade); R20 resolved. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
+See `decisions.md`. New in 1.8: R62 (domain check), R63 (redirects), R64 (robots.txt), R65 (case study structured data), R66 (licensing). New in 1.7: R61 (abenext.com stays on the website app), R57–R60 (titles, structured data, sitemap, enquiry Leads); R51–R56 (abenext.com detail pages as ordinary pages, menu headings, package theme spacing and type scale, query links, compare against the v2 site). New in 1.6: R44–R50 (published sites stay up after licence expiry, form capability, analytics, list fields, template route moves, site data packages, menu paths and component options); R38–R43 (Elevate contact route, template packages in apps, website-from-package rules, shared product window styles, illustrated sample scenes, bounded scene cycling and one-shot demos). New in 1.5: R32–R37 (private content-addressed media sizes, WebP only for now, one record hook, detail pages as page type, drafts labelled in previews, cache key includes the publication). New in 1.4: R22–R31 (publishing in the request, snapshot instead of pre-publish revisions, restore scope, cache key, SVG uploads refused, serving setting, HTML revalidation, Text can be the page heading, user-bound previews, website deletion cascade); R20 resolved. New in 1.3: R13–R21 (code outside public with nonce-inlined previews, `x-widget` hints, strict schema subset, token-only styles, extra contrast pairs, session previews, header/footer as sections, asset-path allowance in the leak test, component switch resets settings); R10 superseded. New in 1.2: R8–R12 (route registry, starting records, props as content until schemas exist, Desk saves and revisions, destructive tests on test sites only). New in 1.1: R1 (no frappe-ui dependency yet), R2 (System Manager needs an explicit Studio
 role), R3 (roles kept on uninstall), R4 (shell built by Vite into `public/studio`, git-ignored), R5 (dev
 environment in the Claude workspace; reproducible from `setup.md`).
 
@@ -206,7 +206,7 @@ docs/** (architecture v0.3, design + handoff, development, deployment, licences)
 
 ## Known issues
 
-See `known-issues.md`. Fixed: K1, K8, K28, K31. Open: K32 (form check runs hit the rate limit), K33 (consent banner before Google Analytics), K34 (abenext.com differences against the v2 site, for 1.7b), K35 (developer-mode force-sync deletes workspace files), K36 (tests assume free routes), K38 (doctype reloads on upgrade), K39 (/about and /contact belong to Frappe), K40 (no query or pattern redirects), K41 (unpublished list after a rollback), K42 (intermittent home page screenshot), K7 (deleting a website removes its records), K10 (header/footer repeated
+See `known-issues.md`. Fixed: K1, K8, K28, K31. Open: K32 (form check runs hit the rate limit), K33 (consent banner before Google Analytics), K34 (abenext.com differences against the v2 site, for 1.7b), K35 (developer-mode force-sync deletes workspace files), K36 (tests assume free routes), K38 (doctype reloads on upgrade), K39 (/about and /contact belong to Frappe), K40 (no query or pattern redirects), K41 (unpublished list after a rollback), K42 (intermittent home page screenshot), K43 (ship the public signing key), K44 (edit buttons while view-only), K7 (deleting a website removes its records), K10 (header/footer repeated
 per page), K11 (rich-text internal links in draft previews open public routes), K12 (desktop header top level only),
 K13/K16 (motion choice and section settings with the editor), K14 (thumbnails regenerated by script), K15 (resolved by Studio Asset in 1.5), K17 (publishing in the request), K18 (links inside a publication preview go live), K19 (overlap
 in browser checks), K20 (forms/data sources), K21 (nginx caching on servers), K22 (no client-review links), K23 (SVG/fonts/video uploads later), K24 (image and collection choice in section settings with the editor), K25 (uploads processed in the request), K26 (browser check adds images on each run), K27 (GitHub website copy behind the live site), K29 (product scenes edited as lists until the editor), K30 (browser check recreates a draft page), K2 (dev
@@ -216,12 +216,12 @@ workspace GitHub downloads).
 
 | # | Blocker | Who |
 |---|---|---|
-| CI | GitHub Actions doesn't start jobs: "recent account payments have failed or your spending limit needs to be increased" (run #13 on 11 Dec). The same suite passes locally (203 server tests, 14 shell tests) | Owners: GitHub Billing & plans |
+| CI | GitHub Actions doesn't start jobs: "recent account payments have failed or your spending limit needs to be increased" (run #13 on 11 Dec). The same suite passes locally (229 server tests, 18 shell tests) | Owners: GitHub Billing & plans |
 
 ## Next recommended action
 
 1. Deploy website #11 (Connect and Engage titles).
-2. Continue with Studio licensing, then the release kit and template preview (1.8d). Decide K39 (/about and /contact on client websites).
+2. Review and merge `studio-licensing`, then the release kit and template preview (1.8d). Decide K39 (/about and /contact on client websites).
 3. Fix GitHub billing so CI can run again (Billing & plans in the Abenext organisation).
 4. On your bench: publish, break and roll back once (the pending 1.5 check).
 5. Decide K22 (client-review links without a Studio login) and K33 (consent banner) when convenient.

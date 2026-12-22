@@ -9,6 +9,7 @@ from abenext_studio.engine import redirects as engine
 from abenext_studio.engine import routing
 from abenext_studio.engine.public_runtime import live_info
 from abenext_studio.engine.revisions import cas_save, lock_and_check
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
 FIELDS = ("from_path", "to_path", "status_code", "enabled")
@@ -78,6 +79,7 @@ def _apply(doc, changes: dict):
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def create_redirect(from_path: str, to_path: str, status_code: str | int = "301") -> dict:
 	require_capability("design")
 	doc = frappe.get_doc(
@@ -94,6 +96,7 @@ def create_redirect(from_path: str, to_path: str, status_code: str | int = "301"
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_redirect(name: str, base_rev: int | None, changes) -> dict:
 	require_capability("design")
 	changes = only_keys(parse(changes, {}), FIELDS, _("A redirect"))
@@ -102,6 +105,7 @@ def save_redirect(name: str, base_rev: int | None, changes) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def delete_redirect(name: str, base_rev: int | None) -> dict:
 	require_capability("design")
 	lock_and_check("Studio Redirect", name, base_rev)

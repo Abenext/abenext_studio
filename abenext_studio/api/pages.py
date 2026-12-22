@@ -10,6 +10,7 @@ from abenext_studio.api._util import get_readable, get_website_name, only_keys, 
 from abenext_studio.engine.public_runtime import live_info
 from abenext_studio.engine.revisions import cas_save, create_revision, lock_and_check
 from abenext_studio.engine.routing import check_route, registered_owner, slugify
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
 PAGE_FIELDS = (
@@ -143,6 +144,7 @@ def check_page_route(route: str, name: str | None = None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def create_page(title: str, route: str | None = None, status: str = "Draft") -> dict:
 	require_capability("design")
 	website = get_website_name()
@@ -184,6 +186,7 @@ def _apply_sections(doc, sections):
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_page(name: str, base_rev: int | None, changes) -> dict:
 	"""Apply changes only if base_rev is the current draft revision; otherwise 409 with the latest state."""
 	require_capability("edit_content")
@@ -214,6 +217,7 @@ def _redirect_suggestion(old_route: str | None, new_route: str | None) -> dict |
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def delete_page(name: str, base_rev: int | None) -> dict:
 	require_capability("design")
 	lock_and_check("Studio Page", name, base_rev)
@@ -223,6 +227,7 @@ def delete_page(name: str, base_rev: int | None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_version(name: str) -> dict:
 	"""Save a named point the page can be restored to later."""
 	require_capability("edit_content")
@@ -263,6 +268,7 @@ RESTORE_FIELDS = ("title", "seo_title", "seo_description", "canonical_override",
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def restore_revision(name: str, revision: str, base_rev: int | None) -> dict:
 	"""Copy a saved version back into the draft (§13.7). The live website is untouched until published.
 

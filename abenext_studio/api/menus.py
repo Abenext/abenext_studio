@@ -5,6 +5,7 @@ from frappe import _
 
 from abenext_studio.api._util import get_readable, get_website_name, only_keys, parse
 from abenext_studio.engine.revisions import cas_save
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
 ITEM_FIELDS = (
@@ -45,6 +46,7 @@ def list_menus() -> list[dict]:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_menu(name: str, base_rev: int | None, items) -> dict:
 	require_capability("design")
 	items = parse(items, [])

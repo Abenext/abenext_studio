@@ -7,6 +7,7 @@ from frappe.utils import get_fullname
 from abenext_studio.api._util import get_website_name, only_keys, parse
 from abenext_studio.engine import analytics, robots, seo
 from abenext_studio.engine.revisions import cas_save
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
 WEBSITE_FIELDS = (
@@ -160,6 +161,7 @@ def get_overview() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def create_website(website_name: str, slug: str | None = None, idempotency_key: str | None = None) -> dict:
 	"""Create the site's website with a starting theme, home page and menus (Studio Administrator).
 
@@ -186,6 +188,7 @@ def create_website(website_name: str, slug: str | None = None, idempotency_key: 
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_website(base_rev: int | None, changes) -> dict:
 	"""Save business details (content) or theme/home page/domain (design; checked by the controller)."""
 	require_capability("edit_content")
@@ -219,6 +222,7 @@ def get_analytics() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_analytics(
 	base_rev: int | None,
 	provider: str,
@@ -280,6 +284,7 @@ def get_robots() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_robots(base_rev: int | None, text: str | None = None) -> dict:
 	"""Save the website's own robots.txt text; empty goes back to the standard text. Takes effect with the next
 	publication (Studio Administrator)."""

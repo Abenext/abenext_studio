@@ -4,6 +4,7 @@ import frappe
 from frappe.utils import get_fullname
 
 import abenext_studio
+from abenext_studio.licensing import licence
 from abenext_studio.permissions import get_capabilities, get_studio_roles, require_capability
 
 
@@ -51,6 +52,7 @@ def build_boot() -> dict:
 			"site": frappe.local.site,
 		},
 		"website": _website_summary(),
+		"licence": licence.describe(),
 	}
 
 

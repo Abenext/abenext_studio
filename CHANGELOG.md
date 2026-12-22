@@ -4,6 +4,11 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (licensing)
+- Studio licence through the shared licensing API v2: activation code, six-hourly refresh, seven days offline, grace
+  period with reminders, and view-only afterwards. Published websites and enquiry forms are never affected (R44, R66).
+- Licence page and banner. **A site without a licence is view-only**: activate it after updating.
+
 ### Added (Milestone 1.8, part c)
 - Case study pages carry CreativeWork structured data, built only from what the page shows; the client isn't named (R65).
 

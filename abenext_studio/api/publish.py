@@ -10,6 +10,7 @@ from abenext_studio.api._util import get_website_name
 from abenext_studio.engine import preview_tokens
 from abenext_studio.engine import publish as engine
 from abenext_studio.engine.public_runtime import live_info
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
 
 ROUTING_OPTIONS = ("Off", "Studio pages", "Studio pages and home page")
@@ -226,6 +227,7 @@ def _readable(fn, *args, **kwargs):
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def publish(note: str | None = None) -> dict:
 	require_capability("publish")
 	name = _readable(engine.publish, get_website_name(), note=(note or "").strip() or None)
@@ -234,6 +236,7 @@ def publish(note: str | None = None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def rollback(publication: str, base_live: str | None = None) -> dict:
 	require_capability("publish")
 	name = _readable(engine.rollback, get_website_name(), publication, base_live or None)
@@ -241,6 +244,7 @@ def rollback(publication: str, base_live: str | None = None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def set_pinned(publication: str, pinned: int | bool) -> dict:
 	require_capability("publish")
 	if frappe.db.get_value("Studio Publication", publication, "website") != get_website_name():

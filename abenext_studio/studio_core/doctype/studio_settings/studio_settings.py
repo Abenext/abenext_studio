@@ -1,5 +1,6 @@
-from frappe.model.document import Document
+
+from abenext_studio.licensing.licence import LicensedDocument
 
 
-class StudioSettings(Document):
+class StudioSettings(LicensedDocument):
 	pass

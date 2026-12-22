@@ -41,6 +41,7 @@ from abenext_studio.engine import semver
 from abenext_studio.engine.ids import new_item_id, new_section_id
 from abenext_studio.engine.registry import ENGINE_VERSION, get_registry
 from abenext_studio.engine.theme import collect_errors, contrast_report, default_tokens
+from abenext_studio.licensing.licence import licensed
 
 FORMAT = "abenext-studio-template"
 ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
@@ -532,6 +533,7 @@ def create_website_from_folder(folder: str, idempotency_key: str | None = None) 
 	return _create(load_folder(folder), idempotency_key)
 
 
+@licensed
 def _create(pkg: dict, idempotency_key: str | None = None) -> dict:
 	package_id = pkg["manifest"].get("id")
 	info = summary(pkg)

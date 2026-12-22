@@ -21,6 +21,7 @@ import {
 	History,
 	Image,
 	Info,
+	KeyRound,
 	Layers,
 	LayoutDashboard,
 	LayoutGrid,
@@ -47,6 +48,7 @@ import {
 } from "lucide-vue-next";
 
 const ICONS = {
+	KeyRound,
 	Archive,
 	ArchiveRestore,
 	ArrowRight,

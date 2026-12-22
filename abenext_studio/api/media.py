@@ -9,6 +9,7 @@ from frappe import _
 
 from abenext_studio.api._util import get_website_name, parse
 from abenext_studio.engine import media
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
 
 META_FIELDS = (
@@ -78,6 +79,7 @@ def get_asset(name: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def upload() -> dict:
 	"""Upload one or more images (multipart field "file"). Each file succeeds or fails on its own."""
 	require_capability("manage_media")
@@ -97,6 +99,7 @@ def upload() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def update_asset(name: str, changes) -> dict:
 	require_capability("manage_media")
 	changes = parse(changes, {})
@@ -112,6 +115,7 @@ def update_asset(name: str, changes) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def replace_asset(name: str) -> dict:
 	require_capability("organise_media")
 	asset = frappe.get_doc("Studio Asset", name)
@@ -134,17 +138,20 @@ def _set_status(name: str, status: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def archive_asset(name: str) -> dict:
 	"""Hide an image from pickers. Pages that still use it can't be published until it is replaced."""
 	return _set_status(name, "Archived")
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def restore_asset(name: str) -> dict:
 	return _set_status(name, "Ready")
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def delete_asset(name: str) -> dict:
 	require_capability("organise_media")
 	asset = frappe.get_doc("Studio Asset", name)
