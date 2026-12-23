@@ -8,8 +8,8 @@ from abenext_studio.engine import guard
 from abenext_studio.engine.revisions import StudioDraftDocument
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-DESIGN_FIELDS = ("theme", "home_page", "primary_domain")
-ANALYTICS_FIELDS = ("analytics_provider", "analytics_domain", "analytics_host", "analytics_id")
+DESIGN_FIELDS = ("theme", "home_page", "primary_domain", "organization_logo", "logo_on_dark", "favicon")
+ANALYTICS_FIELDS = ("analytics_provider", "analytics_domain", "analytics_host", "analytics_id", "consent_text", "consent_page")
 # Changed only by the publishing engine (SQL) or the Studio Administrator API, never by a document save.
 SYSTEM_FIELDS = (
 	"live_publication",
@@ -37,7 +37,7 @@ class StudioWebsite(StudioDraftDocument):
 		self.slug = (self.slug or "").strip().lower()
 		if not SLUG.match(self.slug or ""):
 			frappe.throw(_("The slug may only contain lowercase letters, numbers and single hyphens."))
-		for field, doctype in (("theme", "Studio Theme"), ("home_page", "Studio Page")):
+		for field, doctype in (("theme", "Studio Theme"), ("home_page", "Studio Page"), ("consent_page", "Studio Page")):
 			value = self.get(field)
 			if value and not self.is_new() and frappe.db.get_value(doctype, value, "website") != self.name:
 				frappe.throw(_("{0} must belong to this website.").format(self.meta.get_label(field)))
@@ -51,10 +51,11 @@ class StudioWebsite(StudioDraftDocument):
 						field, before.get(field)
 					)  # silently keep: these come from publishing, not from forms
 		self.validate_analytics()
+		self.validate_robots()
 		if not self.is_new() and guard.guard_active(self):
 			changed = guard.changed_fields(self, DESIGN_FIELDS)
 			if changed:
-				guard.refuse(changed, _("the theme, home page or domain"))
+				guard.refuse(changed, _("the theme, logo, home page or domain"))
 
 	def validate_analytics(self):
 		"""Only a Studio Administrator turns analytics on or changes it (C6), and only valid settings are kept."""
@@ -74,6 +75,21 @@ class StudioWebsite(StudioDraftDocument):
 		if errors:
 			frappe.throw("<br>".join(errors), title=_("Analytics settings"))
 
+	def validate_robots(self):
+		"""Only a Studio Administrator changes robots.txt: one line there can hide the website from search engines."""
+		from abenext_studio.engine import robots
+		from abenext_studio.permissions import has_capability
+
+		self.robots_txt = robots.normalise(self.robots_txt) or None
+		before = None if self.is_new() else self.get_doc_before_save()
+		if guard._norm(self.robots_txt) == guard._norm(before.get("robots_txt") if before else None):
+			return
+		if not has_capability("administer"):
+			frappe.throw(_("Only a Studio Administrator can change robots.txt."), frappe.PermissionError)
+		errors = robots.validate(self.robots_txt or "")
+		if errors:
+			frappe.throw("<br>".join(frappe.utils.escape_html(e) for e in errors), title=_("robots.txt"))
+
 	def after_insert(self):
 		if self.flags.skip_scaffold:
 			return
@@ -88,12 +104,16 @@ class StudioWebsite(StudioDraftDocument):
 			frappe.db.delete("Studio Publication Asset", {"publication": ["in", pubs]})
 		frappe.db.delete("Studio Publication", {"website": self.name})
 		frappe.db.delete("Studio Publish Log", {"website": self.name})
+		links = frappe.get_all("Studio Review Link", filters={"website": self.name}, pluck="name")
+		if links:
+			frappe.db.delete("Studio Review Comment", {"review_link": ["in", links]})
+			frappe.db.delete("Studio Review Link", {"website": self.name})
 		from abenext_studio.engine.publish import publications_root
 		from abenext_studio.engine.retention import _rmtree
 
 		_rmtree(os.path.join(publications_root(), self.name))
 		frappe.db.set_value("Studio Website", self.name, "live_publication", None, update_modified=False)
-		for doctype in ("Studio Menu", "Studio Page", "Studio Theme", "Studio Route"):
+		for doctype in ("Studio Menu", "Studio Page", "Studio Block", "Studio Theme", "Studio Redirect", "Studio Route"):
 			for name in frappe.get_all(doctype, filters={"website": self.name}, pluck="name"):
 				frappe.delete_doc(doctype, name, ignore_permissions=True, force=True, delete_permanently=True)
 		from abenext_studio.engine import content as collections

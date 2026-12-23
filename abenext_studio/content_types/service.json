@@ -7,6 +7,8 @@
 		{ "fieldname": "summary", "label": "Summary", "fieldtype": "Small Text", "in_list_view": 1, "description": "One or two sentences shown on cards." },
 		{ "fieldname": "icon", "label": "Icon", "fieldtype": "Data", "max_length": 40, "description": "An icon name from the Studio icon set, for example sparkles." },
 		{ "fieldname": "image", "label": "Image", "fieldtype": "Image" },
-		{ "fieldname": "body", "label": "Description", "fieldtype": "Text Editor" }
+		{ "fieldname": "body", "label": "Description", "fieldtype": "Text Editor" },
+		{ "fieldname": "seo_title", "label": "Search engine title", "fieldtype": "Data", "max_length": 140, "description": "The title search engines show for this record's page. Empty: the title, then the website's title ending." },
+		{ "fieldname": "seo_description", "label": "Search engine description", "fieldtype": "Small Text", "description": "The description search engines show for this record's page. Empty: the summary." }
 	]
 }

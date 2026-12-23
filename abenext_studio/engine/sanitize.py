@@ -10,7 +10,11 @@ import bleach
 
 SAFE_URL = re.compile(r"^(https?://[^\s<>\"']+|mailto:[^\s<>\"']+|tel:\+?[0-9 ()\-]{3,32})$", re.I)
 INTERNAL_PATH = re.compile(
-	r"^/(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)?(?:#[a-z][a-z0-9-]{0,62})?$"
+	# A path on this site, an optional simple query (name=value pairs, such as /contact?interest=support) and an
+	# optional fragment. Only letters, digits, "-", "_" and "." in names and values: no quotes, slashes or spaces.
+	r"^/(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)?"
+	r"(?:\?[a-z0-9_-]{1,40}=[A-Za-z0-9_.-]{1,80}(?:&[a-z0-9_-]{1,40}=[A-Za-z0-9_.-]{1,80}){0,4})?"
+	r"(?:#[a-z][a-z0-9_-]{0,62})?$"
 )
 PUBLIC_IMAGE = re.compile(
 	r"^/(?:files|assets)/[A-Za-z0-9][A-Za-z0-9_./\-]{0,240}\.(?:png|jpe?g|webp|avif|gif|svg)$", re.I

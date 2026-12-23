@@ -27,6 +27,7 @@ from frappe import _
 
 from abenext_studio.engine.routing import slugify
 from abenext_studio.engine.sanitize import sanitize_rich_text
+from abenext_studio.licensing.licence import guard_record
 from abenext_studio.permissions import (
 	ANALYTICS_VIEWER,
 	CONTENT_EDITOR,
@@ -662,6 +663,7 @@ def on_record_validate(doc, method=None):
 	"""doc_events hook for every DocType: only generated collections are touched."""
 	if not is_collection_doctype(doc.doctype):
 		return
+	guard_record(doc)
 	ct = frappe.db.get_value("Studio Content Type", {"doctype_name": doc.doctype}, "name")
 	if not ct:
 		return
@@ -721,6 +723,7 @@ def on_record_validate(doc, method=None):
 def on_record_trash(doc, method=None):
 	"""Saved versions of a collection record go with it (Studio pages do the same in their controller)."""
 	if is_collection_doctype(doc.doctype):
+		guard_record(doc)
 		frappe.db.delete("Studio Revision", {"ref_doctype": doc.doctype, "ref_name": doc.name})
 
 

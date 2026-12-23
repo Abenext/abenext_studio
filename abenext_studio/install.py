@@ -1,5 +1,6 @@
 import frappe
 
+from abenext_studio.licensing.licence import installation_id
 from abenext_studio.permissions import ROLE_DESCRIPTIONS, STUDIO_ADMINISTRATOR, STUDIO_ROLES
 
 
@@ -31,6 +32,7 @@ def ensure_route_index():
 def after_install():
 	ensure_roles()
 	ensure_route_index()
+	installation_id()
 	# The site Administrator can always open Studio after installation.
 	admin = frappe.get_doc("User", "Administrator")
 	if STUDIO_ADMINISTRATOR not in [r.role for r in admin.roles]:

@@ -270,6 +270,72 @@ class TestSitePackages(StudioTestCase):
 		menu = frappe.get_doc("Studio Menu", {"website": result["website"], "location": "Header"})
 		self.assertEqual(menu.items[0].url, "/pricing", "a path on this site is a valid menu link")
 
+	def test_site_package_theme_menu_headings_and_new_sections(self):
+		folder = os.path.join(self.tmp, "site2")
+		_site_package(folder)
+
+		def rw(path, change):
+			full = os.path.join(folder, path)
+			with open(full) as f:
+				data = json.load(f)
+			change(data)
+			with open(full, "w") as f:
+				json.dump(data, f)
+
+		rw("theme.json", lambda t: t.update({"space": {"container": 1328}, "type": {"scale": {"h4": [17, 17]}}}))
+		rw("website.json", lambda w: w.update({"title_suffix": " | Test", "organization_logo": "media:pics/one.png"}))
+		rw("menus.json", lambda m: m.update({"Header": [{"label": "Services", "heading": True, "children": [
+			{"label": "Build", "heading": True}, {"label": "Pricing", "url": "/pricing"}]}]}))  # fmt: skip
+		def pages(man):
+			man["requires"]["components"].update({"hero.page": "^1.0.0", "cards.icon-grid": "^1.0.0", "content.faq": "^1.0.0", "nav.header-mega": "^1.1.0"})
+		rw("manifest.json", pages)
+		rw("pages/home.json", lambda pg: pg["sections"].extend([
+			{"key": "head", "component": "hero.page", "variant": "plain", "props": {"heading": "Welcome", "schema_type": "Service", "lead": "Hello."}},
+			{"key": "grid", "component": "cards.icon-grid", "variant": "product", "props": {"groups": [{"items": [
+				{"title": "One", "badge": "Available", "badge_tone": "live", "target": {"type": "url", "url": "/contact?interest=support"}}]}]}},
+			{"key": "faq", "component": "content.faq", "variant": "narrow", "props": {"questions": [{"question": "Why?", "answer": "Because \"quotes\" & <tags>."}]}},
+		]))  # fmt: skip
+		result = packages.create_website_from_folder(folder)
+		tokens = json.loads(frappe.db.get_value("Studio Theme", frappe.db.get_value("Studio Website", result["website"], "theme"), "tokens"))
+		self.assertEqual(tokens["space"]["container"], 1328, "package themes can set the container width")
+		self.assertEqual(tokens["type"]["scale"]["h4"], [17, 17], "package themes can set the type scale")
+		menu = frappe.get_doc("Studio Menu", {"website": result["website"], "location": "Header"})
+		self.assertEqual([i.link_type for i in menu.items], ["Heading", "Heading", "External URL"])
+		self.assertTrue(all(not i.page for i in menu.items if i.link_type == "Heading"), "a heading has no link")
+		home = frappe.db.get_value("Studio Website", result["website"], "home_page")
+		html = render_page(frappe.get_doc("Studio Page", home)).html
+		self.assertIn('stu-c-nav-header-mega__group', html, "a heading sub-item renders as a group label")
+		self.assertIn('href="/contact?interest=support"', html)
+		self.assertIn('"@type": "FAQPage"', html)
+		self.assertNotIn("<tags>", html, "FAQ data is escaped")
+		self.assertIn('"@type": "Service"', html)
+		w = frappe.db.get_value("Studio Website", result["website"], ["title_suffix", "organization_logo"], as_dict=True)
+		self.assertEqual(w.title_suffix, " | Test")
+		self.assertTrue(frappe.db.exists("Studio Asset", w.organization_logo), "the package logo became a media library asset")
+
+	def test_package_organization_logo_must_be_a_package_picture(self):
+		folder = os.path.join(self.tmp, "site3")
+		_site_package(folder)
+		with open(os.path.join(folder, "website.json"), "w") as f:
+			json.dump({"website_name": "Test site", "organization_logo": "https://elsewhere.example/logo.png"}, f)
+		report = packages.check(packages.load_folder(folder))
+		self.assertTrue(any("organization_logo" in e for e in report["errors"]))
+
+	def test_theme_details_are_optional_and_checked(self):
+		from abenext_studio.engine.render import theme_css
+		from abenext_studio.engine.theme import collect_errors, default_tokens
+
+		tokens = default_tokens()
+		self.assertEqual(collect_errors(tokens), [], "themes without details stay valid")
+		self.assertNotIn("--stu-eyebrow-dash", theme_css(tokens))
+		tokens["details"] = {"eyebrow": "dash"}
+		self.assertEqual(collect_errors(tokens), [])
+		self.assertIn("--stu-eyebrow-dash:28px", theme_css(tokens))
+		tokens["details"] = {"eyebrow": "sparkle"}
+		self.assertTrue(any("details.eyebrow" in e for e in collect_errors(tokens)))
+		tokens["details"] = {"shadow_glow": "on"}
+		self.assertTrue(any("details may only contain" in e for e in collect_errors(tokens)))
+
 	def test_media_references_are_checked(self):
 		for alt, ref, expect in ((None, "pics/one.png", "alt text"), ("x", "../../etc/passwd.png", "isn't a picture"), ("x", "pics/missing.png", "missing")):
 			folder = os.path.join(self.tmp, f"p{len(expect)}")
@@ -280,9 +346,11 @@ class TestSitePackages(StudioTestCase):
 	def test_menu_links_stay_on_safe_targets(self):
 		from abenext_studio.engine.sanitize import is_safe_url
 
-		for good in ("/pricing", "/login#top", "https://example.com/a"):
+		for good in ("/pricing", "/login#top", "https://example.com/a", "/pricing#abenext_ai", "/contact?interest=support",
+				"/contact?interest=abenext-ai&from=home#form"):  # fmt: skip
 			self.assertTrue(is_safe_url(good), good)
-		for bad in ("//evil.example", "javascript:alert(1)", "/a b", "/\\\\evil"):
+		for bad in ("//evil.example", "javascript:alert(1)", "/a b", "/\\\\evil", "/contact?x=<b>", "/contact?x=a/b",
+				"/contact?x='a'", "/contact?=a", "/contact?x=a b"):  # fmt: skip
 			self.assertFalse(is_safe_url(bad), bad)
 
 	def test_collections_outlive_their_website(self):

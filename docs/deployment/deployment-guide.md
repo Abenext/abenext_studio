@@ -1,51 +1,31 @@
 # Deployment guide
 
-> Status: **development only.** Abenext Studio is not deployed to staging or production. Nothing in this
-> guide may be run against abenext.com, the shared bench or any client site without your explicit approval
-> (D16, authorisation §8).
+> No production server runs Abenext Studio yet; the owner decides where and when. Nothing here may be run against
+> abenext.com, a shared bench or a client's site without the owner's approval. The owner runs production commands.
 
-## Environments
+| To… | Read |
+|---|---|
+| Update a site that already has Studio | [`upgrade.md`](upgrade.md) |
+| Set up a separate bench for client websites | [`hosting-guide.md`](hosting-guide.md) |
+| Take a client's website live | [`client-launch-checklist.md`](client-launch-checklist.md) |
 
-| Environment | Purpose | Status |
-|---|---|---|
-| Development | Isolated Frappe v15 bench (`docs/development/setup.md`) | ✅ Running |
-| Staging | Clean dedicated bench mirroring production versions; Elevate migration rehearsal | ⬜ Needs a server — will be proposed with cost before provisioning |
-| Production | Dedicated clean bench for abenext.com (D10) | ⬜ After 1.7 and your approval |
+## Making a release
 
-## Release process (D16)
+1. All server, shell and browser checks pass (`docs/development/testing.md`), also on a brand-new site.
+2. Rehearse the update on a test site made with the **oldest version still in use** (`upgrade.md`).
+3. Move the "Unreleased" notes in `CHANGELOG.md` under the new version, and change `__version__`.
+4. Merge to `main` and tag it `vX.Y.Z`. Benches run a tag, never a working branch.
+5. Update the owner's own bench first, use it for a few days, then client benches.
 
-1. Tag a release on `main` (`vX.Y.Z`), update `CHANGELOG.md`.
-2. On the target bench: `bench get-app` / `bench update --apps abenext_studio` (pull the tag).
-3. `bench --site <site> migrate` — standard Frappe migrations and patches. (Studio benches use normal
-   migrations; the `reload_doc` approach used on the shared bench is not used for Studio.)
-4. `bench build --app abenext_studio`, then `bench restart`.
-5. Run the smoke checks: `/studio` loads for a Studio user, guests are redirected, the boot API refuses guests.
+## How published websites are stored
 
-## Backups and rollback
-
-Take a site backup with files before every release (`bench --site <site> backup --with-files`). Roll back by
-restoring the backup and checking out the previous tag.
-
-## Published websites (from Milestone 1.4)
-
-- **Where publications live:** private artifacts in `sites/<site>/private/studio/publications/<website>/<n>/`
-  (never served directly) and public content-addressed files in `sites/<site>/public/files/studio/a/`. Both are
-  included in `bench backup --with-files`; restoring a backup restores every retained publication.
-- **nginx caching:** files under `/files/studio/a/` never change (their name is their SHA-256). Add, inside the site's
-  server block:
-
-  ```nginx
-  location ^~ /files/studio/a/ {
-      try_files $uri =404;
-      add_header Cache-Control "public, max-age=31536000, immutable";
-  }
-  ```
-
-  Published pages themselves are sent with `Cache-Control: no-cache` and an ETag, so a rollback shows immediately.
-- **What the site serves:** a new website serves only its published pages, never `/`, until a Studio Administrator
-  chooses "Studio pages and home page" on the Publish screen. Existing sites are never taken over by installing or
-  publishing.
-- **Scheduler:** the daily job `abenext_studio.engine.retention.daily` removes old publications (keeps the live one,
-  pinned ones, the last 20 and the last 90 days) and unreferenced public files. The site scheduler must be enabled.
-- **Rolling back the app** (restoring an older app version) doesn't change any publication: they are pre-rendered.
-  Rolling back the *live website* is done from the Publish screen and needs no deployment.
+- **Pages** are finished files in `sites/<site>/private/files/studio/publications/<website>/<n>/`. They're never served
+  directly: Studio checks each file's checksum before sending it.
+- **Styles, scripts and pictures** are in `sites/<site>/public/files/studio/a/`. Their name is their checksum, so a
+  file never changes.
+- `bench backup --with-files` holds both. Restoring one brings back every kept publication (tested on a second site).
+  **Backups made before the update of 22 Dec 2026 don't contain publications or picture sizes** (R67): update first,
+  then make a new backup.
+- A daily job removes old publications. It keeps the live one, pinned ones, the last 20 and the last 90 days.
+- Updating or downgrading the app never changes a published page. To go back to an earlier *website*, use Restore on
+  the Publish screen; no deployment is needed.

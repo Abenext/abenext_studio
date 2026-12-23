@@ -1,28 +1,121 @@
 {
 	"id": "nav.footer-columns",
-	"version": "1.0.0",
+	"version": "1.1.1",
 	"name": "Footer with columns",
 	"category": "site",
 	"description": "Logo or name, a short description, columns of links from the website's Footer menu (each top-level item with links becomes a column), contact details and social links.",
-	"tags": ["footer", "links", "contact", "social"],
+	"tags": [
+		"footer",
+		"links",
+		"contact",
+		"social"
+	],
 	"engine": ">=1.0.0 <2.0.0",
 	"variants": [
-		{ "id": "light", "name": "Light" },
-		{ "id": "tinted", "name": "Soft background" }
+		{
+			"id": "light",
+			"name": "Light"
+		},
+		{
+			"id": "tinted",
+			"name": "Soft background"
+		}
 	],
 	"props_schema": {
 		"type": "object",
 		"properties": {
-			"logo": { "$ref": "studio://image", "x-role": "content", "x-widget": "image", "title": "Logo" },
-			"blurb": { "type": "string", "maxLength": 280, "x-role": "content", "x-widget": "textarea", "title": "Short description" },
-			"contact_heading": { "type": "string", "maxLength": 40, "default": "Contact", "x-role": "content", "x-widget": "text", "title": "Contact column heading" },
-			"show_contact": { "type": "boolean", "default": true, "x-role": "design", "x-widget": "toggle", "title": "Show contact details" },
-			"show_social": { "type": "boolean", "default": true, "x-role": "design", "x-widget": "toggle", "title": "Show social links" },
-			"legal_text": { "type": "string", "maxLength": 160, "x-role": "content", "x-widget": "text", "title": "Bottom line", "x-help": "Leave empty for © year and company name." }
+			"logo": {
+				"$ref": "studio://image",
+				"x-role": "content",
+				"x-widget": "image",
+				"title": "Logo", "x-help": "Leave empty to use the logo from Branding."
+			},
+			"blurb": {
+				"type": "string",
+				"maxLength": 280,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Short description"
+			},
+			"contact_heading": {
+				"type": "string",
+				"maxLength": 40,
+				"default": "Contact",
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Contact column heading"
+			},
+			"show_contact": {
+				"type": "boolean",
+				"default": true,
+				"x-role": "design",
+				"x-widget": "toggle",
+				"title": "Show contact details"
+			},
+			"show_social": {
+				"type": "boolean",
+				"default": true,
+				"x-role": "design",
+				"x-widget": "toggle",
+				"title": "Show social links"
+			},
+			"legal_text": {
+				"type": "string",
+				"maxLength": 160,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Bottom line",
+				"x-help": "Leave empty for © year and company name."
+			},
+			"band_text": {
+				"type": "string",
+				"maxLength": 80,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Band above the columns: text"
+			},
+			"band_accent": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Band: coloured ending"
+			},
+			"band_cta": {
+				"type": "object",
+				"x-role": "content",
+				"title": "Band: button",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
 		}
 	},
-	"style_schema": { "type": "object", "properties": {} },
-	"animations": { "targets": {} },
-	"a11y": { "landmark": "contentinfo" },
-	"defaults": { "variant": "light", "props": { "blurb": "A short sentence about what the business does and who it serves." }, "style": {} }
+	"style_schema": {
+		"type": "object",
+		"properties": {}
+	},
+	"animations": {
+		"targets": {}
+	},
+	"a11y": {
+		"landmark": "contentinfo"
+	},
+	"defaults": {
+		"variant": "light",
+		"props": {
+			"blurb": "A short sentence about what the business does and who it serves."
+		},
+		"style": {}
+	}
 }

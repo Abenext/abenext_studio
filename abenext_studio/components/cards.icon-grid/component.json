@@ -1,0 +1,267 @@
+{
+	"id": "cards.icon-grid",
+	"version": "1.0.0",
+	"name": "Icon cards",
+	"category": "cards",
+	"description": "Cards with an icon, title, text, an optional status badge, points and a link, in one or more labelled groups. Good for products, services, solutions and reasons.",
+	"tags": [
+		"products",
+		"services",
+		"cards",
+		"status",
+		"groups"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "cards",
+			"name": "Cards with icon"
+		},
+		{
+			"id": "product",
+			"name": "Large product cards (three, then two)"
+		},
+		{
+			"id": "compact",
+			"name": "Compact links"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"groups"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 140,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 500,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"more": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Link beside the heading"
+			},
+			"groups": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 4,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Groups",
+				"items": {
+					"$ref": "#/$defs/group"
+				}
+			}
+		},
+		"$defs": {
+			"group": {
+				"type": "object",
+				"required": [
+					"items"
+				],
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Group label"
+					},
+					"items": {
+						"type": "array",
+						"minItems": 1,
+						"maxItems": 12,
+						"x-widget": "list",
+						"title": "Cards",
+						"items": {
+							"$ref": "#/$defs/item"
+						}
+					}
+				}
+			},
+			"item": {
+				"type": "object",
+				"required": [
+					"title"
+				],
+				"properties": {
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 120,
+						"x-widget": "text",
+						"title": "Title"
+					},
+					"text": {
+						"type": "string",
+						"maxLength": 320,
+						"x-widget": "textarea",
+						"title": "Text"
+					},
+					"badge": {
+						"type": "string",
+						"maxLength": 30,
+						"x-widget": "text",
+						"title": "Badge"
+					},
+					"badge_tone": {
+						"enum": [
+							"live",
+							"dev",
+							"neutral"
+						],
+						"x-widget": "select",
+						"title": "Badge colour"
+					},
+					"points": {
+						"type": "array",
+						"maxItems": 6,
+						"x-widget": "list",
+						"title": "Points",
+						"items": {
+							"type": "string",
+							"maxLength": 120
+						}
+					},
+					"point_style": {
+						"enum": [
+							"check",
+							"planned"
+						],
+						"x-widget": "select",
+						"title": "Point marks"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					},
+					"link_label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Link text"
+					}
+				}
+			},
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "default",
+				"title": "Background"
+			},
+			"columns": {
+				"enum": [
+					"1",
+					"2",
+					"3",
+					"4"
+				],
+				"default": "3",
+				"title": "Columns on large screens"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"cards": {
+				"label": "Cards",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"hover-lift",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2",
+			"h3"
+		]
+	},
+	"defaults": {
+		"variant": "cards",
+		"props": {
+			"heading": "What we offer",
+			"groups": [
+				{
+					"items": [
+						{
+							"icon": "layers",
+							"title": "Implementation",
+							"text": "Plan, configure and launch."
+						},
+						{
+							"icon": "settings-2",
+							"title": "Customization",
+							"text": "Fitted to how you work."
+						},
+						{
+							"icon": "headset",
+							"title": "Support",
+							"text": "People who know your system."
+						}
+					]
+				}
+			]
+		},
+		"style": {}
+	}
+}

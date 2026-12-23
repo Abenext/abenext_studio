@@ -1,7 +1,14 @@
+import html
 import json
 
 import frappe
 from frappe import _
+
+
+def plain(value):
+	"""Text a visitor wrote, as they typed it. Frappe stores "<" and ">" as entities; Studio's screens always show
+	text as text, so there it can be undone."""
+	return html.unescape(value) if isinstance(value, str) else value
 
 
 def get_website_name(required: bool = True) -> str | None:

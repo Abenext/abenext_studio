@@ -77,6 +77,8 @@ export async function call(method, params = {}, { http = "GET", fetchImpl = glob
 				? "conflict"
 				: res.status === 403
 					? "permission"
+					: res.status === 402
+						? "licence"
 					: res.status === 401
 						? "auth"
 						: res.status === 417

@@ -7,17 +7,22 @@ only from this site, and the page can be framed only by Studio itself.
 
 Paths:
   /studio-preview/page/<page name>?t=<token>    a draft page (signed link, see engine/preview_tokens.py)
+                                                (&editor=1: the visual editor's canvas)
+  /studio-preview/version/<revision>?t=<token> a saved version of a page, as it would look with today's design
   /studio-preview/pub/<seq>?route=/x&t=<token>  a page of a retained publication, exactly as published
   /studio-preview/component/<id>?variant=<v>    a component with its default content
                                                 (&theme=default: engine theme, for thumbnails)
   /studio-preview/thumb/<id>                    a component's library thumbnail (preview.webp)
+  /studio-preview/brand/sample                  the Branding screen's sample page
   /studio-preview/motion/<preset>?options=<json> a live demo of an animation preset
+  /studio-preview/template/<id>?page=<key>&record=<slug>  a page of a template package, before installing it
+  /studio-preview/template-media/<id>?file=<name>         a picture that template uses
   /studio-preview/media/<asset>?w=<width>       a media library image size (drafts, previews, the shell)
 
 A collection detail page previews `&record=<record name>` (or the collection's first record).
 
 Draft pages and publications additionally need a signed, expiring link issued to the same user; component
-and motion demos contain no website content and need only the session.
+and motion demos and templates contain no website content and need only the session.
 """
 
 import json
@@ -98,6 +103,36 @@ def _html(rendered) -> Response:
 	)
 
 
+def media_response(name: str) -> Response:
+	"""One stored size of a media library picture. The caller has checked who may see it."""
+	from abenext_studio.engine import media
+
+	asset = frappe.get_doc("Studio Asset", name)
+	try:
+		width = int(frappe.form_dict.get("w") or 0)
+	except ValueError:
+		width = 0
+	size = media.pick(asset.derivatives, width)
+	if not size:
+		return _not_found()
+	try:
+		data = media.read_private(size.sha256)
+	except media.MediaError:
+		return _not_found()
+	return Response(
+		data,
+		status=200,
+		mimetype="image/webp",
+		headers=_headers(
+			{
+				"Cache-Control": "private, max-age=300",
+				"Content-Security-Policy": "default-src 'none'; sandbox",
+				"ETag": f'"{size.sha256}"',
+			}
+		),
+	)
+
+
 class StudioPreviewRenderer:
 	def __init__(self, path=None, http_status_code=None):
 		self.path = (path or "").strip("/ ")
@@ -115,6 +150,8 @@ class StudioPreviewRenderer:
 		try:
 			if kind == "page":
 				return self.page(ident)
+			if kind == "version":
+				return self.version(ident)
 			if kind == "component":
 				return self.component(ident)
 			if kind == "thumb":
@@ -125,6 +162,12 @@ class StudioPreviewRenderer:
 				return self.motion(ident)
 			if kind == "media":
 				return self.media(ident)
+			if kind == "brand" and ident == "sample":
+				return self.brand_sample()
+			if kind == "template":
+				return self.template(ident)
+			if kind == "template-media":
+				return self.template_media(ident)
 		except frappe.DoesNotExistError:
 			pass
 		return _not_found()
@@ -138,6 +181,10 @@ class StudioPreviewRenderer:
 			preview_tokens.verify(frappe.form_dict.get("t"), "draft", name)
 		except (preview_tokens.PreviewTokenInvalid, preview_tokens.PreviewTokenExpired) as e:
 			return _token_error(e)
+		if frappe.form_dict.get("editor"):
+			from abenext_studio.engine import canvas
+
+			return _html(canvas.document(frappe.get_doc("Studio Page", name), frappe.form_dict.get("record")))
 		user = frappe.session.user
 		return _html(
 			render_page(
@@ -147,38 +194,77 @@ class StudioPreviewRenderer:
 			)
 		)
 
+	def version(self, name: str) -> Response:
+		from abenext_studio.engine import history
+
+		rev = frappe.db.get_value("Studio Revision", name, ["ref_doctype", "ref_name", "data"], as_dict=True)
+		if (
+			not rev
+			or rev.ref_doctype != "Studio Page"
+			or not frappe.db.exists("Studio Page", rev.ref_name)
+			or not frappe.has_permission("Studio Page", "read", rev.ref_name)
+		):
+			return _not_found()
+		try:
+			preview_tokens.verify(frappe.form_dict.get("t"), "version", name)
+		except (preview_tokens.PreviewTokenInvalid, preview_tokens.PreviewTokenExpired) as e:
+			return _token_error(e)
+		page = frappe.get_doc("Studio Page", rev.ref_name)
+		history.put(page, json.loads(rev.data or "{}"))
+		return _html(render_page(page))
+
+	def brand_sample(self) -> Response:
+		from abenext_studio.engine import brand_sample, canvas
+
+		website_name = frappe.db.get_value("Studio Website", {}, "name")
+		ctx = RenderContext.for_website(frappe.get_doc("Studio Website", website_name) if website_name else None)
+		return _html(
+			assemble(
+				ctx,
+				brand_sample.body(),
+				title="Brand sample",
+				description=None,
+				extra_css=brand_sample.CSS,
+				extra_js=canvas.script({}),
+			)
+		)
+
+	def template(self, template_id: str) -> Response:
+		from abenext_studio.engine import template_preview
+
+		pkg = template_preview.load(template_id)
+		if not pkg:
+			return _not_found()
+		rendered = template_preview.render(
+			pkg, frappe.form_dict.get("page") or "home", frappe.form_dict.get("record")
+		)
+		return _html(rendered) if rendered else _not_found()
+
+	def template_media(self, template_id: str) -> Response:
+		from abenext_studio.engine import template_preview
+
+		pkg = template_preview.load(template_id)
+		path = template_preview.picture_path(pkg, frappe.form_dict.get("file") or "") if pkg else None
+		if not path:
+			return _not_found()
+		with open(path, "rb") as f:
+			data = f.read()
+		return Response(
+			data,
+			status=200,
+			mimetype=template_preview.CONTENT_TYPES[path[path.rindex(".") :].lower()],
+			headers=_headers(
+				{"Cache-Control": "private, max-age=300", "Content-Security-Policy": "default-src 'none'; sandbox"}
+			),
+		)
+
 	def media(self, name: str) -> Response:
 		"""A private image size. Only Studio users get here; visitors and other users get "not found"."""
-		from abenext_studio.engine import media
-
 		if not frappe.db.exists("Studio Asset", name) or not frappe.has_permission(
 			"Studio Asset", "read", name
 		):
 			return _not_found()
-		asset = frappe.get_doc("Studio Asset", name)
-		try:
-			width = int(frappe.form_dict.get("w") or 0)
-		except ValueError:
-			width = 0
-		size = media.pick(asset.derivatives, width)
-		if not size:
-			return _not_found()
-		try:
-			data = media.read_private(size.sha256)
-		except media.MediaError:
-			return _not_found()
-		return Response(
-			data,
-			status=200,
-			mimetype="image/webp",
-			headers=_headers(
-				{
-					"Cache-Control": "private, max-age=300",
-					"Content-Security-Policy": "default-src 'none'; sandbox",
-					"ETag": f'"{size.sha256}"',
-				}
-			),
-		)
+		return media_response(name)
 
 	def publication(self, seq: str) -> Response:
 		from abenext_studio.engine.public_runtime import public_csp, read_publication_page

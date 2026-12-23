@@ -102,7 +102,7 @@ class TestListFields(ContentMediaCase):
 			ct.save()
 
 
-class TestExplorer(ContentMediaCase):
+class CaseStudyCase(ContentMediaCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
@@ -151,6 +151,8 @@ class TestExplorer(ContentMediaCase):
 	def project(self, title, **values):
 		return content_api.save_record("studio.case-study", {"title": title, "studio_status": "Approved", **values})
 
+
+class TestExplorer(CaseStudyCase):
 	def test_component_is_registered_cleanly(self):
 		comp = get_registry().latest(EXPLORER)
 		self.assertIsNotNone(comp)
@@ -202,7 +204,9 @@ class TestExplorer(ContentMediaCase):
 		pic = self.upload()
 		content_api.save_record("studio.industry", {"title": "With photo", "icon": "factory", "image": pic.name, "studio_status": "Approved", "sort_order": 1})
 		content_api.save_record("studio.industry", {"title": "Icon only", "icon": "layers", "studio_status": "Approved", "sort_order": 2})
-		self.assertEqual(get_registry().latest("collection.cards").version, "1.1.0")
+		from abenext_studio.engine import semver
+
+		self.assertTrue(semver.satisfies(get_registry().latest("collection.cards").version, ">=1.1.0"), "photo cards came in 1.1.0")
 		self.add_explorer("photo", "collection.cards", {"heading": "Industries", "collection": "studio.industry"})
 		engine.publish(self.website)
 		html = html_of(serve("/")).decode()

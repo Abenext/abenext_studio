@@ -23,13 +23,22 @@
   "contact_phone",
   "whatsapp",
   "address",
+  "brand_sb",
+  "organization_logo",
+  "logo_on_dark",
+  "favicon",
   "social_sb",
   "social_links",
+  "search_sb",
+  "title_suffix",
+  "robots_txt",
   "analytics_sb",
   "analytics_provider",
   "analytics_domain",
   "analytics_host",
   "analytics_id",
+  "consent_text",
+  "consent_page",
   "system_sb",
   "publication_seq",
   "idempotency_key",
@@ -142,6 +151,33 @@
    "label": "Address"
   },
   {
+   "fieldname": "brand_sb",
+   "fieldtype": "Section Break",
+   "label": "Logo and icon",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "organization_logo",
+   "fieldtype": "Link",
+   "options": "Studio Asset",
+   "label": "Logo",
+   "description": "Shown in headers and footers that have no logo of their own, and by search engines for your business."
+  },
+  {
+   "fieldname": "logo_on_dark",
+   "fieldtype": "Link",
+   "options": "Studio Asset",
+   "label": "Logo for dark backgrounds",
+   "description": "Used where the header is dark. Without it, the name is shown there."
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Link",
+   "options": "Studio Asset",
+   "label": "Browser icon",
+   "description": "The small picture in browser tabs and on phone home screens. A square image of at least 180 x 180 pixels works best."
+  },
+  {
    "fieldname": "social_sb",
    "fieldtype": "Section Break",
    "label": "Social links"
@@ -151,6 +187,25 @@
    "fieldtype": "Table",
    "label": "Social links",
    "options": "Studio Social Link"
+  },
+  {
+   "fieldname": "search_sb",
+   "fieldtype": "Section Break",
+   "label": "Search engines",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "title_suffix",
+   "fieldtype": "Data",
+   "label": "Title ending",
+   "length": 60,
+   "description": "Added after each page's title in search results and browser tabs, for example \" | Abenext\". Empty: \" · \" and the website name."
+  },
+  {
+   "fieldname": "robots_txt",
+   "fieldtype": "Code",
+   "label": "robots.txt",
+   "description": "Optional. Rules for search engine crawlers, changed by a Studio Administrator and applied with the next publication. Empty: the site's standard rules. The sitemap is added automatically."
   },
   {
    "fieldname": "analytics_sb",
@@ -186,6 +241,21 @@
    "label": "Measurement ID",
    "depends_on": "eval:doc.analytics_provider=='Google Analytics 4'",
    "description": "G-XXXXXXXXXX"
+  },
+  {
+   "fieldname": "consent_text",
+   "fieldtype": "Small Text",
+   "label": "Cookie banner text",
+   "depends_on": "eval:doc.analytics_provider=='Google Analytics 4'",
+   "description": "Leave empty for the standard text"
+  },
+  {
+   "fieldname": "consent_page",
+   "fieldtype": "Link",
+   "options": "Studio Page",
+   "label": "Privacy page",
+   "depends_on": "eval:doc.analytics_provider=='Google Analytics 4'",
+   "description": "The cookie banner links to it"
   },
   {
    "fieldname": "system_sb",
@@ -274,7 +344,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-11-29 16:00:00.000000",
+ "modified": "2026-12-23 15:30:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",

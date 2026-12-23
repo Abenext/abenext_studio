@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { boot, can } from "@/lib/boot";
+import { versionTitle } from "@/lib/history";
 import { slugify, timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
@@ -10,6 +11,7 @@ import StudioDialog from "@/components/StudioDialog.vue";
 import StudioEmptyState from "@/components/StudioEmptyState.vue";
 import StudioField from "@/components/StudioField.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
+import RedirectsCard from "@/components/RedirectsCard.vue";
 import ComponentLibrary from "@/components/ComponentLibrary.vue";
 
 const pages = ref([]);
@@ -45,6 +47,33 @@ function flash(msg) {
 	setTimeout(() => {
 		if (notice.value === msg) notice.value = "";
 	}, 4000);
+}
+
+/* ---------------- redirects ---------------- */
+// When a live page moves or is deleted, the server says which address stops working; one click keeps it alive.
+const redirectsCard = ref(null);
+const moved = reactive({ from: null, to: null, busy: false, error: "" });
+function suggestRedirect(s) {
+	if (s && canDesign.value) Object.assign(moved, { from: s.from_path, to: s.to_path, busy: false, error: "" });
+}
+async function keepAddress() {
+	if (!moved.to) {
+		redirectsCard.value.open(null, { from_path: moved.from });
+		moved.from = null;
+		return;
+	}
+	moved.busy = true;
+	moved.error = "";
+	try {
+		await call("abenext_studio.api.redirects.create_redirect", { from_path: moved.from, to_path: moved.to }, { http: "POST" });
+		flash(`Visitors to ${moved.from} will be sent to ${moved.to}. Publish to make it live.`);
+		moved.from = null;
+		redirectsCard.value.load();
+	} catch (e) {
+		moved.error = e.message;
+	} finally {
+		moved.busy = false;
+	}
 }
 
 /* ---------------- new page ---------------- */
@@ -171,6 +200,7 @@ async function saveEdit() {
 		);
 		fillForm(page);
 		edit.state = "saved";
+		suggestRedirect(page.redirect_suggestion);
 		load();
 		loadRevisions();
 	} catch (e) {
@@ -255,12 +285,13 @@ async function confirmDelete() {
 	del.busy = true;
 	del.error = "";
 	try {
-		await call("abenext_studio.api.pages.delete_page", { name: edit.page.name, base_rev: edit.page.draft_rev }, { http: "POST" });
+		const gone = await call("abenext_studio.api.pages.delete_page", { name: edit.page.name, base_rev: edit.page.draft_rev }, { http: "POST" });
 		const title = edit.page.title;
 		del.open = false;
 		edit.open = false;
 		await load();
 		flash(`“${title}” was deleted.`);
+		suggestRedirect(gone.redirect_suggestion);
 	} catch (e) {
 		del.error = e.message;
 	} finally {
@@ -304,7 +335,6 @@ async function addSection(componentId) {
 	}
 }
 
-const REASON = { Created: "Created", Manual: "Saved version", "Autosave checkpoint": "Checkpoint", "Pre-publish": "Before publishing", "Pre-restore": "Before restore", "Template install": "Template" };
 const designLock = "Needs the Website Designer role";
 </script>
 
@@ -320,6 +350,17 @@ const designLock = "Needs the Website Designer role";
 		</header>
 
 		<p v-if="notice" class="pg-notice" role="status"><StudioIcon name="Check" :size="16" />{{ notice }}</p>
+
+		<div v-if="moved.from && !edit.open" class="pg-moved" role="status">
+			<StudioIcon name="Info" :size="18" />
+			<div>
+				<b><span class="stu-mono">{{ moved.from }}</span> stops working with the next publication.</b>
+				<p>Links to it, including search results, will show “Page not found” unless you add a redirect.</p>
+				<p v-if="moved.error" class="pg-form-error" role="alert">{{ moved.error }}</p>
+			</div>
+			<StudioButton size="sm" variant="primary" :disabled="moved.busy" @click="keepAddress">{{ moved.to ? `Redirect to ${moved.to}` : "Add a redirect" }}</StudioButton>
+			<StudioButton size="sm" @click="moved.from = null">Dismiss</StudioButton>
+		</div>
 
 		<StudioCard v-if="!boot.website.exists" class="pg-card">
 			<StudioEmptyState icon="FileText" title="Your website doesn't exist yet">
@@ -378,7 +419,7 @@ const designLock = "Needs the Website Designer role";
 							{{ p.modified_by_name }}<span>{{ timeAgo(p.modified) }}</span>
 						</td>
 						<td class="pg-actions">
-							<StudioIcon name="ArrowRight" :size="16" />
+							<StudioButton size="sm" icon="PanelsTopLeft" :to="`/editor/${encodeURIComponent(p.name)}`" :aria-label="`${canEdit ? 'Edit' : 'Open'} ${p.title} in the visual editor`" @click.stop>{{ canEdit ? "Edit page" : "Open" }}</StudioButton>
 						</td>
 					</tr>
 					<tr v-if="!pages.length">
@@ -391,6 +432,8 @@ const designLock = "Needs the Website Designer role";
 				address needs the Website Designer role.
 			</p>
 		</StudioCard>
+
+		<RedirectsCard v-if="boot.website.exists" ref="redirectsCard" :can-design="canDesign" @saved="flash" />
 
 		<!-- New page -->
 		<StudioDialog :open="creating.open" title="New page" subtitle="Add a page to your website, then add sections to it from its settings." @close="creating.open = false">
@@ -452,6 +495,14 @@ const designLock = "Needs the Website Designer role";
 					mono
 					:locked-reason="!canDesign ? designLock : edit.page.is_home ? 'The home page always uses /' : null"
 				/>
+				<div v-if="moved.from && moved.to" class="pg-moved pg-moved--drawer" role="status">
+					<div>
+						<b><span class="stu-mono">{{ moved.from }}</span> stops working with the next publication.</b>
+						<p>Add a redirect so existing links keep working.</p>
+						<p v-if="moved.error" class="pg-form-error" role="alert">{{ moved.error }}</p>
+						<StudioButton size="sm" :disabled="moved.busy" @click="keepAddress">Redirect it to {{ moved.to }}</StudioButton>
+					</div>
+				</div>
 				<StudioField
 					v-model="edit.form.status"
 					label="Status"
@@ -477,6 +528,7 @@ const designLock = "Needs the Website Designer role";
 					<StudioIcon name="TriangleAlert" :size="14" />A component used on this page isn't installed. The section is kept in the draft, but this page can't be published until it's replaced.
 				</p>
 				<div class="pg-sec-actions">
+					<StudioButton v-if="edit.page" size="sm" variant="primary" icon="PanelsTopLeft" :to="`/editor/${encodeURIComponent(edit.page.name)}`">Edit in the visual editor</StudioButton>
 					<StudioButton size="sm" icon="Eye" :href="edit.previewUrl" :disabled="!edit.previewUrl" target="_blank" rel="noopener">Preview draft</StudioButton>
 					<StudioButton v-if="canDesign" size="sm" icon="Plus" :disabled="dirtyFields.length > 0" @click="openLibrary">Add a section</StudioButton>
 				</div>
@@ -498,12 +550,13 @@ const designLock = "Needs the Website Designer role";
 				<ul v-if="edit.revisions.length" class="pg-revs">
 					<li v-for="r in edit.revisions.slice(0, 5)" :key="r.name">
 						<span class="stu-mono">rev {{ r.draft_rev }}</span>
-						<span>{{ REASON[r.reason] || r.reason }}</span>
+						<span>{{ versionTitle(r) }}</span>
 						<span class="pg-revs__who">{{ r.author_name }} · {{ timeAgo(r.creation) }}</span>
 						<button v-if="canDesign && r.draft_rev !== edit.page.draft_rev" type="button" class="pg-revs__restore" @click="askRestore(r)">Restore</button>
 					</li>
 				</ul>
 				<p v-else class="pg-muted">No saved versions yet.</p>
+				<p v-if="canEdit && edit.page" class="pg-muted pg-all"><RouterLink :to="{ path: '/revisions', query: { item: `Studio Page:${edit.page.name}` } }">Compare and see all versions</RouterLink></p>
 				<StudioButton v-if="canEdit" size="sm" icon="History" :disabled="edit.savingVersion" @click="saveVersion">
 					{{ edit.savingVersion ? "Saving version…" : "Save a version" }}
 				</StudioButton>
@@ -591,6 +644,39 @@ const designLock = "Needs the Website Designer role";
 	color: var(--stu-success);
 	font-weight: 600;
 	font-size: 14px;
+}
+.pg-moved {
+	margin-top: 20px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--stu-warning-bg);
+	color: var(--stu-warning);
+	font-size: 14px;
+}
+.pg-moved > div {
+	flex: 1 1 260px;
+}
+.pg-moved b,
+.pg-moved p {
+	color: var(--stu-navy);
+}
+.pg-moved p {
+	margin-top: 4px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.pg-moved p.pg-form-error {
+	color: var(--stu-error);
+}
+.pg-moved--drawer {
+	margin: 14px 0 16px;
+}
+.pg-moved--drawer .stu-btn {
+	margin-top: 10px;
 }
 .pg-card {
 	margin-top: 24px;

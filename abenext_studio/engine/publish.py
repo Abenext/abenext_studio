@@ -7,7 +7,7 @@ Publish
     website exactly as it was.
 
 Artifact (private, never served as static files)
-    sites/<site>/private/studio/publications/<website>/<seq>/
+    sites/<site>/private/files/studio/publications/<website>/<seq>/
         manifest.json           routes, checksums, bundle and asset list, engine and component versions
         routes/<sha>.html.gz    one pre-rendered page per route (gzip with a fixed timestamp: deterministic)
         404.html.gz             the not-found page
@@ -33,8 +33,9 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from abenext_studio.engine import leases
+from abenext_studio.engine import blocks, brand, fonts, leases, redirects, robots
 from abenext_studio.engine import schema as S
+from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
 from abenext_studio.engine.assets import verify as verify_asset
 from abenext_studio.engine.registry import ENGINE_VERSION, get_registry
@@ -47,9 +48,11 @@ from abenext_studio.engine.render import (
 	public_document,
 	render_sections,
 )
+from abenext_studio.engine.revisions import keep_published
 from abenext_studio.engine.routing import RouteError, check_route, detail_route, validate_route_format
 from abenext_studio.engine.sections import check_animation, check_responsive
 from abenext_studio.engine.theme import collect_errors, contrast_report, default_tokens
+from abenext_studio.licensing.licence import licensed
 
 SECTION_KEYS = (
 	"section_id", "label", "component", "component_version", "variant", "anchor", "visibility", "hidden",
@@ -72,6 +75,9 @@ WEBSITE_KEYS = (
 	"name", "website_name", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
 	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id",
+	"consent_text", "consent_page", "title_suffix", "organization_logo",
+	"logo_on_dark", "favicon",
+	"robots_txt",
 )  # fmt: skip
 
 # Test hooks (tests only): called with the publication name at the named stage.
@@ -91,7 +97,7 @@ class PublicationIntegrityError(frappe.ValidationError):
 
 
 def publications_root() -> str:
-	return frappe.get_site_path("private", "studio", "publications")
+	return os.path.join(storage.private_root(), "publications")
 
 
 def publication_dir(website: str, seq: int) -> str:
@@ -131,6 +137,9 @@ def capture(website_name: str) -> dict:
 		theme = frappe.get_doc("Studio Theme", w.theme)
 		revs[f"Studio Theme:{theme.name}"] = theme.draft_rev
 		tokens = json.loads(theme.tokens) if theme.tokens else tokens
+	shared = blocks.load(w.name)
+	for b in shared.values():
+		revs[f"Studio Block:{b['name']}"] = b["draft_rev"]
 	pages = []
 	for name in frappe.get_all(
 		"Studio Page", filters={"website": w.name, "status": "Included"}, pluck="name", order_by="route asc"
@@ -148,7 +157,10 @@ def capture(website_name: str) -> dict:
 				"noindex": int(p.noindex or 0),
 				"page_type": p.page_type or "Standard",
 				"content_type": p.content_type if p.page_type == "Collection detail" else None,
-				"sections": [{k: s.get(k) for k in SECTION_KEYS} for s in p.sections],
+				"sections": [
+					{k: s.get(k) for k in SECTION_KEYS}
+					for s in blocks.resolve([s.as_dict() for s in p.sections], shared)
+				],
 			}
 		)
 	menus = {}
@@ -170,13 +182,24 @@ def capture(website_name: str) -> dict:
 	website = {k: w.get(k) for k in WEBSITE_KEYS}
 	website["social_links"] = [{"network": s.network, "url": s.url} for s in w.social_links]
 	colls = _capture_collections(revs)
+	assets = _capture_assets(pages, colls, revs)
+	for name in (w.get("organization_logo"), w.get("logo_on_dark"), w.get("favicon")):
+		if not name or name in assets or not frappe.db.exists("Studio Asset", name):
+			continue
+		a = frappe.get_doc("Studio Asset", name)
+		assets[a.name] = asset_snapshot(a)
+		revs[f"Studio Asset:{a.name}"] = a.draft_rev or 0
+	redirect_rows = redirects.active_rows(w.name)
+	for r in redirect_rows:
+		revs[f"Studio Redirect:{r['name']}"] = r.pop("draft_rev") or 0
 	return {
 		"website": website,
+		"redirects": [dict(r) for r in redirect_rows],
 		"tokens": tokens,
 		"pages": pages,
 		"menus": {k: [dict(i) for i in v] for k, v in menus.items()},
 		"collections": colls,
-		"assets": _capture_assets(pages, colls, revs),
+		"assets": assets,
 		"captured_revs": revs,
 	}
 
@@ -264,6 +287,8 @@ def validate_snapshot(snap: dict) -> dict:
 			if not c["pass"]:
 				msg = f"Theme contrast: {c['fg']} on {c['bg']} is {c['ratio']}:1, needs {c['required']}:1."
 				add(errors if c["blocking"] else warnings, msg)
+		for name in fonts.missing(tokens):
+			add(warnings, f"The font {name} isn't part of Studio, so visitors without it see a standard font. Choose one in Branding.")
 
 	pages = snap["pages"]
 	by_name = {p["name"]: p for p in pages}
@@ -423,6 +448,30 @@ def validate_snapshot(snap: dict) -> dict:
 					errors,
 					f"{location} menu: “{it.get('label')}” links to “{title}”, which isn't included in the website.",
 				)
+			elif it.get("link_type") == "Page" and it.get("anchor") and it["anchor"] not in anchors[it["page"]]:
+				add(
+					warnings,
+					f"{location} menu: “{it.get('label')}” points to #{it['anchor']}, which doesn't exist on that page. Visitors land at the top.",
+				)
+	from abenext_studio.engine import analytics
+
+	tracking = analytics.settings_of(snap["website"])
+	if analytics.needs_consent(tracking):
+		if not tracking["consent_page"]:
+			add(warnings, "The cookie banner doesn't link to a privacy page. Choose one under Integrations, Website analytics.")
+		elif tracking["consent_page"] not in by_name or tracking["consent_page"] in detail_names:
+			title = frappe.db.get_value("Studio Page", tracking["consent_page"], "title") or tracking["consent_page"]
+			add(errors, f"The cookie banner links to “{title}”, which isn't included in the website.")
+	redirect_errors, redirect_warnings = redirects.check_rows(
+		snap.get("redirects") or [], seen_routes, snap["website"]["name"]
+	)
+	robots_txt = snap["website"].get("robots_txt") or ""
+	for message in redirect_errors + robots.validate(robots_txt):
+		add(errors, message)
+	hidden = {p["route"] for p in pages if p.get("noindex")}
+	indexable = [r for r in sorted(seen_routes) if r not in hidden]
+	for message in redirect_warnings + [f"robots.txt: {m}" for m in robots.warnings(robots_txt, indexable)]:
+		add(warnings, message)
 	return {"errors": errors, "warnings": warnings, "ok": not errors}
 
 
@@ -483,14 +532,16 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			for r in c["records"]:
 				ctx.record = ctx.item(page["content_type"], r)
 				body = render_sections(ctx, page["sections"])
+				seo_title, seo_description = seo.record_seo(r, page, website)
 				detail = {
 					**page,
 					"route": detail_route(page["route"], r["slug"]),
 					"title": r["title"],
-					"seo_title": f"{r['title']} · {website['website_name']}",
-					"seo_description": (r["values"].get("summary") or page.get("seo_description") or None),
+					"seo_title": seo_title,
+					"seo_description": seo_description,
 					"canonical_override": None,
 					"record": r["name"],
+					"record_item": ctx.record,
 				}
 				rendered.append((detail, body))
 			ctx.record = None
@@ -517,23 +568,40 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	if ctx.problems:
 		raise PublishError("; ".join(p["message"] for p in ctx.problems[:5]))
 
-	css, js = build_bundle(ctx)
+	from abenext_studio.engine import analytics
+
+	tracking = analytics.settings_of(website)
+	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(tracking)
+	policy = next((p for p, _body in rendered if p["name"] == tracking["consent_page"]), None)
+	consent = analytics.consent_html(tracking, policy)
+
+	css, js = build_bundle(ctx, consent=bool(consent[0]))
+	font_tags = fonts.preload_tags(ctx.tokens, ctx.assets)
+	icon = (snap.get("assets") or {}).get(website.get("favicon"))
+	icon_tags = brand.icon_tags(icon, ctx.assets) if icon else ""
 	css_url = ctx.assets.add_bytes(css.encode(), ".css", "css", "bundle")
 	js_url = ctx.assets.add_bytes(js.encode(), ".js", "js", "bundle")
 	theme_color = snap["tokens"]["colors"]["brand"]
 	domain = (website.get("primary_domain") or "").strip().lower()
-	from abenext_studio.engine import analytics
 
-	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(analytics.settings_of(website))
+	base = f"https://{domain}" if domain else None
+	org_ld, titles = "", {p["route"]: p["title"] for p, _body in rendered}
+	if base:
+		logo = None
+		if website.get("organization_logo"):
+			resolved = ctx.resolve_image({"asset": website["organization_logo"]})
+			logo = resolved.get("src")
+		org_ld = seo.organization(website, base, logo)
 
 	tmp = os.path.join(root, f".tmp-{seq}-{secrets.token_hex(4)}")
 	os.makedirs(os.path.join(tmp, "routes"))
 	try:
 		routes, size = {}, 0
 		for page, body in rendered:
-			canonical = page.get("canonical_override") or (
-				f"https://{domain}{page['route']}" if domain else None
-			)
+			canonical = page.get("canonical_override") or (f"{base}{page['route']}" if base else None)
+			structured = (org_ld + seo.breadcrumbs(page["route"], titles, base)) if base and not page.get("noindex") else ""
+			if structured and page.get("record") and page.get("content_type") == seo.CASE_STUDY:
+				structured += seo.case_study(page["record_item"], body, canonical, website, base)
 			html = public_document(
 				body,
 				title=page_title(page, frappe._dict(website)),
@@ -543,7 +611,10 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				js_url=js_url,
 				noindex=bool(page.get("noindex")),
 				canonical=canonical,
-				head_extra=analytics_tags,
+				head_extra=font_tags + analytics_tags,
+				structured_data=structured,
+				icon_tags=icon_tags,
+				consent=consent,
 			).encode()
 			gz = _gzip(html)
 			sha = _sha(html)
@@ -557,6 +628,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				"gz_sha256": _sha(gz),
 				"page": page["name"],
 				"title": page["title"],
+				"noindex": bool(page.get("noindex")),
 			}
 			if page.get("record"):
 				routes[page["route"]]["record"] = page["record"]
@@ -568,7 +640,9 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			css_url=css_url,
 			js_url=js_url,
 			noindex=True,
-			head_extra=analytics_tags,
+			head_extra=font_tags + analytics_tags,
+			icon_tags=icon_tags,
+			consent=consent,
 		).encode()
 		nf_gz = _gzip(nf)
 		with open(os.path.join(tmp, "404.html.gz"), "wb") as f:
@@ -587,13 +661,16 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			"components": {c.id: c.version for c in ctx.used_components.values()},
 			"presets": {pid: reg.preset(pid).version for pid in sorted(ctx.used_presets)},
 			"routes": routes,
+			"redirects": redirects.resolve(snap.get("redirects") or [])[0],
+			"robots_txt": website.get("robots_txt") or "",
 			"not_found": {"file": "404.html.gz", "sha256": _sha(nf), "gz_sha256": _sha(nf_gz)},
 			"snapshot": {"file": "snapshot.json.gz", "gz_sha256": _sha(snapshot_gz)},
 			"bundle": {"css": css_url, "js": js_url},
 			"assets": sorted(ctx.assets.records.values(), key=lambda a: a["url"]),
 			"csp_script_hashes": [head_script_hash(), *analytics_hashes],
 			"csp_sources": analytics_sources,
-			"analytics": analytics.settings_of(website)["provider"] if analytics_tags else analytics.NONE,
+			"analytics": tracking["provider"] if analytics_sources else analytics.NONE,
+			"analytics_consent": bool(consent[0]),
 			"captured_revs": snap["captured_revs"],
 		}
 		manifest_bytes = json.dumps(manifest, sort_keys=True, indent=1).encode()
@@ -703,6 +780,7 @@ def _mark_published_revs(captured_revs: dict):
 # ---------------------------------------------------------------- publish
 
 
+@licensed
 def publish(website: str, note: str | None = None) -> str:
 	"""Publish the website's current drafts. Returns the new live publication's name."""
 	lease = leases.acquire(website, "publish")
@@ -779,6 +857,7 @@ def publish(website: str, note: str | None = None) -> str:
 		_set(pub_name, status="Live", went_live_at=now_datetime(), finished_at=now_datetime())
 		if base:
 			_set(base, status="Superseded")
+		keep_published(snap["captured_revs"])
 		_mark_published_revs(snap["captured_revs"])
 		_log(website, "Publish", "Success", pub_name, base, note)
 		frappe.db.commit()
@@ -810,6 +889,7 @@ def _set(name: str, **values):
 # ---------------------------------------------------------------- rollback, pin
 
 
+@licensed
 def rollback(website: str, target: str, base: str | None) -> str:
 	"""Make a retained publication live again, without re-rendering it."""
 	pub = frappe.get_doc("Studio Publication", target)

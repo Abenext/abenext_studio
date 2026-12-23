@@ -1,0 +1,148 @@
+{
+	"id": "content.faq",
+	"version": "1.0.0",
+	"name": "Questions and answers",
+	"category": "faq",
+	"description": "Questions that open to show their answer, with FAQ structured data for search engines. Works without JavaScript.",
+	"tags": [
+		"faq",
+		"questions",
+		"answers"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "narrow",
+			"name": "Narrow column"
+		},
+		{
+			"id": "split",
+			"name": "Heading beside the questions"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"questions"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 140,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 500,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"questions": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 20,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Questions",
+				"items": {
+					"$ref": "#/$defs/q"
+				}
+			},
+			"structured_data": {
+				"type": "boolean",
+				"default": true,
+				"x-role": "content",
+				"x-widget": "toggle",
+				"title": "Add FAQ data for search engines"
+			}
+		},
+		"$defs": {
+			"q": {
+				"type": "object",
+				"required": [
+					"question",
+					"answer"
+				],
+				"properties": {
+					"question": {
+						"type": "string",
+						"maxLength": 200,
+						"x-widget": "text",
+						"title": "Question"
+					},
+					"answer": {
+						"type": "string",
+						"maxLength": 1200,
+						"x-widget": "textarea",
+						"title": "Answer"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "default",
+				"title": "Background"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"questions": {
+				"label": "Questions",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "narrow",
+		"props": {
+			"heading": "Questions",
+			"questions": [
+				{
+					"question": "How long does it take?",
+					"answer": "Most projects take a few weeks."
+				}
+			]
+		},
+		"style": {}
+	}
+}

@@ -4,6 +4,8 @@
 import { computed, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { timeAgo } from "@/lib/format";
+import AnalyticsDialog from "@/components/publish/AnalyticsDialog.vue";
+import PublicationList from "@/components/publish/PublicationList.vue";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
@@ -17,8 +19,6 @@ const loading = ref(true);
 const loadError = ref("");
 const notice = ref("");
 
-const STATUS_TONE = { Live: "success", Superseded: "neutral", Failed: "error", Ready: "info", Purged: "neutral", Capturing: "info", Validating: "info", Rendering: "info" };
-const STATUS_LABEL = { Live: "Live", Superseded: "Earlier version", Failed: "Failed", Ready: "Not switched", Purged: "Removed", Capturing: "In progress", Validating: "In progress", Rendering: "In progress" };
 const ROUTING_HELP = {
 	Off: "Nothing is served publicly. Publishing still keeps a version you can switch on later.",
 	"Studio pages": "Published pages are served at their addresses. The home page (/) stays with Frappe.",
@@ -88,44 +88,9 @@ async function publish() {
 }
 
 /* ---------------- history actions ---------------- */
-const restore = reactive({ open: false, pub: null, busy: false, error: "" });
-function askRestore(pub) {
-	Object.assign(restore, { open: true, pub, busy: false, error: "" });
-}
-async function confirmRestore() {
-	restore.busy = true;
-	restore.error = "";
-	try {
-		const base = status.value.live ? status.value.live.name : null;
-		const pub = await call("abenext_studio.api.publish.rollback", { publication: restore.pub.name, base_live: base }, { http: "POST" });
-		restore.open = false;
-		await load();
-		flash(`Publication #${pub.seq} is live again.`);
-	} catch (e) {
-		restore.error = e.message;
-	} finally {
-		restore.busy = false;
-	}
-}
-
-async function togglePin(pub) {
-	try {
-		await call("abenext_studio.api.publish.set_pinned", { publication: pub.name, pinned: pub.pinned ? 0 : 1 }, { http: "POST" });
-		await load();
-	} catch (e) {
-		flash(e.message);
-	}
-}
-
-async function view(pub) {
-	const win = window.open("", "_blank");
-	try {
-		const link = await call("abenext_studio.api.publish.publication_preview_link", { publication: pub.name, route: "/" });
-		if (win) win.location = link.url;
-	} catch (e) {
-		if (win) win.close();
-		flash(e.message);
-	}
+async function changed(message) {
+	await load();
+	if (message) flash(message);
 }
 
 const routing = reactive({ saving: false });
@@ -142,40 +107,65 @@ async function setRouting(value) {
 	}
 }
 
-// Analytics (C6, R46): administrators choose a provider; it reaches visitors with the next publication.
-const an = reactive({ open: false, loading: false, saving: false, error: null, form: null });
-async function openAnalytics() {
-	an.open = true;
-	an.loading = true;
-	an.error = null;
+const analyticsOpen = ref(false);
+
+// robots.txt (§17.5, R64): administrators can replace the standard rules; applied with the next publication.
+const rob = reactive({ open: false, loading: false, saving: false, error: null, data: null, text: "" });
+function fillRobots(data) {
+	rob.data = data;
+	rob.text = data.text;
+}
+async function openRobots() {
+	Object.assign(rob, { open: true, loading: true, error: null, data: null });
 	try {
-		const a = await call("abenext_studio.api.website.get_analytics");
-		an.form = { provider: a.provider, domain: a.domain, host: a.host, measurement_id: a.id, base_rev: a.draft_rev, providers: a.providers };
+		fillRobots(await call("abenext_studio.api.website.get_robots"));
 	} catch (e) {
-		an.error = e.message;
+		rob.error = e.message;
 	} finally {
-		an.loading = false;
+		rob.loading = false;
 	}
 }
-async function saveAnalytics() {
-	an.saving = true;
-	an.error = null;
+async function saveRobots() {
+	rob.saving = true;
+	rob.error = null;
 	try {
-		const f = an.form;
-		await call(
-			"abenext_studio.api.website.save_analytics",
-			{ base_rev: f.base_rev, provider: f.provider, domain: f.domain, host: f.host, measurement_id: f.measurement_id },
-			{ http: "POST" },
-		);
-		an.open = false;
+		fillRobots(await call("abenext_studio.api.website.save_robots", { base_rev: rob.data.draft_rev, text: rob.text }, { http: "POST" }));
 		await load();
-		flash("Analytics setting saved. Publish to apply it to your website.");
+		if (!rob.data.warnings.length) {
+			rob.open = false;
+			flash("robots.txt saved. Publish to apply it to your website.");
+		}
 	} catch (e) {
-		an.error = e.message;
+		rob.error = e.type === "conflict" ? "Someone else changed the website settings in the meantime. Close this and open it again." : e.message;
 	} finally {
-		an.saving = false;
+		rob.saving = false;
 	}
 }
+
+// Domain check (§17.4, R62): Studio looks and explains; DNS, nginx and certificates stay with the administrator.
+const dom = reactive({ open: false, loading: false, error: null, result: null, copied: "" });
+async function checkDomain(domain) {
+	dom.open = true;
+	dom.loading = true;
+	dom.error = null;
+	try {
+		dom.result = await call("abenext_studio.api.domains.check", domain ? { domain } : {}, { http: "POST" });
+	} catch (e) {
+		dom.error = e.message;
+	} finally {
+		dom.loading = false;
+	}
+}
+async function copy(text, key) {
+	try {
+		await navigator.clipboard.writeText(text);
+		dom.copied = key;
+		setTimeout(() => (dom.copied = ""), 1600);
+	} catch {
+		dom.copied = "";
+	}
+}
+const CHECK_ICON = { ok: "CircleCheck", warn: "TriangleAlert", fail: "CircleX", skip: "Info" };
 
 function size(bytes) {
 	if (!bytes) return "—";
@@ -263,8 +253,31 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						<p v-if="status.analytics.provider === 'None' && status.analytics.live_provider && status.analytics.live_provider !== 'None'" class="pb-meta">
 							The live website still sends {{ status.analytics.live_provider }} until you publish.
 						</p>
+						<p v-if="status.analytics.live_unasked" class="pb-meta">The live website was published before the cookie banner existed and loads Google Analytics without asking. Publish again to fix this.</p>
 						<p v-for="n in status.analytics.notes" :key="n" class="pb-small">{{ n }}</p>
-						<StudioButton v-if="status.can_administer" size="sm" icon="ChartLine" class="pb-analytics__btn" @click="openAnalytics">Change analytics</StudioButton>
+						<StudioButton v-if="status.can_administer" size="sm" icon="ChartLine" class="pb-analytics__btn" @click="analyticsOpen = true">Change analytics</StudioButton>
+					</div>
+
+					<div v-if="status.robots" class="pb-routing pb-analytics">
+						<p class="pb-label">Search engines</p>
+						<p v-if="status.robots.other_app" class="pb-meta">
+							<span class="stu-mono">robots.txt</span> is answered by another app on this site ({{ status.robots.other_app }}), so it's changed there.
+						</p>
+						<template v-else>
+							<p class="pb-meta">
+								<span class="stu-mono">robots.txt</span>
+								{{ status.robots.custom ? "uses your own rules." : "uses the standard rules: every published page can be found." }}
+							</p>
+							<p v-if="status.live && !status.robots.is_live" class="pb-small">The live website changes with the next publication.</p>
+							<StudioButton v-if="status.can_administer" size="sm" icon="Search" class="pb-analytics__btn" @click="openRobots">Edit robots.txt</StudioButton>
+						</template>
+					</div>
+
+					<div class="pb-routing pb-analytics">
+						<p class="pb-label">Domain</p>
+						<p class="pb-meta"><span class="stu-mono">{{ status.domain }}</span></p>
+						<p class="pb-small">Check that the domain points to this server and has a working HTTPS certificate. Studio shows what to set up; it never changes your DNS or server.</p>
+						<StudioButton v-if="status.can_publish" size="sm" icon="Globe" class="pb-analytics__btn" @click="checkDomain()">Check domain</StudioButton>
 					</div>
 				</StudioCard>
 
@@ -274,7 +287,7 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 					<h2>{{ status.pending.length ? `${status.pending.length} unpublished change${status.pending.length === 1 ? "" : "s"}` : status.live ? "Everything is published" : "Ready for a first publish" }}</h2>
 					<ul v-if="status.pending.length" class="pb-pending">
 						<li v-for="c in status.pending.slice(0, 6)" :key="c.doctype + c.name">
-							<StudioIcon :name="c.doctype === 'Studio Page' ? 'FileText' : c.doctype === 'Studio Theme' ? 'Palette' : c.doctype === 'Studio Menu' ? 'Menu' : 'Globe'" :size="15" />{{ c.label }}
+							<StudioIcon :name="c.doctype === 'Studio Page' ? 'FileText' : c.doctype === 'Studio Theme' ? 'Palette' : c.doctype === 'Studio Menu' ? 'Menu' : c.doctype === 'Studio Redirect' ? 'ArrowRight' : 'Globe'" :size="15" />{{ c.label }}
 						</li>
 						<li v-if="status.pending.length > 6" class="pb-more">and {{ status.pending.length - 6 }} more</li>
 					</ul>
@@ -317,45 +330,7 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 
 			<!-- History -->
 			<StudioCard :padded="false" class="pb-history">
-				<div class="pb-history__head">
-					<h2>Publications</h2>
-					<p>Earlier versions stay available to view or restore. Old versions are cleaned up after 90 days unless you keep them.</p>
-				</div>
-				<table class="pb-table">
-					<caption class="stu-sr-only">Publications, newest first</caption>
-					<thead>
-						<tr>
-							<th scope="col">Version</th>
-							<th scope="col">Status</th>
-							<th scope="col">Published</th>
-							<th scope="col" class="num">Pages</th>
-							<th scope="col"><span class="stu-sr-only">Actions</span></th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr v-for="p in status.publications" :key="p.name">
-							<td>
-								<b class="pb-seq">#{{ p.seq }}</b>
-								<span v-if="p.note" class="pb-row-note">{{ p.note }}</span>
-								<span v-if="p.pinned" class="pb-pin"><StudioIcon name="Lock" :size="12" />Kept</span>
-							</td>
-							<td>
-								<StudioBadge :tone="STATUS_TONE[p.status]" dot>{{ STATUS_LABEL[p.status] || p.status }}</StudioBadge>
-								<span v-if="p.status === 'Failed' && p.error" class="pb-fail">{{ p.error }}</span>
-							</td>
-							<td class="pb-when">{{ p.published_by_name }}<span>{{ timeAgo(p.started_at) }}</span></td>
-							<td class="num">{{ p.status === "Failed" ? "—" : p.route_count }}</td>
-							<td class="pb-row-actions">
-								<StudioButton v-if="['Live', 'Superseded'].includes(p.status)" size="sm" icon="Eye" @click="view(p)">View</StudioButton>
-								<StudioButton v-if="p.can_rollback && status.can_publish" size="sm" icon="RotateCcw" @click="askRestore(p)">Restore</StudioButton>
-								<StudioButton v-if="status.can_publish && ['Live', 'Superseded'].includes(p.status)" size="sm" variant="ghost" @click="togglePin(p)">{{ p.pinned ? "Unpin" : "Keep" }}</StudioButton>
-							</td>
-						</tr>
-						<tr v-if="!status.publications.length">
-							<td colspan="5" class="pb-none">No publications yet.</td>
-						</tr>
-					</tbody>
-				</table>
+				<PublicationList :status="status" @changed="changed" @failed="flash" />
 			</StudioCard>
 
 			<StudioCard v-if="status.log.length" class="pb-log">
@@ -370,34 +345,77 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 			</StudioCard>
 		</template>
 
-		<StudioDialog :open="restore.open" title="Restore this version?" width="460px" @close="restore.open = false">
-			<p class="pb-dialog-text" v-if="restore.pub">
-				Publication #{{ restore.pub.seq }} becomes the live website straight away, exactly as it was published. Your drafts don't change, and the current
-				version stays in the list so you can switch back.
-			</p>
-			<p v-if="restore.error" class="pb-dialog-error" role="alert"><StudioIcon name="CircleAlert" :size="15" />{{ restore.error }}</p>
-			<template #footer>
-				<StudioButton @click="restore.open = false">Cancel</StudioButton>
-				<StudioButton variant="primary" :disabled="restore.busy" @click="confirmRestore">{{ restore.busy ? "Restoring…" : `Make #${restore.pub ? restore.pub.seq : ""} live` }}</StudioButton>
-			</template>
-		</StudioDialog>
-		<StudioDialog :open="an.open" title="Website analytics" width="520px" @close="an.open = false">
-			<p v-if="an.loading" class="pb-meta">Loading…</p>
-			<template v-else-if="an.form">
-				<p class="pb-small pb-dialog-intro">Optional. Choose none to load no tracking code. Changes reach visitors with the next publication, and previews never send analytics.</p>
-				<StudioField v-model="an.form.provider" label="Provider" type="select" :options="an.form.providers.map((o) => ({ value: o, label: o === 'Plausible' ? 'Plausible (no cookies)' : o }))" />
-				<template v-if="an.form.provider === 'Plausible'">
-					<StudioField v-model="an.form.domain" label="Site domain in Plausible" placeholder="example.com" mono required />
-					<StudioField v-model="an.form.host" label="Plausible address" placeholder="https://plausible.io" hint="Leave empty for plausible.io; enter your own address if you host Plausible yourself." mono />
+		<StudioDialog :open="dom.open" title="Domain check" width="640px" @close="dom.open = false">
+			<div v-if="dom.loading" class="pb-small" role="status" aria-live="polite">Checking DNS, the web server and HTTPS… this takes a few seconds.</div>
+			<p v-else-if="dom.error" class="pb-dialog-error" role="alert">{{ dom.error }}</p>
+			<div v-else-if="dom.result" class="pb-domain">
+				<p class="pb-domain__lead">
+					<b class="stu-mono">{{ dom.result.domain }}</b>
+					<StudioBadge :tone="dom.result.ok ? 'success' : 'warning'">{{ dom.result.ok ? "Ready" : "Needs setting up" }}</StudioBadge>
+				</p>
+				<ul class="pb-domain__checks" aria-label="Checks">
+					<li v-for="c in dom.result.checks" :key="c.key" :class="`is-${c.status}`">
+						<StudioIcon :name="CHECK_ICON[c.status]" :size="18" />
+						<div>
+							<b>{{ c.title }}</b>
+							<p v-if="c.detail">{{ c.detail }}</p>
+						</div>
+					</li>
+				</ul>
+				<template v-if="!dom.result.ok">
+					<h3>1. DNS records at your domain provider</h3>
+					<table class="pb-domain__table">
+						<thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+						<tbody>
+							<tr v-for="r in dom.result.records" :key="r.type + r.name">
+								<td class="stu-mono">{{ r.type }}</td>
+								<td class="stu-mono">{{ r.name }}</td>
+								<td class="stu-mono">{{ r.value }}</td>
+							</tr>
+						</tbody>
+					</table>
+					<p class="pb-small">“@” means the domain itself. Remove other A or AAAA records for the same names. Some providers can't use a CNAME for www; use an A record with the same address instead.</p>
+					<h3>2. On the server, from the bench folder</h3>
+					<div class="pb-domain__cmds">
+						<code class="stu-mono">{{ dom.result.commands.join("\n") }}</code>
+						<StudioButton size="sm" icon="Copy" @click="copy(dom.result.commands.join('\n'), 'cmds')">{{ dom.copied === "cmds" ? "Copied" : "Copy" }}</StudioButton>
+					</div>
+					<p class="pb-small">Run the certificate command once the DNS check passes. Then check again.</p>
 				</template>
-				<StudioField v-if="an.form.provider === 'Google Analytics 4'" v-model="an.form.measurement_id" label="Measurement ID" placeholder="G-XXXXXXXXXX" hint="Google Analytics sets cookies; you may need visitors' consent first." mono required />
-			</template>
-			<p v-if="an.error" class="pb-dialog-error" role="alert"><StudioIcon name="CircleAlert" :size="15" />{{ an.error }}</p>
+				<p class="pb-small">Checked {{ timeAgo(dom.result.checked_at) }} from this server.</p>
+			</div>
 			<template #footer>
-				<StudioButton @click="an.open = false">Cancel</StudioButton>
-				<StudioButton variant="primary" :disabled="an.saving || an.loading || !an.form" @click="saveAnalytics">{{ an.saving ? "Saving…" : "Save" }}</StudioButton>
+				<StudioButton @click="dom.open = false">Close</StudioButton>
+				<StudioButton variant="primary" icon="RefreshCw" :disabled="dom.loading" @click="checkDomain(dom.result && dom.result.domain)">Check again</StudioButton>
 			</template>
 		</StudioDialog>
+
+		<StudioDialog :open="rob.open" title="robots.txt" subtitle="Tells search engine crawlers which addresses to leave alone." width="600px" @close="rob.open = false">
+			<p v-if="rob.loading" class="pb-meta">Loading…</p>
+			<div v-else-if="rob.data" class="pb-robots">
+				<StudioField
+					v-model="rob.text"
+					label="Your own rules"
+					type="textarea"
+					mono
+					:placeholder="rob.data.standard"
+					hint="Leave empty for the standard rules, shown in grey. The sitemap line is added for you. It isn't a way to keep a page private."
+				/>
+				<div v-if="rob.data.warnings.length && rob.text.trim() === rob.data.text" class="pb-report is-warn" role="alert">
+					<p class="pb-report__title"><StudioIcon name="TriangleAlert" :size="16" />Saved. Please check this before publishing</p>
+					<ul>
+						<li v-for="w in rob.data.warnings" :key="w" class="is-warning">{{ w }}</li>
+					</ul>
+				</div>
+			</div>
+			<p v-if="rob.error" class="pb-dialog-error" role="alert"><StudioIcon name="CircleAlert" :size="15" />{{ rob.error }}</p>
+			<template #footer>
+				<StudioButton @click="rob.open = false">Close</StudioButton>
+				<StudioButton variant="primary" :disabled="rob.saving || rob.loading || !rob.data || rob.text.trim() === rob.data.text" @click="saveRobots">{{ rob.saving ? "Saving…" : "Save" }}</StudioButton>
+			</template>
+		</StudioDialog>
+
+		<AnalyticsDialog :open="analyticsOpen" @close="analyticsOpen = false" @saved="changed('Analytics setting saved. Publish to apply it to your website.')" />
 	</div>
 </template>
 
@@ -492,6 +510,85 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 .pb-dialog-intro {
 	margin: 0 0 14px;
 }
+.pb-domain__lead {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+}
+.pb-domain__checks {
+	list-style: none;
+	margin: 0 0 18px;
+	padding: 0;
+	display: grid;
+	gap: 10px;
+}
+.pb-domain__checks li {
+	display: grid;
+	grid-template-columns: 20px 1fr;
+	gap: 10px;
+	align-items: start;
+}
+.pb-domain__checks p {
+	margin: 2px 0 0;
+	color: var(--stu-text-2);
+	font-size: 13px;
+	overflow-wrap: anywhere;
+}
+.pb-domain__checks .is-ok svg {
+	color: var(--stu-success);
+}
+.pb-domain__checks .is-warn svg {
+	color: var(--stu-warning);
+}
+.pb-domain__checks .is-fail svg {
+	color: var(--stu-error);
+}
+.pb-domain__checks .is-skip svg {
+	color: var(--stu-text-3);
+}
+.pb-domain h3 {
+	font-size: 14px;
+	margin: 16px 0 8px;
+}
+.pb-domain__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+.pb-domain__table th,
+.pb-domain__table td {
+	text-align: left;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--stu-border);
+	overflow-wrap: anywhere;
+}
+.pb-domain__table td:not(:last-child),
+.pb-domain__table th:not(:last-child) {
+	white-space: nowrap;
+	overflow-wrap: normal;
+}
+.pb-domain__cmds {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+}
+@media (max-width: 560px) {
+	.pb-domain__cmds {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+.pb-domain__cmds code {
+	flex: 1;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: var(--stu-canvas);
+	border: 1px solid var(--stu-border);
+	border-radius: 8px;
+	padding: 10px 12px;
+	font-size: 12px;
+}
 .pb-analytics__btn {
 	margin-top: 10px;
 }
@@ -549,6 +646,14 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 	background: var(--stu-error-bg);
 	border-color: transparent;
 }
+.pb-report.is-warn {
+	background: var(--stu-warning-bg);
+	border-color: transparent;
+}
+.pb-robots :deep(textarea) {
+	min-height: 180px;
+	font: 400 13px/1.55 var(--stu-font-mono);
+}
 .pb-report__title {
 	display: flex;
 	gap: 8px;
@@ -593,92 +698,6 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 }
 .pb-history {
 	margin-top: 20px;
-}
-.pb-history__head {
-	padding: 18px 20px 14px;
-}
-.pb-history__head h2 {
-	font-size: 18px;
-	font-weight: 800;
-	color: var(--stu-navy);
-}
-.pb-history__head p {
-	margin-top: 4px;
-	font-size: 13.5px;
-	color: var(--stu-text-2);
-}
-.pb-table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 14px;
-}
-.pb-table th {
-	text-align: left;
-	padding: 10px 16px;
-	font: 600 12px/1 var(--stu-font-ui);
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--stu-text-2);
-	background: #fbfcfd;
-	border-top: 1px solid var(--stu-border);
-	border-bottom: 1px solid var(--stu-border);
-}
-.pb-table td {
-	padding: 12px 16px;
-	border-bottom: 1px solid var(--stu-border);
-	vertical-align: middle;
-}
-.pb-table tr:last-child td {
-	border-bottom: 0;
-}
-.pb-table .num {
-	text-align: right;
-	font-variant-numeric: tabular-nums;
-}
-.pb-seq {
-	color: var(--stu-navy);
-}
-.pb-row-note {
-	margin-left: 8px;
-	color: var(--stu-text-2);
-}
-.pb-pin {
-	margin-left: 8px;
-	display: inline-flex;
-	gap: 4px;
-	align-items: center;
-	font-size: 12px;
-	color: var(--stu-action);
-	font-weight: 600;
-}
-.pb-fail {
-	display: block;
-	margin-top: 4px;
-	max-width: 360px;
-	font-size: 12.5px;
-	color: var(--stu-error);
-	line-height: 1.4;
-}
-.pb-when {
-	font-size: 13px;
-}
-.pb-when span {
-	display: block;
-	color: var(--stu-text-2);
-	font-size: 12.5px;
-	margin-top: 2px;
-}
-.pb-row-actions {
-	text-align: right;
-	white-space: nowrap;
-}
-.pb-row-actions :deep(.stu-btn) {
-	margin-left: 6px;
-}
-.pb-none {
-	text-align: center;
-	color: var(--stu-text-2);
-	padding: 28px;
 }
 .pb-log {
 	margin-top: 20px;
@@ -735,35 +754,6 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 @media (max-width: 1000px) {
 	.pb-grid {
 		grid-template-columns: minmax(0, 1fr);
-	}
-}
-@media (max-width: 760px) {
-	.pb-table thead {
-		display: none;
-	}
-	.pb-table,
-	.pb-table tbody,
-	.pb-table tr,
-	.pb-table td {
-		display: block;
-	}
-	.pb-table tr {
-		padding: 12px 14px;
-		border-bottom: 1px solid var(--stu-border);
-	}
-	.pb-table td {
-		border: 0;
-		padding: 4px 0;
-	}
-	.pb-table .num {
-		display: none;
-	}
-	.pb-row-actions {
-		text-align: left;
-		white-space: normal;
-	}
-	.pb-row-actions :deep(.stu-btn) {
-		margin: 6px 6px 0 0;
 	}
 }
 </style>

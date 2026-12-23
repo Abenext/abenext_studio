@@ -92,6 +92,7 @@
 		{% if props.footnote or (f_href and props.footnote_link.label) %}
 		<div class="stu-c-showcase-app-demo-tabs__foot">
 			{% if props.footnote %}<p class="stu-muted">{{ props.footnote }}</p>{% endif %}
+			{% if props.footnote_code %}<code class="stu-c-showcase-app-demo-tabs__code" tabindex="0">{{ props.footnote_code }}</code>{% endif %}
 			{% if f_href and props.footnote_link.label %}<a class="stu-c-showcase-app-demo-tabs__link" {{ link_attrs(props.footnote_link.target) }}>{{ props.footnote_link.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
 		</div>
 		{% endif %}

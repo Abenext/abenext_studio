@@ -41,6 +41,7 @@ from abenext_studio.engine import semver
 from abenext_studio.engine.ids import new_item_id, new_section_id
 from abenext_studio.engine.registry import ENGINE_VERSION, get_registry
 from abenext_studio.engine.theme import collect_errors, contrast_report, default_tokens
+from abenext_studio.licensing.licence import licensed
 
 FORMAT = "abenext-studio-template"
 ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
@@ -53,11 +54,11 @@ KINDS = ("template", "site")
 MEDIA_PREFIX = "media:"
 MEDIA_TYPES = (".png", ".jpg", ".jpeg", ".webp")
 MAX_MEDIA_FILES = 200
-MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badge", "new_tab", "children"}
+MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badge", "new_tab", "children", "heading"}
 RECORD_KEYS = {"title", "slug", "studio_status", "sort_order", "values"}
 WEBSITE_KEYS = {
 	"website_name", "company_name", "tagline", "contact_email", "contact_phone", "whatsapp", "address",
-	"social_links",
+	"social_links", "title_suffix", "organization_logo",
 }  # fmt: skip
 
 
@@ -144,6 +145,11 @@ def theme_tokens(pkg: dict) -> dict:
 		tokens[group][sub].update((theme.get(group) or {}).get(sub) or {})
 	if theme.get("type", {}).get("families"):
 		tokens["type"]["families"].update(theme["type"]["families"])
+	if theme.get("type", {}).get("scale"):
+		tokens["type"]["scale"].update(theme["type"]["scale"])
+	for group in ("space", "motion", "details"):
+		if isinstance(theme.get(group), dict):
+			tokens.setdefault(group, {}).update(theme[group])
 	return tokens
 
 
@@ -275,6 +281,9 @@ def check(pkg: dict) -> dict:
 	unknown = set(pkg["website"]) - WEBSITE_KEYS
 	if unknown:
 		errors.append(_("website.json: unknown keys {0}.").format(", ".join(sorted(unknown))))
+	logo = pkg["website"].get("organization_logo")
+	if logo is not None and not (isinstance(logo, str) and logo.startswith(MEDIA_PREFIX)):
+		errors.append(_("website.json: organization_logo must be a picture from the package, for example media:logo.png."))
 
 	page_keys = set(pkg["pages"])
 	if "home" not in page_keys:
@@ -336,6 +345,13 @@ def check(pkg: dict) -> dict:
 			if page and (pkg["pages"].get(page[1:]) or {}).get("page_type") == "Collection detail":
 				errors.append(
 					_("menus.json {0}: “{1}” can't link to a detail page.").format(location, it.get("label"))
+				)
+			sections = (pkg["pages"].get(page[1:]) or {}).get("sections") or [] if page else []
+			if sections and it.get("anchor") and it["anchor"] not in {s.get("anchor") for s in sections}:
+				errors.append(
+					_("menus.json {0}: “{1}” points to #{2}, which isn't on that page.").format(
+						location, it.get("label"), it["anchor"]
+					)
 				)
 			if it.get("children"):
 				if depth:
@@ -524,6 +540,7 @@ def create_website_from_folder(folder: str, idempotency_key: str | None = None) 
 	return _create(load_folder(folder), idempotency_key)
 
 
+@licensed
 def _create(pkg: dict, idempotency_key: str | None = None) -> dict:
 	package_id = pkg["manifest"].get("id")
 	info = summary(pkg)
@@ -632,6 +649,41 @@ def _section_rows(pkg_id, page_key, sections, names, existing=None):
 	return rows
 
 
+def _shared_sections(pkg: dict) -> dict:
+	"""{area: section} for the header and footer that every page having one has with the same settings."""
+	from abenext_studio.engine import blocks
+
+	out = {}
+	for area in ("Header", "Footer"):
+		found = [row for row in (blocks.edge_row(p["sections"], area) for p in pkg["pages"].values()) if row]
+		settings = [json.dumps({**row, "key": None}, sort_keys=True) for row in found]
+		if len(found) > 1 and len(set(settings)) == 1:
+			out[area] = found[0]
+	return out
+
+
+def _install_blocks(pkg: dict, names: dict, website: str, log: _Log) -> dict:
+	"""Create the shared header and footer. Returns {area: block name}."""
+	pid, out = pkg["manifest"]["id"], {}
+	for area, section in _shared_sections(pkg).items():
+		row = _section_rows(pid, "shared", [section], names)[0]
+		doc = frappe.get_doc(
+			{
+				"doctype": "Studio Block",
+				"website": website,
+				"title": _("Shared header") if area == "Header" else _("Shared footer"),
+				"area": area,
+				"origin_id": f"{pid}:shared:{area.lower()}",
+				**{k: row.get(k) for k in ("component", "variant", "props", "style", "animation", "responsive")},
+			}
+		)
+		doc.flags.ignore_studio_guard = True
+		doc.insert(ignore_permissions=True)
+		log.add("Studio Block", doc.name)
+		out[area] = doc.name
+	return out
+
+
 def _install(pkg: dict, log: _Log) -> str:
 	from abenext_studio.api import website as website_api
 	from abenext_studio.engine.revisions import create_revision
@@ -676,6 +728,7 @@ def _install(pkg: dict, log: _Log) -> str:
 				assets[ref] = asset.name
 				log.add("Studio Asset", asset.name)
 		pkg = {**pkg, "pages": _media_subst(pkg["pages"], assets), "content": _media_subst(pkg["content"], assets)}
+		data = _media_subst(data, assets)
 		sample = 0 if m.get("kind") == "site" else 1
 
 		log.step("pages")
@@ -702,6 +755,9 @@ def _install(pkg: dict, log: _Log) -> str:
 			doc.insert(ignore_permissions=True)
 			names[key] = doc.name
 			log.add("Studio Page", doc.name)
+		from abenext_studio.engine import blocks
+
+		shared = _install_blocks(pkg, names, website.name, log)
 		for key, spec in pkg["pages"].items():
 			doc = frappe.get_doc("Studio Page", names[key])
 			doc.title = spec["title"]
@@ -710,6 +766,10 @@ def _install(pkg: dict, log: _Log) -> str:
 			doc.seo_description = spec.get("seo_description")
 			doc.origin_id = f"{pid}:{key}"
 			doc.set("sections", _section_rows(pid, key, spec["sections"], names))
+			for area, block in shared.items():
+				edge = blocks.edge_row(doc.sections, area)
+				if edge:
+					blocks.reference(edge, block)
 			doc.flags.ignore_studio_guard = True
 			doc.save(ignore_permissions=True)
 			create_revision(doc, "Template install")
@@ -777,7 +837,9 @@ def _install(pkg: dict, log: _Log) -> str:
 def _menu_item(menu, it: dict, names: dict, parent_id):
 	item_id = new_item_id()
 	page = it.get("page")
-	if page:
+	if it.get("heading"):
+		link_type, url = "Heading", None
+	elif page:
 		link_type, url = "Page", None
 	elif it.get("url"):
 		link_type, url = "External URL", it["url"]

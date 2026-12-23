@@ -4,6 +4,103 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (cookie banner)
+- Websites with Google Analytics ask visitors first. Nothing loads from Google until a visitor accepts, and everyone can
+  change their choice at the end of every page. Text and privacy page are set under Website analytics (R84). Websites
+  already published with Google Analytics need publishing again.
+
+### Added (client review)
+- Client review: send a private link to the draft website. Clients look through it without a login, comment on each page
+  and approve it. The team answers, marks comments done and sees what changed since an approval (R83).
+
+### Fixed (header, enquiries)
+- Mega menu header 1.1.2: a full menu no longer runs off the screen between 1024 and 1110 pixels wide.
+- Messages with < or > show as they were typed.
+
+### Added (enquiries)
+- Enquiries screen: read, search, reply, set a status, add notes, sort out spam, delete and export. The menu shows how
+  many are new, and the Overview shows numbers (R82).
+
+### Changed (enquiries)
+- The Analytics Viewer role no longer reads visitors' messages, only numbers (R82).
+
+### Added (revision history, settings, integrations)
+- Revision history: versions of pages, header and footer, menus, design, business details and content. Compare with the
+  draft in plain words, preview a page version and put one back. Publications are there too (R78).
+- Settings: business and contact details, social links, domain, title ending; limits for administrators (R81).
+- Integrations: who gets enquiries by email, with a test; ERPNext Leads on or off, and adding enquiries that were missed;
+  analytics (R80).
+
+### Fixed (versions)
+- The end of an editing session, the first edit of a draft and every publication now keep a version (R79).
+- An enquiry that couldn't be added to ERPNext completely no longer leaves half a Lead.
+
+### Added (branding)
+- Branding screen: logo, logo for dark headers, browser icon, colours, fonts, text size, corners and spacing, with a
+  live preview of the home page (R76, R77).
+- A readable palette from one or two colours, contrast checks in plain words and a one-click fix.
+
+### Fixed (fonts)
+- Published websites now deliver their fonts. Before, visitors without the font installed saw a standard one (R75).
+  Publish existing websites again to include them.
+
+### Added (shared header and footer, menus)
+- One header and one footer for the whole website, edited from any page. A page can still have its own (R73).
+- Menus screen: add, reorder and nest items; link to pages, sections of a page or web addresses; icons, descriptions
+  and badges.
+- `/about` and `/contact` can be Studio pages (R74). Elevate 0.2.2 uses `/contact`.
+
+### Added (visual editor)
+- Edit a page on the page itself: click text or a picture to open its setting and see the change while typing (R70).
+- Add, reorder (drag or Alt + arrows), duplicate, hide and delete sections; undo and redo.
+- Content, Layout, Style and Motion settings for every component, with pickers for images (including upload), links,
+  icons and collections. Content Editors see content settings only.
+- True desktop, tablet and phone previews. On phones, text and images can be edited.
+- Automatic saving, with problems shown next to the field. Edits survive a lost connection or a closed tab, and two
+  people can't overwrite each other (R71, R72).
+
+### Added (template preview)
+- Preview a template's real pages, links and animations at desktop, tablet and phone size before creating a website
+  from it (R69).
+
+### Fixed (templates)
+- Elevate 0.2.1: the Projects page has a main heading (`h1`). A test now checks every template page for exactly one.
+- Page header: the small heading lines up with the main heading in themes without a dash.
+
+### Fixed (menus)
+- Menu links to a section of a page (`/#services`) lost the section when a menu was saved or a template installed, so
+  they opened the top of the page. Save such links again on existing websites. Publishing warns when the section doesn't
+  exist.
+
+### Added (release kit)
+- `abenext_studio.upgrade.run`: updates a site for a new Studio version without `bench migrate`; and
+  `abenext_studio.upgrade.readiness`: what's still missing before visitors arrive (R68).
+- Guides: updating, a separate bench for client websites, client launch checklist.
+
+### Fixed
+- **Backups were incomplete.** `bench backup --with-files` never contained published pages and picture sizes. They now
+  live in `private/files/studio` (R67). Update, then make a new backup.
+- The deployment guide's nginx caching rule gave 404 for every style and script.
+
+### Added (licensing)
+- Studio licence through the shared licensing API v2: activation code, six-hourly refresh, seven days offline, grace
+  period with reminders, and view-only afterwards. Published websites and enquiry forms are never affected (R44, R66).
+- Licence page and banner. **A site without a licence is view-only**: activate it after updating.
+
+### Added (Milestone 1.8, part c)
+- Case study pages carry CreativeWork structured data, built only from what the page shows; the client isn't named (R65).
+
+### Added (Milestone 1.8, part b)
+- Redirects (Studio Redirect): permanent or temporary, to an address on the site or another website; published, checked
+  and rolled back with the website. Managed on the Pages screen, which offers a redirect when a live page moves or is
+  deleted (R63).
+- Editable robots.txt for Studio Administrators on the Publish screen, with line-by-line checks and warnings about what
+  it hides (R64).
+
+### Fixed
+- Pages whose address only starts like a system address (`/apparel`, `/apply`, `/studios`) were accepted but never
+  served; the standard robots.txt also hid them from search engines.
+
 ### Added (Milestone 1.6, part c)
 - `form.enquiry` (1.0.0): enquiry form (split or centred) with optional company, phone and interest list; sends
   without JavaScript too; thank-you and error messages that screen readers announce.

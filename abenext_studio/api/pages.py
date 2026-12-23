@@ -7,8 +7,11 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api._util import get_readable, get_website_name, only_keys, parse
+from abenext_studio.engine import blocks, history
+from abenext_studio.engine.public_runtime import live_info
 from abenext_studio.engine.revisions import cas_save, create_revision, lock_and_check
-from abenext_studio.engine.routing import check_route, slugify
+from abenext_studio.engine.routing import check_route, registered_owner, slugify
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
 PAGE_FIELDS = (
@@ -23,7 +26,7 @@ PAGE_FIELDS = (
 )
 SECTION_FIELDS = (
 	"section_id", "label", "component", "component_version", "variant", "anchor",
-	"visibility", "hidden", "props", "style", "animation", "responsive",
+	"visibility", "hidden", "props", "style", "animation", "responsive", "block",
 )  # fmt: skip
 
 
@@ -38,8 +41,8 @@ def _json(value):
 
 
 def _component_name(reg, section) -> str:
-	comp = reg.resolve(section.component, section.component_version)
-	return comp.manifest["name"] if comp else section.component
+	comp = reg.resolve(section["component"], section["component_version"])
+	return comp.manifest["name"] if comp else section["component"]
 
 
 def page_payload(doc, with_sections: bool = True) -> dict:
@@ -81,9 +84,10 @@ def page_payload(doc, with_sections: bool = True) -> dict:
 				"animation": _json(s.animation),
 				"responsive": _json(s.responsive),
 				"component_name": _component_name(reg, s),
+				"block": s.block or None,
 				"available": reg.resolve(s.component, s.component_version) is not None,
 			}
-			for s in doc.sections
+			for s in map(frappe._dict, blocks.page_rows(doc))
 		]
 	return data
 
@@ -131,20 +135,18 @@ def check_page_route(route: str, name: str | None = None) -> dict:
 	except frappe.ValidationError as e:
 		return {"ok": False, "route": route, "message": str(e)}
 	website = get_website_name(required=False)
-	owner = frappe.db.get_value(
-		"Studio Route", {"website": website, "route": normalized}, ["ref_name"], as_dict=True
-	)
-	if owner and owner.ref_name != name:
-		title = frappe.db.get_value("Studio Page", owner.ref_name, "title")
+	owner = registered_owner(website, normalized, "Studio Page", name)
+	if owner:
 		return {
 			"ok": False,
 			"route": normalized,
-			"message": _("{0} is already used by {1}.").format(normalized, title),
+			"message": _("{0} is already used by {1}.").format(normalized, owner),
 		}
 	return {"ok": True, "route": normalized, "message": None}
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def create_page(title: str, route: str | None = None, status: str = "Draft") -> dict:
 	require_capability("design")
 	website = get_website_name()
@@ -155,6 +157,11 @@ def create_page(title: str, route: str | None = None, status: str = "Draft") -> 
 			"title": (title or "").strip(),
 			"route": route or "/" + slugify(title),
 			"status": status if status in ("Draft", "Included", "Excluded") else "Draft",
+			# a new page starts with the website's shared header and footer
+			"sections": [
+				{"label": b["title"], "component": b["component"], "block": b["name"], "visibility": "All"}
+				for b in sorted(blocks.load(website).values(), key=lambda b: b["area"] != "Header")
+			],
 		}
 	).insert()
 	create_revision(doc, "Created")
@@ -186,6 +193,7 @@ def _apply_sections(doc, sections):
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_page(name: str, base_rev: int | None, changes) -> dict:
 	"""Apply changes only if base_rev is the current draft revision; otherwise 409 with the latest state."""
 	require_capability("edit_content")
@@ -200,18 +208,33 @@ def save_page(name: str, base_rev: int | None, changes) -> dict:
 			else:
 				doc.set(key, value)
 
-	return page_payload(cas_save("Studio Page", name, base_rev, apply))
+	old_route = frappe.db.get_value("Studio Page", name, "route")
+	doc = cas_save("Studio Page", name, base_rev, apply)
+	return {**page_payload(doc), "redirect_suggestion": _redirect_suggestion(old_route, doc.route)}
+
+
+def _redirect_suggestion(old_route: str | None, new_route: str | None) -> dict | None:
+	"""Offer a redirect when a published page's address is given up, so existing links keep working."""
+	if not old_route or old_route in ("/", new_route):
+		return None
+	info = live_info()
+	if info.get("none") or info["routing"] == "Off" or old_route not in info["routes"]:
+		return None
+	return {"from_path": old_route, "to_path": new_route}
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def delete_page(name: str, base_rev: int | None) -> dict:
 	require_capability("design")
 	lock_and_check("Studio Page", name, base_rev)
+	old_route = frappe.db.get_value("Studio Page", name, "route")
 	frappe.delete_doc("Studio Page", name)
-	return {"deleted": name}
+	return {"deleted": name, "redirect_suggestion": _redirect_suggestion(old_route, None)}
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_version(name: str) -> dict:
 	"""Save a named point the page can be restored to later."""
 	require_capability("edit_content")
@@ -248,10 +271,8 @@ def get_preview_link(name: str) -> dict:
 	return {"url": f"/studio-preview/page/{name}?t={token}", "expires_in": preview_tokens.ttl_seconds()}
 
 
-RESTORE_FIELDS = ("title", "seo_title", "seo_description", "canonical_override", "noindex")
-
-
 @frappe.whitelist(methods=["POST"])
+@licensed
 def restore_revision(name: str, revision: str, base_rev: int | None) -> dict:
 	"""Copy a saved version back into the draft (§13.7). The live website is untouched until published.
 
@@ -261,15 +282,5 @@ def restore_revision(name: str, revision: str, base_rev: int | None) -> dict:
 	rev = frappe.get_doc("Studio Revision", revision)
 	if rev.ref_doctype != "Studio Page" or rev.ref_name != name:
 		frappe.throw(_("That version belongs to another page."))
-	data = json.loads(rev.data or "{}")
-
-	def apply(doc):
-		create_revision(doc, "Pre-restore")
-		for field in RESTORE_FIELDS:
-			doc.set(field, data.get(field))
-		doc.set("sections", [])
-		for row in data.get("sections") or []:
-			doc.append("sections", {k: row.get(k) for k in (*SECTION_FIELDS, "mode", "origin_id")})
-
-	doc = cas_save("Studio Page", name, base_rev, apply)
+	doc, _left_out = history.restore(rev, base_rev)
 	return page_payload(doc)

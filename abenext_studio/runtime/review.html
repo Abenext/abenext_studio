@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{name}} · draft for review</title>
+<style nonce="{{nonce}}">{{css}}</style>
+</head>
+<body>
+<header class="bar">
+	<div class="who"><b>{{name}}</b><span>Draft, not public. Link works until {{until}}</span></div>
+	<label class="pick"><span class="sr">Page</span><select id="page"></select></label>
+	<div class="do">
+		<button type="button" id="open" aria-expanded="false" aria-controls="panel">Comments <span id="count"></span></button>
+		<button type="button" id="approve" class="main">Approve</button>
+	</div>
+</header>
+<p class="note" id="note" role="status" hidden></p>
+<main>
+	<iframe id="view" title="The draft website" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+	<aside id="panel" aria-label="Comments" hidden>
+		<div class="top"><h2>Comments</h2><button type="button" id="close" aria-label="Close comments">×</button></div>
+		<ul id="list"></ul>
+		<form id="form">
+			<label>Your name<input id="name" maxlength="80" autocomplete="name" required></label>
+			<label>Comment on <b id="about"></b><textarea id="text" rows="4" maxlength="2000" required></textarea></label>
+			<p class="err" id="err" role="alert" hidden></p>
+			<button class="main" type="submit">Send comment</button>
+		</form>
+	</aside>
+</main>
+<dialog id="dialog" aria-labelledby="dt">
+	<form id="yes">
+		<h2 id="dt">Approve this website?</h2>
+		<p>You confirm that the website can go online as you see it now. Send a comment instead if something still needs to change.</p>
+		<label>Your name<input id="name2" maxlength="80" autocomplete="name" required></label>
+		<p class="err" id="err2" role="alert" hidden></p>
+		<div class="row"><button type="button" id="no">Cancel</button><button class="main" type="submit">Approve</button></div>
+	</form>
+</dialog>
+<script nonce="{{nonce}}">var REVIEW={{data}};</script>
+<script nonce="{{nonce}}">{{js}}</script>
+</body>
+</html>

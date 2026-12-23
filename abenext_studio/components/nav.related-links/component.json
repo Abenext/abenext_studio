@@ -1,0 +1,143 @@
+{
+	"id": "nav.related-links",
+	"version": "1.0.0",
+	"name": "Related links",
+	"category": "layout",
+	"description": "Columns of related links, each with a short label, for linking a page to its neighbours (related services, products used, industries).",
+	"tags": [
+		"links",
+		"related",
+		"navigation"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "columns",
+			"name": "Columns"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"columns"
+		],
+		"properties": {
+			"columns": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 4,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Columns",
+				"items": {
+					"$ref": "#/$defs/col"
+				}
+			}
+		},
+		"$defs": {
+			"col": {
+				"type": "object",
+				"required": [
+					"title",
+					"links"
+				],
+				"properties": {
+					"title": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Column title"
+					},
+					"links": {
+						"type": "array",
+						"minItems": 1,
+						"maxItems": 10,
+						"x-widget": "list",
+						"title": "Links",
+						"items": {
+							"$ref": "#/$defs/link"
+						}
+					}
+				}
+			},
+			"link": {
+				"type": "object",
+				"required": [
+					"label",
+					"target"
+				],
+				"properties": {
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"label": {
+						"type": "string",
+						"maxLength": 80,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "alt",
+				"title": "Background"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"columns": {
+				"label": "Columns",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "navigation",
+		"heading_levels": [
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "columns",
+		"props": {
+			"columns": [
+				{
+					"title": "Related",
+					"links": [
+						{
+							"label": "Home",
+							"target": {
+								"type": "url",
+								"url": "/"
+							}
+						}
+					]
+				}
+			]
+		},
+		"style": {}
+	}
+}

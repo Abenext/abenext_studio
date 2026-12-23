@@ -24,6 +24,9 @@ SCALE_STEPS = ("display", "h1", "h2", "h3", "h4", "body", "small", "label")
 RADII = ("sm", "md", "lg", "xl", "2xl")
 SHADOWS = ("sm", "md", "lg")
 EASINGS = ("standard", "entrance", "exit")
+# Optional theme details and their allowed values. "eyebrow": plain = brand-coloured text; dash = ink text after a
+# short brand-coloured line.
+DETAILS = {"eyebrow": ("plain", "dash")}
 
 _HEX = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 _FAMILY = re.compile(r"^[A-Za-z0-9 ,'\"\-]{1,120}$")
@@ -104,6 +107,16 @@ def _num(value, lo, hi):
 
 def collect_errors(tokens) -> list[str]:
 	errors: list[str] = []
+	details = tokens.get("details") if isinstance(tokens, dict) else None
+	if details is not None:
+		# Optional finishing details (R56): absent in older themes, so they stay valid.
+		if not isinstance(details, dict) or set(details) - set(DETAILS):
+			errors.append(_("details may only contain: {0}.").format(", ".join(DETAILS)))
+		else:
+			for k, v in details.items():
+				if v not in DETAILS[k]:
+					errors.append(_("details.{0} must be one of: {1}.").format(k, ", ".join(DETAILS[k])))
+		tokens = {k: v for k, v in tokens.items() if k != "details"}
 	if not _keys(tokens, ("colors", "type", "shape", "space", "motion"), "Tokens", errors):
 		return errors
 

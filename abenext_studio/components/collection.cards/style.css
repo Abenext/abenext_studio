@@ -70,3 +70,5 @@
 	.stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__photo-img, .stu-c-collection-cards__photo-card:hover .stu-c-collection-cards__badge { transform: none; }
 	.stu-c-collection-cards__photo-img, .stu-c-collection-cards__badge, .stu-c-collection-cards__bar, .stu-c-collection-cards__go { transition: none; }
 }
+.stu-c-collection-cards--s-align-center .stu-c-collection-cards__intro { margin-inline: auto; text-align: center; justify-items: center; }
+.stu-c-collection-cards--s-align-center .stu-c-collection-cards__intro .stu-eyebrow { flex-direction: column; }

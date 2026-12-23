@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 import frappe
 from markupsafe import Markup, escape
 
+from abenext_studio.engine import blocks, fonts
 from abenext_studio.engine import schema as S
 from abenext_studio.engine.icons import icon_names, render_icon
 from abenext_studio.engine.registry import NONE_PRESET, Component, get_registry
@@ -97,6 +98,8 @@ def theme_css(tokens: dict) -> str:
 	lines.append(f"--stu-speed:{tokens['motion']['speed']};")
 	for key, value in tokens["motion"]["easing"].items():
 		lines.append(f"--stu-ease-{key}:{value};")
+	if (tokens.get("details") or {}).get("eyebrow") == "dash":
+		lines.append("--stu-eyebrow-ink:var(--stu-ink);--stu-eyebrow-dash:28px;--stu-eyebrow-gap:12px;")
 	return ":root{" + "".join(lines) + "}"
 
 
@@ -136,6 +139,10 @@ def asset_snapshot(a) -> dict:
 	}
 
 
+# Record fields that only feed the page's search engine title and description (engine/seo.py).
+SEO_FIELDS = ("seo_title", "seo_description")
+
+
 @dataclass
 class RenderContext:
 	website: object
@@ -149,6 +156,9 @@ class RenderContext:
 	icons: frozenset = field(default_factory=icon_names)
 	demo: bool = False  # neutral sample data for library previews (no website)
 	assets: object = None  # AssetCollector when publishing: images become content-addressed copies
+	page_url: object = None  # callable(page, record name or None) -> address or None, instead of the signed-in preview
+	image_url: object = None  # callable(asset, width) -> address, instead of the signed-in preview
+	approved_only: bool = False  # leave out draft records, as the published website will
 	link_token: object = None  # callable(page) -> signed preview token, for links between draft previews
 	snapshot: dict | None = None  # the captured publication (public mode): media and collections come from it
 	record: dict | None = None  # the collection record a detail page is showing
@@ -156,6 +166,7 @@ class RenderContext:
 	_assets_info: dict = field(default_factory=dict)
 	_collections: dict | None = None
 	_resolved: set = field(default_factory=set)
+	_brand: dict = field(default_factory=dict)
 
 	@classmethod
 	def for_website(cls, website, mode="preview"):
@@ -219,7 +230,11 @@ class RenderContext:
 	def page_href(self, page: str, anchor: str | None = None) -> str | None:
 		if page not in self.pages:
 			return None
-		if self.mode == "preview":
+		if self.page_url:
+			href = self.page_url(page, None)
+			if not href:
+				return None
+		elif self.mode == "preview":
 			href = f"/studio-preview/page/{page}"
 			if self.link_token:
 				href += f"?t={self.link_token(page)}"
@@ -270,6 +285,8 @@ class RenderContext:
 				href = self.page_href(it.page, it.anchor)
 			elif it.link_type == "Anchor":
 				href = "#" + (it.anchor or "").lstrip("#") if it.anchor else None
+			elif it.link_type == "Heading":
+				href = None
 			else:
 				href = it.url if is_safe_url(it.url) else None
 			entry = {
@@ -279,6 +296,7 @@ class RenderContext:
 				"description": it.description,
 				"badge": it.get("badge_text"),
 				"icon": it.get("icon") if it.get("icon") in self.icons else None,
+				"heading": it.link_type == "Heading",
 				"children": [],
 			}
 			by_id[it.item_id] = entry
@@ -317,7 +335,7 @@ class RenderContext:
 			else:
 				from abenext_studio.engine.media import preview_url
 
-				url = preview_url(value["asset"], d["width"])
+				url = (self.image_url or preview_url)(value["asset"], d["width"])
 			urls.append((d["width"], url))
 		src = next((u for w, u in reversed(urls) if w <= 1600), urls[0][1])
 		resolved = {
@@ -345,7 +363,7 @@ class RenderContext:
 
 				self._collections = {}
 				for ct in C.installed():
-					self._collections[ct["key"]] = {**ct, "records": C.list_records(ct)}
+					self._collections[ct["key"]] = {**ct, "records": C.list_records(ct, ("Approved",)) if self.approved_only else C.list_records(ct)}
 		return self._collections
 
 	def record_href(self, key: str, record: dict) -> str | None:
@@ -353,6 +371,8 @@ class RenderContext:
 		if not detail:
 			return None
 		page, pattern = detail
+		if self.page_url:
+			return self.page_url(page, record["name"])
 		if self.mode == "preview":
 			href = f"/studio-preview/page/{page}?record={record['name']}"
 			if self.link_token:
@@ -368,6 +388,8 @@ class RenderContext:
 		lists = {}
 		first_image = None
 		for f in ct.get("fields") or []:
+			if f["fieldname"] in SEO_FIELDS:  # page details for search engines, never shown on the page
+				continue
 			value = values.get(f["fieldname"])
 			entry = {"name": f["fieldname"], "label": f["label"], "type": f["fieldtype"], "value": value}
 			if f["fieldtype"] == "Image":
@@ -503,7 +525,19 @@ class RenderContext:
 			"address": w.address,
 			"socials": socials,
 			"year": datetime.date.today().year,
+			"logo": self._brand_image("organization_logo", w),
+			"logo_on_dark": self._brand_image("logo_on_dark", w),
 		}
+
+	def _brand_image(self, field: str, w):
+		"""The website's own logo, for headers and footers without one of theirs."""
+		if field not in self._brand:
+			name = w.get(field)
+			image = self.resolve_image({"asset": name}) if name and self.asset_info(name) else None
+			if image and image.get("src"):
+				image["alt"] = image.get("alt") or w.website_name
+			self._brand[field] = image
+		return self._brand[field]
 
 
 # ---------------------------------------------------------------- sections
@@ -717,10 +751,11 @@ def head_script_hash() -> str:
 	return "'sha256-" + base64.b64encode(hashlib.sha256(HEAD_SCRIPT.encode()).digest()).decode() + "'"
 
 
-def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
+def build_bundle(ctx: RenderContext, extra_css: str = "", consent: bool = False) -> tuple[str, str]:
 	"""(css, js) for everything the context rendered: theme, base, components, presets, runtime."""
 	reg = get_registry()
 	css = [
+		fonts.css(ctx.tokens, ctx.assets),
 		theme_css(ctx.tokens),
 		_read_engine_file("runtime", "base.css"),
 		_read_engine_file("motion", "core.css"),
@@ -735,6 +770,8 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 		preset = reg.preset(pid)
 		if preset.css:
 			css.append(preset.css)
+	if consent:
+		css.append(_read_engine_file("runtime", "consent.css"))
 	if extra_css:
 		css.append(extra_css)
 	css_text = "\n".join(_strip_css(c) for c in css if c)
@@ -749,6 +786,7 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 				if any("forms" in c.capabilities for c in ctx.used_components.values())
 				else []
 			),
+			*([_strip_js(_read_engine_file("runtime", "consent.js"))] if consent else []),
 			*js,
 			"if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',StudioMotion.start);}else{StudioMotion.start();}",
 		]
@@ -756,14 +794,14 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 	return css_text, js_text
 
 
-def _head(title: str, description: str | None, theme_color: str, lang: str, extra: str = "") -> str:
+def _head(title: str, description: str | None, theme_color: str, lang: str, extra: str = "", icons: str = "") -> str:
 	desc = f'<meta name="description" content="{escape(description)}">' if description else ""
 	return (
 		f'<!doctype html><html lang="{escape(lang)}"><head><meta charset="utf-8">'
 		'<meta name="viewport" content="width=device-width, initial-scale=1">'
 		f"<title>{escape(title)}</title>{desc}{extra}"
-		'<link rel="icon" href="data:,">'
-		f'<meta name="theme-color" content="{escape(theme_color)}">'
+		+ (icons or '<link rel="icon" href="data:,">')
+		+ f'<meta name="theme-color" content="{escape(theme_color)}">'
 	)
 
 
@@ -775,6 +813,7 @@ def assemble(
 	description: str | None,
 	lang: str = "en",
 	extra_css: str = "",
+	extra_js: str = "",
 ) -> RenderedPage:
 	"""Draft preview document: the CSS/JS the page uses, inlined under a per-response nonce."""
 	nonce = secrets.token_urlsafe(18)
@@ -793,7 +832,7 @@ def assemble(
 		+ "</style></head>"
 		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
 		+ f'<script nonce="{nonce}">'
-		+ js.replace("</script", "<\\/script")
+		+ (js + extra_js).replace("</script", "<\\/script")
 		+ "</script></body></html>"
 	)
 	return RenderedPage(html=html, nonce=nonce, problems=ctx.problems)
@@ -811,35 +850,41 @@ def public_document(
 	canonical: str | None = None,
 	lang: str = "en",
 	head_extra: str = "",
+	structured_data: str = "",
+	icon_tags: str = "",
+	consent: tuple[str, str] = ("", ""),
 ) -> str:
 	"""Published page: external, content-addressed bundles; hashed inline scripts; no nonce.
 
-	head_extra is trusted engine markup only (the analytics tags from engine/analytics.py)."""
+	head_extra, structured_data and consent are trusted engine markup only (analytics tags and the cookie banner
+	from engine/analytics.py, JSON-LD from engine/seo.py). The banner comes first, so keyboard users reach it first."""
 	extra = '<meta name="robots" content="noindex">' if noindex else ""
 	if canonical:
 		extra += f'<link rel="canonical" href="{escape(canonical)}">'
 	extra += f'<meta property="og:title" content="{escape(title)}">'
 	if description:
 		extra += f'<meta property="og:description" content="{escape(description)}">'
+	if canonical:
+		extra += f'<meta property="og:url" content="{escape(canonical)}">'
+	extra += structured_data
 	return (
-		_head(title, description, theme_color, lang, extra)
+		_head(title, description, theme_color, lang, extra, icon_tags)
 		+ f"<script>{HEAD_SCRIPT}</script>"
 		+ f'<link rel="stylesheet" href="{escape(css_url)}">{head_extra}</head>'
-		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
+		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{consent[0]}{body}{consent[1]}'
 		+ f'<script src="{escape(js_url)}" defer></script></body></html>'
 	)
 
 
 def page_title(page, website) -> str:
-	if page.get("seo_title"):
-		return page["seo_title"]
-	if page.get("route") == "/":
-		return website.website_name + (f" · {website.tagline}" if website.get("tagline") else "")
-	return f"{page['title']} · {website.website_name}"
+	from abenext_studio.engine.seo import page_title as seo_page_title
+
+	return seo_page_title(page, website)
 
 
-def render_sections(ctx: RenderContext, rows) -> str:
-	"""Render rows, placing banner sections before <main> and contentinfo sections after it."""
+def place_sections(ctx: RenderContext, rows, skip=frozenset()) -> list[dict]:
+	"""Render rows in order: [{section_id, place, html}]. Banner sections at the top go before <main> and
+	contentinfo sections at the end go after it. Sections in `skip` keep their place but aren't rendered."""
 	reg = get_registry()
 	rendered = []
 	first_heading_done = False
@@ -855,26 +900,35 @@ def render_sections(ctx: RenderContext, rows) -> str:
 			and "h1" in ((comp.manifest.get("a11y") or {}).get("heading_levels") or [])
 		):
 			heading, first_heading_done = "h1", True
-		rendered.append((landmark, render_section(ctx, row, i, heading)))
+		html = None if row.get("section_id") in skip else render_section(ctx, row, i, heading)
+		rendered.append({"section_id": row.get("section_id"), "place": "main", "html": html, "landmark": landmark})
 	start = 0
-	while start < len(rendered) and rendered[start][0] == "banner":
+	while start < len(rendered) and rendered[start]["landmark"] == "banner":
+		rendered[start]["place"] = "before"
 		start += 1
 	end = len(rendered)
-	while end > start and rendered[end - 1][0] == "contentinfo":
+	while end > start and rendered[end - 1]["landmark"] == "contentinfo":
+		rendered[end - 1]["place"] = "after"
 		end -= 1
-	before = "".join(h for _l, h in rendered[:start])
-	main = "".join(h for _l, h in rendered[start:end])
-	after = "".join(h for _l, h in rendered[end:])
-	return f'{before}<main id="main" tabindex="-1">{main}</main>{after}'
+	return rendered
 
 
-def render_page(page, mode: str = "preview", link_token=None, record: str | None = None) -> RenderedPage:
-	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py).
+def join_sections(rendered: list[dict]) -> str:
+	parts = {place: "".join(r["html"] or "" for r in rendered if r["place"] == place) for place in ("before", "main", "after")}
+	return f'{parts["before"]}<main id="main" tabindex="-1">{parts["main"]}</main>{parts["after"]}'
 
-	A collection detail page shows `record` (or the collection's first record) in place of {slug}."""
+
+def render_sections(ctx: RenderContext, rows) -> str:
+	return join_sections(place_sections(ctx, rows))
+
+
+def page_context(page, mode: str = "preview", link_token=None, record: str | None = None, **options) -> tuple:
+	"""(render context, page title) for a page document. `options` set other fields of the context."""
 	website = frappe.get_doc("Studio Website", page.website)
 	ctx = RenderContext.for_website(website, mode=mode)
 	ctx.link_token = link_token
+	for key, value in options.items():
+		setattr(ctx, key, value)
 	title = page_title(page.as_dict(), website)
 	if page.page_type == "Collection detail" and page.content_type:
 		records = (ctx.collections().get(page.content_type) or {}).get("records") or []
@@ -882,7 +936,17 @@ def render_page(page, mode: str = "preview", link_token=None, record: str | None
 		if chosen:
 			ctx.record = ctx.item(page.content_type, chosen)
 			title = f"{chosen['title']} · {website.website_name}"
-	rows = [s.as_dict() for s in page.sections]
+	return ctx, title
+
+
+def render_page(
+	page, mode: str = "preview", link_token=None, record: str | None = None, **options
+) -> RenderedPage:
+	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py).
+
+	A collection detail page shows `record` (or the collection's first record) in place of {slug}."""
+	ctx, title = page_context(page, mode, link_token, record, **options)
+	rows = blocks.page_rows(page)
 	body = render_sections(ctx, rows)
 	return assemble(ctx, body, title=title, description=page.seo_description)
 

@@ -1,0 +1,16 @@
+<div class="stu-c-content-two-panels__wrap stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.heading %}<{{ section.heading }} class="stu-sr">{{ props.heading }}</{{ section.heading }}>{% endif %}
+		<div class="stu-c-content-two-panels__grid" {{ anim("panels") }}>
+			{% for p in props.panels %}
+			<div class="stu-c-content-two-panels__panel" data-stu-item>
+				{% if p.eyebrow %}<p class="stu-eyebrow">{{ p.eyebrow }}</p>{% endif %}
+				<h3 class="stu-c-content-two-panels__h">{{ p.heading }}</h3>
+				{% if p.text %}<p class="stu-c-content-two-panels__text">{{ p.text }}</p>{% endif %}
+				{% if p.links %}<ul class="stu-c-content-two-panels__links" role="list">{% for l in p.links %}<li><a {{ link_attrs(l.target) }}>{% if l.icon %}{{ icon(l.icon, size=18) }}{% endif %}<span>{{ l.label }}</span>{% if l.badge %}<span class="stu-st {{ 'stu-st--ok' if l.badge_tone == 'live' else ('stu-st--review' if l.badge_tone == 'dev' else 'stu-st--info') }}">{{ l.badge }}</span>{% endif %}</a></li>{% endfor %}</ul>{% endif %}
+				{% if p.cta and p.cta.target and p.cta.label %}<a class="stu-c-content-two-panels__cta" {{ link_attrs(p.cta.target) }}>{{ p.cta.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>

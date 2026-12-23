@@ -17,6 +17,11 @@
   "media_max_upload_mb",
   "col_media",
   "media_quota_mb",
+  "domains_sb",
+  "server_addresses",
+  "enquiries_sb",
+  "enquiry_recipients",
+  "enquiries_skip_crm",
   "features_sb",
   "erpnext_capabilities_enabled",
   "allowed_embed_providers"
@@ -32,21 +37,24 @@
    "fieldname": "autosave_debounce_ms",
    "fieldtype": "Int",
    "label": "Autosave delay (ms)",
-   "non_negative": 1
+   "non_negative": 1,
+   "hidden": 1
   },
   {
    "default": "50",
    "fieldname": "max_revisions_per_document",
    "fieldtype": "Int",
    "label": "Revisions kept per document",
-   "non_negative": 1
+   "non_negative": 1,
+   "description": "10 to 500. Versions kept from publishing don't count."
   },
   {
    "default": "10",
    "fieldname": "revision_checkpoint_minutes",
    "fieldtype": "Int",
    "label": "Autosave checkpoint every (minutes)",
-   "non_negative": 1
+   "non_negative": 1,
+   "description": "1 to 240."
   },
   {
    "fieldname": "col1",
@@ -57,7 +65,8 @@
    "fieldname": "preview_token_ttl_minutes",
    "fieldtype": "Int",
    "label": "Preview link lifetime (minutes)",
-   "non_negative": 1
+   "non_negative": 1,
+   "description": "5 to 1440."
   },
   {
    "fieldname": "media_sb",
@@ -83,30 +92,61 @@
    "label": "Media storage limit (MB)"
   },
   {
+   "fieldname": "domains_sb",
+   "fieldtype": "Section Break",
+   "label": "Domains"
+  },
+  {
+   "fieldname": "server_addresses",
+   "fieldtype": "Small Text",
+   "label": "This server's public IP addresses",
+   "description": "One per line (IPv4 and IPv6). The domain check uses them to tell whether a domain points here, and shows them in the DNS records to add. Empty: worked out from this site's own name."
+  },
+  {
+   "fieldname": "enquiries_sb",
+   "fieldtype": "Section Break",
+   "label": "Enquiries"
+  },
+  {
+   "fieldname": "enquiry_recipients",
+   "fieldtype": "Small Text",
+   "label": "Send new enquiries to",
+   "description": "Up to 5 email addresses, separated by commas. Empty: the website's contact email."
+  },
+  {
+   "fieldname": "enquiries_skip_crm",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Don't add enquiries to ERPNext Leads"
+  },
+  {
    "fieldname": "features_sb",
    "fieldtype": "Section Break",
-   "label": "Features"
+   "label": "Features",
+   "hidden": 1
   },
   {
    "default": "0",
    "description": "Off by default. Each integration still has to be switched on separately.",
    "fieldname": "erpnext_capabilities_enabled",
    "fieldtype": "Check",
-   "label": "Allow ERPNext integrations"
+   "label": "Allow ERPNext integrations",
+   "hidden": 1
   },
   {
    "default": "youtube\nvimeo\ngoogle_maps",
    "description": "One per line. Only these providers can be embedded (D14).",
    "fieldname": "allowed_embed_providers",
    "fieldtype": "Small Text",
-   "label": "Allowed embed providers"
+   "label": "Allowed embed providers",
+   "hidden": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-01 10:00:00.000000",
+ "modified": "2026-12-23 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Settings",

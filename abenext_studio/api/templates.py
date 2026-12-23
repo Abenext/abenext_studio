@@ -3,6 +3,7 @@
 import frappe
 
 from abenext_studio.engine import packages
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
 
 
@@ -40,6 +41,7 @@ def list_templates() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def create_website_from_template(template: str, idempotency_key: str | None = None) -> dict:
 	"""Create this site's Studio website from a template package, as drafts (Studio Administrator)."""
 	return packages.create_website(template, idempotency_key=idempotency_key)

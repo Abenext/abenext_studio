@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-22 18:00:00.000000",
+ "description": "Sends visitors from an old address to a new one. Goes live with the next publication.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-22 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Studio Redirect",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Studio Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Website Designer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Content Editor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Website Publisher",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Media Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Analytics Viewer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "title_field": "from_path",
+ "show_title_field_in_link": 1,
+ "search_fields": "to_path",
+ "fields": [
+  {
+   "fieldname": "from_path",
+   "fieldtype": "Data",
+   "label": "Old address",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1,
+   "length": 140,
+   "description": "The part after the domain, for example /old-page. Capitals, a trailing slash and a .html ending don't matter."
+  },
+  {
+   "fieldname": "to_path",
+   "fieldtype": "Data",
+   "label": "New address",
+   "reqd": 1,
+   "in_list_view": 1,
+   "length": 500,
+   "description": "A path on this site such as /new-page, or a full address starting with https://"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status_code",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "301\n302",
+   "default": "301",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "301: moved permanently (search engines switch to the new address). 302: temporary."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Changes reach visitors with the next publication."
+  },
+  {
+   "fieldname": "studio_sb",
+   "fieldtype": "Section Break",
+   "label": "Revision",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Link",
+   "label": "Website",
+   "options": "Studio Website",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "draft_rev",
+   "fieldtype": "Int",
+   "label": "Draft revision",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1,
+   "description": "Increases on every save."
+  },
+  {
+   "fieldname": "published_rev",
+   "fieldtype": "Int",
+   "label": "Published revision",
+   "read_only": 1,
+   "default": "0",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "origin_id",
+   "fieldtype": "Data",
+   "label": "Origin id",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Stable id from a template package; empty for records created by users."
+  }
+ ],
+ "field_order": [
+  "from_path",
+  "to_path",
+  "col1",
+  "status_code",
+  "enabled",
+  "studio_sb",
+  "website",
+  "draft_rev",
+  "published_rev",
+  "origin_id"
+ ]
+}

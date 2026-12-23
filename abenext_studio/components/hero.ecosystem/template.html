@@ -1,0 +1,63 @@
+{% set p1 = link(props.primary_cta.target) if props.primary_cta and props.primary_cta.target else none %}
+{% set p2 = link(props.secondary_cta.target) if props.secondary_cta and props.secondary_cta.target else none %}
+{% set w = props.window or {} %}
+<div class="stu-c-hero-ecosystem__wrap stu-surface-{{ style.surface }}{% if style.divider != false %} has-divider{% endif %}">
+	{% if style.path != false %}
+	<svg class="stu-c-hero-ecosystem__path" viewBox="0 0 600 700" fill="none" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false" {{ anim("path") }}>
+		<path d="M20 640 C 180 640, 230 520, 300 420 S 420 180, 590 110" class="stu-c-hero-ecosystem__line" data-stu-draw data-stu-track/>
+		<path d="M120 690 C 260 660, 330 560, 380 470 S 480 260, 600 230" class="stu-c-hero-ecosystem__line stu-c-hero-ecosystem__line--soft" data-stu-draw/>
+		<circle class="stu-c-hero-ecosystem__signal" r="5" cx="20" cy="640" data-stu-signal/>
+	</svg>
+	{% endif %}
+	<div class="stu-container">
+		<div class="stu-c-hero-ecosystem__grid">
+			<div class="stu-c-hero-ecosystem__text" {{ anim("entrance") }}>
+				{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+				<{{ section.heading }} class="stu-display stu-c-hero-ecosystem__h" data-stu-item>{{ props.heading }}{% if props.heading_accent %} <span class="stu-c-hero-ecosystem__accent">{{ props.heading_accent }}</span>{% endif %}</{{ section.heading }}>
+				{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
+				{% if (p1 and props.primary_cta.label) or (p2 and props.secondary_cta.label) %}
+				<div class="stu-btns" data-stu-item>
+					{% if p1 and props.primary_cta.label %}<a class="stu-btn stu-btn--primary" {{ link_attrs(props.primary_cta.target) }}>{{ props.primary_cta.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+					{% if p2 and props.secondary_cta.label %}<a class="stu-btn stu-btn--secondary" {{ link_attrs(props.secondary_cta.target) }}>{{ props.secondary_cta.label }}</a>{% endif %}
+				</div>
+				{% endif %}
+			</div>
+			<div class="stu-c-hero-ecosystem__stage" aria-hidden="true" {{ anim("stage") }}>
+				<div class="stu-c-hero-ecosystem__win">
+					<div class="stu-c-hero-ecosystem__bar"><i></i><i></i><i></i>{% if w.path %}<span>{{ w.path }}</span>{% endif %}</div>
+					{% if w.nav %}<ul class="stu-c-hero-ecosystem__side">{% for n in w.nav %}<li{% if loop.index0 == (w.active or 0) %} class="is-on"{% endif %}>{{ n }}</li>{% endfor %}</ul>{% endif %}
+					<div class="stu-c-hero-ecosystem__main">
+						{% if w.title %}<strong class="stu-c-hero-ecosystem__title">{{ w.title }}</strong>{% endif %}
+						{% if w.kpis %}<div class="stu-c-hero-ecosystem__kpis">{% for k in w.kpis %}<div class="stu-c-hero-ecosystem__kpi"><small>{{ k.label }}</small><b>{{ k.value }}</b></div>{% endfor %}</div>{% endif %}
+						{% if w.bars %}<div class="stu-c-hero-ecosystem__chart">{% for b in w.bars %}<span class="stu-c-hero-ecosystem__b stu-c-hero-ecosystem__b--h{{ ((b | int) // 5 * 5) if b >= 5 else 5 }}{% if loop.index is even %} is-strong{% endif %}"></span>{% endfor %}</div>{% endif %}
+					</div>
+				</div>
+				{% if props.chips %}
+				<ul class="stu-c-hero-ecosystem__chips">
+					{% for c in props.chips %}
+					<li class="stu-c-hero-ecosystem__chip{% if c.tone == 'live' %} is-live{% endif %}">{% if c.icon %}<span class="stu-c-hero-ecosystem__chip-icon">{{ icon(c.icon, size=18) }}</span>{% endif %}<span><b>{{ c.name }}</b>{% if c.status %}<em>{{ c.status }}</em>{% endif %}</span></li>
+					{% endfor %}
+				</ul>
+				{% endif %}
+			</div>
+		</div>
+		{% if props.caps %}
+		<div class="stu-c-hero-ecosystem__caps-wrap">
+			<ul class="stu-c-hero-ecosystem__caps" aria-label="{{ props.caps_label or 'What we do' }}" {{ anim("caps") }}>
+				{% for c in props.caps %}
+				<li data-stu-item>{% if c.target %}<a {{ link_attrs(c.target) }}>{% else %}<span class="stu-c-hero-ecosystem__cap">{% endif %}
+					{% if c.icon %}<span class="stu-c-hero-ecosystem__cap-icon">{{ icon(c.icon, size=28) }}</span>{% endif %}
+					<span class="stu-c-hero-ecosystem__cap-text"><strong>{{ c.title }}</strong>{% if c.text %}<small>{{ c.text }}</small>{% endif %}</span>
+				{% if c.target %}</a>{% else %}</span>{% endif %}</li>
+				{% endfor %}
+			</ul>
+		</div>
+		{% endif %}
+	</div>
+	{% if style.divider != false %}
+	<svg class="stu-c-hero-ecosystem__divider" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false" {{ anim("divider") }}>
+		<path class="stu-c-hero-ecosystem__divider-fill" d="M0 70 C 300 110, 560 20, 860 40 S 1260 95, 1440 55 V110 H0 Z"/>
+		<path class="stu-c-hero-ecosystem__divider-line" d="M0 70 C 300 110, 560 20, 860 40 S 1260 95, 1440 55" data-stu-draw/>
+	</svg>
+	{% endif %}
+</div>

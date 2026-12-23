@@ -123,3 +123,5 @@
 	}
 	.stu-c-collection-case-study-explorer__tab { scroll-snap-align: start; }
 }
+.stu-c-collection-case-study-explorer--s-align-center .stu-c-collection-case-study-explorer__intro { margin-inline: auto; text-align: center; justify-items: center; }
+.stu-c-collection-case-study-explorer--s-align-center .stu-c-collection-case-study-explorer__intro .stu-eyebrow { flex-direction: column; }

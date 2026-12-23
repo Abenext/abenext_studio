@@ -17,6 +17,7 @@ from abenext_studio.engine.media import pick, preview_url
 from abenext_studio.engine.registry import get_registry
 from abenext_studio.engine.revisions import cas_save, create_revision
 from abenext_studio.engine.routing import RouteError, check_detail_route
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
 
 RECORD_STANDARD = ("title", "slug", "studio_status", "sort_order", "is_sample")
@@ -130,6 +131,7 @@ def get_collections() -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def install_standard_collections(keys=None) -> dict:
 	require_capability("administer")
 	keys = parse(keys, None)
@@ -190,6 +192,7 @@ def _apply(ct: dict, doc, values: dict):
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_record(key: str, values, name: str | None = None, base_rev: int | None = None) -> dict:
 	"""Create a record (no name) or update one with the base revision the editor loaded."""
 	require_capability("edit_content")
@@ -210,6 +213,7 @@ def save_record(key: str, values, name: str | None = None, base_rev: int | None 
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def delete_record(key: str, name: str) -> dict:
 	require_capability("edit_content")
 	ct = _collection(key)
@@ -218,6 +222,7 @@ def delete_record(key: str, name: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def create_detail_page(key: str, route: str | None = None) -> dict:
 	"""A collection detail page: the home page's header and footer around a Record details section."""
 	require_capability("design")
@@ -253,6 +258,7 @@ def create_detail_page(key: str, route: str | None = None) -> dict:
 					"animation",
 					"responsive",
 					"visibility",
+					"block",
 				)
 			}
 			row["section_id"] = new_section_id()

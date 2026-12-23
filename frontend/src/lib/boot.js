@@ -8,7 +8,10 @@ const empty = {
 	roles: [],
 	capabilities: {},
 	environment: {},
+	enquiries_new: 0,
+	reviews_open: 0,
 	website: { exists: false, data_model_available: false },
+	licence: { state: "read_only", reason: null, message: null, activated: false, needs_refresh: false },
 };
 
 export const boot = reactive({ ...empty, ...(globalThis.studio_boot || {}) });

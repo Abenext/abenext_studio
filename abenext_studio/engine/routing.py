@@ -25,6 +25,7 @@ STATIC_RESERVED = (
 	"/website_script.js",
 	"/studio",
 	"/studio-preview",
+	"/studio-review",
 	"/printview",
 	"/print",
 	"/unsubscribe",
@@ -39,6 +40,11 @@ MAX_ROUTE_LENGTH = 140
 
 class RouteError(frappe.ValidationError):
 	pass
+
+
+# Frappe has a standard page at these addresses. A business wants its own there, so Studio may use them; when an
+# installed app serves one of them itself, that app keeps it.
+FRAPPE_GIVES_WAY = ("/about", "/contact")
 
 
 def normalize_route(route: str | None) -> str:
@@ -99,7 +105,7 @@ def get_reserved_routes() -> dict[str, str]:
 		if app == "abenext_studio":
 			continue
 		for r in _www_routes(app):
-			if r != "/":
+			if r != "/" and not (app == "frappe" and r in FRAPPE_GIVES_WAY):
 				reserved.setdefault(r, app)
 		for rule in frappe.get_hooks("website_route_rules", app_name=app) or []:
 			prefix = (rule.get("from_route") or "").split("<")[0]
@@ -160,6 +166,36 @@ def check_route(route: str) -> str:
 			).format(route, doc_owner)
 		)
 	return route
+
+
+def registered_owner(website: str, route: str, doctype: str | None = None, name: str | None = None) -> str | None:
+	"""What already uses this address on the website, in words; None if it's free or used by the given record."""
+	row = frappe.db.get_value(
+		"Studio Route", {"website": website, "route": route}, ["ref_doctype", "ref_name"], as_dict=True
+	)
+	if not row or (row.ref_doctype == doctype and row.ref_name == name):
+		return None
+	if row.ref_doctype == "Studio Redirect":
+		target = frappe.db.get_value("Studio Redirect", row.ref_name, "to_path")
+		return _("the redirect to {0}").format(target)
+	title = frappe.db.get_value(row.ref_doctype, row.ref_name, "title") if row.ref_doctype == "Studio Page" else None
+	return title or row.ref_name
+
+
+def register(doc, route: str, kind: str) -> None:
+	"""Keep the one registry row of a page or redirect up to date."""
+	row = frappe.db.get_value("Studio Route", {"ref_doctype": doc.doctype, "ref_name": doc.name}, "name")
+	values = {"route": route, "website": doc.website, "kind": kind}
+	if row:
+		frappe.db.set_value("Studio Route", row, values, update_modified=False)
+	else:
+		frappe.get_doc(
+			{"doctype": "Studio Route", "ref_doctype": doc.doctype, "ref_name": doc.name, **values}
+		).insert(ignore_permissions=True)
+
+
+def unregister(doc) -> None:
+	frappe.db.delete("Studio Route", {"ref_doctype": doc.doctype, "ref_name": doc.name})
 
 
 DETAIL_SUFFIX = "/{slug}"

@@ -1,0 +1,19 @@
+/* Cookie banner and the "Cookie choices" line (engine/analytics.py, runtime/consent.js). Only in publications
+   that use an analytics provider which sets cookies. Both start hidden, so nothing shows without JavaScript. */
+.stu-consent {
+	position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; max-width: 520px; max-height: calc(100vh - 32px);
+	overflow: auto; padding: 20px 22px; background: var(--stu-surface); color: var(--stu-ink);
+	border: 1px solid var(--stu-border); border-radius: var(--stu-r-lg); box-shadow: var(--stu-shadow-lg);
+}
+.stu-consent p { margin: 0 0 16px; font-size: var(--stu-fs-small); line-height: 1.55; color: var(--stu-ink); overflow-wrap: anywhere; }
+.stu-consent__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stu-consent__buttons .stu-btn { justify-content: center; min-height: 44px; }
+.stu-consent-again { padding: 10px 16px; text-align: center; background: var(--stu-surface); }
+.stu-consent-again button {
+	min-height: 32px; padding: 4px 10px; border: 0; background: none; color: var(--stu-ink-muted); font: inherit;
+	font-size: var(--stu-fs-small); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer;
+}
+.stu-consent-again button:hover { color: var(--stu-ink); }
+.stu-consent[hidden], .stu-consent-again[hidden] { display: none; }
+@media (max-width: 480px) { .stu-consent { left: 10px; right: 10px; bottom: 10px; padding: 16px; } }
+@media print { .stu-consent, .stu-consent-again { display: none; } }

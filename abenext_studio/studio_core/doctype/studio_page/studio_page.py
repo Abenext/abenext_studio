@@ -4,7 +4,7 @@ import re
 import frappe
 from frappe import _
 
-from abenext_studio.engine import guard
+from abenext_studio.engine import guard, routing
 from abenext_studio.engine.ids import is_section_id, new_section_id
 from abenext_studio.engine.revisions import StudioDraftDocument
 from abenext_studio.engine.routing import RouteError, check_detail_route, check_route
@@ -24,7 +24,7 @@ SECTION_DESIGN_FIELDS = (
 	"anchor",
 	"visibility",
 	"hidden",
-	"mode",
+	"block",
 )
 
 
@@ -87,20 +87,10 @@ class StudioPage(StudioDraftDocument):
 			frappe.throw(_("The home page can't be a collection detail page."))
 
 	def validate_route_unique(self):
-		owner = frappe.db.get_value(
-			"Studio Route",
-			{"website": self.website, "route": self.route},
-			["ref_doctype", "ref_name"],
-			as_dict=True,
-		)
-		if owner and not (owner.ref_doctype == self.doctype and owner.ref_name == self.name):
-			title = (
-				frappe.db.get_value(owner.ref_doctype, owner.ref_name, "title")
-				if owner.ref_doctype == "Studio Page"
-				else owner.ref_name
-			)
+		owner = routing.registered_owner(self.website, self.route, self.doctype, self.name)
+		if owner:
 			frappe.throw(
-				_("The route {0} is already used by {1}.").format(self.route, title or owner.ref_name),
+				_("The route {0} is already used by {1}.").format(self.route, owner),
 				frappe.DuplicateEntryError,
 				title=_("Route already in use"),
 			)
@@ -158,7 +148,9 @@ class StudioPage(StudioDraftDocument):
 		old_by_id = {s.section_id: s for s in before.sections}
 		for s in self.sections:
 			prev = old_by_id.get(s.section_id)
-			diff = [f for f in SECTION_DESIGN_FIELDS if guard._norm(s.get(f)) != guard._norm(prev.get(f))]
+			# a section that shows a shared block has no settings of its own to compare
+			fields = ("block", "anchor", "visibility", "hidden") if s.get("block") else SECTION_DESIGN_FIELDS
+			diff = [f for f in fields if guard._norm(s.get(f)) != guard._norm(prev.get(f))]
 			if diff:
 				guard.refuse(diff, _("a section's layout, style or motion"))
 		guard_props(self, before)
@@ -167,31 +159,8 @@ class StudioPage(StudioDraftDocument):
 		self.sync_route()
 
 	def sync_route(self):
-		row = frappe.db.get_value(
-			"Studio Route", {"ref_doctype": self.doctype, "ref_name": self.name}, "name"
-		)
-		if row:
-			frappe.db.set_value(
-				"Studio Route",
-				row,
-				{
-					"route": self.route,
-					"website": self.website,
-					"kind": "Collection pattern" if self.page_type == "Collection detail" else "Page",
-				},
-				update_modified=False,
-			)
-		else:
-			frappe.get_doc(
-				{
-					"doctype": "Studio Route",
-					"website": self.website,
-					"route": self.route,
-					"kind": "Collection pattern" if self.page_type == "Collection detail" else "Page",
-					"ref_doctype": self.doctype,
-					"ref_name": self.name,
-				}
-			).insert(ignore_permissions=True)
+		kind = "Collection pattern" if self.page_type == "Collection detail" else "Page"
+		routing.register(self, self.route, kind)
 
 	def on_trash(self):
 		if (
@@ -199,6 +168,11 @@ class StudioPage(StudioDraftDocument):
 			and not frappe.flags.studio_deleting_website
 		):
 			frappe.throw(_("The home page can't be deleted."))
+		if (
+			frappe.db.get_value("Studio Website", self.website, "consent_page") == self.name
+			and not frappe.flags.studio_deleting_website
+		):
+			frappe.throw(_("The cookie banner links to this page. Choose another page in Website analytics first."))
 		menus = frappe.get_all(
 			"Studio Menu Item",
 			filters={"page": self.name, "parenttype": "Studio Menu"},
@@ -212,5 +186,5 @@ class StudioPage(StudioDraftDocument):
 					", ".join(names)
 				)
 			)
-		frappe.db.delete("Studio Route", {"ref_doctype": self.doctype, "ref_name": self.name})
+		routing.unregister(self)
 		super().on_trash()

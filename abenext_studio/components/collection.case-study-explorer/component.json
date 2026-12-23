@@ -1,6 +1,6 @@
 {
 	"id": "collection.case-study-explorer",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"name": "Case study explorer",
 	"category": "cards",
 	"description": "Projects from a collection, one at a time: a list of projects beside the chosen one's cover, challenge, step-by-step story, results and pictures. Works as accessible tabs; without JavaScript every project is shown in turn.",
@@ -157,6 +157,14 @@
 				],
 				"default": "default",
 				"title": "Background"
+			},
+			"align": {
+				"enum": [
+					"start",
+					"center"
+				],
+				"default": "start",
+				"title": "Heading alignment"
 			}
 		}
 	},

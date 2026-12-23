@@ -53,6 +53,7 @@ function update(v) {
 			v-if="type === 'textarea'"
 			:id="id"
 			class="stu-field__control"
+			:class="{ 'stu-mono': mono }"
 			rows="3"
 			:value="modelValue"
 			:maxlength="maxlength || undefined"

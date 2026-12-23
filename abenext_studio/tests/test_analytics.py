@@ -4,6 +4,8 @@ providers; the publication carries the tags and the policy sources; previews nev
 Destructive like the other Studio suites: run on a test site.
 """
 
+from unittest.mock import patch
+
 import frappe
 
 from abenext_studio.api import publish as publish_api
@@ -50,13 +52,87 @@ class TestAnalyticsRules(PublishingCase):
 		self.assertEqual(tag, '<script defer data-domain="example.com" src="https://plausible.io/js/script.js"></script>')
 		self.assertEqual((hashes, src["script-src"], src["connect-src"]), ([], ["https://plausible.io"], ["https://plausible.io"]))
 		tag, hashes, src = analytics.head_tags(s("Google Analytics 4", id="G-ABC123XYZ9"))
-		self.assertIn("googletagmanager.com/gtag/js?id=G-ABC123XYZ9", tag)
-		self.assertEqual(hashes, [analytics._hash(analytics._ga_inline("G-ABC123XYZ9"))])
+		self.assertEqual((tag, hashes), ("", []), "nothing of Google's is in the page itself (R84)")
 		csp = public_csp(["'sha256-a'", *hashes], src)
-		self.assertIn("script-src 'self' 'sha256-a' " + hashes[0] + " https://www.googletagmanager.com;", csp)
+		self.assertIn("script-src 'self' 'sha256-a' https://www.googletagmanager.com;", csp)
 		self.assertIn("connect-src 'self' https://*.google-analytics.com", csp)
 		self.assertIn("img-src 'self' data: https://*.google-analytics.com", csp)
 		self.assertIn("form-action 'self'", csp)
+
+
+class TestConsentBanner(PublishingCase):
+	"""R84: Google Analytics loads only after the visitor accepts."""
+
+	GA = "Google Analytics 4"
+
+	def setUp(self):
+		super().setUp()
+		self.addCleanup(self.save, "None")
+
+	def save(self, provider=GA, **kw):
+		frappe.set_user("dm-admin@example.com")
+		if provider == self.GA:
+			kw.setdefault("measurement_id", "G-ABC123XYZ9")
+		try:
+			return website_api.save_analytics(
+				frappe.db.get_value("Studio Website", self.website, "draft_rev"), provider, **kw
+			)
+		finally:
+			frappe.set_user("Administrator")
+
+	def page(self, route):
+		return frappe.db.get_value("Studio Page", {"website": self.website, "route": route}, "name")
+
+	def test_the_page_asks_and_loads_nothing_itself(self):
+		self.save(consent_text="Cookies <b>help</b> us & you", consent_page=self.page("/about-us"))
+		name = self.publish("with consent")
+		for resp in (serve("/"), serve("/about-us")):
+			html = html_of(resp).decode()
+			self.assertNotIn("googletagmanager.com/gtag", html)
+			self.assertEqual(html.count("data-stu-consent="), 1)
+			self.assertRegex(html, r'<section class="stu-consent"[^>]* hidden>', "hidden without JavaScript")
+			self.assertIn("Cookies &lt;b&gt;help&lt;/b&gt; us &amp; you", html)
+			self.assertIn('href="/about-us"', html.split("data-stu-consent=")[1].split("</section>")[0])
+			self.assertIn("Cookie choices", html)
+			self.assertIn("https://www.googletagmanager.com", resp.headers["Content-Security-Policy"])
+		manifest = engine.read_manifest(frappe.get_doc("Studio Publication", name))
+		self.assertEqual((manifest["analytics"], manifest["analytics_consent"]), (self.GA, True))
+		self.assertFalse(publish_api.get_status()["analytics"]["live_unasked"])
+
+	def test_no_banner_when_nothing_needs_consent(self):
+		self.save(consent_text="Old text")
+		self.save("Plausible", domain="example.com")
+		row = frappe.db.get_value("Studio Website", self.website, ["consent_text", "consent_page"])
+		self.assertEqual(row, (None, None), "the banner's settings go with the provider")
+		self.publish("plausible")
+		self.assertNotIn(b"stu-consent", html_of(serve("/")))
+
+	def test_checks_the_privacy_page(self):
+		self.save()
+		messages = lambda level: [p["message"] for p in engine.validate_snapshot(engine.capture(self.website))[level]]  # noqa: E731
+		self.assertTrue(any("privacy page" in m for m in messages("warnings")))
+		about = self.page("/about-us")
+		self.save(consent_page=about)
+		self.assertFalse(any("privacy page" in m for m in messages("warnings")))
+		status = frappe.db.get_value("Studio Page", about, "status")
+		self.addCleanup(frappe.db.set_value, "Studio Page", about, "status", status, update_modified=False)
+		frappe.db.set_value("Studio Page", about, "status", "Draft", update_modified=False)
+		self.assertTrue(any("cookie banner links to" in m for m in messages("errors")))
+		with self.assertRaises(frappe.ValidationError):
+			frappe.delete_doc("Studio Page", about)
+
+	def test_refuses_long_text_and_unknown_pages(self):
+		for bad in ({"consent_text": "x" * 301}, {"consent_page": "no-such-page"}):
+			with self.assertRaises(frappe.ValidationError):
+				self.save(**bad)
+
+	def test_says_when_the_live_website_still_loads_it_for_everyone(self):
+		self.save()
+		self.publish("old kind")
+		real = engine.read_manifest
+		old = lambda pub: {k: v for k, v in real(pub).items() if k != "analytics_consent"}  # noqa: E731
+		with patch.object(engine, "read_manifest", old):
+			self.assertTrue(publish_api.get_status()["analytics"]["live_unasked"])
 
 
 class TestAnalyticsSettings(PublishingCase):
@@ -85,7 +161,7 @@ class TestAnalyticsSettings(PublishingCase):
 		out = website_api.save_analytics(self.rev(), "Google Analytics 4", measurement_id="g-abc123xyz9")
 		row = frappe.db.get_value("Studio Website", self.website, ["analytics_provider", "analytics_domain", "analytics_id"], as_dict=True)
 		self.assertEqual((row.analytics_provider, row.analytics_domain, row.analytics_id), ("Google Analytics 4", None, "G-ABC123XYZ9"))
-		self.assertTrue(any("consent" in n for n in out["notes"]))
+		self.assertTrue(any("asks visitors first" in n for n in out["notes"]))
 		with self.assertRaises(frappe.ValidationError):
 			website_api.save_analytics(self.rev(), "Plausible", "not a domain")
 		website_api.save_analytics(self.rev(), "None")

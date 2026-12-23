@@ -10,7 +10,9 @@ import json
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_to_date, now_datetime
+from frappe.utils import add_to_date, get_datetime, now_datetime
+
+from abenext_studio.licensing.licence import LicensedDocument
 
 
 class StudioConflictError(frappe.ValidationError):
@@ -19,7 +21,7 @@ class StudioConflictError(frappe.ValidationError):
 	http_status_code = 409
 
 
-class StudioDraftDocument(Document):
+class StudioDraftDocument(LicensedDocument):
 	"""Base controller for Studio draft DocTypes: increments draft_rev on every save, from any entry point."""
 
 	def before_insert(self):
@@ -117,10 +119,33 @@ def cas_save(doctype: str, name: str, base_rev, apply_changes) -> Document:
 	"""Compare-and-swap save: lock, check base_rev, apply changes, save (draft_rev + 1), checkpoint."""
 	lock_and_check(doctype, name, base_rev)
 	doc = frappe.get_doc(doctype, name)
+	keep_earlier_state(doc)
 	apply_changes(doc)
 	doc.save()
 	maybe_checkpoint(doc)
 	return doc
+
+
+def keep_earlier_state(doc: Document) -> str | None:
+	"""Keep the draft as it was before a new round of editing starts.
+
+	Checkpoints are taken at most every few minutes, so the last saves of an editing session, and drafts that were
+	never edited before, would otherwise have no version. A new round starts when someone else saves, or when the
+	last save is older than the checkpoint interval."""
+	last = frappe.db.get_value(
+		"Studio Revision",
+		{"ref_doctype": doc.doctype, "ref_name": doc.name},
+		["draft_rev", "creation"],
+		order_by="creation desc, draft_rev desc",
+		as_dict=True,
+	)
+	if last and int(last.draft_rev or 0) == int(doc.draft_rev or 0):
+		return None
+	minutes = _settings_int("revision_checkpoint_minutes", 10)
+	resumed = get_datetime(doc.modified) < add_to_date(now_datetime(), minutes=-minutes)
+	if last and not resumed and doc.modified_by == frappe.session.user:
+		return None
+	return create_revision(doc, "Autosave checkpoint", author=doc.modified_by, at=doc.modified)
 
 
 def _settings_int(field: str, default: int) -> int:
@@ -131,7 +156,9 @@ def _settings_int(field: str, default: int) -> int:
 	return int(value) if value else default
 
 
-def create_revision(doc: Document, reason: str = "Manual") -> str:
+def create_revision(doc: Document, reason: str = "Manual", author: str | None = None, at=None) -> str:
+	"""Keep the document as it is now as a version. `author` and `at` say who made that state and when, if not
+	the current user just now."""
 	data = snapshot(doc)
 	payload = json.dumps(data, default=str, sort_keys=True)
 	rev = frappe.get_doc(
@@ -141,11 +168,13 @@ def create_revision(doc: Document, reason: str = "Manual") -> str:
 			"ref_name": doc.name,
 			"draft_rev": doc.draft_rev,
 			"reason": reason,
-			"author": frappe.session.user,
+			"author": author or frappe.session.user,
 			"size": len(payload.encode()),
 			"data": payload,
 		}
 	).insert(ignore_permissions=True)
+	if at:
+		rev.db_set("creation", at, update_modified=False)
 	prune_revisions(doc.doctype, doc.name)
 	return rev.name
 
@@ -162,6 +191,30 @@ def maybe_checkpoint(doc: Document) -> str | None:
 	if last and last > add_to_date(now_datetime(), minutes=-minutes):
 		return None
 	return create_revision(doc, "Autosave checkpoint")
+
+
+def keep_published(captured_revs: dict) -> int:
+	"""Keep a version of every draft a publication was made from, so what was published can always be put back.
+	Drafts that didn't change since they were last published already have theirs. Call it while the drafts are
+	still the ones that were captured."""
+	have = set(
+		frappe.get_all(
+			"Studio Revision",
+			filters={"reason": "Pre-publish"},
+			fields=["ref_doctype", "ref_name", "draft_rev"],
+			as_list=True,
+		)
+	)
+	kept = 0
+	for key, rev in captured_revs.items():
+		doctype, _sep, name = key.partition(":")
+		if doctype in ("Studio Asset", "Studio Redirect") or (doctype, name, int(rev or 0)) in have:
+			continue
+		if int(frappe.db.get_value(doctype, name, "draft_rev") or 0) != int(rev or 0):
+			continue  # changed while publishing; the next publication keeps it
+		create_revision(frappe.get_doc(doctype, name), "Pre-publish")
+		kept += 1
+	return kept
 
 
 def prune_revisions(doctype: str, name: str) -> int:

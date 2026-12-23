@@ -1,13 +1,14 @@
 import frappe
 from frappe import _
-from frappe.model.document import Document
+
+from abenext_studio.licensing.licence import LicensedDocument
 
 # Set only by the upload pipeline (engine/media.py); edits from Desk or the API can't change them.
 PIPELINE_FIELDS = ("file", "mime", "width", "height", "bytes", "sha256", "original_name", "kind")
 MAX_ALT = 250
 
 
-class StudioAsset(Document):
+class StudioAsset(LicensedDocument):
 	def before_insert(self):
 		if not self.flags.studio_pipeline:
 			frappe.throw(_("Upload images through the Studio media library."))

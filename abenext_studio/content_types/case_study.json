@@ -80,6 +80,8 @@
 			"fieldtype": "Data",
 			"max_length": 60,
 			"description": "The client's line of business in your own words, when it isn't one of your industries."
-		}
+		},
+		{ "fieldname": "seo_title", "label": "Search engine title", "fieldtype": "Data", "max_length": 140, "description": "The title search engines show for this record's page. Empty: the title, then the website's title ending." },
+		{ "fieldname": "seo_description", "label": "Search engine description", "fieldtype": "Small Text", "description": "The description search engines show for this record's page. Empty: the summary." }
 	]
 }

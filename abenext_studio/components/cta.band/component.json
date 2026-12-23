@@ -1,30 +1,78 @@
 {
 	"id": "cta.band",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"name": "Call to action",
 	"category": "cta",
 	"description": "A bold band that asks visitors to take the next step, with a heading, short text and up to two buttons.",
-	"tags": ["conversion", "contact", "banner"],
+	"tags": [
+		"conversion",
+		"contact",
+		"banner"
+	],
 	"engine": ">=1.0.0 <2.0.0",
 	"variants": [
-		{ "id": "centered", "name": "Centred" },
-		{ "id": "split", "name": "Text left, buttons right" }
+		{
+			"id": "centered",
+			"name": "Centred"
+		},
+		{
+			"id": "split",
+			"name": "Text left, buttons right"
+		}
 	],
 	"props_schema": {
 		"type": "object",
-		"required": ["heading"],
+		"required": [
+			"heading"
+		],
 		"properties": {
-			"heading": { "type": "string", "maxLength": 120, "x-role": "content", "x-widget": "textarea", "title": "Heading" },
-			"text": { "type": "string", "maxLength": 280, "x-role": "content", "x-widget": "textarea", "title": "Text" },
-			"primary_cta": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Main button" },
-			"secondary_cta": { "$ref": "#/$defs/cta", "x-role": "content", "title": "Second button" }
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"text": {
+				"type": "string",
+				"maxLength": 280,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Text"
+			},
+			"primary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Main button"
+			},
+			"secondary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Second button"
+			},
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			}
 		},
 		"$defs": {
 			"cta": {
 				"type": "object",
 				"properties": {
-					"label": { "type": "string", "maxLength": 40, "x-widget": "text", "title": "Label" },
-					"target": { "$ref": "studio://link", "x-widget": "link", "title": "Link" }
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
 				}
 			}
 		}
@@ -32,23 +80,80 @@
 	"style_schema": {
 		"type": "object",
 		"properties": {
-			"surface": { "enum": ["brand", "dark", "tint"], "default": "brand", "title": "Background" },
-			"inset": { "type": "boolean", "default": true, "title": "Rounded panel inside the page width" }
+			"surface": {
+				"enum": [
+					"brand",
+					"dark",
+					"tint"
+				],
+				"default": "brand",
+				"title": "Background"
+			},
+			"inset": {
+				"type": "boolean",
+				"default": true,
+				"title": "Rounded panel inside the page width"
+			},
+			"button": {
+				"enum": [
+					"light",
+					"action"
+				],
+				"default": "light",
+				"title": "Main button colour"
+			},
+			"lines": {
+				"type": "boolean",
+				"default": false,
+				"title": "Decorative lines"
+			}
 		}
 	},
-	"responsive": { "hideable": { "secondary_cta": "Second button" } },
+	"responsive": {
+		"hideable": {
+			"secondary_cta": "Second button"
+		}
+	},
 	"animations": {
 		"targets": {
-			"entrance": { "label": "Entrance", "kind": "group", "allowed": ["reveal", "none"], "default": "reveal" }
+			"entrance": {
+				"label": "Entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"lines": {
+				"label": "Decorative lines",
+				"kind": "element",
+				"allowed": [
+					"path-draw",
+					"none"
+				],
+				"default": "path-draw"
+			}
 		}
 	},
-	"a11y": { "landmark": "none", "heading_levels": ["h2"] },
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2"
+		]
+	},
 	"defaults": {
 		"variant": "centered",
 		"props": {
 			"heading": "Ready when you are",
 			"text": "Tell visitors what happens next and make it easy to start.",
-			"primary_cta": { "label": "Contact us", "target": { "type": "anchor", "anchor": "contact" } }
+			"primary_cta": {
+				"label": "Contact us",
+				"target": {
+					"type": "anchor",
+					"anchor": "contact"
+				}
+			}
 		},
 		"style": {}
 	}

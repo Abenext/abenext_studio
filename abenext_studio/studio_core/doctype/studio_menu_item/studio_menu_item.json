@@ -38,10 +38,11 @@
    "fieldname": "link_type",
    "fieldtype": "Select",
    "label": "Link type",
-   "options": "Page\nAnchor\nExternal URL",
+   "options": "Page\nAnchor\nExternal URL\nHeading",
    "default": "Page",
    "reqd": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "description": "Heading: a label without a link, used to name a menu or a group of sub-items."
   },
   {
    "fieldname": "page",
@@ -92,7 +93,7 @@
  "istable": 1,
  "issingle": 0,
  "links": [],
- "modified": "2026-11-29 06:00:00.000000",
+ "modified": "2026-12-14 05:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Menu Item",

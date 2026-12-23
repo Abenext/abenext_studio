@@ -1,11 +1,11 @@
 import frappe
 from frappe import _
-from frappe.model.document import Document
 
+from abenext_studio.licensing.licence import LicensedDocument
 from abenext_studio.engine import content as collections
 
 
-class StudioContentType(Document):
+class StudioContentType(LicensedDocument):
 	def validate(self):
 		self.key = (self.key or "").strip()
 		self.label = (self.label or "").strip()

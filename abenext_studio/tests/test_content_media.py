@@ -565,7 +565,8 @@ class TestPublishContentAndMedia(ContentMediaCase):
 			summary="Made to order for every occasion.",
 			body="<p>Tiered, layered and lovely.</p>",
 		)
-		self.service("Bread subscriptions", summary="A fresh loaf every Saturday.")
+		self.service("Bread subscriptions", summary="A fresh loaf every Saturday.", seo_title="Weekly bread delivery",
+			seo_description="Fresh bread at your door.")  # fmt: skip
 		self.service("Secret menu", status="Draft", summary="Not ready yet.")
 		self.service("Old classes", status="Archived")
 		self.add_sections(self.cards())
@@ -591,7 +592,10 @@ class TestPublishContentAndMedia(ContentMediaCase):
 		self.assertIn("Celebration cakes", page)
 		self.assertIn("Tiered, layered and lovely.", page)
 		self.assertIn("<title>Celebration cakes · ", page)
-		self.assertIsNotNone(serve("/services/bread-subscriptions"))
+		bread = html_of(serve("/services/bread-subscriptions")).decode()
+		self.assertIn("<title>Weekly bread delivery</title>", bread, "a record's own search engine title")
+		self.assertIn('<meta name="description" content="Fresh bread at your door.">', bread)
+		self.assertEqual(bread.count("Weekly bread delivery"), 2, "title and og:title only, never on the page")
 		self.assertIsNone(serve("/services/secret-menu"), "drafts get no page")
 		routes = engine.read_manifest(frappe.get_doc("Studio Publication", pub))["routes"]
 		self.assertEqual(routes["/services/celebration-cakes"]["record"], cake["name"])

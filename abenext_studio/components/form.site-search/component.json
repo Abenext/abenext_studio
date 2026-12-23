@@ -1,0 +1,185 @@
+{
+	"id": "form.site-search",
+	"version": "1.0.0",
+	"name": "Search box",
+	"category": "content",
+	"description": "A heading and a search box that sends visitors to a search page on this site (such as the Help Center), with an optional list of links beside it. Works without JavaScript.",
+	"tags": [
+		"search",
+		"help",
+		"links"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "split",
+			"name": "Search beside a list of links"
+		},
+		{
+			"id": "stacked",
+			"name": "Search only"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"action"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 140,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 500,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"action": {
+				"type": "string",
+				"maxLength": 80,
+				"pattern": "^/[a-z0-9/-]*$",
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Search page address (for example /help)"
+			},
+			"param": {
+				"type": "string",
+				"maxLength": 20,
+				"pattern": "^[a-z_]{1,20}$",
+				"default": "q",
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Name of the search field"
+			},
+			"label": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Label for screen readers"
+			},
+			"placeholder": {
+				"type": "string",
+				"maxLength": 80,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Hint inside the box"
+			},
+			"button_label": {
+				"type": "string",
+				"maxLength": 30,
+				"default": "Search",
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Button"
+			},
+			"links": {
+				"type": "array",
+				"maxItems": 6,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Links beside the search",
+				"items": {
+					"$ref": "#/$defs/link"
+				}
+			}
+		},
+		"$defs": {
+			"link": {
+				"type": "object",
+				"required": [
+					"title",
+					"target"
+				],
+				"properties": {
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 80,
+						"x-widget": "text",
+						"title": "Title"
+					},
+					"text": {
+						"type": "string",
+						"maxLength": 160,
+						"x-widget": "text",
+						"title": "Short line"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "default",
+				"title": "Background"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"links": {
+				"label": "Links",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "stacked",
+		"props": {
+			"heading": "Find an answer",
+			"action": "/help",
+			"placeholder": "Search"
+		},
+		"style": {}
+	}
+}

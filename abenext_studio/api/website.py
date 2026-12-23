@@ -1,17 +1,23 @@
 """Website-level Studio API: overview, creation and business details."""
 
+import re
+from urllib.parse import urlsplit
+
 import frappe
 from frappe import _
 from frappe.utils import get_fullname
 
-from abenext_studio.api._util import get_website_name, only_keys, parse
-from abenext_studio.engine import analytics
+from abenext_studio.api import enquiries
+from abenext_studio.api._util import get_website_name, only_keys, parse, plain
+from abenext_studio.engine import analytics, robots, seo
 from abenext_studio.engine.revisions import cas_save
-from abenext_studio.permissions import require_capability
+from abenext_studio.licensing.licence import licensed
+from abenext_studio.permissions import has_capability, require_capability
 
 WEBSITE_FIELDS = (
 	"website_name", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp",
 	"address", "social_links", "theme", "home_page", "primary_domain",
+	"title_suffix",
 )  # fmt: skip
 
 
@@ -33,6 +39,7 @@ def website_payload(doc) -> dict:
 		"contact_phone": doc.contact_phone,
 		"whatsapp": doc.whatsapp,
 		"address": doc.address,
+		"title_suffix": doc.title_suffix,
 		"social_links": [{"network": r.network, "url": r.url} for r in doc.social_links],
 		"draft_rev": doc.draft_rev,
 		"live_publication": doc.get("live_publication"),
@@ -155,11 +162,13 @@ def get_overview() -> dict:
 			"menus": frappe.db.count("Studio Menu", {"website": name}),
 		},
 		"checklist": checklist(doc),
+		"enquiries": enquiries.summary() if has_capability("view_analytics") or has_capability("manage_enquiries") else None,
 		"analytics": analytics.describe(analytics.settings_of(doc)),
 	}
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def create_website(website_name: str, slug: str | None = None, idempotency_key: str | None = None) -> dict:
 	"""Create the site's website with a starting theme, home page and menus (Studio Administrator).
 
@@ -185,12 +194,43 @@ def create_website(website_name: str, slug: str | None = None, idempotency_key: 
 	return {"name": doc.name, "created": True}
 
 
+def _social_links(rows) -> list[dict]:
+	"""One link per network, each a web address."""
+	out, seen = [], set()
+	for row in rows or []:
+		network, url = (row.get("network") or "").strip(), (row.get("url") or "").strip()
+		if not url:
+			frappe.throw(_("{0}: enter the address of the profile, or remove the row.").format(network or _("Social link")))
+		parts = urlsplit(url)
+		if parts.scheme not in ("https", "http") or "." not in (parts.hostname or "") or re.search(r"\s", url):
+			frappe.throw(_("{0}: enter a full web address that starts with https://.").format(network))
+		if network in seen and network != "Other":
+			frappe.throw(_("{0} is listed twice.").format(network))
+		seen.add(network)
+		out.append({"network": network, "url": url})
+	return out
+
+
+def _domain(value) -> str | None:
+	"""A plain host name. The site's own name is always fine, so test sites work too."""
+	value = (value or "").strip().lower()
+	value = re.sub(r"^https?://", "", value).rstrip("/")
+	if value and value != frappe.local.site and not analytics._DOMAIN.match(value):
+		frappe.throw(_("Enter a domain such as example.com, without a path."))
+	return value or None
+
+
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_website(base_rev: int | None, changes) -> dict:
 	"""Save business details (content) or theme/home page/domain (design; checked by the controller)."""
 	require_capability("edit_content")
 	name = get_website_name()
 	changes = only_keys(parse(changes, {}), WEBSITE_FIELDS, _("Website settings"))
+	if "social_links" in changes:
+		changes["social_links"] = _social_links(changes["social_links"])
+	if "primary_domain" in changes:
+		changes["primary_domain"] = _domain(changes["primary_domain"])
 
 	def apply(doc):
 		for key, value in changes.items():
@@ -214,17 +254,28 @@ def get_analytics() -> dict:
 		**analytics.settings_of(doc),
 		**analytics.describe(analytics.settings_of(doc)),
 		"providers": list(analytics.PROVIDERS),
+		"consent_default": analytics.CONSENT_TEXT,
+		"consent_max": analytics.CONSENT_TEXT_MAX,
+		"pages": frappe.get_all(
+			"Studio Page",
+			filters={"website": doc.name, "page_type": ["!=", "Collection detail"]},
+			fields=["name", "title", "route", "status"],
+			order_by="title asc",
+		),
 		"draft_rev": doc.draft_rev,
 	}
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def save_analytics(
 	base_rev: int | None,
 	provider: str,
 	domain: str | None = None,
 	host: str | None = None,
 	measurement_id: str | None = None,
+	consent_text: str | None = None,
+	consent_page: str | None = None,
 ) -> dict:
 	"""Turn analytics on, change it or turn it off (Studio Administrator). Takes effect with the next publication;
 	fields for other providers are cleared so nothing unused stays stored."""
@@ -234,6 +285,8 @@ def save_analytics(
 		"domain": (domain or "").strip().lower(),
 		"host": (host or "").strip().rstrip("/"),
 		"id": (measurement_id or "").strip().upper(),
+		"consent_text": " ".join(plain(consent_text or "").split()),
+		"consent_page": consent_page or None,
 	}
 	errors = analytics.validate(settings)
 	if errors:
@@ -246,7 +299,46 @@ def save_analytics(
 		doc.analytics_domain = settings["domain"] if plausible else None
 		doc.analytics_host = settings["host"] if plausible and settings["host"] else None
 		doc.analytics_id = settings["id"] if ga else None
+		doc.consent_text = settings["consent_text"] or None if ga else None
+		doc.consent_page = settings["consent_page"] if ga else None
 
 	cas_save("Studio Website", get_website_name(), base_rev, apply)
 	return get_analytics()
 
+
+
+def _indexable_routes(website: str) -> list[str]:
+	"""Addresses of the pages that will be published and aren't hidden from search engines."""
+	return frappe.get_all(
+		"Studio Page",
+		filters={"website": website, "status": "Included", "noindex": 0, "page_type": ["!=", "Collection detail"]},
+		pluck="route",
+		order_by="route asc",
+	)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_robots() -> dict:
+	"""The website's own robots.txt text, the standard text it replaces and what visitors get after publishing."""
+	require_capability("administer")
+	doc = frappe.get_doc("Studio Website", get_website_name())
+	text = doc.robots_txt or ""
+	info = {"domain": (doc.primary_domain or "").strip().lower()}
+	return {
+		"text": text,
+		"standard": seo.robots_txt(info),
+		"result": seo.robots_txt({**info, "robots_txt": text}),
+		"warnings": robots.warnings(text, _indexable_routes(doc.name)),
+		"other_app": seo.other_owner("robots.txt"),
+		"draft_rev": doc.draft_rev,
+	}
+
+
+@frappe.whitelist(methods=["POST"])
+@licensed
+def save_robots(base_rev: int | None, text: str | None = None) -> dict:
+	"""Save the website's own robots.txt text; empty goes back to the standard text. Takes effect with the next
+	publication (Studio Administrator)."""
+	require_capability("administer")
+	cas_save("Studio Website", get_website_name(), base_rev, lambda doc: doc.set("robots_txt", text or None))
+	return get_robots()

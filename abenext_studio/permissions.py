@@ -26,7 +26,7 @@ STUDIO_ROLES = (
 ROLE_DESCRIPTIONS = {
 	STUDIO_ADMINISTRATOR: "Full control of Abenext Studio: settings, roles, integrations, template packages and retention.",
 	WEBSITE_DESIGNER: "Designs pages, sections, layout, style, motion, menus and the website theme.",
-	CONTENT_EDITOR: "Edits text, images and business content without changing layout or design.",
+	CONTENT_EDITOR: "Edits text, images and business content without changing layout or design, and answers enquiries.",
 	WEBSITE_PUBLISHER: "Publishes the website, rolls back publications and checks domains.",
 	MEDIA_MANAGER: "Uploads, organises, replaces and archives media.",
 	ANALYTICS_VIEWER: "Reads the website overview and enquiry counts.",
@@ -44,6 +44,12 @@ CAPABILITIES = {
 	"manage_templates": (STUDIO_ADMINISTRATOR, WEBSITE_DESIGNER),
 	"manage_integrations": (STUDIO_ADMINISTRATOR,),
 	"administer": (STUDIO_ADMINISTRATOR,),
+	# visitors' messages hold personal details
+	"manage_enquiries": (STUDIO_ADMINISTRATOR, CONTENT_EDITOR),
+	# read clients' comments on the draft website, answer them and mark them done
+	"manage_reviews": (STUDIO_ADMINISTRATOR, WEBSITE_DESIGNER, CONTENT_EDITOR, WEBSITE_PUBLISHER),
+	# let people without a login see the drafts
+	"share_drafts": (STUDIO_ADMINISTRATOR, WEBSITE_DESIGNER, WEBSITE_PUBLISHER),
 	"view_analytics": (STUDIO_ADMINISTRATOR, ANALYTICS_VIEWER, WEBSITE_PUBLISHER),
 }
 

@@ -10,6 +10,7 @@ from abenext_studio.api._util import get_website_name
 from abenext_studio.engine import preview_tokens
 from abenext_studio.engine import publish as engine
 from abenext_studio.engine.public_runtime import live_info
+from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
 
 ROUTING_OPTIONS = ("Off", "Studio pages", "Studio pages and home page")
@@ -47,6 +48,7 @@ def _pending_changes(website: str) -> list[dict]:
 		("Studio Page", "title", {"website": website, "status": "Included"}),
 		("Studio Theme", "theme_name", {"website": website}),
 		("Studio Menu", "menu_name", {"website": website}),
+		("Studio Block", "title", {"website": website}),
 	):
 		for r in frappe.get_all(
 			doctype, filters=filters, fields=["name", label, "draft_rev", "published_rev"]
@@ -77,7 +79,29 @@ def _pending_changes(website: str) -> list[dict]:
 				)
 	if (w.draft_rev or 0) != (w.published_rev or 0):
 		changes.append({"doctype": "Studio Website", "name": website, "label": _("Website details")})
+	changes += _pending_redirects(website, revs)
 	changes += _pending_content(website, revs if w.live_publication else {})
+	return changes
+
+
+def _pending_redirects(website: str, live_revs: dict) -> list[dict]:
+	"""Redirects that differ from the live publication, compared with what it captured (so also after a rollback)."""
+	from abenext_studio.engine.redirects import active_rows
+
+	changes, active = [], set()
+	for r in active_rows(website):
+		key = f"Studio Redirect:{r.name}"
+		active.add(key)
+		if live_revs.get(key) != (r.draft_rev or 0):
+			changes.append(
+				{"doctype": "Studio Redirect", "name": r.name, "label": _("Redirect from {0}").format(r.from_path)}
+			)
+	for key in live_revs:
+		if key.startswith("Studio Redirect:") and key not in active:
+			name = key.partition(":")[2]
+			source = frappe.db.get_value("Studio Redirect", name, "from_path")
+			label = _("Redirect from {0} (will be removed)").format(source) if source else _("A deleted redirect (will be removed)")
+			changes.append({"doctype": "Studio Redirect", "name": name, "label": label})
 	return changes
 
 
@@ -117,7 +141,7 @@ def get_status() -> dict:
 	w = frappe.db.get_value(
 		"Studio Website",
 		website,
-		["live_publication", "live_seq", "public_routing", "website_name"],
+		["live_publication", "live_seq", "public_routing", "website_name", "primary_domain"],
 		as_dict=True,
 	)
 	pubs = frappe.get_all(
@@ -140,6 +164,7 @@ def get_status() -> dict:
 		"website_name": w.website_name,
 		"live": _summary(live) if live else None,
 		"routing": w.public_routing or "Studio pages",
+		"domain": (w.primary_domain or frappe.local.site).strip().lower(),
 		"routing_options": ROUTING_OPTIONS,
 		"public_routes": routes,
 		"pending": _pending_changes(website),
@@ -151,6 +176,20 @@ def get_status() -> dict:
 		"can_publish": has_capability("publish"),
 		"can_administer": has_capability("administer"),
 		"analytics": _analytics_state(website, live),
+		"robots": _robots_state(website, info),
+	}
+
+
+def _robots_state(website: str, info: dict) -> dict:
+	"""Whether the website has its own robots.txt text, whether it's live, and whether another app answers instead."""
+	from abenext_studio.engine import seo
+
+	text = frappe.db.get_value("Studio Website", website, "robots_txt") or ""
+	return {
+		"custom": bool(text),
+		"live_custom": bool(info.get("robots_txt")),
+		"is_live": text == (info.get("robots_txt") or ""),
+		"other_app": seo.other_owner("robots.txt"),
 	}
 
 
@@ -161,10 +200,14 @@ def _analytics_state(website: str, live) -> dict:
 	doc = frappe.get_doc("Studio Website", website)
 	state = analytics.describe(analytics.settings_of(doc))
 	state["live_provider"] = None
+	state["live_unasked"] = False
 	if live:
 		try:
-			state["live_provider"] = engine.read_manifest(frappe.get_doc("Studio Publication", live.name)).get(
-				"analytics", analytics.NONE
+			manifest = engine.read_manifest(frappe.get_doc("Studio Publication", live.name))
+			state["live_provider"] = manifest.get("analytics", analytics.NONE)
+			# Published before the cookie banner existed: that publication loads the provider for everyone.
+			state["live_unasked"] = state["live_provider"] in analytics.NEEDS_CONSENT and not manifest.get(
+				"analytics_consent"
 			)
 		except Exception:
 			state["live_provider"] = None
@@ -189,6 +232,7 @@ def _readable(fn, *args, **kwargs):
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def publish(note: str | None = None) -> dict:
 	require_capability("publish")
 	name = _readable(engine.publish, get_website_name(), note=(note or "").strip() or None)
@@ -197,6 +241,7 @@ def publish(note: str | None = None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def rollback(publication: str, base_live: str | None = None) -> dict:
 	require_capability("publish")
 	name = _readable(engine.rollback, get_website_name(), publication, base_live or None)
@@ -204,6 +249,7 @@ def rollback(publication: str, base_live: str | None = None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+@licensed
 def set_pinned(publication: str, pinned: int | bool) -> dict:
 	require_capability("publish")
 	if frappe.db.get_value("Studio Publication", publication, "website") != get_website_name():

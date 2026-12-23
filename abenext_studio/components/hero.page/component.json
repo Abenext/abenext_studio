@@ -1,0 +1,259 @@
+{
+	"id": "hero.page",
+	"version": "1.0.0",
+	"name": "Page header",
+	"category": "hero",
+	"description": "The top of an inner page: breadcrumb, status tags, heading, introduction, buttons, and either an 'at a glance' card or a photo. Can add Product or Service data for search engines.",
+	"tags": [
+		"header",
+		"breadcrumb",
+		"product",
+		"service"
+	],
+	"engine": ">=1.0.0 <2.0.0",
+	"variants": [
+		{
+			"id": "card",
+			"name": "With an 'at a glance' card"
+		},
+		{
+			"id": "photo",
+			"name": "With a photo"
+		},
+		{
+			"id": "plain",
+			"name": "Text only"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"heading"
+		],
+		"properties": {
+			"breadcrumbs": {
+				"type": "array",
+				"maxItems": 4,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Breadcrumb",
+				"items": {
+					"$ref": "#/$defs/crumb"
+				}
+			},
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"tags": {
+				"type": "array",
+				"maxItems": 3,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Status tags",
+				"items": {
+					"$ref": "#/$defs/tag"
+				}
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 400,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"text": {
+				"type": "string",
+				"maxLength": 700,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "More text"
+			},
+			"primary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Main button"
+			},
+			"secondary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Second button"
+			},
+			"card": {
+				"$ref": "#/$defs/card",
+				"x-role": "content",
+				"title": "At a glance card"
+			},
+			"image": {
+				"$ref": "studio://image",
+				"x-role": "content",
+				"x-widget": "image",
+				"title": "Photo"
+			},
+			"schema_type": {
+				"enum": [
+					"none",
+					"SoftwareApplication",
+					"Service"
+				],
+				"default": "none",
+				"x-role": "content",
+				"x-widget": "select",
+				"title": "Data for search engines"
+			}
+		},
+		"$defs": {
+			"crumb": {
+				"type": "object",
+				"required": [
+					"label"
+				],
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			},
+			"tag": {
+				"type": "object",
+				"required": [
+					"label"
+				],
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 30,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"tone": {
+						"enum": [
+							"live",
+							"dev",
+							"neutral"
+						],
+						"x-widget": "select",
+						"title": "Badge colour"
+					}
+				}
+			},
+			"card": {
+				"type": "object",
+				"properties": {
+					"icon": {
+						"$ref": "studio://icon",
+						"x-widget": "icon",
+						"title": "Icon"
+					},
+					"title": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Title"
+					},
+					"points": {
+						"type": "array",
+						"maxItems": 8,
+						"x-widget": "list",
+						"title": "Points",
+						"items": {
+							"type": "string",
+							"maxLength": 120
+						}
+					},
+					"note": {
+						"type": "string",
+						"maxLength": 240,
+						"x-widget": "textarea",
+						"title": "Note"
+					}
+				}
+			},
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 60,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"soft",
+					"default",
+					"alt",
+					"tint"
+				],
+				"default": "soft",
+				"title": "Background"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"entrance": {
+				"label": "Text entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"aside": {
+				"label": "Card or photo entrance",
+				"kind": "element",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h1"
+		]
+	},
+	"defaults": {
+		"variant": "plain",
+		"props": {
+			"heading": "Page title",
+			"lead": "One or two sentences about this page."
+		},
+		"style": {}
+	}
+}

@@ -147,7 +147,7 @@ function replay() {
 				<p class="mo-note"><StudioIcon name="Info" :size="16" />Presets are registered code, not editor-supplied JavaScript. Content stays visible if motion fails or scripts are blocked.</p>
 				<p class="mo-small">
 					<template v-if="reduced">Your device asks for reduced motion, so previews show the final state, exactly as visitors with this setting will see it.</template>
-					<template v-else>Visitors who prefer reduced motion see the final state instead. Choosing motion for a section comes with the visual editor.</template>
+					<template v-else>Visitors who prefer reduced motion see the final state instead. Choose motion for a section in the visual editor.</template>
 				</p>
 			</StudioCard>
 		</div>

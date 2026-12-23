@@ -1,6 +1,6 @@
 <script setup>
 import { NAV_GROUPS } from "@/lib/nav";
-import { can } from "@/lib/boot";
+import { boot, can } from "@/lib/boot";
 import StudioIcon from "./StudioIcon.vue";
 import StudioLogo from "./StudioLogo.vue";
 
@@ -42,12 +42,13 @@ function locked(item) {
 							class="stu-nav__item"
 							:class="{ 'is-locked': locked(item) }"
 							:title="collapsed && !mobile ? item.label : undefined"
-							:aria-label="collapsed && !mobile ? item.label : undefined"
+							:aria-label="collapsed && !mobile ? item.label + (item.badge && boot[item.badge] ? `, ${boot[item.badge]} new` : '') : undefined"
 							exact-active-class="is-active"
 							@click="emit('navigate')"
 						>
 							<StudioIcon :name="item.icon" :size="18" />
 							<span class="stu-nav__text">{{ item.label }}</span>
+							<span v-if="item.badge && boot[item.badge]" class="stu-nav__count">{{ boot[item.badge] > 99 ? "99+" : boot[item.badge] }}<span class="stu-sr-only"> new</span></span>
 							<StudioIcon v-if="locked(item) && !(collapsed && !mobile)" name="Lock" :size="13" class="stu-nav__lock" />
 						</router-link>
 					</li>
@@ -188,6 +189,27 @@ ul {
 	text-align: left;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+.stu-nav__count {
+	flex: none;
+	min-width: 20px;
+	padding: 4px 6px;
+	border-radius: 10px;
+	background: var(--stu-action);
+	color: #fff;
+	font: 700 11px/1 var(--stu-font-ui);
+	text-align: center;
+}
+.is-collapsed .stu-nav__item {
+	position: relative;
+}
+.is-collapsed .stu-nav__count {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	min-width: 16px;
+	padding: 3px 4px;
+	font-size: 10px;
 }
 .stu-nav__lock {
 	flex: none;

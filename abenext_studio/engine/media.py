@@ -8,7 +8,7 @@ Upload
 
 Storage (nothing here is public)
     original   a private Frappe File attached to the Studio Asset (/private/files/…)
-    sizes      sites/<site>/private/studio/media/<sha256>.webp, named by their content, written once
+    sizes      sites/<site>/private/files/studio/media/<sha256>.webp, named by their content, written once
 
 Drafts and previews show sizes through /studio-preview/media/<asset>, which needs a Studio login. A
 publication copies only the sizes it uses to /files/studio/a/<sha256>.webp (engine/assets.py), so a draft
@@ -26,6 +26,9 @@ import warnings
 
 import frappe
 from frappe import _
+
+from abenext_studio.engine import storage
+from abenext_studio.licensing.licence import licensed
 
 WIDTHS = (480, 960, 1600, 2400)
 MAX_PIXELS = 40_000_000  # about 7700 x 5200
@@ -169,7 +172,7 @@ def process(data: bytes) -> dict:
 
 
 def private_dir() -> str:
-	return frappe.get_site_path("private", "studio", "media")
+	return os.path.join(storage.private_root(), "media")
 
 
 def private_path(sha: str) -> str | None:
@@ -268,6 +271,7 @@ def _apply(asset, data: bytes, filename: str, info: dict):
 	asset.status = "Ready"
 
 
+@licensed
 def create_asset(data: bytes, filename: str, title: str | None = None, alt: str | None = None, website=None):
 	info = process(data)
 	_check_quota(len(data) + sum(s["bytes"] for s in info["sizes"]))
@@ -283,6 +287,7 @@ def create_asset(data: bytes, filename: str, title: str | None = None, alt: str 
 	return asset
 
 
+@licensed
 def replace_asset(asset, data: bytes, filename: str):
 	"""New image for the same asset: drafts show it at once, publications keep their own copies."""
 	info = process(data)
@@ -331,6 +336,15 @@ def references(asset: str) -> dict:
 		page = frappe.db.get_value("Studio Page", row[0], ["name", "title", "route"], as_dict=True)
 		if page and _page_uses(page.name, asset):
 			pages.append(page)
+	for b in frappe.get_all("Studio Block", filters={"props": ["like", like]}, fields=["name", "title", "component", "component_version", "props"]):
+		if _uses(b, asset):
+			pages.append(frappe._dict(name=b.name, title=b.title, route=""))
+	for w in frappe.get_all(
+		"Studio Website",
+		or_filters={"organization_logo": asset, "logo_on_dark": asset, "favicon": asset},
+		fields=["name", "website_name"],
+	):
+		pages.append(frappe._dict(name=w.name, title=f"Branding of {w.website_name}", route=""))
 	records = []
 	from abenext_studio.engine import content as collections
 
@@ -359,28 +373,34 @@ def references(asset: str) -> dict:
 
 
 def _page_uses(page: str, asset: str) -> bool:
+	return any(
+		_uses(s, asset)
+		for s in frappe.get_all(
+			"Studio Page Section",
+			filters={"parent": page, "parenttype": "Studio Page"},
+			fields=["component", "component_version", "props"],
+		)
+	)
+
+
+def _uses(row, asset: str) -> bool:
+	"""Does this section's (or shared block's) settings show the image?"""
 	import json
 
 	from abenext_studio.engine import schema as S
 	from abenext_studio.engine.registry import get_registry
 
-	reg = get_registry()
-	for s in frappe.get_all(
-		"Studio Page Section",
-		filters={"parent": page, "parenttype": "Studio Page"},
-		fields=["component", "component_version", "props"],
-	):
-		comp = reg.resolve(s.component, s.component_version)
-		if not comp or not s.props:
-			continue
-		try:
-			props = json.loads(s.props)
-		except ValueError:
-			continue
-		for image in S.collect(props, comp.props_schema, "studio://image"):
-			if isinstance(image, dict) and image.get("asset") == asset:
-				return True
-	return False
+	comp = get_registry().resolve(row.component, row.component_version)
+	if not comp or not row.props:
+		return False
+	try:
+		props = json.loads(row.props)
+	except ValueError:
+		return False
+	return any(
+		isinstance(image, dict) and image.get("asset") == asset
+		for image in S.collect(props, comp.props_schema, "studio://image")
+	)
 
 
 def asset_payload(asset, with_references: bool = False) -> dict:

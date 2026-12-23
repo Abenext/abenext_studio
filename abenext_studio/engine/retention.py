@@ -97,7 +97,11 @@ def purge_unreferenced_files() -> int:
 
 
 def daily():
-	"""Scheduler entry point."""
+	"""Scheduler entry point. Nothing is removed while Studio is view-only."""
+	from abenext_studio.licensing.licence import is_read_only
+
+	if is_read_only():
+		return
 	for website in frappe.get_all("Studio Website", pluck="name"):
 		try:
 			purge(website)
