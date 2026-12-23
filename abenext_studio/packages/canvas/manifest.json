@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "canvas",
  "name": "Canvas",
- "version": "0.1.0",
+ "version": "1.0.0",
  "summary": "A bold, colourful website for print shops, makers and small brands: picture collage, products with categories and their own pages, how ordering works, and quote requests that name the product.",
  "author": {
   "name": "Abenext",
@@ -20,7 +20,7 @@
   "retail"
  ],
  "motion_level": "medium",
- "status": "concept",
+ "status": "production",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {

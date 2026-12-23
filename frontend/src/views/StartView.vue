@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
 							<div><dt>Look</dt><dd class="st-look"><i :style="{ background: brand }" aria-hidden="true"></i>{{ form.look.logo ? "Your logo" : "Name instead of a logo" }}</dd><dd><button type="button" class="sc-link" @click="go('look')">Change<span class="stu-sr-only"> the look</span></button></dd></div>
 							<div><dt>Parts</dt><dd>{{ ["Home", "Contact", ...partNames].join(", ") }}</dd><dd><button type="button" class="sc-link" @click="go('parts')">Change<span class="stu-sr-only"> the parts</span></button></dd></div>
 						</dl>
-						<p class="sc-small">The template brings sample texts, services and projects. Studio won't publish sample records until you replace them. The sample texts on the pages you check yourself, so read every page before you publish.</p>
+						<p class="sc-small">The template brings sample texts, services and projects. Studio won't publish sample records until you replace them. Before you publish, it also lists the pages that still have the template's texts, so you can check that they're true for you.</p>
 					</div>
 
 					<p v-if="state.error" class="sc-problem" role="alert"><StudioIcon name="CircleAlert" :size="16" /><span>{{ state.error }} <button v-if="state.conflict" type="button" class="sc-link" @click="load">Load the answers</button></span></p>

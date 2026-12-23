@@ -34,7 +34,7 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from abenext_studio.engine import blocks, brand, fonts, language, leases, redirects, robots
+from abenext_studio.engine import blocks, brand, fonts, language, leases, leftovers, redirects, robots
 from abenext_studio.engine import schema as S
 from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
@@ -473,6 +473,10 @@ def validate_snapshot(snap: dict) -> dict:
 	indexable = [r for r in sorted(seen_routes) if r not in hidden]
 	for message in redirect_warnings + [f"robots.txt: {m}" for m in robots.warnings(robots_txt, indexable)]:
 		add(warnings, message)
+	left_errors, left_warnings = leftovers.find(snap)
+	for bucket, rows in ((errors, left_errors), (warnings, left_warnings)):
+		for page, section, message in rows:
+			add(bucket, message, page, section)
 	return {"errors": errors, "warnings": warnings, "ok": not errors}
 
 

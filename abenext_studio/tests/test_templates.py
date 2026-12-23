@@ -6,6 +6,7 @@ Destructive like the other Studio suites: run on a test site.
 import json
 import os
 import re
+from unittest.mock import patch
 
 import frappe
 
@@ -78,8 +79,13 @@ class TestTemplates(StudioTestCase):
 	def test_concepts_install_only_in_developer_mode_and_only_without_a_website(self):
 		frappe.conf.developer_mode = 0
 		try:
-			info = next(t for t in templates_api.list_templates()["templates"] if t["id"] == "elevate")
-			self.assertFalse(info["installable"])
+			ready = {t["id"] for t in templates_api.list_templates()["templates"] if t["installable"]}
+			self.assertTrue({"elevate", "canvas", "forge"} <= ready, "approved by the owner for customers' sites")
+			concept = packages.load("elevate")
+			concept["manifest"]["status"] = "concept"
+			self.assertFalse(packages.summary(concept)["installable"])
+			with patch.object(packages, "load", return_value=concept), self.assertRaisesRegex(packages.PackageError, "concept"):
+				packages.create_website("elevate", idempotency_key="concept")
 		finally:
 			frappe.conf.developer_mode = 1
 		with self.assertRaises(packages.PackageError):

@@ -4,6 +4,10 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Changed (templates)
+- Elevate, Canvas and Forge are production templates (1.0.0) and can be used on every site.
+- The checks before publishing point out texts, example figures and names that are still the template's. Values left open, such as "Add your size", stop the publication.
+
 ### Added (who else is editing)
 - The page list, visual editor, content, menus and Branding show who else is editing the same thing; the editor also shows the section.
 - When someone else saves, the visual editor shows their version by itself if you have nothing unsaved.
