@@ -3,6 +3,7 @@
    compatibility report, where its pages will go on this site, and creating the website from one. */
 import { computed, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
+import { serverDate } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
@@ -79,7 +80,7 @@ const blockReason = computed(() => {
 	return "";
 });
 function when(s) {
-	return s ? new Date(s.replace(" ", "T")).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
+	return s ? serverDate(s).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 }
 </script>
 

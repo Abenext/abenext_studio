@@ -159,3 +159,9 @@ a:hover { color: var(--stu-link-hover); }
 	.stu-app__val { display: none; }
 	.stu-app__score { grid-template-columns: 1fr; }
 }
+
+/* Price and stock from ERPNext (engine/erp_products.py) */
+.stu-stock { display: inline-flex; align-items: center; gap: 7px; color: var(--stu-ink-muted); font-size: var(--stu-fs-small); font-weight: 600; }
+.stu-stock::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.stu-stock.is-in { color: var(--stu-success); }
+.stu-surface-dark .stu-stock { color: inherit; }

@@ -725,6 +725,9 @@ def on_record_trash(doc, method=None):
 	if is_collection_doctype(doc.doctype):
 		guard_record(doc)
 		frappe.db.delete("Studio Revision", {"ref_doctype": doc.doctype, "ref_name": doc.name})
+		from abenext_studio.engine import erp_products
+
+		erp_products.forget(doc.name)
 
 
 def record_values(doc_or_dict, fields: list[dict]) -> dict:

@@ -47,7 +47,8 @@ doc_events = {
 	"*": {
 		"validate": "abenext_studio.engine.content.on_record_validate",
 		"on_trash": "abenext_studio.engine.content.on_record_trash",
-	}
+	},
+	"Item": {"after_rename": "abenext_studio.engine.erp_products.item_renamed"},
 }
 
 # Rebuild the component and animation registries after `bench clear-cache`.

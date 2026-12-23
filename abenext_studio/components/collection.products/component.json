@@ -1,6 +1,6 @@
 {
 	"id": "collection.products",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"name": "Products",
 	"category": "cards",
 	"description": "Products from a collection with picture, price text and category. Visitors can show one category at a time. Each product links to its own page.",

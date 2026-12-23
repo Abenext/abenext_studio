@@ -21,7 +21,7 @@
 | ~~K17~~ | 1.4 | Publishing | **Closed by R93 (24 Dec 2026).** Websites with more than 60 pages are published by a background worker | — | — |
 | K18 | 1.4 | Preview | In a preview of an earlier publication, links go to the live website's routes, not to that version | Low | Phase 2 history view |
 | K19 | 1.4 | Tests | The browser check sends two publishes at the same moment, but a fast dev server may finish one before the other starts; overlapping publishes are proven deterministically by the server tests (lease, fencing, lost lease) | Info | — |
-| K20 | 1.4 | Publishing | Forms and live data sources (the manifest's dynamic exceptions, §13.4) don't exist yet | Expected | Forms / data sources milestones |
+| K20 | 1.4 | Publishing | Forms and live data sources (the manifest's dynamic exceptions, §13.4) don't exist yet. Forms exist since 1.6c, ERPNext prices and stock since 3.1; other live data doesn't | Expected | Forms / data sources milestones |
 | K21 | 1.4 | Deployment | Production nginx should serve `/files/studio/a/` with long immutable caching (deployment guide); not configured on any server yet | Info | When Studio is first installed on a server |
 | K22 | 1.4 | Preview | Preview links work only for signed-in Studio users (R30); a client can't review a draft without a login | Medium | Fixed in 2.6 (client review links, R83) |
 | K23 | 1.5 | Media | Partly closed by R89 and R90 (24 Dec 2026): SVG pictures and own fonts can be uploaded. Video and documents (PDF) can't yet | Low | When a client needs them |
@@ -56,7 +56,7 @@
 | K52 | 2.7 | Analytics | The banner follows the website's language since 2.11. Tested with a pretended Google script, not with a real Google Analytics account | Low | Check with a real account before the first client uses it |
 | ~~K53~~ | 2.8 | Templates | **Closed by R92 (24 Dec 2026).** Elevate, Canvas and Forge are production templates | — | — |
 | ~~K54~~ | 2.8 | Start wizard | **Closed by R92 (24 Dec 2026).** The checks before publishing list the pages that still have the template's texts | — | — |
-| K55 | 2.9 | Products | Products are typed in Studio; they don't come from ERPNext items, and there's no cart or payment | Low | ERPNext products, later on the roadmap |
+| K55 | 2.9 | Products | ~~Products are typed in Studio; they don't come from ERPNext items~~ **Fixed in 3.1** (R94). There's still no cart or payment | — | — |
 | K56 | 2.10 | Enquiry form | Visitors can't attach a file, such as a drawing, to an enquiry. Forge says the drawing is asked for by email | Medium | File uploads in the enquiry form, with size and type limits and a virus check |
 | K57 | 2.11 | Languages | The Arabic and Urdu fixed words weren't checked by a native speaker yet | Medium | A native speaker reads `engine/language.py` before the first Arabic or Urdu website goes live |
 | K58 | 2.11 | Languages | One website has one language: no language switch and no translated copies of a page. Studio itself and the client review bar are in English, and the templates' sample texts too | Medium | Two languages per website, if clients ask |
@@ -64,3 +64,4 @@
 | K60 | 2.12 | Fonts and SVG | An own font is sent whole, not split by script, so a very large one slows the first visit. An SVG's animations are left out, and its text needs to be outlined (Studio says so). Own fonts don't count towards the media limit | Low | Split large fonts into parts, if a client has one |
 | K61 | 2.13 | Editor | Two people can't work in the same page at the same moment like in a shared document: whoever saves second gets the conflict notice if both had unsaved changes. Page settings (title, address, SEO) and the Settings screen don't show who else is there | Low | Merge changes per section, if teams need it |
 | K62 | 2.14 | Publishing | Every publication draws every page again: 1,500 pages take about 50 seconds. The check before publishing still runs in the request | Low | Reuse unchanged pages, if a client has several thousand |
+| K63 | 3.1 | ERPNext products | The website must be on the same site as ERPNext. A product list shows at most 48 products. Taxes aren't added to prices, and prices aren't in the structured data for search engines. New items aren't added by themselves. GitHub's tests run without ERPNext, so the 14 tests that need it run locally | Medium | Connection to an ERPNext on another server; an ERPNext job on GitHub |

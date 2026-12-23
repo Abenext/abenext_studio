@@ -1,7 +1,28 @@
 // Small display helpers.
-export function timeAgo(value, now = new Date()) {
+
+// How far a time zone is ahead of UTC at a moment, in milliseconds.
+function zoneOffset(ms, zone) {
+	const parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(ms);
+	const p = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));
+	return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+}
+
+// Frappe sends times in the site's time zone, without saying so. The browser can be in another one.
+export function serverDate(value, zone = globalThis.studio_boot?.environment?.time_zone) {
+	const text = String(value).replace(" ", "T");
+	if (!zone || /(Z|[+-]\d\d:?\d\d)$/.test(text)) return new Date(text);
+	const wall = Date.parse(`${text.includes("T") ? text : `${text}T00:00:00`}Z`);
+	if (Number.isNaN(wall)) return new Date(NaN);
+	try {
+		return new Date(wall - zoneOffset(wall - zoneOffset(wall, zone), zone));
+	} catch (e) {
+		return new Date(text); // a time zone this browser doesn't know
+	}
+}
+
+export function timeAgo(value, now = new Date(), zone = undefined) {
 	if (!value) return "";
-	const date = new Date(String(value).replace(" ", "T"));
+	const date = serverDate(value, zone);
 	const s = Math.round((now - date) / 1000);
 	if (Number.isNaN(s)) return "";
 	if (s < 45) return "just now";

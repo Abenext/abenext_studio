@@ -80,8 +80,26 @@ def _pending_changes(website: str) -> list[dict]:
 	if (w.draft_rev or 0) != (w.published_rev or 0):
 		changes.append({"doctype": "Studio Website", "name": website, "label": _("Website details")})
 	changes += _pending_redirects(website, revs)
+	changes += _pending_erp(w.live_publication)
 	changes += _pending_content(website, revs if w.live_publication else {})
 	return changes
+
+
+def _pending_erp(live: str | None) -> list[dict]:
+	"""What the website may show from ERPNext, compared with what the live publication may show."""
+	from abenext_studio.engine import content, erp_products
+
+	ct = content.get(erp_products.KEY)
+	if not live or not ct:
+		return []
+	now = erp_products.definition(frappe.get_all(ct["doctype"], filters={"studio_status": "Approved"}, pluck="name"))
+	try:
+		was = engine.read_manifest(frappe.get_doc("Studio Publication", live)).get("erp")
+	except Exception:
+		return []
+	if now == was:
+		return []
+	return [{"doctype": erp_products.SETTINGS, "name": erp_products.SETTINGS, "label": _("Prices and stock from ERPNext")}]
 
 
 def _pending_redirects(website: str, live_revs: dict) -> list[dict]:

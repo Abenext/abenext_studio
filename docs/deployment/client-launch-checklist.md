@@ -21,6 +21,7 @@ Copy this list for each client. "Client" items need the client's written confirm
 - [ ] Outgoing email account, tested
 - [ ] Daily backups with files, copied off the server
 - [ ] Studio licence for this site, activated on Studio's Licence page. The code works once, within 24 hours
+- [ ] With ERPNext products: the price list and warehouse to show (client, in writing), and whether prices include tax. Turn on **Products from ERPNext** in Integrations, then compare three products with ERPNext
 
 ## 3. The website
 

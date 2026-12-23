@@ -12,6 +12,12 @@ StudioComponents.register("form.enquiry", function (el) {
 	var about = (new URLSearchParams(window.location.search).get("about") || "").trim().slice(0, 140);
 	var message = form.querySelector('textarea[name="message"]');
 	if (about && message && !message.value) message.value = word("I'm interested in: ") + about + "\n\n";
+	if (about) {
+		/* tells the business which product it was, even if the visitor rewrites the message */
+		var from = document.createElement("input");
+		from.type = "hidden"; from.name = "about"; from.value = about;
+		form.appendChild(from);
+	}
 	function show(box, text) {
 		sent.classList.remove("is-shown"); error.classList.remove("is-shown");
 		if (!box) return;

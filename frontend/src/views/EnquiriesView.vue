@@ -210,6 +210,7 @@ onMounted(async () => {
 						<dt>Email</dt><dd><a :href="`mailto:${item.email}`">{{ item.email }}</a></dd>
 						<template v-if="item.phone"><dt>Phone</dt><dd><a :href="phoneLink(item.phone)">{{ item.phone }}</a></dd></template>
 						<template v-if="item.interest"><dt>Interested in</dt><dd>{{ item.interest }}</dd></template>
+						<template v-if="item.product"><dt>Product</dt><dd>{{ item.product }}<span v-if="item.item_code"> · ERPNext item {{ item.item_code }}</span></dd></template>
 						<dt>Sent from</dt><dd class="stu-mono">{{ item.page_route || "/" }}</dd>
 						<template v-if="page.has_leads"><dt>ERPNext Lead</dt><dd><a v-if="item.lead" :href="`/app/lead/${encodeURIComponent(item.lead)}`" target="_blank" rel="noopener">{{ item.lead }}</a><template v-else>Not added</template></dd></template>
 					</dl>

@@ -34,7 +34,7 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from abenext_studio.engine import blocks, brand, fonts, language, leases, leftovers, redirects, robots
+from abenext_studio.engine import blocks, brand, erp_products, fonts, language, leases, leftovers, redirects, robots
 from abenext_studio.engine import schema as S
 from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
@@ -202,6 +202,7 @@ def capture(website_name: str) -> dict:
 		"menus": {k: [dict(i) for i in v] for k, v in menus.items()},
 		"collections": colls,
 		"assets": assets,
+		"erp": erp_products.definition([r["name"] for r in (colls.get(erp_products.KEY) or {}).get("records") or []]),
 		"captured_revs": revs,
 	}
 
@@ -661,6 +662,8 @@ def render_snapshot(snap: dict, seq: int, publication: str, tick=None) -> dict:
 			}
 			if page.get("record"):
 				routes[page["route"]]["record"] = page["record"]
+			if b"<!--stu:" in html:
+				routes[page["route"]]["live"] = True  # price or stock is filled in when it's sent
 		nf = public_document(
 			missing_html,
 			title=f"{ctx.lang.word('Page not found')} · {website['website_name']}",
@@ -702,6 +705,7 @@ def render_snapshot(snap: dict, seq: int, publication: str, tick=None) -> dict:
 			"analytics": tracking["provider"] if analytics_sources else analytics.NONE,
 			"analytics_consent": bool(consent[0]),
 			"language": ctx.lang.name,
+			"erp": snap.get("erp"),
 			"captured_revs": snap["captured_revs"],
 		}
 		manifest_bytes = json.dumps(manifest, sort_keys=True, indent=1).encode()
