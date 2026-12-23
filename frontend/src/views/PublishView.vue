@@ -1,9 +1,10 @@
 <script setup>
 // Publish: check drafts, put them live, see every publication and go back to an earlier one.
 // Every action is checked again on the server (publish capability, lease, compare-and-swap switch).
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { timeAgo } from "@/lib/format";
+import { progressText } from "@/lib/publishing";
 import AnalyticsDialog from "@/components/publish/AnalyticsDialog.vue";
 import PublicationList from "@/components/publish/PublicationList.vue";
 import StudioBadge from "@/components/StudioBadge.vue";
@@ -36,7 +37,11 @@ async function load() {
 		loading.value = false;
 	}
 }
-onMounted(load);
+onMounted(async () => {
+	await load();
+	// started before this screen was opened, here or by someone else
+	if (status.value && status.value.running) follow(status.value.running);
+});
 
 function flash(msg) {
 	notice.value = msg;
@@ -56,6 +61,7 @@ const liveUrl = computed(() => {
 const run = reactive({ checking: false, report: null, publishing: false, note: "", error: "", errorReport: null });
 
 const allWarnings = ref(false);
+const allRoutes = ref(false);
 
 async function check() {
 	allWarnings.value = false;
@@ -79,8 +85,8 @@ async function publish() {
 		const pub = await call("abenext_studio.api.publish.publish", { note: run.note }, { http: "POST" });
 		run.note = "";
 		run.report = null;
-		await load();
-		flash(`Publication #${pub.seq} is live${pub.route_count ? ` with ${pub.route_count} page${pub.route_count === 1 ? "" : "s"}` : ""}.`);
+		if (pub.status !== "Live") return follow(pub);
+		await wentLive(pub);
 	} catch (e) {
 		run.error = e.message;
 		run.errorReport = e.report;
@@ -89,6 +95,54 @@ async function publish() {
 		run.publishing = false;
 	}
 }
+
+async function wentLive(pub) {
+	await load();
+	flash(`Publication #${pub.seq} is live${pub.route_count ? ` with ${pub.route_count} page${pub.route_count === 1 ? "" : "s"}` : ""}.`);
+}
+
+// A large website is published by a background worker. This only watches it: leaving the screen changes nothing.
+const watching = ref(null);
+const stopping = ref(false);
+let watchTimer = null;
+const progress = computed(() => progressText(watching.value));
+function follow(pub) {
+	watching.value = pub;
+	stopping.value = false;
+	clearTimeout(watchTimer);
+	watchTimer = setTimeout(look, 700);
+}
+async function look() {
+	const name = watching.value.name;
+	try {
+		const p = await call("abenext_studio.api.publish.get_progress", { publication: name });
+		if (!watching.value || watching.value.name !== name) return;
+		if (!p.running) {
+			watching.value = null;
+			if (p.status === "Live") return wentLive(p);
+			run.error = p.error || "This publication didn't go live. The live website hasn't changed.";
+			run.errorReport = p.report;
+			return load();
+		}
+		watching.value = p;
+	} catch (e) {
+		if (!watching.value) return; // otherwise the connection may come back
+	}
+	watchTimer = setTimeout(look, 1200);
+}
+async function stop() {
+	stopping.value = true;
+	try {
+		await call("abenext_studio.api.publish.stop", { publication: watching.value.name }, { http: "POST" });
+	} catch (e) {
+		stopping.value = false;
+		flash(e.message);
+	}
+}
+onBeforeUnmount(() => {
+	watching.value = null;
+	clearTimeout(watchTimer);
+});
 
 /* ---------------- history actions ---------------- */
 async function changed(message) {
@@ -236,10 +290,11 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						/>
 						<p v-else class="pb-meta"><b>{{ status.routing }}.</b> {{ ROUTING_HELP[status.routing] }}</p>
 						<ul v-if="status.public_routes.length" class="pb-routes" aria-label="Published addresses">
-							<li v-for="r in status.public_routes" :key="r" :class="{ 'is-off': status.routing === 'Off' || (r === '/' && status.routing !== 'Studio pages and home page') }">
+							<li v-for="r in allRoutes ? status.public_routes : status.public_routes.slice(0, 40)" :key="r" :class="{ 'is-off': status.routing === 'Off' || (r === '/' && status.routing !== 'Studio pages and home page') }">
 								<span class="stu-mono">{{ r }}</span>
 							</li>
 						</ul>
+						<p v-if="status.public_routes.length > 40 && !allRoutes" class="pb-small"><button type="button" class="pb-link" @click="allRoutes = true">Show all {{ status.public_routes.length.toLocaleString("en") }} addresses</button></p>
 					</div>
 
 					<div v-if="status.analytics" class="pb-routing pb-analytics">
@@ -315,7 +370,14 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						</ul>
 					</div>
 
-					<template v-if="status.can_publish">
+					<div v-if="watching" class="pb-progress" role="status">
+						<p class="pb-report__title"><StudioIcon name="RefreshCw" :size="16" />{{ progress.title }}</p>
+						<div class="pb-bar" role="progressbar" aria-label="Publishing" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progress.percent === null ? undefined : progress.percent"><i :class="{ 'is-open': progress.percent === null }" :style="progress.percent === null ? undefined : { width: `${progress.percent}%` }"></i></div>
+						<p class="pb-small">{{ progress.detail }} You can close this screen: publishing goes on. The live website changes only when everything is ready.</p>
+						<StudioButton v-if="status.can_publish" size="sm" :disabled="stopping" @click="stop">{{ stopping ? "Stopping…" : "Stop" }}</StudioButton>
+					</div>
+
+					<template v-if="status.can_publish && !watching">
 						<StudioField v-model="run.note" label="Note (optional)" placeholder="What changed, e.g. New opening hours" :maxlength="140" />
 						<div class="pb-actions">
 							<StudioButton icon="ShieldCheck" :disabled="run.checking || run.publishing" @click="check">{{ run.checking ? "Checking…" : "Check before publishing" }}</StudioButton>
@@ -325,7 +387,7 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						</div>
 						<p class="pb-small">Publishing checks everything again, builds a fixed copy of every page and switches the live website in one step. If anything fails, the live website stays as it is.</p>
 					</template>
-					<template v-else>
+					<template v-else-if="!status.can_publish">
 						<StudioButton icon="ShieldCheck" :disabled="run.checking" @click="check">{{ run.checking ? "Checking…" : "Check before publishing" }}</StudioButton>
 						<p class="pb-small"><StudioIcon name="Lock" :size="13" /> Publishing needs the Website Publisher role.</p>
 					</template>
@@ -424,6 +486,13 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 </template>
 
 <style scoped>
+.pb-progress { display: grid; margin-top: 16px; justify-items: start; gap: 10px; padding: 16px; border: 1px solid var(--stu-border); border-radius: 12px; background: var(--stu-info-bg); }
+.pb-progress p { margin: 0; }
+.pb-bar { width: 100%; height: 8px; overflow: hidden; border-radius: 99px; background: var(--stu-border); }
+.pb-bar i { display: block; height: 100%; border-radius: 99px; background: var(--stu-brand); transition: width 0.6s ease; }
+.pb-bar i.is-open { width: 30%; animation: pb-wait 1.4s ease-in-out infinite alternate; }
+@keyframes pb-wait { to { margin-left: 70%; } }
+@media (prefers-reduced-motion: reduce) { .pb-bar i { transition: none; } .pb-bar i.is-open { width: 100%; opacity: 0.4; animation: none; } }
 .pb-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .pb-head {
 	display: flex;
