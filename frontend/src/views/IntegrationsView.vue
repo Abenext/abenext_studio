@@ -152,6 +152,7 @@ const analyticsState = computed(() => {
 					<p v-else class="sc-text">
 						<b>{{ data.analytics.provider }}</b> is chosen. <a v-if="data.analytics.report_url" :href="data.analytics.report_url" target="_blank" rel="noopener noreferrer">Open reports</a>
 					</p>
+					<p v-if="data.analytics.live_unasked" class="sc-text">The live website was published before the cookie banner existed and loads Google Analytics without asking. Publish again to fix this.</p>
 					<p v-for="n in data.analytics.notes" :key="n" class="sc-text">{{ n }}</p>
 					<div class="in-actions">
 						<StudioButton :disabled="Boolean(busy)" @click="analytics.open = true">{{ data.analytics.provider === data.analytics.off ? "Set up" : "Change" }}</StudioButton>

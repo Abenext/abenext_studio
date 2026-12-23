@@ -4,6 +4,11 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (cookie banner)
+- Websites with Google Analytics ask visitors first. Nothing loads from Google until a visitor accepts, and everyone can
+  change their choice at the end of every page. Text and privacy page are set under Website analytics (R84). Websites
+  already published with Google Analytics need publishing again.
+
 ### Added (client review)
 - Client review: send a private link to the draft website. Clients look through it without a login, comment on each page
   and approve it. The team answers, marks comments done and sees what changed since an approval (R83).

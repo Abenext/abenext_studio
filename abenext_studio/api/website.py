@@ -8,7 +8,7 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api import enquiries
-from abenext_studio.api._util import get_website_name, only_keys, parse
+from abenext_studio.api._util import get_website_name, only_keys, parse, plain
 from abenext_studio.engine import analytics, robots, seo
 from abenext_studio.engine.revisions import cas_save
 from abenext_studio.permissions import has_capability, require_capability
@@ -251,6 +251,14 @@ def get_analytics() -> dict:
 		**analytics.settings_of(doc),
 		**analytics.describe(analytics.settings_of(doc)),
 		"providers": list(analytics.PROVIDERS),
+		"consent_default": analytics.CONSENT_TEXT,
+		"consent_max": analytics.CONSENT_TEXT_MAX,
+		"pages": frappe.get_all(
+			"Studio Page",
+			filters={"website": doc.name, "page_type": ["!=", "Collection detail"]},
+			fields=["name", "title", "route", "status"],
+			order_by="title asc",
+		),
 		"draft_rev": doc.draft_rev,
 	}
 
@@ -262,6 +270,8 @@ def save_analytics(
 	domain: str | None = None,
 	host: str | None = None,
 	measurement_id: str | None = None,
+	consent_text: str | None = None,
+	consent_page: str | None = None,
 ) -> dict:
 	"""Turn analytics on, change it or turn it off (Studio Administrator). Takes effect with the next publication;
 	fields for other providers are cleared so nothing unused stays stored."""
@@ -271,6 +281,8 @@ def save_analytics(
 		"domain": (domain or "").strip().lower(),
 		"host": (host or "").strip().rstrip("/"),
 		"id": (measurement_id or "").strip().upper(),
+		"consent_text": " ".join(plain(consent_text or "").split()),
+		"consent_page": consent_page or None,
 	}
 	errors = analytics.validate(settings)
 	if errors:
@@ -283,6 +295,8 @@ def save_analytics(
 		doc.analytics_domain = settings["domain"] if plausible else None
 		doc.analytics_host = settings["host"] if plausible and settings["host"] else None
 		doc.analytics_id = settings["id"] if ga else None
+		doc.consent_text = settings["consent_text"] or None if ga else None
+		doc.consent_page = settings["consent_page"] if ga else None
 
 	cas_save("Studio Website", get_website_name(), base_rev, apply)
 	return get_analytics()

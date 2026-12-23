@@ -9,7 +9,7 @@ from abenext_studio.engine.revisions import StudioDraftDocument
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DESIGN_FIELDS = ("theme", "home_page", "primary_domain", "organization_logo", "logo_on_dark", "favicon")
-ANALYTICS_FIELDS = ("analytics_provider", "analytics_domain", "analytics_host", "analytics_id")
+ANALYTICS_FIELDS = ("analytics_provider", "analytics_domain", "analytics_host", "analytics_id", "consent_text", "consent_page")
 # Changed only by the publishing engine (SQL) or the Studio Administrator API, never by a document save.
 SYSTEM_FIELDS = (
 	"live_publication",
@@ -37,7 +37,7 @@ class StudioWebsite(StudioDraftDocument):
 		self.slug = (self.slug or "").strip().lower()
 		if not SLUG.match(self.slug or ""):
 			frappe.throw(_("The slug may only contain lowercase letters, numbers and single hyphens."))
-		for field, doctype in (("theme", "Studio Theme"), ("home_page", "Studio Page")):
+		for field, doctype in (("theme", "Studio Theme"), ("home_page", "Studio Page"), ("consent_page", "Studio Page")):
 			value = self.get(field)
 			if value and not self.is_new() and frappe.db.get_value(doctype, value, "website") != self.name:
 				frappe.throw(_("{0} must belong to this website.").format(self.meta.get_label(field)))

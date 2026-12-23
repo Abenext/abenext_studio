@@ -168,6 +168,11 @@ class StudioPage(StudioDraftDocument):
 			and not frappe.flags.studio_deleting_website
 		):
 			frappe.throw(_("The home page can't be deleted."))
+		if (
+			frappe.db.get_value("Studio Website", self.website, "consent_page") == self.name
+			and not frappe.flags.studio_deleting_website
+		):
+			frappe.throw(_("The cookie banner links to this page. Choose another page in Website analytics first."))
 		menus = frappe.get_all(
 			"Studio Menu Item",
 			filters={"page": self.name, "parenttype": "Studio Menu"},

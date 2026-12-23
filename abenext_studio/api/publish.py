@@ -199,10 +199,14 @@ def _analytics_state(website: str, live) -> dict:
 	doc = frappe.get_doc("Studio Website", website)
 	state = analytics.describe(analytics.settings_of(doc))
 	state["live_provider"] = None
+	state["live_unasked"] = False
 	if live:
 		try:
-			state["live_provider"] = engine.read_manifest(frappe.get_doc("Studio Publication", live.name)).get(
-				"analytics", analytics.NONE
+			manifest = engine.read_manifest(frappe.get_doc("Studio Publication", live.name))
+			state["live_provider"] = manifest.get("analytics", analytics.NONE)
+			# Published before the cookie banner existed: that publication loads the provider for everyone.
+			state["live_unasked"] = state["live_provider"] in analytics.NEEDS_CONSENT and not manifest.get(
+				"analytics_consent"
 			)
 		except Exception:
 			state["live_provider"] = None

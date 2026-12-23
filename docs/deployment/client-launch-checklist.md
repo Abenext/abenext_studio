@@ -10,7 +10,7 @@ Copy this list for each client. "Client" items need the client's written confirm
 - [ ] Contact email, phone and address to show, and who receives enquiries (client)
 - [ ] The domain, and who can change its DNS records
 - [ ] The addresses of the old website that must keep working
-- [ ] Analytics: none, Plausible or Google Analytics 4. Google Analytics sets cookies, and Studio has no consent banner yet
+- [ ] Analytics: none, Plausible or Google Analytics 4. With Google Analytics, choose the privacy page the cookie banner links to, then accept once on the live website and check that the visit shows in Google Analytics
 - [ ] Privacy and legal texts (client)
 
 ## 2. Set-up

@@ -37,6 +37,8 @@
   "analytics_domain",
   "analytics_host",
   "analytics_id",
+  "consent_text",
+  "consent_page",
   "system_sb",
   "publication_seq",
   "idempotency_key",
@@ -197,7 +199,7 @@
    "fieldtype": "Data",
    "label": "Title ending",
    "length": 60,
-   "description": "Added after each page's title in search results and browser tabs, for example \" | Abenext\". Empty: \" \u00b7 \" and the website name."
+   "description": "Added after each page's title in search results and browser tabs, for example \" | Abenext\". Empty: \" · \" and the website name."
   },
   {
    "fieldname": "robots_txt",
@@ -239,6 +241,21 @@
    "label": "Measurement ID",
    "depends_on": "eval:doc.analytics_provider=='Google Analytics 4'",
    "description": "G-XXXXXXXXXX"
+  },
+  {
+   "fieldname": "consent_text",
+   "fieldtype": "Small Text",
+   "label": "Cookie banner text",
+   "depends_on": "eval:doc.analytics_provider=='Google Analytics 4'",
+   "description": "Leave empty for the standard text"
+  },
+  {
+   "fieldname": "consent_page",
+   "fieldtype": "Link",
+   "options": "Studio Page",
+   "label": "Privacy page",
+   "depends_on": "eval:doc.analytics_provider=='Google Analytics 4'",
+   "description": "The cookie banner links to it"
   },
   {
    "fieldname": "system_sb",
@@ -327,7 +344,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-23 05:00:00.000000",
+ "modified": "2026-12-23 15:30:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",
