@@ -1,0 +1,14 @@
+/* Parts shared by the Settings, Integrations and Revision history screens. */
+.sc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.sc-head h1 { margin-top: 12px; font-size: var(--stu-title-page); font-weight: 800; letter-spacing: -0.03em; }
+.sc-head__lead { max-width: 680px; margin-top: 8px; font-size: 16px; color: var(--stu-text-2); }
+.sc-head.is-sticky { position: sticky; top: var(--stu-header-height); z-index: 5; margin: -12px 0 0; padding: 12px 0; background: var(--stu-frost); }
+.sc-save { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--stu-text-2); }
+.sc-notice, .sc-problem { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; }
+.sc-notice { background: var(--stu-success-bg); color: var(--stu-success); font-weight: 600; }
+.sc-problem { background: var(--stu-error-bg); color: var(--stu-error); }
+.sc-notice .stu-icon, .sc-problem .stu-icon { flex: none; margin-top: 2px; }
+.sc-h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.sc-text { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--stu-text-2); }
+.sc-small { font-size: 13px; line-height: 1.5; color: var(--stu-text-2); }
+.sc-link { padding: 0; border: 0; background: none; color: var(--stu-action); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }

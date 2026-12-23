@@ -8,6 +8,7 @@ only from this site, and the page can be framed only by Studio itself.
 Paths:
   /studio-preview/page/<page name>?t=<token>    a draft page (signed link, see engine/preview_tokens.py)
                                                 (&editor=1: the visual editor's canvas)
+  /studio-preview/version/<revision>?t=<token> a saved version of a page, as it would look with today's design
   /studio-preview/pub/<seq>?route=/x&t=<token>  a page of a retained publication, exactly as published
   /studio-preview/component/<id>?variant=<v>    a component with its default content
                                                 (&theme=default: engine theme, for thumbnails)
@@ -119,6 +120,8 @@ class StudioPreviewRenderer:
 		try:
 			if kind == "page":
 				return self.page(ident)
+			if kind == "version":
+				return self.version(ident)
 			if kind == "component":
 				return self.component(ident)
 			if kind == "thumb":
@@ -160,6 +163,25 @@ class StudioPreviewRenderer:
 				record=frappe.form_dict.get("record"),
 			)
 		)
+
+	def version(self, name: str) -> Response:
+		from abenext_studio.engine import history
+
+		rev = frappe.db.get_value("Studio Revision", name, ["ref_doctype", "ref_name", "data"], as_dict=True)
+		if (
+			not rev
+			or rev.ref_doctype != "Studio Page"
+			or not frappe.db.exists("Studio Page", rev.ref_name)
+			or not frappe.has_permission("Studio Page", "read", rev.ref_name)
+		):
+			return _not_found()
+		try:
+			preview_tokens.verify(frappe.form_dict.get("t"), "version", name)
+		except (preview_tokens.PreviewTokenInvalid, preview_tokens.PreviewTokenExpired) as e:
+			return _token_error(e)
+		page = frappe.get_doc("Studio Page", rev.ref_name)
+		history.put(page, json.loads(rev.data or "{}"))
+		return _html(render_page(page))
 
 	def brand_sample(self) -> Response:
 		from abenext_studio.engine import brand_sample, canvas

@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from "vue-router";
 import { NAV_GROUPS } from "./lib/nav";
 import OverviewView from "./views/OverviewView.vue";
 
-const AreaView = () => import("./views/AreaView.vue");
 const AccessView = () => import("./views/AccessView.vue");
 const PagesView = () => import("./views/PagesView.vue");
 const MotionView = () => import("./views/MotionView.vue");
@@ -19,7 +18,11 @@ const MenusView = () => import("./views/MenusView.vue");
 
 const BrandingView = () => import("./views/BrandingView.vue");
 
-const VIEWS = { licence: LicenceView, branding: BrandingView, menus: MenusView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
+const IntegrationsView = () => import("./views/IntegrationsView.vue");
+const RevisionsView = () => import("./views/RevisionsView.vue");
+const SettingsView = () => import("./views/SettingsView.vue");
+
+const VIEWS = { licence: LicenceView, integrations: IntegrationsView, revisions: RevisionsView, settings: SettingsView, branding: BrandingView, menus: MenusView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
 const NotFoundView = () => import("./views/NotFoundView.vue");
 
 const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];
@@ -29,7 +32,7 @@ for (const group of NAV_GROUPS) {
 		routes.push({
 			path: item.path,
 			name: item.key,
-			component: VIEWS[item.key] || AreaView,
+			component: VIEWS[item.key],
 			meta: { title: item.label, area: item.key, group: group.label },
 		});
 	}

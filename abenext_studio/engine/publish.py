@@ -48,6 +48,7 @@ from abenext_studio.engine.render import (
 	public_document,
 	render_sections,
 )
+from abenext_studio.engine.revisions import keep_published
 from abenext_studio.engine.routing import RouteError, check_route, detail_route, validate_route_format
 from abenext_studio.engine.sections import check_animation, check_responsive
 from abenext_studio.engine.theme import collect_errors, contrast_report, default_tokens
@@ -839,6 +840,7 @@ def publish(website: str, note: str | None = None) -> str:
 		_set(pub_name, status="Live", went_live_at=now_datetime(), finished_at=now_datetime())
 		if base:
 			_set(base, status="Superseded")
+		keep_published(snap["captured_revs"])
 		_mark_published_revs(snap["captured_revs"])
 		_log(website, "Publish", "Success", pub_name, base, note)
 		frappe.db.commit()

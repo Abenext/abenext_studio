@@ -4,6 +4,17 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (revision history, settings, integrations)
+- Revision history: versions of pages, header and footer, menus, design, business details and content. Compare with the
+  draft in plain words, preview a page version and put one back. Publications are there too (R78).
+- Settings: business and contact details, social links, domain, title ending; limits for administrators (R81).
+- Integrations: who gets enquiries by email, with a test; ERPNext Leads on or off, and adding enquiries that were missed;
+  analytics (R80).
+
+### Fixed (versions)
+- The end of an editing session, the first edit of a draft and every publication now keep a version (R79).
+- An enquiry that couldn't be added to ERPNext completely no longer leaves half a Lead.
+
 ### Added (branding)
 - Branding screen: logo, logo for dark headers, browser icon, colours, fonts, text size, corners and spacing, with a
   live preview of the home page (R76, R77).

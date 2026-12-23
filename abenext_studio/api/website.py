@@ -1,5 +1,8 @@
 """Website-level Studio API: overview, creation and business details."""
 
+import re
+from urllib.parse import urlsplit
+
 import frappe
 from frappe import _
 from frappe.utils import get_fullname
@@ -13,6 +16,7 @@ from abenext_studio.permissions import require_capability
 WEBSITE_FIELDS = (
 	"website_name", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp",
 	"address", "social_links", "theme", "home_page", "primary_domain",
+	"title_suffix",
 )  # fmt: skip
 
 
@@ -34,6 +38,7 @@ def website_payload(doc) -> dict:
 		"contact_phone": doc.contact_phone,
 		"whatsapp": doc.whatsapp,
 		"address": doc.address,
+		"title_suffix": doc.title_suffix,
 		"social_links": [{"network": r.network, "url": r.url} for r in doc.social_links],
 		"draft_rev": doc.draft_rev,
 		"live_publication": doc.get("live_publication"),
@@ -187,6 +192,32 @@ def create_website(website_name: str, slug: str | None = None, idempotency_key: 
 	return {"name": doc.name, "created": True}
 
 
+def _social_links(rows) -> list[dict]:
+	"""One link per network, each a web address."""
+	out, seen = [], set()
+	for row in rows or []:
+		network, url = (row.get("network") or "").strip(), (row.get("url") or "").strip()
+		if not url:
+			frappe.throw(_("{0}: enter the address of the profile, or remove the row.").format(network or _("Social link")))
+		parts = urlsplit(url)
+		if parts.scheme not in ("https", "http") or "." not in (parts.hostname or "") or re.search(r"\s", url):
+			frappe.throw(_("{0}: enter a full web address that starts with https://.").format(network))
+		if network in seen and network != "Other":
+			frappe.throw(_("{0} is listed twice.").format(network))
+		seen.add(network)
+		out.append({"network": network, "url": url})
+	return out
+
+
+def _domain(value) -> str | None:
+	"""A plain host name. The site's own name is always fine, so test sites work too."""
+	value = (value or "").strip().lower()
+	value = re.sub(r"^https?://", "", value).rstrip("/")
+	if value and value != frappe.local.site and not analytics._DOMAIN.match(value):
+		frappe.throw(_("Enter a domain such as example.com, without a path."))
+	return value or None
+
+
 @frappe.whitelist(methods=["POST"])
 @licensed
 def save_website(base_rev: int | None, changes) -> dict:
@@ -194,6 +225,10 @@ def save_website(base_rev: int | None, changes) -> dict:
 	require_capability("edit_content")
 	name = get_website_name()
 	changes = only_keys(parse(changes, {}), WEBSITE_FIELDS, _("Website settings"))
+	if "social_links" in changes:
+		changes["social_links"] = _social_links(changes["social_links"])
+	if "primary_domain" in changes:
+		changes["primary_domain"] = _domain(changes["primary_domain"])
 
 	def apply(doc):
 		for key, value in changes.items():

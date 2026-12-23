@@ -31,6 +31,7 @@ s.headers["X-Frappe-CSRF-Token"] = ""
 users = [
 	("ayesha.content@studio.test", "Ayesha", "Khan", ["Content Editor"]),
 	("omar.designer@studio.test", "Omar", "Siddiqui", ["Website Designer", "Website Publisher"]),
+	("sana.admin@studio.test", "Sana", "Malik", ["Studio Administrator"]),
 	("sara.noaccess@studio.test", "Sara", "Ahmed", []),
 ]
 for email, first, last, roles in users:
