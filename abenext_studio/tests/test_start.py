@@ -123,7 +123,9 @@ class TestStart(StudioTestCase):
 		self.fill()
 		frappe.conf.developer_mode = 0
 		try:
-			if packages.load("elevate")["manifest"]["status"] == "concept":
+			concept = packages.load("elevate")
+			concept["manifest"]["status"] = "concept"
+			with patch.object(packages, "load", return_value=concept):
 				with self.assertRaises(start.StartError):
 					self.answer("template", {"id": "elevate"})
 				with self.assertRaises(start.StartError):

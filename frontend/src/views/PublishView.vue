@@ -55,7 +55,10 @@ const liveUrl = computed(() => {
 /* ---------------- check and publish ---------------- */
 const run = reactive({ checking: false, report: null, publishing: false, note: "", error: "", errorReport: null });
 
+const allWarnings = ref(false);
+
 async function check() {
+	allWarnings.value = false;
 	run.checking = true;
 	run.error = "";
 	run.errorReport = null;
@@ -300,7 +303,8 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						</p>
 						<ul>
 							<li v-for="(e, i) in run.report.errors" :key="'e' + i" class="is-error"><b v-if="e.page_title">{{ e.page_title }}<template v-if="e.section"> · {{ e.section }}</template>: </b>{{ e.message }}</li>
-							<li v-for="(w, i) in run.report.warnings.slice(0, 5)" :key="'w' + i" class="is-warning"><b v-if="w.page_title">{{ w.page_title }}: </b>{{ w.message }}</li>
+							<li v-for="(w, i) in allWarnings ? run.report.warnings : run.report.warnings.slice(0, 5)" :key="'w' + i" class="is-warning"><b v-if="w.page_title">{{ w.page_title }}: </b>{{ w.message }}</li>
+							<li v-if="run.report.warnings.length > 5 && !allWarnings"><button type="button" class="pb-link" @click="allWarnings = true">Show {{ run.report.warnings.length - 5 }} more</button></li>
 						</ul>
 					</div>
 
@@ -420,6 +424,7 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 </template>
 
 <style scoped>
+.pb-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .pb-head {
 	display: flex;
 	align-items: flex-end;

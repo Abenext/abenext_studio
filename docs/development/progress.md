@@ -35,6 +35,7 @@
 | 2.11 Arabic and Urdu: right-to-left pages, fonts, translated fixed words | ✅ | R88. Python tests 372, shell 53, browser 15 (local). Translations need a native speaker's check (K57) |
 | 2.12 SVG logos and pictures; a business's own fonts | ✅ | R89, R90. Python tests 392, shell 54, browser 19 (local) |
 | 2.13 Who else is editing: page list, visual editor, content, menus, Branding | ✅ | R91. Python tests 402, shell 60, browser 16 (local) |
+| Elevate, Canvas and Forge are production templates; sample texts are pointed out before publishing | ✅ | R92, approved by the owner 24 Dec |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

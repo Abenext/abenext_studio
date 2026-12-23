@@ -3,7 +3,7 @@
 Usage: python e2e/start_check.py --base http://studio-fresh.localhost:8004 [--out e2e/output]
 DELETES the site's Studio website first (bench command below), so run it on a test site only:
     bench --site <test site> execute abenext_studio.tests.test_start.clear
-Needs the users from e2e/seed_users.py and developer mode (Elevate is a concept).
+Needs the users from e2e/seed_users.py.
 """
 
 import argparse
