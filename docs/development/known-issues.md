@@ -24,7 +24,7 @@
 | K20 | 1.4 | Publishing | Forms and live data sources (the manifest's dynamic exceptions, §13.4) don't exist yet | Expected | Forms / data sources milestones |
 | K21 | 1.4 | Deployment | Production nginx should serve `/files/studio/a/` with long immutable caching (deployment guide); not configured on any server yet | Info | When Studio is first installed on a server |
 | K22 | 1.4 | Preview | Preview links work only for signed-in Studio users (R30); a client can't review a draft without a login | Medium | Fixed in 2.6 (client review links, R83) |
-| K23 | 1.5 | Media | Only JPEG, PNG, WebP and static GIF can be uploaded; SVG, fonts, video and documents later (R33) | Expected | Later milestone |
+| K23 | 1.5 | Media | Partly closed by R89 and R90 (24 Dec 2026): SVG pictures and own fonts can be uploaded. Video and documents (PDF) can't yet | Low | When a client needs them |
 | K24 | 1.5 | Shell | Choosing a media library image or a collection inside a section's settings needs the visual editor; until then use the API or Desk (records already have an image picker) | Expected | Fixed in 2.1 (visual editor) |
 | K25 | 1.5 | Media | Uploads are processed inside the request (about a second for a large photo) | Low | Background processing if needed |
 | K26 | 1.5 | Tests | `e2e/content_media_check.py` uploads three new images on every run; on a development site the library grows | Info | — |
@@ -48,7 +48,7 @@
 | K44 | licensing | Shell | While view-only, edit buttons outside the visual editor stay visible; the server refuses with the reason and a banner explains it | Low | Disable them on the other screens |
 | K45 | 2.1 | Editor | Header and footer belong to each page (K10), so a change has to be repeated on every page. The editor says so | Medium | Fixed in 2.2 (shared header and footer) |
 | K46 | 2.1 | Editor | Someone else editing the same page isn't shown until one of you saves; the second save is then stopped as a conflict | Low | Presence ("Ayesha is editing this page") |
-| ~~K47~~ | 2.3 | Fonts | **Closed by R88 (23 Dec 2026).** Arabic and Urdu websites have their own fonts and run from right to left. Own font files still can't be uploaded (K23) | — | — |
+| ~~K47~~ | 2.3 | Fonts | **Closed by R88 (23 Dec 2026).** Arabic and Urdu websites have their own fonts and run from right to left. Own font files can be uploaded since 2.12 (R90) | — | — |
 | K48 | 2.4 | Enquiries | Studio has no inbox of its own yet: enquiries are read in Desk (Studio Enquiry), linked from Integrations for administrators | Medium | Fixed in 2.5 (Enquiries screen) |
 | K49 | 2.4 | Revision history | A whole publication can be put live again but not back into the drafts in one step; each item's published version can be. Versions from publishing are never cleaned up, so a site that publishes very often slowly collects them | Low | Restore a publication to the drafts; clean up versions of removed publications |
 | K50 | 2.5 | Enquiries | Replies are written in the person's own mail program, so Studio doesn't show them; the menu's count updates when a screen loads, not live | Low | Send replies from Studio if clients ask for it |
@@ -61,3 +61,4 @@
 | K57 | 2.11 | Languages | The Arabic and Urdu fixed words weren't checked by a native speaker yet | Medium | A native speaker reads `engine/language.py` before the first Arabic or Urdu website goes live |
 | K58 | 2.11 | Languages | One website has one language: no language switch and no translated copies of a page. Studio itself and the client review bar are in English, and the templates' sample texts too | Medium | Two languages per website, if clients ask |
 | K59 | 2.11 | Tests | `e2e/components_check.py`, `forms_check.py`, `pages_check.py`, `publish_check.py` and `content_media_check.py` log in as Administrator with a default password, so they only run on sites that use it | Info | Use the users from `e2e/seed_users.py` |
+| K60 | 2.12 | Fonts and SVG | An own font is sent whole, not split by script, so a very large one slows the first visit. An SVG's animations are left out, and its text needs to be outlined (Studio says so). Own fonts don't count towards the media limit | Low | Split large fonts into parts, if a client has one |

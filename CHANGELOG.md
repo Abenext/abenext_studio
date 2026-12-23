@@ -4,6 +4,10 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (SVG and own fonts)
+- SVG logos, icons and drawings in the media library, sharp at every size. Studio redraws each file without scripts or outside links.
+- Your own fonts in Branding: WOFF2, WOFF, TTF or OTF, sent from the website itself. They also appear in the start wizard.
+
 ### Added (Arabic and Urdu)
 - Websites in Arabic or Urdu: pages run from right to left, and form labels, messages, the cookie banner and "Page not found" are translated. Choose the language in Settings or in the start wizard.
 - Seven fonts with Arabic letters, including Noto Nastaliq Urdu. If the brand's font has no Arabic letters, a matching one is added for them.

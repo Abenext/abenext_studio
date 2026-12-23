@@ -36,3 +36,11 @@ export function cleanHex(text) {
 	if (!m) return null;
 	return "#" + (m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1]);
 }
+
+const WEIGHTS = { 100: "Thin", 200: "Extra light", 300: "Light", 400: "Regular", 500: "Medium", 600: "Semibold", 700: "Bold", 800: "Extra bold", 900: "Black" };
+/** "Bold", "Regular italic" or "All weights from 100 to 900" for a font file. */
+export function weightName(weight, style) {
+	const [from, to] = String(weight).split(" ");
+	const name = to ? `All weights from ${from} to ${to}` : WEIGHTS[from] || `Weight ${from}`;
+	return style === "italic" ? `${name}, italic` : name;
+}

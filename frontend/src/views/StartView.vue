@@ -182,7 +182,7 @@ async function create() {
 const template = computed(() => (info.value && info.value.templates || []).find((t) => t.id === (form.value && form.value.template.id)) || null);
 const noTemplate = computed(() => Boolean(info.value && info.value.templates) && !info.value.templates.some((t) => t.installable));
 const brand = computed(() => form.value.look.brand || (template.value && template.value.swatches.brand) || "#1d4ed8");
-const fontOptions = computed(() => [{ value: "", label: "As in the template" }, ...info.value.fonts.filter((f) => f.kind !== "mono").map((f) => ({ value: f.stack, label: f.name + (f.scripts.includes("arabic") ? " (Arabic and Latin letters)" : f.kind === "serif" ? " (serif)" : "") }))]);
+const fontOptions = computed(() => [{ value: "", label: "As in the template" }, ...info.value.fonts.filter((f) => f.kind !== "mono").map((f) => ({ value: f.stack, label: f.name + (f.own ? " (your font)" : f.scripts.includes("arabic") ? " (Arabic and Latin letters)" : f.kind === "serif" ? " (serif)" : "") }))]);
 const isOn = (key) => !form.value.parts.off.includes(key);
 const partNames = computed(() => ((template.value && template.value.parts) || []).filter((p) => isOn(p.key)).map((p) => p.label));
 const picker = reactive({ open: false, field: null });

@@ -5,7 +5,8 @@ Copy this list for each client. "Client" items need the client's written confirm
 ## 1. Agreed with the client
 
 - [ ] Pages, the website's language (one per website) and who writes the texts. For Arabic or Urdu, a native speaker reads every page and the form's labels
-- [ ] Logo, colours and pictures, with the right to use them (client)
+- [ ] Logo (SVG with outlined text if possible), colours and pictures, with the right to use them (client)
+- [ ] The brand's font files, if it isn't in Studio's list, with a licence that allows use on a website (client)
 - [ ] Names, figures and testimonials the client allows on the website (client). Nothing is invented
 - [ ] Contact email, phone and address to show, and who receives enquiries (client)
 - [ ] The domain, and who can change its DNS records

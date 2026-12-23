@@ -134,7 +134,7 @@ def asset_snapshot(a) -> dict:
 		"focus_y": a.focus_y if a.focus_y is not None else 50,
 		"draft_rev": a.draft_rev or 0,
 		"derivatives": [
-			{"width": d.width, "height": d.height, "sha256": d.sha256, "bytes": d.bytes}
+			{"width": d.width, "height": d.height, "sha256": d.sha256, "bytes": d.bytes, "format": d.format or "webp"}
 			for d in sorted(a.derivatives, key=lambda d: d.width)
 		],
 	}
@@ -159,6 +159,7 @@ class RenderContext:
 	assets: object = None  # AssetCollector when publishing: images become content-addressed copies
 	page_url: object = None  # callable(page, record name or None) -> address or None, instead of the signed-in preview
 	image_url: object = None  # callable(asset, width) -> address, instead of the signed-in preview
+	font_url: object = None  # callable(sha256) -> address of an own font, likewise
 	approved_only: bool = False  # leave out draft records, as the published website will
 	link_token: object = None  # callable(page) -> signed preview token, for links between draft previews
 	snapshot: dict | None = None  # the captured publication (public mode): media and collections come from it
@@ -333,7 +334,7 @@ class RenderContext:
 				{"message": f"An image from the media library ({value['asset']}) is missing."}
 			)
 			return {**value, "src": None}
-		urls = []
+		urls, vector = [], info["derivatives"][0].get("format") == "svg"
 		for d in sorted(info["derivatives"], key=lambda d: d["width"]):
 			if self.mode == "public":
 				url = self.assets.add_private(d["sha256"], f"asset:{value['asset']}@{d['width']}")
@@ -345,7 +346,7 @@ class RenderContext:
 		src = next((u for w, u in reversed(urls) if w <= 1600), urls[0][1])
 		resolved = {
 			"src": src,
-			"srcset": ", ".join(f"{u} {w}w" for w, u in urls),
+			"srcset": ", ".join(f"{u} {w}w" for w, u in urls) if len(urls) > 1 or not vector else None,
 			"alt": (value.get("alt") or "").strip() or (info.get("alt") or ""),
 			"decorative": bool(value.get("decorative")),
 			"width": info.get("width"),
@@ -763,7 +764,7 @@ def build_bundle(ctx: RenderContext, extra_css: str = "", consent: bool = False)
 	"""(css, js) for everything the context rendered: theme, base, components, presets, runtime."""
 	reg = get_registry()
 	css = [
-		fonts.css(ctx.tokens, ctx.assets, ctx.lang.companion(ctx.tokens)),
+		fonts.css(ctx.tokens, ctx.assets, ctx.lang.companion(ctx.tokens), ctx.font_url),
 		theme_css(ctx.lang.tokens(ctx.tokens)),
 		_read_engine_file("runtime", "base.css"),
 		_read_engine_file("motion", "core.css"),

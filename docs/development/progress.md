@@ -8,7 +8,7 @@
 | **Last updated** | 23 Dec 2026 |
 | **Current phase** | Phase 2 — Studio UI (isolated development). Phase 1 is built; milestone 1.8 waits for the owner's review |
 | **Current milestone** | 1.8 Launch readiness for client websites — **1.8a domain check done 21 Dec 2026, 1.8b redirects and robots.txt and 1.8c case-study structured data done 22 Dec 2026** (branch `milestone-1.7a`). 1.7 closed 21 Dec 2026: abenext.com stays on the website app (R61) |
-| **Next milestone** | SVG and own font uploads (K23). Client websites are built by the owner |
+| **Next milestone** | show when someone else edits the same page (K46). Client websites are built by the owner |
 | **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. **Built 22 Dec 2026 on branch `studio-licensing`** (R66), tested against `abenext_server` running locally; the server needed no change. Before merging: a Studio plan and licence on abenext.com, and activation of every site in use |
 | **App version** | 0.1.0.dev6 |
 | **Branch** | `main` |
@@ -33,6 +33,7 @@
 | 2.9 Canvas template, Products collection, five new sections, template pictures | ✅ | R86. Python tests 351, shell 53, browser 14 (local) |
 | 2.10 Forge template (manufacturing), four new sections | ✅ | R87. Python tests 357, shell 53, browser 11 (local) |
 | 2.11 Arabic and Urdu: right-to-left pages, fonts, translated fixed words | ✅ | R88. Python tests 372, shell 53, browser 15 (local). Translations need a native speaker's check (K57) |
+| 2.12 SVG logos and pictures; a business's own fonts | ✅ | R89, R90. Python tests 392, shell 54, browser 19 (local) |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

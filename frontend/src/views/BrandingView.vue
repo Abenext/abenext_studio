@@ -6,6 +6,7 @@ import { boot } from "@/lib/boot";
 import { COLOR_GROUPS, PRESET_NAMES, applyPreset, colorName, firstFont, presetOf, sameData } from "@/lib/branding";
 import "@/styles/editor.css";
 import BrandImage from "@/components/branding/BrandImage.vue";
+import OwnFonts from "@/components/branding/OwnFonts.vue";
 import BrandPreview from "@/components/branding/BrandPreview.vue";
 import ColorField from "@/components/branding/ColorField.vue";
 import MediaPicker from "@/components/editor/MediaPicker.vue";
@@ -36,16 +37,16 @@ function show(d) {
 	check.value = d.check;
 	Object.assign(state, { error: "", conflict: false, adjusted: false });
 }
+function showFaces(css) {
+	if (!fontStyle) fontStyle = document.head.appendChild(document.createElement("style"));
+	fontStyle.textContent = css;
+}
 async function load() {
 	loading.value = true;
 	error.value = "";
 	try {
 		const d = await call("abenext_studio.api.branding.get_branding");
-		if (!fontStyle) {
-			fontStyle = document.createElement("style");
-			fontStyle.textContent = d.font_faces;
-			document.head.appendChild(fontStyle);
-		}
+		showFaces(d.font_faces);
 		show(d);
 	} catch (e) {
 		error.value = e.message;
@@ -106,15 +107,21 @@ const setPreset = (kind, name) => change(applyPreset(kind, name, tokens.value, d
 const setEyebrow = (v) => change({ ...tokens.value, details: { ...(tokens.value.details || {}), eyebrow: v } });
 
 const SYSTEM = { sans: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", mono: "ui-monospace, SFMono-Regular, Menlo, monospace" };
-const fontLabel = (f) => f.name + (f.scripts.includes("arabic") ? " (Arabic and Latin letters)" : f.kind === "serif" ? " (serif)" : "");
+const fontLabel = (f) => f.name + (f.own ? " (your font)" : f.scripts.includes("arabic") ? " (Arabic and Latin letters)" : f.kind === "serif" ? " (serif)" : "");
 // On an Arabic or Urdu website: the fonts whose Arabic letters come from the language's own font.
 const completed = computed(() => {
 	const l = data.value.language;
 	if (!l.script) return [];
-	return ["heading", "body"].map((r) => data.value.fonts.find((f) => f.name === firstFont(tokens.value.type.families[r]))).filter((f, i, all) => f && !f.scripts.includes(l.script) && all.indexOf(f) === i).map((f) => f.name);
+	return ["heading", "body"].map((r) => data.value.fonts.find((f) => f.name === firstFont(tokens.value.type.families[r]))).filter((f, i, all) => f && (!f.scripts.includes(l.script) || f.lacks.includes(l.code)) && all.indexOf(f) === i).map((f) => f.name);
 });
 const SAMPLE = { Arabic: "نص تجريبي: كلمات بسيطة وسهلة القراءة. 0123456789", Urdu: "نمونہ متن: سادہ الفاظ، پڑھنے میں آسان۔ 0123456789" };
 const sampleFont = (role) => (data.value.language.font ? tokens.value.type.families[role].replace(/^([^,]+)/, `$1, '${data.value.language.font}'`) : tokens.value.type.families[role]);
+// Fonts were added or removed: unsaved choices on this screen stay.
+function fontsChanged(r) {
+	Object.assign(data.value, { fonts: r.fonts, own_fonts: r.own_fonts });
+	showFaces(r.font_faces);
+	refresh();
+}
 function fontOptions(role) {
 	const mono = role === "mono";
 	const list = data.value.fonts.filter((f) => (f.kind === "mono") === mono);
@@ -251,6 +258,7 @@ onBeforeUnmount(() => {
 							<BrandImage label="Browser icon" square :image="imageOf('favicon')" :disabled="!canDesign" @choose="Object.assign(picker, { open: true, field: 'favicon' })" @remove="identity.favicon = null" />
 						</div>
 						<p class="ed-hint">Headers and footers that have a logo of their own keep it; remove it in the visual editor to use this one. The browser icon works best as a square image of at least 180 × 180 pixels.</p>
+						<p v-if="imageOf('favicon') && imageOf('favicon').vector" class="ed-hint">Your browser icon is an SVG. Browser tabs show it, but phones that add the website to their home screen don't. Choose a PNG if that matters.</p>
 					</StudioCard>
 
 					<StudioCard title="Colours">
@@ -290,7 +298,7 @@ onBeforeUnmount(() => {
 							<StudioField label="Headings" type="select" :options="fontOptions('heading')" :model-value="fontValue('heading')" :disabled="!canDesign" @update:model-value="(v) => setFont('heading', v)" />
 							<StudioField label="Text" type="select" :options="fontOptions('body')" :model-value="fontValue('body')" :disabled="!canDesign" @update:model-value="(v) => setFont('body', v)" />
 						</div>
-						<p v-if="completed.length" class="ed-hint">{{ completed.join(" and ") }} {{ completed.length === 1 ? "has" : "have" }} no {{ data.language.name }} letters, so {{ data.language.font }} is used for those. Names in Latin letters keep your font.</p>
+						<p v-if="completed.length" class="ed-hint">{{ completed.join(" and ") }} {{ completed.length === 1 ? "doesn't" : "don't" }} have all {{ data.language.name }} letters, so {{ data.language.font }} is used for those. Names in Latin letters keep your font.</p>
 						<p v-if="check && check.missing_fonts.length" class="ed-note"><StudioIcon name="TriangleAlert" :size="16" /><span>{{ check.missing_fonts.join(" and ") }} {{ check.missing_fonts.length === 1 ? "isn't" : "aren't" }} part of Studio. Visitors who don't have {{ check.missing_fonts.length === 1 ? "it" : "them" }} see a standard font.</span></p>
 						<div class="br-two">
 							<StudioField label="Technical text" type="select" hint="Codes and numbers in a typewriter style." :options="fontOptions('mono')" :model-value="fontValue('mono')" :disabled="!canDesign" @update:model-value="(v) => setFont('mono', v)" />
@@ -300,6 +308,8 @@ onBeforeUnmount(() => {
 							</fieldset>
 						</div>
 					</StudioCard>
+
+					<OwnFonts :fonts="data.own_fonts" :disabled="!canDesign" @changed="fontsChanged" />
 
 					<StudioCard title="Shape and spacing">
 						<fieldset class="br-pick" :disabled="!canDesign"><legend>Corners</legend>

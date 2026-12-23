@@ -113,7 +113,7 @@ class Language:
 	def companion(self, tokens: dict) -> str | None:
 		"""The font to add when the theme's body or heading font lacks the letters."""
 		families = tokens["type"]["families"]
-		if self.script and not all(fonts.covers(families[role], self.script) for role in ("body", "heading")):
+		if self.script and not all(fonts.covers(families[role], self.script, self.code) for role in ("body", "heading")):
 			return self.font
 		return None
 
@@ -123,7 +123,7 @@ class Language:
 		if not self.script:
 			return tokens
 		families = {
-			role: value if fonts.covers(value, self.script) else _insert(value, self.font)
+			role: value if fonts.covers(value, self.script, self.code) else _insert(value, self.font)
 			for role, value in tokens["type"]["families"].items()
 		}
 		return {**tokens, "type": {**tokens["type"], "families": families}}

@@ -13,7 +13,8 @@ import StudioEmptyState from "@/components/StudioEmptyState.vue";
 import StudioField from "@/components/StudioField.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
 
-const ACCEPT = "image/jpeg,image/png,image/webp,image/gif";
+const ACCEPT = "image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.svg";
+const sizeOf = (a) => (a.vector ? "SVG, sharp at any size" : `${a.width} × ${a.height}`);
 const state = ref(null);
 const loading = ref(true);
 const loadError = ref("");
@@ -22,7 +23,7 @@ const filter = reactive({ status: "active", search: "" });
 const fileInput = ref(null);
 const replaceInput = ref(null);
 const dragging = ref(false);
-const upload = reactive({ busy: false, failed: [] });
+const upload = reactive({ busy: false, failed: [], notes: [] });
 
 async function load() {
 	loading.value = true;
@@ -70,11 +71,13 @@ async function sendFiles(list) {
 	if (!files.length) return;
 	upload.busy = true;
 	upload.failed = [];
+	upload.notes = [];
 	const form = new FormData();
 	for (const f of files) form.append("file", f, f.name);
 	try {
 		const r = await call("abenext_studio.api.media.upload", form, { http: "POST" });
 		upload.failed = r.failed;
+		upload.notes = r.created.filter((a) => a.note).map((a) => ({ title: a.title, note: a.note }));
 		await load();
 		if (r.created.length) flash(`${r.created.length} image${r.created.length === 1 ? "" : "s"} added. Add alternative text so they can be published.`);
 	} catch (e) {
@@ -210,6 +213,7 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 		</header>
 
 		<p v-if="notice" class="ml-notice" role="status"><StudioIcon name="Check" :size="16" />{{ notice }}</p>
+		<p v-for="(n, i) in upload.notes" :key="'n' + i" class="ml-note" role="status"><StudioIcon name="Info" :size="16" /><span><b>{{ n.title }}</b> was added. {{ n.note }}</span></p>
 		<div v-if="upload.failed.length" class="ml-failed" role="alert">
 			<p><StudioIcon name="CircleAlert" :size="16" /><b>{{ upload.failed.length }} file{{ upload.failed.length === 1 ? "" : "s" }} couldn't be added</b></p>
 			<ul>
@@ -250,7 +254,7 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 				<StudioEmptyState icon="Image" :title="filter.status === 'archived' ? 'No archived images' : filter.search ? 'No images match' : 'No images yet'">
 					<p v-if="filter.status === 'archived'">Archived images are hidden from pickers. Archive an image from its details.</p>
 					<p v-else-if="filter.search">Try another word, or clear the search.</p>
-					<p v-else>Upload JPEG, PNG, WebP or GIF images up to {{ fileSize(state.max_upload_bytes) }}. Studio removes hidden data such as camera and location details from every published copy.</p>
+					<p v-else>Upload JPEG, PNG, WebP or GIF images up to {{ fileSize(state.max_upload_bytes) }}, or SVG drawings such as logos up to 1 MB. Studio removes hidden data such as camera and location details from every published copy.</p>
 					<template v-if="state.can_upload && filter.status === 'active' && !filter.search" #actions>
 						<StudioButton variant="primary" icon="Upload" @click="chooseFiles">Upload images</StudioButton>
 					</template>
@@ -259,11 +263,11 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 
 			<ul v-else-if="state" class="ml-grid" :class="{ 'is-drop': dragging }" aria-label="Images">
 				<li v-for="a in state.assets" :key="a.name">
-					<button type="button" class="ml-tile" :aria-label="`${a.title}, ${a.width} by ${a.height}${a.alt ? '' : ', no alternative text'}`" @click="openAsset(a)">
+					<button type="button" class="ml-tile" :aria-label="`${a.title}, ${a.vector ? 'SVG' : `${a.width} by ${a.height}`}${a.alt ? '' : ', no alternative text'}`" @click="openAsset(a)">
 						<span class="ml-tile__img"><img v-if="a.thumb" :src="a.thumb" alt="" loading="lazy" /></span>
 						<span class="ml-tile__body">
 							<span class="ml-tile__title">{{ a.title }}</span>
-							<span class="ml-tile__meta">{{ a.width }} × {{ a.height }} · {{ fileSize(a.bytes) }}</span>
+							<span class="ml-tile__meta">{{ sizeOf(a) }} · {{ fileSize(a.bytes) }}</span>
 							<span class="ml-tile__badges">
 								<StudioBadge v-if="a.status === 'Archived'" tone="neutral">Archived</StudioBadge>
 								<StudioBadge v-else-if="!a.alt" tone="warning">Needs alternative text</StudioBadge>
@@ -276,7 +280,7 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 			<p v-if="state && state.can_upload && state.assets.length" class="ml-hint"><StudioIcon name="Info" :size="14" /> You can also drop images anywhere on this page.</p>
 		</template>
 
-		<StudioDialog :open="detail.open" variant="drawer" :title="detail.asset ? detail.asset.title : 'Image'" :subtitle="detail.asset ? `${detail.asset.width} × ${detail.asset.height} · ${fileSize(detail.asset.bytes)}` : null" width="520px" @close="detail.open = false">
+		<StudioDialog :open="detail.open" variant="drawer" :title="detail.asset ? detail.asset.title : 'Image'" :subtitle="detail.asset ? `${sizeOf(detail.asset)} · ${fileSize(detail.asset.bytes)}` : null" width="520px" @close="detail.open = false">
 			<template v-if="detail.asset">
 				<div class="ml-preview">
 					<img v-if="largest" :src="largest.url" :alt="detail.asset.alt || ''" />
@@ -318,7 +322,8 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 						<div><dt>Uploaded as</dt><dd class="stu-mono">{{ detail.asset.original_name }}</dd></div>
 						<div><dt>Type</dt><dd>{{ detail.asset.mime }}</dd></div>
 						<div><dt>Changed</dt><dd>{{ timeAgo(detail.asset.modified) }}</dd></div>
-						<div><dt>Sizes</dt><dd>{{ detail.asset.sizes.map((s) => s.width).join(", ") }} px, WebP</dd></div>
+						<div v-if="detail.asset.vector"><dt>Safety</dt><dd>Redrawn by Studio, without scripts or outside links</dd></div>
+						<div v-else><dt>Sizes</dt><dd>{{ detail.asset.sizes.map((s) => s.width).join(", ") }} px, WebP</dd></div>
 					</dl>
 					<StudioButton v-if="detail.asset.original" size="sm" icon="Download" :href="detail.asset.original" target="_blank" rel="noopener">Download original</StudioButton>
 				</section>
@@ -710,4 +715,6 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 		grid-template-columns: 1fr;
 	}
 }
+.ml-note { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; padding: 12px 14px; border: 1px solid var(--stu-border); border-radius: 12px; background: var(--stu-surface); font-size: 14px; line-height: 1.5; }
+.ml-note svg { flex: none; margin-top: 2px; }
 </style>

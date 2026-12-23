@@ -124,6 +124,8 @@ class StudioWebsite(StudioDraftDocument):
 			frappe.delete_doc(
 				"Studio Asset", name, ignore_permissions=True, force=True, delete_permanently=True
 			)
+		for name in frappe.get_all("Studio Font", pluck="name"):
+			frappe.delete_doc("Studio Font", name, ignore_permissions=True, force=True, delete_permanently=True)
 		frappe.flags.studio_deleting_website = False
 		super().on_trash()
 

@@ -3,6 +3,7 @@
   /studio-review/<token>                  the review screen: the website with comments and approval
   /studio-review/<token>/page/<page>      a draft page, with links to the other pages of the review
   /studio-review/<token>/media/<asset>    a picture used on those pages (signed, see `_sign`)
+  /studio-review/<token>/font/<sha256>    a file of the website's own fonts (signed too)
 
 The token is the link's name and a signature made with the site's own secret, so it can be shown again to the team
 but not guessed, and a copy of the database alone gives nobody access. A link shows only what the next publication
@@ -26,7 +27,7 @@ from werkzeug.wrappers import Response
 from abenext_studio.engine import publish
 from abenext_studio.engine.preview_tokens import _key
 from abenext_studio.engine.render import _js_json, _read_engine_file, render_page
-from abenext_studio.engine.runtime import _headers, _html, _message, _not_found, media_response
+from abenext_studio.engine.runtime import _headers, _html, _message, _not_found, font_response, media_response
 
 PREFIX = "studio-review"
 
@@ -122,6 +123,10 @@ class StudioReviewRenderer:
 			return self.page(link, name)
 		if kind == "media":
 			return self.media(link, name)
+		if kind == "font":
+			given = str(frappe.form_dict.get("s") or "")
+			allowed = hmac.compare_digest(given.encode(), _sign(link.name, "font", name).encode())
+			return font_response(name) if allowed else _not_found()
 		return _not_found()
 
 	def screen(self, link) -> Response:
@@ -187,12 +192,16 @@ class StudioReviewRenderer:
 		def image_url(asset, width):
 			return f"{base}/media/{asset}?w={int(width)}&s={_sign(link.name, asset)}"
 
+		def font_url(sha):
+			return f"{base}/font/{sha}?s={_sign(link.name, 'font', sha)}"
+
 		return _html(
 			render_page(
 				frappe.get_doc("Studio Page", name),
 				record=frappe.form_dict.get("record"),
 				page_url=page_url,
 				image_url=image_url,
+				font_url=font_url,
 				approved_only=True,
 			)
 		)

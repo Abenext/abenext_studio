@@ -581,7 +581,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	consent = analytics.consent_html(tracking, policy, ctx.lang)
 
 	css, js = build_bundle(ctx, consent=bool(consent[0]))
-	font_tags = fonts.preload_tags(ctx.tokens, ctx.assets, ctx.lang.script, ctx.lang.companion(ctx.tokens))
+	font_tags = fonts.preload_tags(ctx.tokens, ctx.assets, ctx.lang.script, ctx.lang.companion(ctx.tokens), ctx.lang.code)
 	icon = (snap.get("assets") or {}).get(website.get("favicon"))
 	icon_tags = brand.icon_tags(icon, ctx.assets) if icon else ""
 	css_url = ctx.assets.add_bytes(css.encode(), ".css", "css", "bundle")

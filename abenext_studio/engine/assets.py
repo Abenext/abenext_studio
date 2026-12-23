@@ -6,8 +6,9 @@ between publications, and a publication never depends on mutable ``/assets/<app>
 the app or replacing an uploaded file can't change what an existing publication shows.
 
 Only files that are already public can be published: app ``public/`` folders (trusted code) and the
-site's public ``/files``. SVG is accepted only from app folders, because an uploaded SVG opened directly
-could run script on the site's origin.
+site's public ``/files``. SVG paths are accepted only from app folders, because an uploaded SVG opened directly
+could run script on the site's origin. SVGs of the media library are different: they were rebuilt without anything
+that can run (engine/svg.py) and come in through `add_private`.
 """
 
 import hashlib
@@ -101,15 +102,15 @@ class AssetCollector:
 		self.records[url] = {"url": url, "sha256": sha, "kind": kind, "source": source, "size": len(data)}
 		return url
 
-	def add_private(self, sha: str, source: str) -> str:
-		"""Copy one private media-library size into the public store (checked against its checksum)."""
+	def add_private(self, sha: str, source: str, kind: str = "image") -> str:
+		"""Copy one private file (a picture size or an own font) into the public store, checked against its checksum."""
 		key = f"private:{sha}"
 		if key in self._by_source:
 			url = self._by_source[key]
 		else:
-			from abenext_studio.engine.media import read_private
+			from abenext_studio.engine.media import private_ext, read_private
 
-			url = self.add_bytes(read_private(sha), ".webp", "image", source)
+			url = self.add_bytes(read_private(sha), private_ext(sha), kind, source)
 			self._by_source[key] = url
 		return url
 
