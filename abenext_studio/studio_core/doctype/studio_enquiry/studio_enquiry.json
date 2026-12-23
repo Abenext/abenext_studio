@@ -23,6 +23,8 @@
   "column_break_1",
   "status",
   "interest",
+  "product",
+  "item_code",
   "lead",
   "section_message",
   "message",
@@ -81,6 +83,18 @@
    "label": "Interested In",
    "read_only": 1,
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Data",
+   "label": "Product",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Data",
+   "label": "ERPNext item",
+   "read_only": 1
   },
   {
    "fieldname": "lead",

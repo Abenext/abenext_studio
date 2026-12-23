@@ -3,7 +3,7 @@
 import { computed, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { boot } from "@/lib/boot";
-import { timeAgo } from "@/lib/format";
+import { serverDate, timeAgo } from "@/lib/format";
 import { approvalText, invitation, linkState } from "@/lib/reviews";
 import "@/styles/screens.css";
 import StudioBadge from "@/components/StudioBadge.vue";
@@ -24,7 +24,7 @@ const make = reactive({ open: false, label: "", days: 14, error: "", link: null 
 const extend = reactive({ link: null, days: 14 });
 const reply = reactive({ name: null, text: "" });
 
-const date = (v) => new Date(v.replace(" ", "T")).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+const date = (v) => serverDate(v).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
 const dayOptions = computed(() => (data.value ? data.value.days.map((d) => ({ value: d, label: `${d} days` })) : []));
 const visible = (link) => link.comments.filter((c) => showDone.value || c.status === "Open");
 const doneCount = computed(() => (data.value ? data.value.links.reduce((n, l) => n + l.comments.filter((c) => c.status === "Done").length, 0) : 0));

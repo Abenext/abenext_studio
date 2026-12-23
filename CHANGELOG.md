@@ -4,6 +4,14 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (ERPNext products)
+- Add ERPNext items to the website as products: name, picture, description and category are filled in, and you can change them.
+- Prices from the price list you choose, and "In stock" or "Out of stock", follow ERPNext within a minute, without publishing. Quantities, costs and suppliers are never shown.
+- An enquiry sent from a product names it in Enquiries and on the ERPNext Lead.
+
+### Fixed (times)
+- "5 minutes ago" was hours wrong when the site and the browser were in different time zones.
+
 ### Added (background publishing)
 - Websites with more than 60 pages are published in the background, with a progress bar and a Stop button. You can close the screen meanwhile.
 

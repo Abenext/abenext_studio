@@ -18,7 +18,7 @@ from abenext_studio.permissions import require_capability
 STATUSES = ("New", "Contacted", "Closed", "Spam")
 PAGE = 30
 FIELDS = [
-	"name", "full_name", "email", "company", "phone", "status", "interest", "lead", "message", "notes",
+	"name", "full_name", "email", "company", "phone", "status", "interest", "product", "item_code", "lead", "message", "notes",
 	"page_route", "creation", "modified",
 ]  # fmt: skip
 SEARCHED = ("full_name", "email", "company", "phone", "message")

@@ -159,6 +159,7 @@ class RenderContext:
 	assets: object = None  # AssetCollector when publishing: images become content-addressed copies
 	page_url: object = None  # callable(page, record name or None) -> address or None, instead of the signed-in preview
 	image_url: object = None  # callable(asset, width) -> address, instead of the signed-in preview
+	_erp: tuple | None = None  # what ERPNext products show: (definition, values)
 	font_url: object = None  # callable(sha256) -> address of an own font, likewise
 	approved_only: bool = False  # leave out draft records, as the published website will
 	link_token: object = None  # callable(page) -> signed preview token, for links between draft previews
@@ -372,6 +373,18 @@ class RenderContext:
 					self._collections[ct["key"]] = {**ct, "records": C.list_records(ct, ("Approved",)) if self.approved_only else C.list_records(ct)}
 		return self._collections
 
+	def erp_spot(self, kind: str, record: str):
+		"""Price or stock from ERPNext for one product, or nothing (engine/erp_products.py)."""
+		from abenext_studio.engine import erp_products
+
+		if self._erp is None:
+			d = self.snapshot.get("erp") if self.snapshot else erp_products.definition()
+			self._erp = (d, erp_products.current(d))
+		d, values = self._erp
+		if not d or record not in d["items"]:
+			return ""
+		return erp_products.spot(kind, record, d, values, self.lang, self.mode == "public")
+
 	def record_href(self, key: str, record: dict) -> str | None:
 		detail = self.detail_pages.get(key)
 		if not detail:
@@ -427,6 +440,9 @@ class RenderContext:
 			"fields": fields,
 			"lists": lists,
 			"values": values,
+			# the product's own text wins over the price from ERPNext
+			"price": values.get("price_text") or (self.erp_spot("price", record["name"]) if key == "studio.product" else None),
+			"stock": self.erp_spot("stock", record["name"]) if key == "studio.product" else None,
 			"unapproved": record.get("studio_status") != "Approved",
 		}
 

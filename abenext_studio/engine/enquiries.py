@@ -34,12 +34,16 @@ def to_lead(values: dict, page: str) -> str | None:
 		frappe.db.savepoint("studio_enquiry_lead")
 		name = frappe.db.get_value("Lead", {"email_id": values["email"]}) or _new_lead(values)
 		# Company and phone go in the note too: an existing Lead keeps its own details.
-		note = "Website enquiry from {0}{1}:\nCompany: {2}\nPhone: {3}\n\n{4}".format(
+		product = values.get("product")
+		if product and values.get("item_code"):
+			product = f"{product} (item {values['item_code']})"
+		note = "Website enquiry from {0}{1}:\n{5}Company: {2}\nPhone: {3}\n\n{4}".format(
 			page,
 			f" (interested in {values['interest']})" if values.get("interest") else "",
 			values.get("company") or "-",
 			values.get("phone") or "-",
 			values["message"],
+			f"Product: {product}\n" if product else "",
 		)
 		frappe.get_doc(
 			{
@@ -86,7 +90,7 @@ def notify(enquiry: str, website, values: dict, page: str) -> None:
 			subject=_("New website enquiry from {0}").format(values["full_name"]),
 			message=frappe.render_template(
 				"<p><b>{{ v.full_name }}</b> ({{ v.email }}{% if v.company %}, {{ v.company }}{% endif %}) wrote from {{ page }}:</p>"
-				"<p style='white-space:pre-line'>{{ v.message }}</p>{% if v.interest %}<p>Interested in: {{ v.interest }}</p>{% endif %}",
+				"<p style='white-space:pre-line'>{{ v.message }}</p>{% if v.interest %}<p>Interested in: {{ v.interest }}</p>{% endif %}{% if v.product %}<p>Product: {{ v.product }}{% if v.item_code %} ({{ v.item_code }}){% endif %}</p>{% endif %}",
 				{"v": {k: frappe.utils.escape_html(v) for k, v in values.items()}, "page": frappe.utils.escape_html(page)},
 			),
 			reference_doctype="Studio Enquiry",

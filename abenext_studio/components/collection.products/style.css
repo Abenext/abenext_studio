@@ -36,3 +36,6 @@
 @media (max-width: 899.98px) { .stu-c-collection-products__list, .stu-c-collection-products--s-columns-4 .stu-c-collection-products__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 519.98px) { .stu-c-collection-products__list, .stu-c-collection-products--s-columns-2 .stu-c-collection-products__list, .stu-c-collection-products--s-columns-4 .stu-c-collection-products__list { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .stu-c-collection-products__img { transition: none; } .stu-c-collection-products__card:hover .stu-c-collection-products__img { transform: none; } }
+.stu-c-collection-products__foot .stu-stock { margin-inline-start: 0; color: var(--stu-ink-muted); font-weight: 600; }
+.stu-c-collection-products__foot .stu-stock.is-in { color: var(--stu-success); }
+.stu-c-collection-products__foot b:has(bdi:empty) { display: none; }

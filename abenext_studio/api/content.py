@@ -279,8 +279,11 @@ def create_detail_page(key: str, route: str | None = None) -> dict:
 		props["back"] = {"type": "page", "page": listing}
 		props["back_label"] = _("All {0}").format(ct["plural_label"].lower())
 	contact = frappe.db.get_value("Studio Page", {"website": website.name, "route": "/contact"}, "name")
-	if props.get("cta") and contact:
-		props["cta"] = {**props["cta"], "target": {"type": "page", "page": contact}}
+	if props.get("cta"):
+		if contact:
+			props["cta"] = {**props["cta"], "target": {"type": "page", "page": contact}}
+		else:
+			del props["cta"]  # a button to nowhere couldn't be published
 	row["props"] = json.dumps(props, sort_keys=True)
 	for f in ("style", "animation"):
 		row[f] = json.dumps(row.get(f) or {}, sort_keys=True) if row.get(f) else None

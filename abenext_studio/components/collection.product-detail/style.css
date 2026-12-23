@@ -42,3 +42,5 @@
 	.stu-c-collection-product-detail__grid { grid-template-columns: minmax(0, 1fr); }
 	.stu-c-collection-product-detail--v-pictures-right .stu-c-collection-product-detail__pics { order: 0; }
 }
+.stu-c-collection-product-detail__price:has(bdi:empty), .stu-c-collection-product-detail__stock:empty { display: none; }
+.stu-c-collection-product-detail__stock { margin: 0; }

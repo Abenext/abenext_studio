@@ -3,6 +3,8 @@
 * It answers only routes listed in the live publication's manifest, and only as the website's
   "Serve the published website" setting allows (home page `/` only when explicitly enabled), so Frappe,
   ERPNext and other apps keep every other route.
+* Prices and stock from ERPNext are the only part that isn't fixed: marked spots are filled in with values at most a
+  minute old, for the items and price list pinned in the manifest (engine/erp_products.py).
 * Redirects come from the same manifest, for addresses no published page uses (engine/redirects.py).
 * It never reads drafts. The live pointer is cached for at most 10 s and dropped on every switch;
   page HTML is cached under a key that includes the publication number, so a stale entry can never
@@ -19,7 +21,7 @@ import os
 import frappe
 from werkzeug.wrappers import Response
 
-from abenext_studio.engine import redirects, seo
+from abenext_studio.engine import erp_products, language, redirects, seo
 from abenext_studio.engine.publish import publication_dir, read_manifest
 
 # Search engine files Studio answers on a site where no installed app replaces Frappe's own (engine/seo.py).
@@ -75,6 +77,8 @@ def live_info() -> dict:
 					"dir": publication_dir(pub.website, pub.seq),
 					"routes": manifest["routes"],
 					"redirects": manifest.get("redirects") or {},
+					"erp": manifest.get("erp"),
+					"language": manifest.get("language"),
 					"robots_txt": manifest.get("robots_txt") or "",
 					"published_on": str(pub.finished_at or pub.creation)[:10],
 					"domain": (row.primary_domain or "").strip().lower(),
@@ -174,7 +178,16 @@ class StudioPublicRenderer:
 				)
 			frappe.cache.set_value(key, gz, expires_in_sec=HTML_TTL)
 
-		etag = f'"{entry["sha256"]}"'
+		sha = entry["sha256"]
+		if entry.get("live"):  # the page is as published; only the marked prices and stock are today's
+			html = erp_products.fill(
+				gzip.decompress(gz).decode(),
+				info.get("erp"),
+				erp_products.fresh(info["publication"], info["erp"]) if info.get("erp") else None,
+				language.LANGUAGES.get(info.get("language"), language.ENGLISH),
+			).encode()
+			gz, sha = gzip.compress(html, 5, mtime=0), hashlib.sha256(html).hexdigest()
+		etag = f'"{sha}"'
 		headers = {
 			"ETag": etag,
 			"Cache-Control": "no-cache",
@@ -214,4 +227,7 @@ def read_publication_page(pub, route: str) -> bytes | None:
 	gz = _read_verified(
 		os.path.join(publication_dir(pub.website, pub.seq), entry["file"]), entry["gz_sha256"]
 	)
-	return gzip.decompress(gz) if gz is not None else None
+	if gz is None:
+		return None
+	html = gzip.decompress(gz)
+	return erp_products.fill(html.decode(), None, None, language.ENGLISH).encode() if entry.get("live") else html

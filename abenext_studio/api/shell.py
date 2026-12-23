@@ -53,6 +53,7 @@ def build_boot() -> dict:
 			"erpnext_installed": "erpnext" in installed,
 			"developer_mode": bool(frappe.conf.developer_mode),
 			"site": frappe.local.site,
+			"time_zone": frappe.utils.get_system_timezone(),
 		},
 		"reviews_open": reviews.open_count() if capabilities["manage_reviews"] else 0,
 		"website": _website_summary(),

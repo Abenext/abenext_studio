@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-24 03:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-24 03:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Content",
+ "owner": "Administrator",
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "name": "Studio ERPNext Item",
+ "description": "Connects a Studio product with the ERPNext item it was made from.",
+ "field_order": [
+  "product",
+  "item_code",
+  "imported_on",
+  "image_asset",
+  "imported"
+ ],
+ "fields": [
+  {
+   "fieldname": "product",
+   "fieldtype": "Data",
+   "label": "Product",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Data",
+   "label": "Item",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "imported_on",
+   "fieldtype": "Datetime",
+   "label": "Copied on",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "image_asset",
+   "fieldtype": "Data",
+   "label": "Picture",
+   "read_only": 1
+  },
+  {
+   "fieldname": "imported",
+   "fieldtype": "Code",
+   "label": "Copied values",
+   "read_only": 1,
+   "options": "JSON"
+  }
+ ],
+ "autoname": "hash",
+ "in_create": 1,
+ "issingle": 0,
+ "permissions": [
+  {
+   "role": "Studio Administrator",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "report": 1,
+   "share": 0
+  },
+  {
+   "role": "Website Designer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "report": 1,
+   "share": 0
+  },
+  {
+   "role": "Content Editor",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "report": 1,
+   "share": 0
+  }
+ ]
+}

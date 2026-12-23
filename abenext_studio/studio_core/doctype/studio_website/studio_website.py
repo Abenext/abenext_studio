@@ -120,6 +120,9 @@ class StudioWebsite(StudioDraftDocument):
 
 		for ct in collections.installed():
 			frappe.db.delete(ct["doctype"], {"website": self.name})
+		from abenext_studio.engine import erp_products
+
+		erp_products.forget()
 		for name in frappe.get_all("Studio Asset", filters={"website": self.name}, pluck="name"):
 			frappe.delete_doc(
 				"Studio Asset", name, ignore_permissions=True, force=True, delete_permanently=True

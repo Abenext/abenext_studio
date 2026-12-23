@@ -20,7 +20,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
-from abenext_studio.engine import enquiries, language
+from abenext_studio.engine import enquiries, erp_products, language
 
 LIMITS = {"full_name": 140, "email": 140, "company": 140, "phone": 40, "interest": 140, "message": 5000}
 FIELD_WORDS = {
@@ -63,7 +63,7 @@ def _done(ok, message, page, section):
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=10, seconds=60 * 60)
-def submit_enquiry(full_name=None, email=None, message=None, company=None, phone=None, interest=None, page=None, form=None, url=None):
+def submit_enquiry(full_name=None, email=None, message=None, company=None, phone=None, interest=None, page=None, form=None, url=None, about=None):
 	page = _page(page)
 	section = form if form and SECTION.match(form) else ""
 	word = language.current().word
@@ -87,6 +87,9 @@ def submit_enquiry(full_name=None, email=None, message=None, company=None, phone
 			return _done(False, word("Please shorten your {0}.").format(word(FIELD_WORDS[key])), page, section)
 
 	website = frappe.db.get_value("Studio Website", {}, ["name", "contact_email", "website_name"], as_dict=True)
+	# the product page the visitor came from; only one that's really on the website counts
+	named = erp_products.named_in((about or "").strip()[:140]) or {}
+	values.update({"product": named.get("product") or "", "item_code": named.get("item_code") or ""})
 	enquiry = frappe.get_doc(
 		{
 			"doctype": "Studio Enquiry",

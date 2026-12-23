@@ -20,7 +20,8 @@
 			<div class="stu-c-collection-product-detail__text" {{ anim("intro") }}>
 				{% if v["category"] %}<p class="stu-eyebrow" data-stu-item>{{ v["category"] }}</p>{% endif %}
 				<{{ section.heading }} class="stu-h1" data-stu-item>{{ record.title }}</{{ section.heading }}>
-				{% if v["price_text"] %}<p class="stu-c-collection-product-detail__price" data-stu-item><bdi>{{ v["price_text"] }}</bdi></p>{% endif %}
+				{% if record.price %}<p class="stu-c-collection-product-detail__price" data-stu-item><bdi>{{ record.price }}</bdi></p>{% endif %}
+				{% if record.stock %}<p class="stu-c-collection-product-detail__stock" data-stu-item>{{ record.stock }}</p>{% endif %}
 				{% if record.summary %}<p class="stu-lead" data-stu-item>{{ record.summary }}</p>{% endif %}
 				{% if preview and record.unapproved %}<p class="stu-c-collection-product-detail__draft" data-stu-item>Draft: this product isn't approved, so it won't be published yet.</p>{% endif %}
 				{% if choices %}
@@ -49,7 +50,7 @@
 				{% for o in others %}<li data-stu-item>
 					<div class="stu-c-collection-product-detail__other{% if not (o.image and o.image.src) %} is-plain{% endif %}">{% if o.image and o.image.src %}{{ img(o.image, "stu-c-collection-product-detail__img", sizes="(min-width: 900px) 25vw, 50vw") }}{% else %}{{ icon("package", size=40) }}{% endif %}</div>
 					<h3 class="stu-h4">{% if o.href %}<a href="{{ o.href }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</h3>
-					{% if o["values"]["price_text"] %}<p class="stu-muted"><bdi>{{ o["values"]["price_text"] }}</bdi></p>{% endif %}
+					{% if o.price %}<p class="stu-muted"><bdi>{{ o.price }}</bdi></p>{% endif %}
 				</li>{% endfor %}
 			</ul>
 		</section>

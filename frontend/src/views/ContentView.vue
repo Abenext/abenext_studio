@@ -3,7 +3,9 @@
 // Records are saved with the revision the editor loaded, so two people can't overwrite each other.
 // Only Approved records are published; Draft records show in previews with a "Draft" label.
 import { computed, onMounted, reactive, ref } from "vue";
+import { useRoute } from "vue-router";
 import { call } from "@/lib/api";
+import { batches } from "@/lib/erpProducts";
 import { fileSize, timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
 import PresenceNote from "@/components/PresenceNote.vue";
@@ -12,6 +14,8 @@ import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
 import StudioEmptyState from "@/components/StudioEmptyState.vue";
 import StudioField from "@/components/StudioField.vue";
+import ErpItemsDialog from "@/components/erp/ErpItemsDialog.vue";
+import ErpProductNote from "@/components/erp/ErpProductNote.vue";
 import StudioListField from "@/components/StudioListField.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
 
@@ -22,7 +26,7 @@ const overview = ref(null);
 const loading = ref(true);
 const loadError = ref("");
 const notice = ref("");
-const current = ref(null); // collection key
+const current = ref(useRoute().query.collection || null); // collection key
 const list = ref(null);
 const listLoading = ref(false);
 const filter = reactive({ status: "all", search: "" });
@@ -50,6 +54,36 @@ async function load() {
 	}
 }
 onMounted(load);
+
+/* ---------------- products from ERPNext ---------------- */
+const erp = reactive({ state: null, open: false, busy: false });
+async function loadErp() {
+	erp.state = await call("abenext_studio.api.erp_products.get_state").catch(() => null);
+}
+onMounted(loadErp);
+const erpHere = computed(() => Boolean(erp.state && erp.state.available && current.value === "studio.product"));
+const erpCount = computed(() => (erp.state ? Object.keys(erp.state.products).length : 0));
+async function erpAdded() {
+	await Promise.all([load(), loadErp()]);
+}
+async function updateAll() {
+	erp.busy = true;
+	let changed = 0;
+	const failed = [];
+	try {
+		for (const names of batches(Object.keys(erp.state.products))) {
+			const r = await call("abenext_studio.api.erp_products.refresh_products", { names }, { http: "POST" });
+			changed += r.changed.length;
+			failed.push(...r.failed);
+		}
+		await loadRecords();
+		flash(`${changed ? `${changed} product${changed === 1 ? " has" : "s have"} new texts or pictures. Publish to show them.` : "All texts and pictures are up to date."}${failed.length ? ` ${failed.length} couldn't be updated: ${failed[0].message}` : ""}`);
+	} catch (e) {
+		flash(e.message);
+	} finally {
+		erp.busy = false;
+	}
+}
 
 function total(c) {
 	return (c.counts.Draft || 0) + (c.counts.Approved || 0) + (c.counts.Archived || 0);
@@ -361,7 +395,11 @@ function textType(t) {
 								</template>
 							</p>
 						</div>
-						<StudioButton v-if="canEdit" variant="primary" icon="Plus" @click="openNew">New {{ collection.label.toLowerCase() }}</StudioButton>
+						<div class="ct-new">
+							<StudioButton v-if="erpHere && canEdit && erpCount" icon="RefreshCw" :disabled="erp.busy" @click="updateAll">{{ erp.busy ? "Updating…" : "Update from ERPNext" }}</StudioButton>
+							<StudioButton v-if="erpHere && erp.state.can_choose" icon="Package" @click="erp.open = true">Add from ERPNext</StudioButton>
+							<StudioButton v-if="canEdit" variant="primary" icon="Plus" @click="openNew">New {{ collection.label.toLowerCase() }}</StudioButton>
+						</div>
 					</div>
 					<div class="ct-toolbar">
 						<div class="ct-tabs" role="group" aria-label="Show">
@@ -403,6 +441,7 @@ function textType(t) {
 									<td>
 										<StudioBadge :tone="STATUS_TONE[r.studio_status]" dot>{{ r.studio_status }}</StudioBadge>
 										<StudioBadge v-if="r.is_sample" tone="info">Sample</StudioBadge>
+										<StudioBadge v-if="erpHere && erp.state.products[r.name]" tone="info">ERPNext</StudioBadge>
 										<StudioBadge v-if="r.studio_status === 'Approved' && r.draft_rev !== r.published_rev" tone="brand">Unpublished changes</StudioBadge>
 									</td>
 									<td class="num">{{ r.sort_order }}</td>
@@ -421,10 +460,12 @@ function textType(t) {
 			</div>
 		</template>
 
+		<ErpItemsDialog :open="erp.open" @close="erp.open = false" @added="erpAdded" />
 		<!-- record editor -->
 		<StudioDialog :open="editor.open" variant="drawer" :title="editorTitle" :subtitle="collection ? collection.label : null" width="560px" @close="editor.open = false">
 			<template v-if="collection">
 				<PresenceNote :place="editor.open && editor.record ? `record:${current}:${editor.record.name}` : null" what="this entry" :rev="editor.record ? editor.record.draft_rev : 0" :busy="editor.saving" dirty @reload="reloadRecord" />
+				<ErpProductNote v-if="erpHere && editor.record && erp.state.products[editor.record.name]" :product="editor.record.name" :can-edit="canEdit" @changed="reloadRecord" @disconnected="loadErp" />
 				<div v-if="editor.error" class="ct-dialog-error" role="alert">
 					<StudioIcon name="CircleAlert" :size="15" /><span>{{ editor.error }}</span>
 					<StudioButton v-if="editor.conflict" size="sm" @click="reloadRecord">Load their version</StudioButton>
@@ -1043,4 +1084,5 @@ function textType(t) {
 		grid-template-columns: 1fr;
 	}
 }
+.ct-new { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 </style>

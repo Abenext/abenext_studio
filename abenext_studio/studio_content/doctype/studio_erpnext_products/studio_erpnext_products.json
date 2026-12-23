@@ -1,0 +1,98 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-24 03:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-24 03:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Content",
+ "owner": "Administrator",
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "name": "Studio ERPNext Products",
+ "description": "What the website shows from ERPNext. Set on the Integrations screen of Abenext Studio.",
+ "field_order": [
+  "enabled",
+  "company",
+  "price_list",
+  "warehouse",
+  "show_price",
+  "show_unit",
+  "show_stock"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Show products from ERPNext"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Data",
+   "label": "Company"
+  },
+  {
+   "fieldname": "price_list",
+   "fieldtype": "Data",
+   "label": "Price list"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Data",
+   "label": "Warehouse",
+   "description": "Empty: every warehouse of the company."
+  },
+  {
+   "fieldname": "show_price",
+   "fieldtype": "Check",
+   "label": "Show prices",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_unit",
+   "fieldtype": "Check",
+   "label": "Show the unit after the price"
+  },
+  {
+   "fieldname": "show_stock",
+   "fieldtype": "Check",
+   "label": "Show in stock or out of stock",
+   "default": "1"
+  }
+ ],
+ "issingle": 1,
+ "permissions": [
+  {
+   "role": "Studio Administrator",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "report": 1,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 0,
+   "report": 1,
+   "share": 0
+  }
+ ]
+}

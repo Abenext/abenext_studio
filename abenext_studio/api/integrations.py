@@ -12,7 +12,7 @@ from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
 MAX_CATCH_UP = 200
-FIELDS = ("full_name", "email", "company", "phone", "interest", "message")
+FIELDS = ("full_name", "email", "company", "phone", "interest", "message", "product", "item_code")
 
 
 @frappe.whitelist(methods=["GET"])
