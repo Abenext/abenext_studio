@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (sign-up)
+- Customers can create their own website: they confirm their email, you approve them, they enter an activation code and choose a password. Off until the server's owner sets it up (`docs/deployment/self-service.md`).
+
 ### Added (ERPNext products)
 - Add ERPNext items to the website as products: name, picture, description and category are filled in, and you can change them.
 - Prices from the price list you choose, and "In stock" or "Out of stock", follow ERPNext within a minute, without publishing. Quantities, costs and suppliers are never shown.

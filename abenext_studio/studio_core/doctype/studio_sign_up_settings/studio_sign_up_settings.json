@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-24 04:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "status_html",
+  "enabled",
+  "base_domain",
+  "privacy_url",
+  "terms_url",
+  "section_rules",
+  "approve_first",
+  "require_code",
+  "column_rules",
+  "daily_limit",
+  "per_person",
+  "notify"
+ ],
+ "fields": [
+  {
+   "fieldname": "status_html",
+   "fieldtype": "HTML",
+   "label": "Status"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Accept new customers",
+   "default": "0"
+  },
+  {
+   "fieldname": "base_domain",
+   "fieldtype": "Data",
+   "label": "Websites get an address under",
+   "description": "For example sites.example.com: a customer's website is then name.sites.example.com. Its DNS must send every such name to this server."
+  },
+  {
+   "fieldname": "privacy_url",
+   "fieldtype": "Data",
+   "label": "Address of your privacy policy",
+   "description": "People agree to it before they send their details."
+  },
+  {
+   "fieldname": "terms_url",
+   "fieldtype": "Data",
+   "label": "Address of your terms"
+  },
+  {
+   "fieldname": "section_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "approve_first",
+   "fieldtype": "Check",
+   "label": "I approve each customer first",
+   "default": "1"
+  },
+  {
+   "fieldname": "require_code",
+   "fieldtype": "Check",
+   "label": "An activation code is needed to create a website",
+   "default": "1",
+   "description": "Customers get it in their account on abenext.com, with a trial or after paying. Without a code a website can be viewed, not edited."
+  },
+  {
+   "fieldname": "column_rules",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "daily_limit",
+   "fieldtype": "Int",
+   "label": "Most new websites per day",
+   "default": "10"
+  },
+  {
+   "fieldname": "per_person",
+   "fieldtype": "Int",
+   "label": "Websites per email address",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify",
+   "fieldtype": "Data",
+   "label": "Tell this address about new customers",
+   "options": "Email"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-24 04:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Studio Sign-up Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1,
+ "description": "Lets customers create their own Studio website. Works only on the site that the server's owner set up for it."
+}

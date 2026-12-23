@@ -10,6 +10,7 @@ required_apps = ["frappe"]
 # which checks the session and roles on the server before anything is sent to the browser.
 website_route_rules = [
 	{"from_route": "/studio/<path:app_path>", "to_route": "studio"},
+	{"from_route": "/studio-signup/<token>", "to_route": "studio-signup"},
 ]
 
 before_install = "abenext_studio.install.ensure_roles"
@@ -37,7 +38,7 @@ page_renderer = [
 # Daily clean-up of old publications and unreferenced public files (keeps live, pinned, recent).
 # Hourly: renews the licence's signed entitlement when it's due (every six hours).
 scheduler_events = {
-	"daily": ["abenext_studio.engine.retention.daily"],
+	"daily": ["abenext_studio.engine.retention.daily", "abenext_studio.engine.signup.purge"],
 	"hourly": ["abenext_studio.licensing.licence.scheduled_refresh"],
 }
 

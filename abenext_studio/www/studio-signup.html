@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="referrer" content="no-referrer">
+	<title>Create your website · Abenext Studio</title>
+	<link rel="icon" type="image/svg+xml" href="/assets/abenext_studio/images/studio-mark.svg">
+	<link rel="stylesheet" href="/assets/abenext_studio/signup/signup.css">
+</head>
+<body>
+	<header class="su-top"><img src="/assets/abenext_studio/images/abenext-logo.png" alt="Abenext" height="30"><span>studio</span></header>
+	<main class="su-main">
+		<section class="su-card" id="card" aria-live="polite">
+		{%- if closed %}
+			<h1>Sign-up is closed</h1>
+			<p>New websites can't be created at the moment. Please try again later.</p>
+		{%- elif problem %}
+			<h1>This link doesn't work</h1>
+			<p>{{ problem | e }}</p>
+			<p><a class="su-button" href="/studio-signup">Sign up again</a></p>
+		{%- elif not state %}
+			<h1>Create your website</h1>
+			<p class="su-lead">Tell us where to build it. You choose a template and the look in the next steps.</p>
+			<form id="ask" novalidate>
+				<label for="business">Business name</label>
+				<input id="business" name="business" maxlength="60" autocomplete="organization" required>
+				<label for="address">Website address</label>
+				<div class="su-address"><input id="address" name="address" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="address-note" required><span>.{{ base_domain | e }}</span></div>
+				<p class="su-note" id="address-note">You can connect your own domain later.</p>
+				<label for="person">Your name</label>
+				<input id="person" name="person" maxlength="80" autocomplete="name" required>
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" maxlength="140" autocomplete="email" required>
+				<div class="su-trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+				<label class="su-check"><input type="checkbox" name="agree" value="1"><span>I agree to the <a href="{{ privacy_url | e }}" target="_blank" rel="noopener">privacy policy</a>{% if terms_url %} and the <a href="{{ terms_url | e }}" target="_blank" rel="noopener">terms</a>{% endif %}.</span></label>
+				<p class="su-error" role="alert" hidden></p>
+				<button class="su-button">Continue</button>
+			</form>
+		{%- elif state.status == "Unconfirmed" %}
+			<h1>Confirm your website</h1>
+			<p class="su-lead">For {{ state.business | e }}. Check the address: it can't be changed afterwards.</p>
+			<form id="confirm" novalidate>
+				<label for="address">Website address</label>
+				<div class="su-address"><input id="address" name="address" maxlength="40" value="{{ state.address | e }}" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="address-note" required><span>.{{ base_domain | e }}</span></div>
+				<p class="su-note" id="address-note">You can connect your own domain later.</p>
+				<p class="su-error" role="alert" hidden></p>
+				<button class="su-button">Confirm</button>
+			</form>
+		{%- elif state.status == "Waiting for approval" %}
+			<h1>Thank you, we're on it</h1>
+			<p>We look at every request ourselves. You'll get an email when <strong>{{ state.site | e }}</strong> can be created.</p>
+		{%- elif state.status in ("Approved", "Creating") %}
+			<h1>Create {{ state.site | e }}</h1>
+			<form id="create" novalidate>
+				{%- if state.needs_code %}
+				<p class="su-lead">You need an activation code for this address. It's in <a href="{{ state.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>: enter <strong>{{ state.site | e }}</strong> there as the website.</p>
+				<label for="code">Activation code</label>
+				<input id="code" name="code" class="su-mono" placeholder="ABX-STUD-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+				<p class="su-note">A code works once, for 24 hours.</p>
+				{%- else %}
+				<p class="su-lead">Everything is ready.</p>
+				{%- endif %}
+				<p class="su-error" role="alert" hidden></p>
+				<button class="su-button">Create my website</button>
+			</form>
+		{%- else %}
+			<h1>Your website is ready to build</h1>
+			<p>It's at <strong>{{ state.site | e }}</strong>. Visitors see nothing until you publish it.</p>
+			<form id="create"><p class="su-error" role="alert" hidden></p><button class="su-button">Open Studio</button></form>
+		{%- endif %}
+		</section>
+	</main>
+	<script>window.su = {{ {"csrf": csrf_token, "token": token} | tojson }};</script>
+	<script src="/assets/abenext_studio/signup/signup.js" defer></script>
+</body>
+</html>
