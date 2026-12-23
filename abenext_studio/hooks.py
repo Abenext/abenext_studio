@@ -26,9 +26,11 @@ add_to_apps_screen = [
 ]
 
 # Draft previews (/studio-preview/...) for signed-in Studio users; see engine/runtime.py.
+# Clients see the draft through a private link (/studio-review/...); see engine/review.py.
 # The published website (live publication's routes only) is served by StudioPublicRenderer.
 page_renderer = [
 	"abenext_studio.engine.runtime.StudioPreviewRenderer",
+	"abenext_studio.engine.review.StudioReviewRenderer",
 	"abenext_studio.engine.public_runtime.StudioPublicRenderer",
 ]
 

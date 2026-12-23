@@ -25,6 +25,7 @@ STATIC_RESERVED = (
 	"/website_script.js",
 	"/studio",
 	"/studio-preview",
+	"/studio-review",
 	"/printview",
 	"/print",
 	"/unsubscribe",

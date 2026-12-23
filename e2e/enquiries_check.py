@@ -45,7 +45,7 @@ async def main(base, chrome, out):
 
 		before = (await admin.get("enquiries.list_enquiries"))["counts"]["New"]
 		await page.goto(f"{base}/studio/")
-		count = page.locator(".stu-nav__count")
+		count = page.locator("a[href='/studio/enquiries'] .stu-nav__count")
 		await count.wait_for()
 		check("the menu shows how many are new", (await count.inner_text()).split()[0] == str(before), await count.inner_text())
 		await page.get_by_role("link", name="Open enquiries").click()
@@ -59,7 +59,7 @@ async def main(base, chrome, out):
 		reply = await article.get_by_role("link", name="Reply by email").get_attribute("href")
 		check("reply opens an email to the visitor", reply.startswith("mailto:inbox-check-0%40example.com?subject="), reply)
 		await article.get_by_role("button", name="Contacted").click()
-		await page.wait_for_function(f"(document.querySelector('.stu-nav__count')?.innerText || '0').split(/\\s/)[0] === '{before - 1}'")
+		await page.wait_for_function(f"(document.querySelector('a[href=\"/studio/enquiries\"] .stu-nav__count')?.innerText || '0').split(/\\s/)[0] === '{before - 1}'")
 		check("a new status updates the count in the menu", True)
 		await article.get_by_label("Your team's notes").fill("Called on Wednesday")
 		await page.locator(".en-row", has_text="Bilal Raza").click()

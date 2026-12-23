@@ -49,6 +49,14 @@
 .stu-c-nav-header-mega__foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .stu-c-nav-header-mega__foot-links a { color: var(--stu-ink); font-weight: 500; text-decoration: none; }
 .stu-c-nav-header-mega__foot-links a:hover { color: var(--stu-link); }
+/* small laptops and tablets on their side: room for a full menu beside the button */
+@media (min-width: 1024px) and (max-width: 1239.98px) {
+	.stu-c-nav-header-mega__inner { gap: 12px; }
+	.stu-c-nav-header-mega__list { gap: 0; }
+	.stu-c-nav-header-mega__link { padding: 10px 7px; font-size: 0.875rem; white-space: nowrap; }
+	.stu-c-nav-header-mega__logo { height: 38px; max-width: 150px; }
+	.stu-c-nav-header-mega__cta { white-space: nowrap; }
+}
 @media (max-width: 1023.98px) {
 	.stu-c-nav-header-mega__nav { display: none; }
 	.stu-c-nav-header-mega__inner { justify-content: space-between; min-height: 64px; }

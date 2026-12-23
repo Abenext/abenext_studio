@@ -26,7 +26,7 @@ from abenext_studio.engine.publish import publication_dir, read_manifest
 SEO_FILES = {"/sitemap.xml": "sitemap.xml", "/robots.txt": "robots.txt"}
 
 # Never answered here, whatever a manifest says. Whole path segments: /app and /app/x, but not /apparel.
-NEVER_SERVED = ("studio", "studio-preview", "api", "app", "assets", "files", "private")
+NEVER_SERVED = ("studio", "studio-preview", "studio-review", "api", "app", "assets", "files", "private")
 
 LIVE_TTL = 10
 HTML_TTL = 3600

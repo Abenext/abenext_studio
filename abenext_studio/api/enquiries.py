@@ -12,6 +12,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, now_datetime
 
+from abenext_studio.api._util import plain
 from abenext_studio.permissions import require_capability
 
 STATUSES = ("New", "Contacted", "Closed", "Spam")
@@ -45,7 +46,7 @@ def _counts() -> dict:
 
 
 def _payload(row) -> dict:
-	return {**{f: row.get(f) for f in FIELDS}, "creation": str(row.creation), "modified": str(row.modified)}
+	return {**{f: plain(row.get(f)) for f in FIELDS}, "creation": str(row.creation), "modified": str(row.modified)}
 
 
 def _query(status: str | None, search: str | None) -> dict:
@@ -122,7 +123,7 @@ def save_notes(name: str, notes: str | None = None, before: str | None = None) -
 	if len(notes) > MAX_NOTES:
 		frappe.throw(_("Notes can have at most {0} characters.").format(MAX_NOTES))
 	doc = _enquiry(name, "write")
-	if (doc.notes or "").strip() != (before or "").strip():
+	if (plain(doc.notes) or "").strip() != (before or "").strip():
 		frappe.throw(_("Someone else changed these notes in the meantime. Copy yours, then open the enquiry again."))
 	doc.notes = notes or None
 	doc.save()
@@ -140,7 +141,7 @@ def delete_enquiry(name: str) -> dict:
 
 def _cell(value) -> str:
 	"""Text a spreadsheet shows as it is. Visitors write these values, so none may start a formula."""
-	text = str(value or "")
+	text = plain(str(value or ""))
 	if text[:1] in ("=", "+", "-", "@", "\t", "\r") and not PHONE.match(text):
 		return "'" + text
 	return text

@@ -156,6 +156,9 @@ class RenderContext:
 	icons: frozenset = field(default_factory=icon_names)
 	demo: bool = False  # neutral sample data for library previews (no website)
 	assets: object = None  # AssetCollector when publishing: images become content-addressed copies
+	page_url: object = None  # callable(page, record name or None) -> address or None, instead of the signed-in preview
+	image_url: object = None  # callable(asset, width) -> address, instead of the signed-in preview
+	approved_only: bool = False  # leave out draft records, as the published website will
 	link_token: object = None  # callable(page) -> signed preview token, for links between draft previews
 	snapshot: dict | None = None  # the captured publication (public mode): media and collections come from it
 	record: dict | None = None  # the collection record a detail page is showing
@@ -227,7 +230,11 @@ class RenderContext:
 	def page_href(self, page: str, anchor: str | None = None) -> str | None:
 		if page not in self.pages:
 			return None
-		if self.mode == "preview":
+		if self.page_url:
+			href = self.page_url(page, None)
+			if not href:
+				return None
+		elif self.mode == "preview":
 			href = f"/studio-preview/page/{page}"
 			if self.link_token:
 				href += f"?t={self.link_token(page)}"
@@ -328,7 +335,7 @@ class RenderContext:
 			else:
 				from abenext_studio.engine.media import preview_url
 
-				url = preview_url(value["asset"], d["width"])
+				url = (self.image_url or preview_url)(value["asset"], d["width"])
 			urls.append((d["width"], url))
 		src = next((u for w, u in reversed(urls) if w <= 1600), urls[0][1])
 		resolved = {
@@ -356,7 +363,7 @@ class RenderContext:
 
 				self._collections = {}
 				for ct in C.installed():
-					self._collections[ct["key"]] = {**ct, "records": C.list_records(ct)}
+					self._collections[ct["key"]] = {**ct, "records": C.list_records(ct, ("Approved",)) if self.approved_only else C.list_records(ct)}
 		return self._collections
 
 	def record_href(self, key: str, record: dict) -> str | None:
@@ -364,6 +371,8 @@ class RenderContext:
 		if not detail:
 			return None
 		page, pattern = detail
+		if self.page_url:
+			return self.page_url(page, record["name"])
 		if self.mode == "preview":
 			href = f"/studio-preview/page/{page}?record={record['name']}"
 			if self.link_token:
@@ -909,11 +918,13 @@ def render_sections(ctx: RenderContext, rows) -> str:
 	return join_sections(place_sections(ctx, rows))
 
 
-def page_context(page, mode: str = "preview", link_token=None, record: str | None = None) -> tuple:
-	"""(render context, page title) for a page document."""
+def page_context(page, mode: str = "preview", link_token=None, record: str | None = None, **options) -> tuple:
+	"""(render context, page title) for a page document. `options` set other fields of the context."""
 	website = frappe.get_doc("Studio Website", page.website)
 	ctx = RenderContext.for_website(website, mode=mode)
 	ctx.link_token = link_token
+	for key, value in options.items():
+		setattr(ctx, key, value)
 	title = page_title(page.as_dict(), website)
 	if page.page_type == "Collection detail" and page.content_type:
 		records = (ctx.collections().get(page.content_type) or {}).get("records") or []
@@ -924,11 +935,13 @@ def page_context(page, mode: str = "preview", link_token=None, record: str | Non
 	return ctx, title
 
 
-def render_page(page, mode: str = "preview", link_token=None, record: str | None = None) -> RenderedPage:
+def render_page(
+	page, mode: str = "preview", link_token=None, record: str | None = None, **options
+) -> RenderedPage:
 	"""Draft preview of a page (publishing renders from a snapshot instead, see engine/publish.py).
 
 	A collection detail page shows `record` (or the collection's first record) in place of {slug}."""
-	ctx, title = page_context(page, mode, link_token, record)
+	ctx, title = page_context(page, mode, link_token, record, **options)
 	rows = blocks.page_rows(page)
 	body = render_sections(ctx, rows)
 	return assemble(ctx, body, title=title, description=page.seo_description)
