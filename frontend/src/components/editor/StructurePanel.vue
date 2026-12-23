@@ -4,7 +4,7 @@ import { computed, nextTick, ref } from "vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
 
-const props = defineProps({ ed: { type: Object, required: true }, design: Boolean });
+const props = defineProps({ ed: { type: Object, required: true }, design: Boolean, people: { type: Array, default: () => [] } });
 const emit = defineEmits(["add", "delete", "chosen"]);
 const ed = props.ed;
 const list = ref(null);
@@ -24,6 +24,8 @@ function headingOf(s) {
 	const text = s.props.heading || s.props.title || s.props.eyebrow;
 	return typeof text === "string" ? text : "";
 }
+const peopleIn = (id) => props.people.filter((p) => p.here && !p.me && p.spot === id).map((p) => p.name);
+const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => Array.from(w)[0]).join("").toUpperCase();
 const selectedRow = computed(() => rows.value.find((r) => r.s.section_id === ed.selectedId.value) || null);
 
 function choose(id) {
@@ -98,6 +100,7 @@ function dragEnd() {
 				<button type="button" class="sp-row" :data-id="row.s.section_id" :aria-current="row.s.section_id === ed.selectedId.value ? 'true' : undefined" @click="choose(row.s.section_id)" @keydown="onKey($event, row)">
 					<StudioIcon :name="row.fixed ? 'PanelsTopLeft' : 'GripVertical'" :size="16" class="sp-grip" />
 					<span class="sp-text"><span class="sp-name">{{ ed.nameOf(row.s) }}</span><small v-if="headingOf(row.s)">{{ headingOf(row.s) }}</small></span>
+					<span v-for="who in peopleIn(row.s.section_id)" :key="who" class="sp-who" :title="`${who} is here`"><span aria-hidden="true">{{ initials(who) }}</span><span class="stu-sr-only">{{ who }} is here</span></span>
 					<span v-if="row.s.block" class="sp-shared" title="Shared by all pages that use it"><StudioIcon name="Layers" :size="15" /><span class="stu-sr-only">shared by all pages</span></span>
 					<StudioIcon v-if="row.bad" name="CircleAlert" :size="15" class="ed-bad" />
 					<span v-if="row.bad" class="stu-sr-only">needs attention</span>
@@ -148,4 +151,5 @@ h2 { margin: 6px 0 14px; font-size: 19px; font-weight: 800; overflow-wrap: anywh
 .sp-tip :deep(svg) { flex: none; margin-top: 1px; }
 .sp-shared { display: grid; color: var(--stu-text-3); }
 .ed-bad { color: var(--stu-error); }
+.sp-who { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--stu-info); color: #fff; font-size: 10.5px; font-weight: 700; }
 </style>

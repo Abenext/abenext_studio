@@ -4,6 +4,10 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (who else is editing)
+- The page list, visual editor, content, menus and Branding show who else is editing the same thing; the editor also shows the section.
+- When someone else saves, the visual editor shows their version by itself if you have nothing unsaved.
+
 ### Added (SVG and own fonts)
 - SVG logos, icons and drawings in the media library, sharp at every size. Studio redraws each file without scripts or outside links.
 - Your own fonts in Branding: WOFF2, WOFF, TTF or OTF, sent from the website itself. They also appear in the start wizard.

@@ -50,6 +50,8 @@ ALLOWED_READ_ONLY = {
 	"reviews.approve": "clients with a link can always answer",
 	"reviews.answer_comment": "a comment can always be answered",
 	"reviews.turn_off_link": "access can always be taken away",
+	"presence.beat": "says who is here; saves nothing",
+	"presence.leave": "says who is here; saves nothing",
 	"licence.activate": "the way back",
 	"licence.check": "the way back",
 	"licence.refresh_if_due": "the way back",

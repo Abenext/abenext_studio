@@ -66,6 +66,7 @@ import {
 	Trash2,
 	TriangleAlert,
 	Upload,
+	Users,
 	X,
 } from "lucide-vue-next";
 
@@ -135,6 +136,7 @@ const ICONS = {
 	Trash2,
 	TriangleAlert,
 	Upload,
+	Users,
 	X,
 };
 
