@@ -52,3 +52,5 @@
 | K50 | 2.5 | Enquiries | Replies are written in the person's own mail program, so Studio doesn't show them; the menu's count updates when a screen loads, not live | Low | Send replies from Studio if clients ask for it |
 | K51 | 2.6 | Client review | Enquiry forms don't send inside a review (previews never send), and comments belong to a page, not to a spot on it | Low | Comments pinned to a section, if clients ask |
 | K52 | 2.7 | Analytics | The banner's buttons and "Cookie choices" are in English; only the text can be changed. Tested with a pretended Google script, not with a real Google Analytics account | Low | Translate with Arabic and Urdu (K47); check with a real account before the first client uses it |
+| K53 | 2.8 | Templates | Elevate is a concept, so it can only be used on sites in developer mode; on a customer's site the wizard has no usable template | High | The owner decides when Elevate becomes production |
+| K54 | 2.8 | Start wizard | Sample texts on pages aren't marked or checked, only sample records block publishing. The wizard says so | Medium | Warn before publishing about page texts that are still the template's |

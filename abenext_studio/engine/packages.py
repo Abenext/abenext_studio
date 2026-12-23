@@ -19,6 +19,10 @@ its records install as real content (not samples), it isn't listed in the templa
 installed from a folder path by an administrator (``create_website_from_folder``), so a business's own
 content can live outside the product (C5).
 
+A template can name its optional ``parts`` (pages, sections and collections someone may leave out) and what is
+``sample`` text about the fictional business: its short name, its description, and ``claims`` such as "120+ projects",
+which must never end up beside a real business's name. The start wizard uses both (engine/start.py).
+
 "Create website from package" works only on a site without a Studio website (one website per site, D6). It
 runs step by step, records every created record, and on any failure removes what it created, so a failed
 installation leaves the site as it was. Collections it adds are kept (they are empty schema).
@@ -47,8 +51,9 @@ ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 KEY = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 MANIFEST_KEYS = {
 	"format", "format_version", "id", "name", "version", "summary", "author", "licence", "categories",
-	"motion_level", "status", "engine", "requires", "pages", "kind",
-}  # fmt: skip
+	"motion_level", "status", "engine", "requires", "pages", "kind", "parts", "sample",
+}
+PART_KEYS = {"key", "label", "description", "pages", "sections", "content_types"}  # fmt: skip
 KINDS = ("template", "site")
 MEDIA_PREFIX = "media:"
 MEDIA_TYPES = (".png", ".jpg", ".jpeg", ".webp")
@@ -231,6 +236,29 @@ def _resolve_refs(value, pages: dict):
 	return value
 
 
+def _check_parts(m: dict, pkg: dict) -> list[str]:
+	errors, seen = [], set()
+	known = {f"{k}:{s.get('key')}" for k, p in pkg["pages"].items() for s in (p or {}).get("sections") or []}
+	types = (m.get("requires") or {}).get("content_types") or []
+	for part in m.get("parts") or []:
+		key = part.get("key")
+		if set(part) - PART_KEYS or not KEY.match(str(key or "")) or key in seen or not part.get("label"):
+			errors.append(_("Every part needs its own key, a label and only known settings."))
+		seen.add(key)
+		wrong = [p for p in part.get("pages") or [] if p not in pkg["pages"] or p == "home"]
+		wrong += [s for s in part.get("sections") or [] if s not in known]
+		wrong += [t for t in part.get("content_types") or [] if t not in types]
+		if wrong:
+			errors.append(_("Part {0} names something the template doesn't have: {1}.").format(key, ", ".join(wrong)))
+	for claim in (m.get("sample") or {}).get("claims") or []:
+		page, section, prop = [*str(claim).split(":"), "", ""][:3]
+		if page in pkg["pages"] and not any(
+			s.get("key") == section and prop in (s.get("props") or {}) for s in (pkg["pages"][page] or {}).get("sections") or []
+		):
+			errors.append(_("The sample claim {0} isn't in the template.").format(claim))
+	return errors
+
+
 def check(pkg: dict) -> dict:
 	"""Problems that make a package invalid, and what this site is missing to install it."""
 	m = pkg["manifest"]
@@ -285,6 +313,7 @@ def check(pkg: dict) -> dict:
 		errors.append(_("website.json: organization_logo must be a picture from the package, for example media:logo.png."))
 
 	page_keys = set(pkg["pages"])
+	errors += _check_parts(m, pkg)
 	if "home" not in page_keys:
 		errors.append(_("The package needs a home page."))
 	allowed_components = set(requires.get("components") or {})
@@ -472,6 +501,7 @@ def summary(pkg: dict) -> dict:
 			k: ((collections.standard_definitions().get(k) or collections.get(k) or {}).get("label") or k)
 			for k in pkg["content"]
 		},
+		"parts": [{k: p.get(k) for k in ("key", "label", "description")} for p in m.get("parts") or []],
 		"sha256": pkg["sha256"],
 		"errors": report["errors"],
 		"missing": report["missing"],
@@ -537,6 +567,14 @@ def create_website_from_folder(folder: str, idempotency_key: str | None = None) 
 
 	require_capability("administer")
 	return _create(load_folder(folder), idempotency_key)
+
+
+def create_from(pkg: dict, idempotency_key: str) -> dict:
+	"""Create the website from a package already in memory: a template with someone's answers applied."""
+	from abenext_studio.permissions import require_capability
+
+	require_capability("administer")
+	return _create(pkg, idempotency_key)
 
 
 def _create(pkg: dict, idempotency_key: str | None = None) -> dict:
@@ -726,7 +764,7 @@ def _install(pkg: dict, log: _Log) -> str:
 				assets[ref] = asset.name
 				log.add("Studio Asset", asset.name)
 		pkg = {**pkg, "pages": _media_subst(pkg["pages"], assets), "content": _media_subst(pkg["content"], assets)}
-		data = _media_subst(data, assets)
+		data = {**_media_subst(data, assets), **(pkg.get("details") or {})}  # details: the wizard's (engine/start.py)
 		sample = 0 if m.get("kind") == "site" else 1
 
 		log.step("pages")

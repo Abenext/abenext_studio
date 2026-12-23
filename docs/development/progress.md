@@ -8,7 +8,7 @@
 | **Last updated** | 23 Dec 2026 |
 | **Current phase** | Phase 2 — Studio UI (isolated development). Phase 1 is built; milestone 1.8 waits for the owner's review |
 | **Current milestone** | 1.8 Launch readiness for client websites — **1.8a domain check done 21 Dec 2026, 1.8b redirects and robots.txt and 1.8c case-study structured data done 22 Dec 2026** (branch `milestone-1.7a`). 1.7 closed 21 Dec 2026: abenext.com stays on the website app (R61) |
-| **Next milestone** | 2.8 Start wizard. Client websites are built by the owner |
+| **Next milestone** | 2.9 Templates Canvas and Forge. Client websites are built by the owner |
 | **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. Integration follows your review of 1.6 |
 | **App version** | 0.1.0.dev6 |
 | **Branch** | `main` |
@@ -29,7 +29,8 @@
 | 2.5 Enquiries inbox: search, statuses, notes, reply, export, new count in the menu | ✅ | R82. Python tests 284, shell 42, browser 15 (local) |
 | 2.6 Client review links: draft without a login, comments, approval | ✅ | R83. Python tests 297, shell 45, browser 15 (local) |
 | 2.7 Cookie consent for Google Analytics | ✅ | R84. Python tests 302, shell 45, browser 17 (local). Not tested with a real Google account (K52) |
-| 2.8 Start wizard: a website from a template in guided steps | ⬜ | |
+| 2.8 Start wizard: a website from a template in guided steps | ✅ | R85. Python tests 314, shell 49, browser 15 (local). Needs a production template for customers' sites (K53) |
+| 2.9 Templates Canvas and Forge | ⬜ | |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

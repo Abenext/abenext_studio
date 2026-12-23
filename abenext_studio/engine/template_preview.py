@@ -39,20 +39,23 @@ class TemplateContext(RenderContext):
 
 	template = ""
 	package: dict = {}
+	base = ""  # address of the preview these pages link to
 
 	def page_href(self, page: str, anchor: str | None = None) -> str | None:
 		if page not in self.pages:
 			return None
-		return f"{PATH}/{self.template}?page={quote(page)}" + (f"#{anchor.lstrip('#')}" if anchor else "")
+		return f"{self.base}?page={quote(page)}" + (f"#{anchor.lstrip('#')}" if anchor else "")
 
 	def record_href(self, key: str, record: dict) -> str | None:
 		detail = self.detail_pages.get(key)
-		return f"{PATH}/{self.template}?page={quote(detail[0])}&record={quote(record['name'])}" if detail else None
+		return f"{self.base}?page={quote(detail[0])}&record={quote(record['name'])}" if detail else None
 
 	def resolve_image(self, value):
 		if not isinstance(value, dict) or not value.get("asset"):
 			return value
 		ref = str(value["asset"])
+		if not ref.startswith(packages.MEDIA_PREFIX):
+			return super().resolve_image(value)  # the start wizard: the business's own logo
 		file = picture_path(self.package, ref[len(packages.MEDIA_PREFIX) :]) if ref.startswith(packages.MEDIA_PREFIX) else None
 		if not file:
 			self.problems.append({"message": f"A picture of the template ({ref}) is missing."})
@@ -135,14 +138,15 @@ def _collections(pkg: dict) -> dict:
 	return out
 
 
-def context(pkg: dict) -> TemplateContext:
+def context(pkg: dict, base: str | None = None) -> TemplateContext:
 	names = {key: key for key in pkg["pages"]}
-	data = pkg["website"]
+	data = {**pkg["website"], **(pkg.get("details") or {})}
 	website = frappe._dict({k: v for k, v in data.items() if k != "social_links"}, home_page="home")
 	website.social_links = [frappe._dict(s) for s in data.get("social_links") or []]
 	tokens = json.loads(json.dumps(packages.theme_tokens(pkg), sort_keys=True))  # as an installed theme stores them
 	ctx = TemplateContext(website=website, tokens=tokens)
 	ctx.template, ctx.package = pkg["manifest"]["id"], pkg
+	ctx.base = base or f"{PATH}/{ctx.template}"
 	for key, page in pkg["pages"].items():
 		if not page:
 			continue
@@ -155,12 +159,12 @@ def context(pkg: dict) -> TemplateContext:
 	return ctx
 
 
-def render(pkg: dict, page_key: str = "home", record: str | None = None) -> RenderedPage | None:
+def render(pkg: dict, page_key: str = "home", record: str | None = None, base: str | None = None) -> RenderedPage | None:
 	"""One page of the template, or None when it has no such page."""
 	page = pkg["pages"].get(page_key)
 	if not page:
 		return None
-	ctx = context(pkg)
+	ctx = context(pkg, base)
 	title = page_title(frappe._dict(page), ctx.website)
 	if page.get("page_type") == "Collection detail":
 		records = (ctx.collections().get(page["content_type"]) or {}).get("records") or []

@@ -2,7 +2,6 @@
 /* Template library (ui-ux §6.2–6.3): the template packages installed with Studio, each with an honest
    compatibility report, where its pages will go on this site, and creating the website from one. */
 import { computed, onMounted, reactive, ref } from "vue";
-import { useRouter } from "vue-router";
 import { call } from "@/lib/api";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
@@ -11,7 +10,6 @@ import StudioDialog from "@/components/StudioDialog.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
 import TemplatePreview from "@/components/TemplatePreview.vue";
 
-const router = useRouter();
 const data = ref(null);
 const loading = ref(true);
 const loadError = ref("");
@@ -57,9 +55,9 @@ function openPreview(t) {
 }
 
 // ---------------------------------------------------------------- detail
-const detail = reactive({ open: false, loading: false, error: "", t: null, confirm: false, installing: false, installError: "" });
+const detail = reactive({ open: false, loading: false, error: "", t: null });
 async function openDetail(t) {
-	Object.assign(detail, { open: true, loading: true, error: "", t: { ...t }, confirm: false, installing: false, installError: "" });
+	Object.assign(detail, { open: true, loading: true, error: "", t: { ...t } });
 	try {
 		detail.t = await call("abenext_studio.api.templates.get_template", { template: t.id });
 		detail.t.installed_version = t.installed_version;
@@ -80,20 +78,6 @@ const blockReason = computed(() => {
 	if (!t.installable) return "Concept design: it can be reviewed but not installed yet.";
 	return "";
 });
-async function install() {
-	detail.installing = true;
-	detail.installError = "";
-	try {
-		await call("abenext_studio.api.templates.create_website_from_template", { template: detail.t.id }, { http: "POST" });
-		detail.open = false;
-		await router.push({ path: "/pages", query: { created: detail.t.name } });
-	} catch (e) {
-		detail.installError = e.message;
-		await load();
-	} finally {
-		detail.installing = false;
-	}
-}
 function when(s) {
 	return s ? new Date(s.replace(" ", "T")).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 }
@@ -215,18 +199,12 @@ function when(s) {
 					</div>
 				</section>
 
-				<div v-if="detail.confirm" class="tp-confirm">
-					<b>Create your Studio website from {{ detail.t.name }}?</b>
-					<p>This adds {{ Object.keys(detail.t.route_plan || {}).length }} draft pages, menus, branding and sample content. Your live website doesn't change until you publish. If anything goes wrong, everything is undone.</p>
-				</div>
-				<p v-if="detail.installError" class="tp-alert is-bad" role="alert"><StudioIcon name="CircleAlert" :size="16" />{{ detail.installError }}</p>
 				<p v-if="blockReason" class="tp-small tp-reason"><StudioIcon name="Info" :size="15" />{{ blockReason }}</p>
 			</template>
 			<template #footer>
 				<StudioButton @click="detail.open = false">Close</StudioButton>
-				<StudioButton v-if="detail.t && !detail.loading && !detail.confirm && canPreview(detail.t)" icon="Eye" @click="openPreview(detail.t); detail.open = false">Preview</StudioButton>
-				<StudioButton v-if="detail.t && !blockReason && !detail.confirm" variant="primary" icon="WandSparkles" :disabled="detail.loading" @click="detail.confirm = true">Use this template</StudioButton>
-				<StudioButton v-if="detail.confirm" variant="primary" :disabled="detail.installing" @click="install">{{ detail.installing ? "Creating your website…" : "Create website" }}</StudioButton>
+				<StudioButton v-if="detail.t && !detail.loading && canPreview(detail.t)" icon="Eye" @click="openPreview(detail.t); detail.open = false">Preview</StudioButton>
+				<StudioButton v-if="detail.t && !blockReason" variant="primary" icon="WandSparkles" :disabled="detail.loading" :to="{ path: '/start', query: { template: detail.t.id } }">Use this template</StudioButton>
 			</template>
 		</StudioDialog>
 
@@ -282,8 +260,6 @@ function when(s) {
 .tp-swatches { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; padding: 0; list-style: none; }
 .tp-swatches li { display: grid; justify-items: center; gap: 4px; }
 .tp-swatch { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--stu-border); }
-.tp-confirm { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--stu-border); border-radius: 10px; background: var(--stu-canvas); }
-.tp-confirm p { margin: 6px 0 0; color: var(--stu-text-2); font-size: 14px; }
 .tp-reason { margin-top: 16px; }
 @media (max-width: 640px) {
 	.tp-grid { grid-template-columns: 1fr; }

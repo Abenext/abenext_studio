@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 17:00:00.000000",
+ "modified": "2026-12-23 17:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Studio Core",
+ "name": "Studio Onboarding Session",
+ "description": "Answers of the start wizard, until it creates the website.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "field_order": [
+  "status",
+  "current_step",
+  "active_key",
+  "draft_rev",
+  "website",
+  "attempts",
+  "last_error",
+  "data"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "read_only": 1,
+   "options": "In Progress\nFailed\nCompleted\nAbandoned",
+   "default": "In Progress",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "current_step",
+   "fieldtype": "Select",
+   "label": "Step",
+   "read_only": 1,
+   "options": "business\ntemplate\nlook\nparts\nreview",
+   "default": "business",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "active_key",
+   "fieldtype": "Data",
+   "label": "Active key",
+   "read_only": 1,
+   "unique": 1,
+   "hidden": 1,
+   "description": "Only one setup can be active on a site"
+  },
+  {
+   "fieldname": "draft_rev",
+   "fieldtype": "Int",
+   "label": "Draft revision",
+   "read_only": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Link",
+   "label": "Website",
+   "read_only": 1,
+   "options": "Studio Website"
+  },
+  {
+   "fieldname": "attempts",
+   "fieldtype": "Int",
+   "label": "Attempts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "data",
+   "fieldtype": "JSON",
+   "label": "Answers",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 1,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Studio Administrator",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 1,
+   "report": 1,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "states": [],
+ "track_changes": 0
+}

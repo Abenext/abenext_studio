@@ -4,6 +4,17 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (start wizard)
+- Create a website in five steps: business details, template, logo and colour, parts, review. A live preview shows the
+  result all along, answers are kept when the wizard is closed, and the outcome is a draft (R85). With ERPNext, the
+  details can be copied from a company.
+
+### Changed (Elevate 0.3.0)
+- The contact page has the enquiry form. The template names its optional parts.
+
+### Fixed (keyboard)
+- Buttons that open another Studio screen are real links again: reachable with the keyboard and openable in a new tab.
+
 ### Added (cookie banner)
 - Websites with Google Analytics ask visitors first. Nothing loads from Google until a visitor accepts, and everyone can
   change their choice at the end of every page. Text and privacy page are set under Website analytics (R84). Websites
