@@ -1,0 +1,47 @@
+{% set card_h = "h3" if props.heading else "h2" %}
+{% set cards = items(props.collection, props.limit) %}
+{% set kinds = cards | map(attribute="values") | map(attribute="category") | select | unique | list %}
+{% set filter = props.show_filter and kinds | length > 1 %}
+<div class="stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-collection-products__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		{% if cards %}
+		{% if filter %}
+		<div class="stu-c-collection-products__filter" role="group" aria-label="Show a category" data-stu-filter hidden>
+			<button type="button" aria-pressed="true" data-kind="">{{ props.all_label or "Everything" }}</button>
+			{% for k in kinds %}<button type="button" aria-pressed="false" data-kind="{{ k }}">{{ k }}</button>{% endfor %}
+			<p class="stu-sr" role="status" data-stu-count></p>
+		</div>
+		{% endif %}
+		<ul class="stu-c-collection-products__list" role="list" {{ anim("cards") }}>
+			{% for c in cards %}
+			{% set v = c["values"] %}
+			<li class="stu-c-collection-products__card" data-stu-item data-kind="{{ v['category'] or '' }}">
+				<div class="stu-c-collection-products__media{% if not (c.image and c.image.src) %} is-plain{% endif %}">
+					{% if c.image and c.image.src %}{{ img(c.image, "stu-c-collection-products__img", sizes="(min-width: 900px) 33vw, 50vw") }}{% else %}{{ icon("package", size=56) }}{% endif %}
+					{% if v["category"] %}<span class="stu-c-collection-products__kind">{{ v["category"] }}</span>{% endif %}
+				</div>
+				<div class="stu-c-collection-products__body">
+					{% if preview and c.unapproved %}<span class="stu-c-collection-products__draft">Draft: not published yet</span>{% endif %}
+					<{{ card_h }} class="stu-h4 stu-c-collection-products__title">{% if c.href %}<a class="stu-c-collection-products__cover" href="{{ c.href }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</{{ card_h }}>
+					{% if c.summary %}<p class="stu-muted {{ hide_m('summary') }}">{{ c.summary }}</p>{% endif %}
+					{% if v["price_text"] or (c.href and props.link_label) %}<div class="stu-c-collection-products__foot">
+						{% if v["price_text"] %}<b>{{ v["price_text"] }}</b>{% endif %}
+						{% if c.href and props.link_label %}<span aria-hidden="true">{{ props.link_label }}{{ icon("arrow-right", size=17) }}</span>{% endif %}
+					</div>{% endif %}
+				</div>
+			</li>
+			{% endfor %}
+		</ul>
+		{% elif preview %}
+		<p class="stu-c-collection-products__empty">No products to show yet. Add products in Studio → Content.</p>
+		{% endif %}
+		{% if props.more and props.more.label and link(props.more.target) %}<div class="stu-c-collection-products__more"><a class="stu-btn stu-btn--secondary" {{ link_attrs(props.more.target) }}>{{ props.more.label }}{{ icon("arrow-right") }}</a></div>{% endif %}
+	</div>
+</div>

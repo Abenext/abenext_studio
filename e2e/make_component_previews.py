@@ -25,8 +25,10 @@ def main():
 	ap.add_argument("--user", default="Administrator")
 	ap.add_argument("--password", default="admin")
 	ap.add_argument("--chrome", default="/usr/bin/google-chrome")
+	ap.add_argument("--only", default="", help="component ids, separated by commas")
 	args = ap.parse_args()
-	ids = sorted(p.name for p in COMPONENTS.iterdir() if (p / "component.json").exists())
+	ap_ids = [i for i in args.only.split(",") if i]
+	ids = ap_ids or sorted(p.name for p in COMPONENTS.iterdir() if (p / "component.json").exists())
 	with sync_playwright() as pw:
 		browser = pw.chromium.launch(executable_path=args.chrome, args=["--no-sandbox"])
 		ctx = browser.new_context(viewport={"width": CANVAS[0], "height": CANVAS[1]}, reduced_motion="reduce")

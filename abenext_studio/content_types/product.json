@@ -1,0 +1,66 @@
+{
+	"key": "studio.product",
+	"label": "Product",
+	"plural_label": "Products",
+	"description": "What the business makes or sells. Each approved product can have its own page.",
+	"fields": [
+		{
+			"fieldname": "summary",
+			"label": "Summary",
+			"fieldtype": "Small Text",
+			"in_list_view": 1,
+			"description": "One or two sentences shown on cards."
+		},
+		{
+			"fieldname": "category",
+			"label": "Category",
+			"fieldtype": "Data",
+			"max_length": 40,
+			"in_list_view": 1,
+			"description": "Visitors can filter by it. Write it the same way for every product of a kind."
+		},
+		{
+			"fieldname": "price_text",
+			"label": "Price",
+			"fieldtype": "Data",
+			"max_length": 60,
+			"description": "Shown as you write it, for example From 12.00 each. Empty: no price."
+		},
+		{
+			"fieldname": "image",
+			"label": "Main picture",
+			"fieldtype": "Image"
+		},
+		{
+			"fieldname": "gallery",
+			"label": "More pictures",
+			"fieldtype": "List",
+			"options": "{\"max_items\": 8, \"fields\": [{\"fieldname\": \"image\", \"label\": \"Picture\", \"fieldtype\": \"Image\", \"reqd\": 1}, {\"fieldname\": \"caption\", \"label\": \"Caption\", \"fieldtype\": \"Data\"}]}"
+		},
+		{
+			"fieldname": "options",
+			"label": "Choices",
+			"fieldtype": "List",
+			"options": "{\"max_items\": 8, \"fields\": [{\"fieldname\": \"label\", \"label\": \"Name\", \"fieldtype\": \"Data\", \"reqd\": 1}, {\"fieldname\": \"value\", \"label\": \"Choices\", \"fieldtype\": \"Data\", \"reqd\": 1}]}",
+			"description": "For example Colours: black, white, red."
+		},
+		{
+			"fieldname": "body",
+			"label": "Description",
+			"fieldtype": "Text Editor"
+		},
+		{
+			"fieldname": "seo_title",
+			"label": "Search engine title",
+			"fieldtype": "Data",
+			"max_length": 140,
+			"description": "The title search engines show for this record's page. Empty: the title, then the website's title ending."
+		},
+		{
+			"fieldname": "seo_description",
+			"label": "Search engine description",
+			"fieldtype": "Small Text",
+			"description": "The description search engines show for this record's page. Empty: the summary."
+		}
+	]
+}

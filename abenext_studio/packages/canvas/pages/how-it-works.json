@@ -1,0 +1,127 @@
+{
+ "key": "how-it-works",
+ "title": "How it works",
+ "route": "/how-it-works",
+ "status": "Included",
+ "seo_description": "Sample page about ordering.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Papaya Print House",
+    "cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "How it works",
+    "heading": "Four steps, no surprises",
+    "lead": "Sample steps. Describe how ordering really works at your business."
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "vertical",
+   "props": {
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Tell us your idea",
+      "text": "A sketch, a logo file or a few words. Add how many you need and when."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "See it first",
+      "text": "You get a picture of the finished piece and a price before anything is made."
+     },
+     {
+      "icon": "printer",
+      "title": "We make it",
+      "text": "Once you agree, your order goes to print."
+     },
+     {
+      "icon": "package",
+      "title": "It reaches you",
+      "text": "Collect it, or have it delivered."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "anchor": "questions",
+   "props": {
+    "eyebrow": "Questions",
+    "heading": "Good to know",
+    "questions": [
+     {
+      "question": "What do you need from me to start?",
+      "answer": "Your design as a file, or a description if you don't have one yet, plus the number of pieces and the date you need them."
+     },
+     {
+      "question": "Can I order a single piece?",
+      "answer": "Yes, for most products. The price for each piece goes down with larger numbers."
+     },
+     {
+      "question": "Will I see it before you print?",
+      "answer": "Yes. You get a picture of the finished piece, and we only start after you agree."
+     },
+     {
+      "question": "Which file is best?",
+      "answer": "A vector file such as PDF or SVG prints sharpest. A large PNG often works too."
+     },
+     {
+      "question": "Can I use any picture?",
+      "answer": "Only pictures and logos that you may use. Please check this before you order."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Have an idea? Send it over.",
+    "text": "A sketch or a sentence is enough to start.",
+    "primary_cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Papaya Print House prints clothing, gifts and paper in small and large numbers. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

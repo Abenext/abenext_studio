@@ -1,0 +1,45 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Sample contact page.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Papaya Print House",
+    "cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Get a quote",
+    "heading": "What shall we print?",
+    "lead": "Tell us the product, the number of pieces and when you need them.",
+    "button_label": "Send request",
+    "show_company": true,
+    "show_phone": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Papaya Print House prints clothing, gifts and paper in small and large numbers. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

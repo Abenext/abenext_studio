@@ -1,0 +1,166 @@
+{
+	"id": "collection.product-detail",
+	"version": "1.0.0",
+	"name": "Product page",
+	"category": "cards",
+	"description": "One product: pictures to look through, price text, choices such as colours and sizes, a button that asks about this product, and other products. For a collection detail page.",
+	"tags": [
+		"product",
+		"shop",
+		"detail",
+		"collection"
+	],
+	"variants": [
+		{
+			"id": "pictures-left",
+			"name": "Pictures on the left"
+		},
+		{
+			"id": "pictures-right",
+			"name": "Pictures on the right"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"properties": {
+			"back_label": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Link back, for example All products"
+			},
+			"back": {
+				"$ref": "studio://link",
+				"x-role": "design",
+				"x-widget": "link",
+				"title": "Where the link back leads"
+			},
+			"cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Button (the product's name is put into the enquiry form)"
+			},
+			"note": {
+				"type": "string",
+				"maxLength": 160,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small text below the button"
+			},
+			"options_heading": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Heading above the choices"
+			},
+			"others_heading": {
+				"type": "string",
+				"maxLength": 80,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Heading above other products"
+			},
+			"others": {
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 8,
+				"default": 3,
+				"x-role": "design",
+				"x-widget": "number",
+				"title": "Other products shown"
+			},
+			"collection": {
+				"type": "string",
+				"maxLength": 80,
+				"pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+				"x-role": "design",
+				"x-widget": "collection",
+				"title": "Collection"
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "default",
+				"title": "Background"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Text entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"others": {
+				"label": "Other products",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"hover-lift",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h1",
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "pictures-left",
+		"props": {
+			"back_label": "All products",
+			"cta": {
+				"label": "Ask for a quote",
+				"target": {
+					"type": "anchor",
+					"anchor": "main"
+				}
+			},
+			"options_heading": "Choices",
+			"others_heading": "You may also like",
+			"others": 3,
+			"collection": "studio.product"
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}

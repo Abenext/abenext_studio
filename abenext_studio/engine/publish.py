@@ -38,7 +38,7 @@ from abenext_studio.engine import schema as S
 from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
 from abenext_studio.engine.assets import verify as verify_asset
-from abenext_studio.engine.registry import ENGINE_VERSION, get_registry
+from abenext_studio.engine.registry import DETAIL_COMPONENTS, ENGINE_VERSION, get_registry
 from abenext_studio.engine.render import (
 	RenderContext,
 	asset_snapshot,
@@ -406,7 +406,7 @@ def validate_snapshot(snap: dict) -> dict:
 			if comp.id.startswith("collection.") and "collection" in comp.props_schema.get("properties", {}):
 				if key not in colls:
 					problems.append(f"collection: the collection {key} isn't installed.")
-			if comp.id == "collection.detail" and page["name"] not in detail_names:
+			if comp.id in DETAIL_COMPONENTS and page["name"] not in detail_names:
 				problems.append(
 					"component: a record's details can only be shown on a collection detail page."
 				)

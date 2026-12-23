@@ -7,6 +7,10 @@ StudioComponents.register("form.enquiry", function (el) {
 	var sent = el.querySelector(".stu-c-form-enquiry__done"), error = el.querySelector(".stu-c-form-enquiry__error");
 	var page = form.querySelector("[data-stu-page]");
 	if (page) page.value = window.location.pathname;
+	/* A product page links here with ?about=<product>; it only starts the message, which visitors can change. */
+	var about = (new URLSearchParams(window.location.search).get("about") || "").trim().slice(0, 140);
+	var message = form.querySelector('textarea[name="message"]');
+	if (about && message && !message.value) message.value = "I'm interested in: " + about + "\n\n";
 	function show(box, text) {
 		sent.classList.remove("is-shown"); error.classList.remove("is-shown");
 		if (!box) return;

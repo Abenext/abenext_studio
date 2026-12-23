@@ -1,0 +1,57 @@
+{
+ "key": "product-detail",
+ "title": "Product",
+ "route": "/products/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.product",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Papaya Print House",
+    "cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.product-detail",
+   "variant": "pictures-left",
+   "props": {
+    "back_label": "All products",
+    "back": {
+     "type": "page",
+     "page": "@products"
+    },
+    "cta": {
+     "label": "Ask for a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "note": "Tell us the number and we'll reply with a price.",
+    "options_heading": "Choices",
+    "others_heading": "More to print on",
+    "others": 4,
+    "collection": "studio.product"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Papaya Print House prints clothing, gifts and paper in small and large numbers. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

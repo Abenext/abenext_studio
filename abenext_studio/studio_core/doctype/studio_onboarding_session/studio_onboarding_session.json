@@ -1,7 +1,7 @@
 {
  "actions": [],
  "creation": "2026-12-23 17:00:00.000000",
- "modified": "2026-12-23 17:00:00.000000",
+ "modified": "2026-12-23 18:30:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "doctype": "DocType",
@@ -38,8 +38,8 @@
    "fieldtype": "Select",
    "label": "Step",
    "read_only": 1,
-   "options": "business\ntemplate\nlook\nparts\nreview",
-   "default": "business",
+   "options": "template\nbusiness\nlook\nparts\nreview",
+   "default": "template",
    "in_list_view": 1
   },
   {

@@ -59,6 +59,7 @@ KINDS = ("template", "site")
 MEDIA_PREFIX = "media:"
 MEDIA_TYPES = (".png", ".jpg", ".jpeg", ".webp")
 MAX_MEDIA_FILES = 200
+THUMBNAIL = "preview.webp"  # optional picture of the home page, 960 x 600, shown in the template library
 MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badge", "new_tab", "children", "heading"}
 RECORD_KEYS = {"title", "slug", "studio_status", "sort_order", "values"}
 WEBSITE_KEYS = {
@@ -476,6 +477,9 @@ def summary(pkg: dict) -> dict:
 		"name": m.get("name"),
 		"version": m.get("version"),
 		"summary": m.get("summary"),
+		"thumbnail": f"/studio-preview/template-media/{m.get('id')}?file={THUMBNAIL}&v={pkg['sha256'][:8]}"
+		if os.path.isfile(os.path.join(pkg["folder"], THUMBNAIL))
+		else None,
 		"status": m.get("status"),
 		"motion_level": m.get("motion_level"),
 		"categories": m.get("categories") or [],

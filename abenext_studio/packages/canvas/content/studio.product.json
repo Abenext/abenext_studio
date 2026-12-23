@@ -1,0 +1,197 @@
+[
+ {
+  "title": "Classic T-shirt",
+  "slug": "classic-t-shirt",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Soft cotton that keeps its shape, printed on the front, the back or both.",
+   "category": "Clothing",
+   "price_text": "Sample price: from 12 each",
+   "image": "media:tshirt-sun.webp",
+   "gallery": [
+    {
+     "image": "media:tshirt-sun-white.webp"
+    },
+    {
+     "image": "media:tshirt-shapes.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colours",
+     "value": "Black, white, cream, red, blue, green"
+    },
+    {
+     "label": "Sizes",
+     "value": "XS to 3XL"
+    },
+    {
+     "label": "Print",
+     "value": "Front, back or both"
+    }
+   ],
+   "body": "<p>Our most asked-for piece. It suits teams, events and small brands.</p><ul><li>Regular fit</li><li>Printed on one or both sides</li></ul>"
+  }
+ },
+ {
+  "title": "Hoodie",
+  "slug": "hoodie",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Warm inside, with a front pocket and room for a large print.",
+   "category": "Clothing",
+   "price_text": "Sample price: from 28 each",
+   "image": "media:hoodie-word.webp",
+   "gallery": [
+    {
+     "image": "media:hoodie-bolt.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colours",
+     "value": "Green, red, black, grey"
+    },
+    {
+     "label": "Sizes",
+     "value": "XS to 3XL"
+    },
+    {
+     "label": "Print",
+     "value": "Chest, back or sleeve"
+    }
+   ],
+   "body": "<p>Made for cooler days and long evenings.</p>"
+  }
+ },
+ {
+  "title": "Cap",
+  "slug": "cap",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "One size with an adjustable strap. Stitched or printed at the front.",
+   "category": "Clothing",
+   "price_text": "Sample price: from 9 each",
+   "image": "media:cap-bolt.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Colours",
+     "value": "Cream with red, black, navy"
+    },
+    {
+     "label": "Finish",
+     "value": "Stitched or printed"
+    }
+   ],
+   "body": "<p>A small space, so simple designs work best.</p>"
+  }
+ },
+ {
+  "title": "Mug",
+  "slug": "mug",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Your picture or words around a sturdy mug.",
+   "category": "Gifts",
+   "price_text": "Sample price: from 7 each",
+   "image": "media:mug-flower.webp",
+   "gallery": [
+    {
+     "image": "media:mug-word.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colours",
+     "value": "White, red"
+    },
+    {
+     "label": "Print",
+     "value": "One side or all around"
+    }
+   ],
+   "body": "<p>A good gift for one person or a whole office.</p>"
+  }
+ },
+ {
+  "title": "Cotton bag",
+  "slug": "cotton-bag",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "A strong bag with long handles, printed on one side or both.",
+   "category": "Gifts",
+   "price_text": "Sample price: from 5 each",
+   "image": "media:tote-shapes.webp",
+   "gallery": [
+    {
+     "image": "media:tote-flower.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Colours",
+     "value": "Natural, cream"
+    },
+    {
+     "label": "Print",
+     "value": "One side or both"
+    }
+   ],
+   "body": "<p>Useful every day, and seen by many people.</p>"
+  }
+ },
+ {
+  "title": "Stickers",
+  "slug": "stickers",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "Cut to any shape, for laptops, boxes and windows.",
+   "category": "Paper",
+   "price_text": "Sample price: from 15 a sheet",
+   "image": "media:stickers.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Shapes",
+     "value": "Round, square or cut to your design"
+    },
+    {
+     "label": "Finish",
+     "value": "Matt or glossy"
+    }
+   ],
+   "body": "<p>Send one design or several on a sheet.</p>"
+  }
+ },
+ {
+  "title": "Poster",
+  "slug": "poster",
+  "studio_status": "Approved",
+  "sort_order": 7,
+  "values": {
+   "summary": "Sharp prints on heavy paper, from one piece.",
+   "category": "Paper",
+   "price_text": "Sample price: from 4 each",
+   "image": "media:poster-open-day.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Sizes",
+     "value": "A3, A2, A1"
+    },
+    {
+     "label": "Paper",
+     "value": "Matt or satin"
+    }
+   ],
+   "body": "<p>For events, shop windows and walls.</p>"
+  }
+ }
+]

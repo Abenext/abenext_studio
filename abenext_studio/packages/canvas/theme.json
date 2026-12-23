@@ -1,0 +1,71 @@
+{
+ "theme_name": "Canvas",
+ "colors": {
+  "brand": "#ca3716",
+  "brand-on": "#ffffff",
+  "action": "#ca3716",
+  "action-hover": "#aa2e12",
+  "action-active": "#8d270f",
+  "action-on": "#ffffff",
+  "action-disabled": "#e5e7eb",
+  "action-disabled-on": "#6b7280",
+  "ink": "#1a1320",
+  "ink-muted": "#574f5c",
+  "ink-subtle": "#6b6470",
+  "ink-inverse": "#ffffff",
+  "link": "#b02f11",
+  "link-hover": "#8d270f",
+  "surface": "#ffffff",
+  "surface-alt": "#fbf5ec",
+  "surface-tint": "#fdeee4",
+  "surface-dark": "#1a1320",
+  "surface-dark-elevated": "#2c2632",
+  "border": "#e9e1da",
+  "border-strong": "#cfc6c1",
+  "border-interactive": "#767179",
+  "border-dark": "#4c4751",
+  "focus-ring": "#ca3716",
+  "focus-ring-on-dark": "#f5b82e"
+ },
+ "shape": {
+  "radius": {
+   "sm": 4,
+   "md": 6,
+   "lg": 10,
+   "xl": 14,
+   "2xl": 18
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    44,
+    78
+   ],
+   "h1": [
+    36,
+    56
+   ],
+   "h2": [
+    29,
+    44
+   ],
+   "h3": [
+    22,
+    28
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

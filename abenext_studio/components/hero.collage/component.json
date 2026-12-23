@@ -1,0 +1,219 @@
+{
+	"id": "hero.collage",
+	"version": "1.0.0",
+	"name": "Hero with a picture collage",
+	"category": "hero",
+	"description": "A big, bold opening: large words beside or above up to three overlapping pictures. For shops, studios and makers whose work speaks for itself.",
+	"tags": [
+		"hero",
+		"shop",
+		"pictures",
+		"bold"
+	],
+	"variants": [
+		{
+			"id": "side",
+			"name": "Pictures beside the text"
+		},
+		{
+			"id": "below",
+			"name": "Pictures below the text"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"heading"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 90,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"accent": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Last words of the heading, in the main colour"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"primary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Main button"
+			},
+			"secondary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Second button"
+			},
+			"points": {
+				"type": "array",
+				"maxItems": 4,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Short points below the buttons",
+				"items": {
+					"type": "string",
+					"maxLength": 60
+				}
+			},
+			"pictures": {
+				"type": "array",
+				"maxItems": 3,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Pictures (the first is the largest)",
+				"items": {
+					"type": "object",
+					"required": [
+						"image"
+					],
+					"properties": {
+						"image": {
+							"$ref": "studio://image",
+							"x-widget": "image",
+							"title": "Picture"
+						}
+					}
+				}
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "dark",
+				"title": "Background"
+			},
+			"tilt": {
+				"type": "boolean",
+				"default": true,
+				"title": "Tilt the pictures"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"points": "Short points",
+			"secondary_cta": "Second button"
+		}
+	},
+	"animations": {
+		"targets": {
+			"entrance": {
+				"label": "Text entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"pictures": {
+				"label": "Pictures",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h1"
+		]
+	},
+	"defaults": {
+		"variant": "side",
+		"props": {
+			"eyebrow": "Made to order",
+			"heading": "Your idea,",
+			"accent": "made real.",
+			"lead": "One or two sentences about what you make and for whom.",
+			"primary_cta": {
+				"label": "Get a quote",
+				"target": {
+					"type": "anchor",
+					"anchor": "main"
+				}
+			},
+			"pictures": [
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					}
+				},
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					}
+				},
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					}
+				}
+			]
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}

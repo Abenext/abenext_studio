@@ -29,6 +29,8 @@ from abenext_studio.engine.schema import ROLES, apply_defaults, check_schema, va
 from abenext_studio.engine.templating import check_template, compile_template
 
 ENGINE_VERSION = "1.0.0"
+# Sections that show one record; they belong on collection detail pages only.
+DETAIL_COMPONENTS = ("collection.detail", "collection.product-detail")
 COMPONENT_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+(?:-[a-z0-9]+)*$")
 PRESET_ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 SLUG = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")

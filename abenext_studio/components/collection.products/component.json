@@ -1,0 +1,196 @@
+{
+	"id": "collection.products",
+	"version": "1.0.0",
+	"name": "Products",
+	"category": "cards",
+	"description": "Products from a collection with picture, price text and category. Visitors can show one category at a time. Each product links to its own page.",
+	"tags": [
+		"products",
+		"shop",
+		"catalogue",
+		"collection"
+	],
+	"variants": [
+		{
+			"id": "grid",
+			"name": "Grid"
+		},
+		{
+			"id": "feature",
+			"name": "First product large"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"collection"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"collection": {
+				"type": "string",
+				"maxLength": 80,
+				"pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+				"x-role": "design",
+				"x-widget": "collection",
+				"title": "Collection"
+			},
+			"limit": {
+				"type": "integer",
+				"minimum": 1,
+				"maximum": 48,
+				"default": 12,
+				"x-role": "design",
+				"x-widget": "number",
+				"title": "Products shown at most"
+			},
+			"show_filter": {
+				"type": "boolean",
+				"default": true,
+				"x-role": "design",
+				"x-widget": "toggle",
+				"title": "Let visitors choose a category"
+			},
+			"all_label": {
+				"type": "string",
+				"maxLength": 30,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Name of the choice that shows everything"
+			},
+			"link_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Link text on each product"
+			},
+			"more": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Button below the products"
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "default",
+				"title": "Background"
+			},
+			"columns": {
+				"enum": [
+					"2",
+					"3",
+					"4"
+				],
+				"default": "3",
+				"title": "Columns on large screens"
+			},
+			"image_ratio": {
+				"enum": [
+					"square",
+					"landscape",
+					"portrait"
+				],
+				"default": "square",
+				"title": "Picture shape"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"lead": "Introduction",
+			"summary": "Product summaries"
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"cards": {
+				"label": "Products",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"hover-lift",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2",
+			"h3"
+		]
+	},
+	"defaults": {
+		"variant": "grid",
+		"props": {
+			"eyebrow": "Products",
+			"heading": "What we make",
+			"collection": "studio.product",
+			"limit": 12,
+			"show_filter": true,
+			"all_label": "Everything",
+			"link_label": "View"
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}

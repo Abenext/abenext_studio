@@ -83,7 +83,10 @@ class TemplateContext(RenderContext):
 
 
 def picture_path(pkg: dict, name: str) -> str | None:
-	"""The file of a picture the package really uses; None for anything else."""
+	"""The file of a picture the package really uses, or its thumbnail; None for anything else."""
+	if name == packages.THUMBNAIL:
+		path = os.path.join(pkg["folder"], name)
+		return path if os.path.isfile(path) and not os.path.islink(path) else None
 	if name not in packages.media_files(pkg) or os.path.splitext(name)[1].lower() not in CONTENT_TYPES:
 		return None
 	base = os.path.realpath(os.path.join(pkg["folder"], "media"))

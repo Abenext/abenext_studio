@@ -1,0 +1,5 @@
+<div class="stu-c-content-ticker__band">
+	<ul class="stu-c-content-ticker__words" role="list" {{ anim("words") }}>
+		{% for w in props.words %}<li data-stu-item>{{ w }}{{ icon(props.icon or "star", size=20) }}</li>{% endfor %}
+	</ul>
+</div>

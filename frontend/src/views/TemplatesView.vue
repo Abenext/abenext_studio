@@ -106,7 +106,8 @@ function when(s) {
 				</template>
 				<li v-for="t in shown" v-else :key="t.id">
 					<article class="tp-card">
-						<div class="tp-hero" :style="heroStyle(t)">
+						<div v-if="t.thumbnail" class="tp-shot"><img :src="t.thumbnail" alt="" width="960" height="600" loading="lazy" /></div>
+						<div v-else class="tp-hero" :style="heroStyle(t)">
 							<span class="tp-hero__name">{{ t.name }}</span>
 							<span class="tp-hero__pages" aria-hidden="true">
 								<span v-for="p in (t.pages || []).slice(0, 5)" :key="p.key">{{ p.title || p.key }}</span>
@@ -230,6 +231,8 @@ function when(s) {
 .tp-skel { display: block; height: 380px; border-radius: 16px; }
 .tp-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--stu-border); border-radius: 16px; background: #fff; transition: box-shadow 200ms, transform 200ms; }
 .tp-card:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgb(15 23 42 / 0.1); }
+.tp-shot { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--stu-border); background: var(--stu-canvas); }
+.tp-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .tp-hero { position: relative; display: grid; align-content: space-between; gap: 18px; min-height: 170px; padding: 22px; color: #fff; }
 .tp-hero__name { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
 .tp-hero__pages { display: flex; flex-wrap: wrap; gap: 6px; }

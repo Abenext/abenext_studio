@@ -49,14 +49,19 @@ class TestTemplates(StudioTestCase):
 		cls._dev = frappe.conf.developer_mode
 		frappe.conf.developer_mode = 1
 
-	def test_elevate_is_valid_and_neutral(self):
-		pkg = packages.load("elevate")
+	def test_templates_are_valid_and_neutral(self):
+		for template in ("elevate", "canvas"):
+			with self.subTest(template):
+				self.assert_neutral(template)
+
+	def assert_neutral(self, template):
+		pkg = packages.load(template)
 		report = packages.check(pkg)
 		self.assertEqual(report["errors"], [], report)
 		self.assertEqual(report["missing"], [], report)
 		for root, _d, files in os.walk(pkg["folder"]):
 			for name in files:
-				if name == "LICENCE.md":
+				if name == "LICENCE.md" or name.endswith(".webp"):
 					continue
 				with open(os.path.join(root, name), encoding="utf-8") as f:
 					text = f.read()

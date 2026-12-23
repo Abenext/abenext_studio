@@ -20,7 +20,7 @@ from abenext_studio.engine.theme import _HEX
 
 DOCTYPE = "Studio Onboarding Session"
 PREVIEW = "/studio-preview/start/draft"
-STEPS = ("business", "template", "look", "parts", "review")
+STEPS = ("template", "business", "look", "parts", "review")
 KEEP_DAYS = 30
 SHORT_NAME = 18
 # Longest answers, chosen so that they fit where templates show them.
@@ -93,13 +93,13 @@ def usable(template: str) -> bool:
 def unanswered(data: dict) -> list[dict]:
 	"""What still has to be filled in before the website can be created."""
 	out = []
+	if not (data.get("template") or {}).get("id"):
+		out.append({"step": "template", "message": _("Choose a template.")})
 	business = data.get("business") or {}
 	if not business.get("name"):
 		out.append({"step": "business", "message": _("Enter the name of the business.")})
 	if not business.get("email"):
 		out.append({"step": "business", "message": _("Enter the email address visitors can write to.")})
-	if not (data.get("template") or {}).get("id"):
-		out.append({"step": "template", "message": _("Choose a template.")})
 	return out
 
 

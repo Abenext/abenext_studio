@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Products",
+   "page": "@products"
+  },
+  {
+   "label": "How it works",
+   "page": "@how-it-works"
+  },
+  {
+   "label": "Gallery",
+   "page": "@home",
+   "anchor": "gallery"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Shop",
+   "children": [
+    {
+     "label": "All products",
+     "page": "@products"
+    },
+    {
+     "label": "Gallery",
+     "page": "@home",
+     "anchor": "gallery"
+    }
+   ]
+  },
+  {
+   "label": "Help",
+   "children": [
+    {
+     "label": "How it works",
+     "page": "@how-it-works"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}
