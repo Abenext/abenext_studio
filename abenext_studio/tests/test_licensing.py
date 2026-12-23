@@ -347,6 +347,18 @@ def refusal(status, code, **extra):
 class TestServer(LicenceCase):
 	CODE = "ABX-STUD-0000-1111-ZZZZ"
 
+	def setUp(self):
+		# Activation needs a full site address, and a test site can have any name.
+		conf, before = frappe.local.conf, frappe.local.conf.get("host_name")
+		conf.host_name = "https://studio-tests.example.com"
+
+		def restore():
+			conf.host_name = before
+			fixture.use_active_licence()
+
+		self.addCleanup(restore)
+		super().setUp()
+
 	def clear(self):
 		licence._store({"entitlement": None, "licence_id": None, "site_domain": None, "trusted_keys": None, "last_issued_at": 0})
 

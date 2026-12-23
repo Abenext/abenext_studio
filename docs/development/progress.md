@@ -230,7 +230,6 @@ workspace GitHub downloads).
 
 | # | Blocker | Who |
 |---|---|---|
-| CI | GitHub Actions doesn't start jobs: "recent account payments have failed or your spending limit needs to be increased" (run #13 on 11 Dec). The same suite passes locally (282 server tests, 40 shell tests) | Owners: GitHub Billing & plans |
 
 ## Next recommended action
 
