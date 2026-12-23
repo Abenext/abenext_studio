@@ -1,0 +1,186 @@
+{
+	"id": "content.picture-rows",
+	"version": "1.0.0",
+	"name": "Picture rows",
+	"category": "content",
+	"description": "Large pictures and text side by side, changing sides from row to row. For how something is made, or a few things worth explaining at length.",
+	"tags": [
+		"pictures",
+		"process",
+		"story"
+	],
+	"variants": [
+		{
+			"id": "alternate",
+			"name": "Sides alternate"
+		},
+		{
+			"id": "left",
+			"name": "Pictures always on the left"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"rows"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"rows": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 8,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Rows",
+				"items": {
+					"type": "object",
+					"required": [
+						"title"
+					],
+					"properties": {
+						"image": {
+							"$ref": "studio://image",
+							"x-widget": "image",
+							"title": "Picture"
+						},
+						"title": {
+							"type": "string",
+							"maxLength": 90,
+							"x-widget": "text",
+							"title": "Title"
+						},
+						"text": {
+							"type": "string",
+							"maxLength": 500,
+							"x-widget": "textarea",
+							"title": "Text"
+						},
+						"link": {
+							"type": "object",
+							"properties": {
+								"label": {
+									"type": "string",
+									"maxLength": 40,
+									"x-widget": "text",
+									"title": "Label"
+								},
+								"target": {
+									"$ref": "studio://link",
+									"x-widget": "link",
+									"title": "Link"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "default",
+				"title": "Background"
+			},
+			"numbers": {
+				"type": "boolean",
+				"default": false,
+				"title": "Number the rows"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"lead": "Introduction"
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"rows": {
+				"label": "Rows",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "alternate",
+		"props": {
+			"eyebrow": "How it's made",
+			"heading": "From raw material to finished part",
+			"rows": [
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					},
+					"title": "First stage",
+					"text": "What happens here, in a few sentences."
+				},
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					},
+					"title": "Second stage",
+					"text": "What happens next."
+				}
+			]
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}

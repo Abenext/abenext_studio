@@ -1,0 +1,175 @@
+[
+ {
+  "title": "Pipe flange",
+  "slug": "pipe-flange",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Turned and drilled flanges that sit flat and seal well.",
+   "category": "Pipework",
+   "image": "media:flange.webp",
+   "gallery": [
+    {
+     "image": "media:flange-pair.webp"
+    },
+    {
+     "image": "media:drawing.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Material",
+     "value": "Carbon steel or stainless steel"
+    },
+    {
+     "label": "Diameter",
+     "value": "80 to 400 mm"
+    },
+    {
+     "label": "Finish",
+     "value": "Bare, oiled or painted"
+    }
+   ],
+   "body": "<p>Made to common patterns or to your own drawing.</p><ul><li>Bolt holes drilled in one setting</li><li>Sealing face turned last</li></ul>"
+  }
+ },
+ {
+  "title": "Spur gear",
+  "slug": "spur-gear",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Straight-toothed gears for steady, simple drives.",
+   "category": "Drives",
+   "image": "media:gear.webp",
+   "gallery": [
+    {
+     "image": "media:gear-pair.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Material",
+     "value": "Steel or brass"
+    },
+    {
+     "label": "Teeth",
+     "value": "14 to 90"
+    },
+    {
+     "label": "Bore",
+     "value": "Plain or with a keyway"
+    }
+   ],
+   "body": "<p>Single gears for repairs, or matched pairs for new machines.</p>"
+  }
+ },
+ {
+  "title": "Gate valve",
+  "slug": "gate-valve",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "A cast valve that can be opened and repaired where it stands.",
+   "category": "Pipework",
+   "image": "media:valve.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Body",
+     "value": "Cast iron, painted"
+    },
+    {
+     "label": "Connection",
+     "value": "Flanged"
+    },
+    {
+     "label": "Handle",
+     "value": "Wheel or lever"
+    }
+   ],
+   "body": "<p>Spare seals fit without special tools.</p>"
+  }
+ },
+ {
+  "title": "Turned shaft",
+  "slug": "turned-shaft",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Stepped shafts with threads, grooves and keyways.",
+   "category": "Drives",
+   "image": "media:shaft.webp",
+   "gallery": [
+    {
+     "image": "media:measuring.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Material",
+     "value": "Carbon steel or stainless steel"
+    },
+    {
+     "label": "Length",
+     "value": "Up to 1,200 mm"
+    },
+    {
+     "label": "Threads",
+     "value": "One or both ends"
+    }
+   ],
+   "body": "<p>Send the drawing, or the worn shaft and we'll measure it.</p>"
+  }
+ },
+ {
+  "title": "Bearing unit",
+  "slug": "bearing-unit",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Ball bearings, supplied loose or in a housing made to fit.",
+   "category": "Drives",
+   "image": "media:bearing.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Type",
+     "value": "Single row, ball"
+    },
+    {
+     "label": "Housing",
+     "value": "Cast or machined"
+    }
+   ],
+   "body": "<p>We machine the seat to match, so it presses in once and stays.</p>"
+  }
+ },
+ {
+  "title": "Mounting bracket",
+  "slug": "mounting-bracket",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "Machined or welded brackets that hold heavy things straight.",
+   "category": "Frames",
+   "image": "media:bracket.webp",
+   "gallery": [
+    {
+     "image": "media:milling.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Material",
+     "value": "Steel, stainless or aluminium"
+    },
+    {
+     "label": "Finish",
+     "value": "Bare, zinc-plated or painted"
+    }
+   ],
+   "body": "<p>Tell us the load and the bolts, and we'll suggest a thickness.</p>"
+  }
+ }
+]

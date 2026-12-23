@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Machine builders",
+  "slug": "machine-builders",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Series parts that arrive when the assembly line needs them.",
+   "icon": "settings"
+  }
+ },
+ {
+  "title": "Water and pipework",
+  "slug": "water-and-pipework",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Flanges, valves and fittings for plants and networks.",
+   "icon": "droplet"
+  }
+ },
+ {
+  "title": "Farming equipment",
+  "slug": "farming-equipment",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Tough replacement parts before the season starts.",
+   "icon": "tractor"
+  }
+ },
+ {
+  "title": "Food production",
+  "slug": "food-production",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Stainless parts with smooth faces that clean easily.",
+   "icon": "wheat"
+  }
+ },
+ {
+  "title": "Construction",
+  "slug": "construction",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Brackets, plates and anchors, made to the site's drawing.",
+   "icon": "building-2"
+  }
+ },
+ {
+  "title": "Repair workshops",
+  "slug": "repair-workshops",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "Single parts copied from a worn or broken one.",
+   "icon": "hammer"
+  }
+ }
+]

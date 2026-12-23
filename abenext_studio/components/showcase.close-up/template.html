@@ -1,0 +1,24 @@
+{% set w = props.image.width or 1200 if props.image else 1200 %}{% set h = props.image.height or 800 if props.image else 800 %}
+<div class="stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container stu-c-showcase-close-up__grid">
+		{% if props.image and props.image.src %}
+		<div class="stu-c-showcase-close-up__picture">
+			{{ img(props.image, "stu-c-showcase-close-up__img", sizes="(min-width: 900px) 55vw, 100vw") }}
+			<svg viewBox="0 0 {{ w }} {{ h }}" aria-hidden="true" focusable="false">{% for p in props.points %}{% set x = w * (p.x if p.x is not none and p.x is defined else 50) / 100 %}{% set y = h * (p.y if p.y is not none and p.y is defined else 50) / 100 %}<g data-stu-mark><circle class="stu-c-showcase-close-up__ring" cx="{{ x }}" cy="{{ y }}" r="{{ w * 0.044 }}"/><circle class="stu-c-showcase-close-up__dot" cx="{{ x }}" cy="{{ y }}" r="{{ w * 0.029 }}"/><text x="{{ x }}" y="{{ y }}" font-size="{{ w * 0.032 }}" text-anchor="middle" dominant-baseline="central">{{ loop.index }}</text></g>{% endfor %}</svg>
+		</div>
+		{% endif %}
+		<div class="stu-c-showcase-close-up__text">
+			{% if props.eyebrow or props.heading or props.lead %}
+			<div class="stu-c-showcase-close-up__intro" {{ anim("intro") }}>
+				{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+				{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+				{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+			</div>
+			{% endif %}
+			<ol class="stu-c-showcase-close-up__points" role="list" {{ anim("points") }}>
+				{% for p in props.points %}<li data-stu-item data-stu-point><b aria-hidden="true">{{ loop.index }}</b><div><h3 class="stu-h4">{{ p.title }}</h3>{% if p.text %}<p>{{ p.text }}</p>{% endif %}</div></li>{% endfor %}
+			</ol>
+			{% if props.cta and props.cta.label and link(props.cta.target) %}<div><a class="stu-btn stu-btn--primary" {{ link_attrs(props.cta.target) }}>{{ props.cta.label }}{{ icon("arrow-right") }}</a></div>{% endif %}
+		</div>
+	</div>
+</div>

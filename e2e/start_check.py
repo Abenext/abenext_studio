@@ -51,7 +51,7 @@ async def main(base, chrome, out):
 		await page.get_by_role("heading", name="Choose a template").wait_for()
 		await page.get_by_role("button", name="Continue").click()
 		await page.get_by_text("Choose a template.").wait_for()
-		check("a template has to be chosen first", await page.get_by_role("radio").count() == 2)
+		check("a template has to be chosen first", await page.get_by_role("radio").count() == 3)
 		await page.get_by_role("radio", name="Elevate").check()
 		await quiet(page)
 		check("choosing one shows it in the preview", "Brightline" in await page.frame_locator(".sp-stage iframe").locator("header").first.inner_text())

@@ -50,7 +50,7 @@ class TestTemplates(StudioTestCase):
 		frappe.conf.developer_mode = 1
 
 	def test_templates_are_valid_and_neutral(self):
-		for template in ("elevate", "canvas"):
+		for template in ("elevate", "canvas", "forge"):
 			with self.subTest(template):
 				self.assert_neutral(template)
 

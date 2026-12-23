@@ -1,0 +1,58 @@
+{
+ "drawing.webp": {
+  "alt": "Technical drawing of a flange with its dimensions",
+  "title": "Technical drawing of a flange with its dimensions"
+ },
+ "flange.webp": {
+  "alt": "Steel flange with eight bolt holes",
+  "title": "Steel flange with eight bolt holes"
+ },
+ "flange-pair.webp": {
+  "alt": "Two steel flanges",
+  "title": "Two steel flanges"
+ },
+ "gear.webp": {
+  "alt": "Steel gear with six openings",
+  "title": "Steel gear with six openings"
+ },
+ "gear-pair.webp": {
+  "alt": "Steel gear driving a brass gear",
+  "title": "Steel gear driving a brass gear"
+ },
+ "shaft.webp": {
+  "alt": "Turned steel shaft with threads at both ends",
+  "title": "Turned steel shaft with threads at both ends"
+ },
+ "bearing.webp": {
+  "alt": "Ball bearing",
+  "title": "Ball bearing"
+ },
+ "bracket.webp": {
+  "alt": "Steel mounting bracket",
+  "title": "Steel mounting bracket"
+ },
+ "valve.webp": {
+  "alt": "Valve with a yellow handle",
+  "title": "Valve with a yellow handle"
+ },
+ "valve-wide.webp": {
+  "alt": "Valve with a yellow handle between two flanges",
+  "title": "Valve with a yellow handle between two flanges"
+ },
+ "milling.webp": {
+  "alt": "Milling a slot into a steel block",
+  "title": "Milling a slot into a steel block"
+ },
+ "measuring.webp": {
+  "alt": "Measuring a turned part with a caliper",
+  "title": "Measuring a turned part with a caliper"
+ },
+ "casting.webp": {
+  "alt": "Pouring molten metal into a mould",
+  "title": "Pouring molten metal into a mould"
+ },
+ "packing.webp": {
+  "alt": "Packed boxes on a pallet",
+  "title": "Packed boxes on a pallet"
+ }
+}

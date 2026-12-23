@@ -1,0 +1,72 @@
+{
+ "theme_name": "Forge",
+ "colors": {
+  "brand": "#0b6577",
+  "brand-on": "#ffffff",
+  "action": "#0b6577",
+  "action-hover": "#084f5d",
+  "action-active": "#063d49",
+  "action-on": "#ffffff",
+  "action-disabled": "#e5e7eb",
+  "action-disabled-on": "#6b7280",
+  "ink": "#0f1c24",
+  "ink-muted": "#47565f",
+  "ink-subtle": "#5a6972",
+  "ink-inverse": "#ffffff",
+  "link": "#0b6577",
+  "link-hover": "#063d49",
+  "surface": "#ffffff",
+  "surface-alt": "#f1f4f5",
+  "surface-tint": "#e4eff2",
+  "surface-dark": "#0f1c24",
+  "surface-dark-elevated": "#1c2d37",
+  "border": "#dbe2e5",
+  "border-strong": "#b7c3c9",
+  "border-interactive": "#5f717b",
+  "border-dark": "#3b4d57",
+  "focus-ring": "#0b6577",
+  "focus-ring-on-dark": "#f2a81d"
+ },
+ "shape": {
+  "radius": {
+   "sm": 2,
+   "md": 3,
+   "lg": 4,
+   "xl": 6,
+   "2xl": 8
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    52
+   ],
+   "h2": [
+    28,
+    40
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    20
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

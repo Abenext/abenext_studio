@@ -1,0 +1,60 @@
+{
+ "Header": [
+  {
+   "label": "Products",
+   "page": "@products"
+  },
+  {
+   "label": "Capabilities",
+   "page": "@capabilities"
+  },
+  {
+   "label": "How it's made",
+   "page": "@home",
+   "anchor": "making"
+  },
+  {
+   "label": "Industries",
+   "page": "@home",
+   "anchor": "industries"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "What we make",
+   "children": [
+    {
+     "label": "Products",
+     "page": "@products"
+    },
+    {
+     "label": "Capabilities",
+     "page": "@capabilities"
+    }
+   ]
+  },
+  {
+   "label": "Company",
+   "children": [
+    {
+     "label": "How it's made",
+     "page": "@home",
+     "anchor": "making"
+    },
+    {
+     "label": "Industries",
+     "page": "@home",
+     "anchor": "industries"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

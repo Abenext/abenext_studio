@@ -1,0 +1,227 @@
+{
+	"id": "content.capabilities",
+	"version": "1.0.0",
+	"name": "Capabilities table",
+	"category": "content",
+	"description": "What you can make, as a clear table: one row for each process or machine with up to three details such as materials, sizes and tolerances. On phones each row becomes a card.",
+	"tags": [
+		"table",
+		"specifications",
+		"manufacturing",
+		"machines"
+	],
+	"variants": [
+		{
+			"id": "table",
+			"name": "Table"
+		},
+		{
+			"id": "cards",
+			"name": "Cards"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"rows"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"name_label": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "First column's heading"
+			},
+			"column_1": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Second column's heading"
+			},
+			"column_2": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Third column's heading"
+			},
+			"column_3": {
+				"type": "string",
+				"maxLength": 40,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Fourth column's heading"
+			},
+			"rows": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 16,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Rows",
+				"items": {
+					"type": "object",
+					"required": [
+						"name"
+					],
+					"properties": {
+						"icon": {
+							"$ref": "studio://icon",
+							"x-widget": "icon",
+							"title": "Icon"
+						},
+						"name": {
+							"type": "string",
+							"maxLength": 60,
+							"x-widget": "text",
+							"title": "Name"
+						},
+						"text": {
+							"type": "string",
+							"maxLength": 140,
+							"x-widget": "textarea",
+							"title": "Short explanation"
+						},
+						"value_1": {
+							"type": "string",
+							"maxLength": 90,
+							"x-widget": "text",
+							"title": "Second column"
+						},
+						"value_2": {
+							"type": "string",
+							"maxLength": 90,
+							"x-widget": "text",
+							"title": "Third column"
+						},
+						"value_3": {
+							"type": "string",
+							"maxLength": 90,
+							"x-widget": "text",
+							"title": "Fourth column"
+						}
+					}
+				}
+			},
+			"note": {
+				"type": "string",
+				"maxLength": 200,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Note below the table"
+			},
+			"more": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Button below"
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "default",
+				"title": "Background"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"lead": "Introduction",
+			"text": "Explanations"
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "table",
+		"props": {
+			"eyebrow": "Capabilities",
+			"heading": "What we can make",
+			"name_label": "Process",
+			"column_1": "Materials",
+			"column_2": "Largest size",
+			"rows": [
+				{
+					"icon": "settings",
+					"name": "First process",
+					"value_1": "Steel, aluminium",
+					"value_2": "Add your size"
+				},
+				{
+					"icon": "layers",
+					"name": "Second process",
+					"value_1": "Steel",
+					"value_2": "Add your size"
+				}
+			]
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}
