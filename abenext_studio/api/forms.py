@@ -20,9 +20,13 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
-from abenext_studio.engine import enquiries
+from abenext_studio.engine import enquiries, language
 
 LIMITS = {"full_name": 140, "email": 140, "company": 140, "phone": 40, "interest": 140, "message": 5000}
+FIELD_WORDS = {
+	"full_name": "Full name", "email": "Email", "company": "Company", "phone": "Phone", "interest": "I'm interested in",
+	"message": "message",
+}  # fmt: skip
 SECTION = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 
@@ -62,8 +66,9 @@ def _done(ok, message, page, section):
 def submit_enquiry(full_name=None, email=None, message=None, company=None, phone=None, interest=None, page=None, form=None, url=None):
 	page = _page(page)
 	section = form if form and SECTION.match(form) else ""
+	word = language.current().word
 	if url:  # honeypot: people never see this field
-		return _done(True, _("Thank you. Your message has been sent."), page, section)
+		return _done(True, word("Thank you. Your message has been sent."), page, section)
 
 	values = {
 		"full_name": (full_name or "").strip(),
@@ -74,12 +79,12 @@ def submit_enquiry(full_name=None, email=None, message=None, company=None, phone
 		"message": (message or "").strip(),
 	}
 	if not values["full_name"] or not values["message"]:
-		return _done(False, _("Please enter your name and a message."), page, section)
+		return _done(False, word("Please enter your name and a message."), page, section)
 	if not frappe.utils.validate_email_address(values["email"]):
-		return _done(False, _("Please enter a valid email address."), page, section)
+		return _done(False, word("Please enter a valid email address."), page, section)
 	for key, limit in LIMITS.items():
 		if len(values[key]) > limit:
-			return _done(False, _("Please shorten your {0}.").format(key.replace("_", " ")), page, section)
+			return _done(False, word("Please shorten your {0}.").format(word(FIELD_WORDS[key])), page, section)
 
 	website = frappe.db.get_value("Studio Website", {}, ["name", "contact_email", "website_name"], as_dict=True)
 	enquiry = frappe.get_doc(
@@ -97,4 +102,4 @@ def submit_enquiry(full_name=None, email=None, message=None, company=None, phone
 		enquiry.db_set("lead", lead, update_modified=False)
 	enquiries.notify(enquiry.name, website, values, page)
 	frappe.db.commit()
-	return _done(True, _("Thank you. Your message has been sent."), page, section)
+	return _done(True, word("Thank you. Your message has been sent."), page, section)

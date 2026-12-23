@@ -40,7 +40,8 @@ StudioComponents.register("showcase.app-demo-tabs", function (el) {
 		});
 		t.addEventListener("keydown", function (e) {
 			var n = tabs.length;
-			var map = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 };
+			var next = (i + 1) % n, back = (i - 1 + n) % n, rtl = getComputedStyle(el).direction === "rtl";
+			var map = { ArrowRight: rtl ? back : next, ArrowDown: next, ArrowLeft: rtl ? next : back, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 };
 			if (!(e.key in map)) return;
 			e.preventDefault();
 			select(map[e.key], true);

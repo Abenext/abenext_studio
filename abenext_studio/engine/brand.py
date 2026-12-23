@@ -49,6 +49,9 @@ def icon_tags(asset: dict, assets) -> str:
 	sizes = asset.get("derivatives") or []
 	if not sizes:
 		return ""
+	if sizes[0].get("format") == "svg":  # browsers draw it sharp themselves; phones' home screens need a PNG or WebP
+		url = assets.add_private(sizes[0]["sha256"], f"icon:{asset['name']}")
+		return f'<link rel="icon" type="image/svg+xml" href="{url}">'
 	best = next((d for d in sizes if min(d["width"], d["height"]) >= max(ICON_SIZES)), sizes[-1])
 	with Image.open(io.BytesIO(read_private(best["sha256"]))) as im:
 		im = im.convert("RGBA")

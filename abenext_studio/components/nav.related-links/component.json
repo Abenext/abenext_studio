@@ -1,6 +1,6 @@
 {
 	"id": "nav.related-links",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Related links",
 	"category": "layout",
 	"description": "Columns of related links, each with a short label, for linking a page to its neighbours (related services, products used, industries).",

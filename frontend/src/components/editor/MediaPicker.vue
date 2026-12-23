@@ -65,7 +65,7 @@ async function upload(e) {
 		<div class="mp-bar">
 			<input v-model="search" type="search" class="ed-input" placeholder="Search by name or description" aria-label="Search images" @input="load" />
 			<StudioButton v-if="canUpload" icon="Upload" :disabled="uploading" @click="input.click()">{{ uploading ? "Uploading…" : "Upload" }}</StudioButton>
-			<input ref="input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden @change="upload" />
+			<input ref="input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.svg" hidden @change="upload" />
 		</div>
 		<p v-if="error" class="ed-error" role="alert"><StudioIcon name="CircleAlert" :size="15" /> {{ error }}</p>
 		<p v-else-if="!loading && !assets.length" class="mp-empty">{{ search ? "No image matches that search." : "The media library is empty. Upload the first image." }}</p>
@@ -74,7 +74,7 @@ async function upload(e) {
 				<button type="button" @click="emit('pick', a)">
 					<img :src="a.thumb" alt="" loading="lazy" />
 					<span>{{ a.title }}</span>
-					<small>{{ a.width }} × {{ a.height }}</small>
+					<small>{{ a.vector ? "SVG" : `${a.width} × ${a.height}` }}</small>
 				</button>
 			</li>
 		</ul>

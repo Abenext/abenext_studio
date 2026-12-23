@@ -11,15 +11,15 @@
 }
 .stu-c-showcase-app-demo-tabs__tab {
 	position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid transparent;
-	border-radius: var(--stu-r-md); background: transparent; color: var(--stu-ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+	border-radius: var(--stu-r-md); background: transparent; color: var(--stu-ink); font: inherit; font-weight: 600; text-align: start; cursor: pointer;
 	transition: background-color 200ms var(--stu-ease-standard), border-color 200ms var(--stu-ease-standard);
 }
 .stu-c-showcase-app-demo-tabs__tab:hover { background: var(--stu-surface-alt); }
 .stu-c-showcase-app-demo-tabs__tab[aria-selected="true"] { background: var(--stu-surface-tint); border-color: var(--stu-border); }
 .stu-c-showcase-app-demo-tabs__tab[aria-selected="true"]::before {
-	content: ""; position: absolute; left: -1px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--stu-brand);
+	content: ""; position: absolute; inset-inline-start: -1px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--stu-brand);
 }
-.stu-c-showcase-app-demo-tabs--v-tabs-top .stu-c-showcase-app-demo-tabs__tab[aria-selected="true"]::before { left: 12px; right: 12px; top: auto; bottom: -1px; width: auto; height: 3px; }
+.stu-c-showcase-app-demo-tabs--v-tabs-top .stu-c-showcase-app-demo-tabs__tab[aria-selected="true"]::before { inset-inline-start: 12px; inset-inline-end: 12px; top: auto; bottom: -1px; width: auto; height: 3px; }
 .stu-c-showcase-app-demo-tabs__tab-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--stu-r-sm); background: var(--stu-surface-alt); color: var(--stu-ink-muted); }
 .stu-c-showcase-app-demo-tabs__tab[aria-selected="true"] .stu-c-showcase-app-demo-tabs__tab-icon { background: var(--stu-surface); color: var(--stu-brand); }
 .stu-c-showcase-app-demo-tabs__tab-icon .stu-icon { width: 18px; height: 18px; }
@@ -57,7 +57,7 @@
 	.stu-c-showcase-app-demo-tabs__panel[data-stu-tabs-ready] .stu-c-showcase-app-demo-tabs__tablist {
 		grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px;
 	}
-	.stu-c-showcase-app-demo-tabs__tab[aria-selected="true"]::before { left: 12px; right: 12px; top: auto; bottom: -1px; width: auto; height: 3px; }
+	.stu-c-showcase-app-demo-tabs__tab[aria-selected="true"]::before { inset-inline-start: 12px; inset-inline-end: 12px; top: auto; bottom: -1px; width: auto; height: 3px; }
 	.stu-c-showcase-app-demo-tabs__copy { padding: 4px; }
 }
 .stu-c-showcase-app-demo-tabs__code { padding: 6px 10px; border: 1px solid var(--stu-border); border-radius: var(--stu-r-sm); background: var(--stu-surface); font: 500 12px / 1.4 var(--stu-font-mono); color: var(--stu-ink); overflow-x: auto; max-width: 100%; white-space: nowrap; }

@@ -61,7 +61,7 @@
 	.stu-c-nav-header-mega__nav { display: none; }
 	.stu-c-nav-header-mega__inner { justify-content: space-between; min-height: 64px; }
 	.stu-c-nav-header-mega__logo { height: 36px; max-width: 145px; }
-	.stu-c-nav-header-mega__cta { margin-left: auto; }
+	.stu-c-nav-header-mega__cta { margin-inline-start: auto; }
 	.stu-c-nav-header-mega__mobile { display: block; }
 	.stu-c-nav-header-mega__toggle { display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; border: 1px solid var(--stu-border); border-radius: var(--stu-r-md); font-weight: 600; cursor: pointer; list-style: none; color: var(--stu-ink); }
 	.stu-c-nav-header-mega__toggle::-webkit-details-marker { display: none; }

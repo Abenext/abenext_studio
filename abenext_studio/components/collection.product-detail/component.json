@@ -1,6 +1,6 @@
 {
 	"id": "collection.product-detail",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Product page",
 	"category": "cards",
 	"description": "One product: pictures to look through, price text, choices such as colours and sizes, a button that asks about this product, and other products. For a collection detail page.",

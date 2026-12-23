@@ -1,6 +1,6 @@
 {
 	"id": "timeline.progress",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"name": "Process steps",
 	"category": "content",
 	"description": "Numbered steps joined by a line that draws itself as the section comes into view. Good for how you work, from first call to go-live. The Screens layout shows a screenshot above each step, with optional larger pictures below.",

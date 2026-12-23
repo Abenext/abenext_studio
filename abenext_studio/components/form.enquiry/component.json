@@ -1,6 +1,6 @@
 {
 	"id": "form.enquiry",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"name": "Enquiry form",
 	"category": "contact",
 	"description": "A contact form that saves each message as a Studio Enquiry and, with ERPNext, adds it to a Lead. Works without JavaScript and keeps working when the Studio licence lapses.",

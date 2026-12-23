@@ -1,6 +1,6 @@
 {
 	"id": "collection.cards",
-	"version": "1.2.1",
+	"version": "1.2.2",
 	"name": "Collection cards",
 	"category": "cards",
 	"description": "Cards filled from a collection, such as services, industries or case studies. Approved records appear automatically, each linking to its own page when there is one. Variants: grid, rows, icons, or photo cards with an icon badge.",

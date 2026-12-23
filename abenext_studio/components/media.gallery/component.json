@@ -1,6 +1,6 @@
 {
 	"id": "media.gallery",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Picture gallery",
 	"category": "media",
 	"description": "Pictures in a lively pattern of large and small tiles, each with an optional caption. For finished work, a workshop or an event.",

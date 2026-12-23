@@ -92,7 +92,7 @@ const TOOLS = [
 				<input v-model="address" class="ed-input" type="text" aria-label="Link address" placeholder="https://" @keydown.enter.prevent="applyLink" @keydown.esc.stop="linking = false" />
 				<StudioButton size="sm" @click="applyLink">{{ address.trim() ? "Link" : "Remove link" }}</StudioButton>
 			</div>
-			<div :id="id" ref="box" class="ed-rich__box" role="textbox" aria-multiline="true" :aria-labelledby="`${id}-l`" :aria-invalid="error ? 'true' : undefined" :contenteditable="disabled ? 'false' : 'true'" @input="changed" @paste="paste"></div>
+			<div :id="id" ref="box" class="ed-rich__box" dir="auto" role="textbox" aria-multiline="true" :aria-labelledby="`${id}-l`" :aria-invalid="error ? 'true' : undefined" :contenteditable="disabled ? 'false' : 'true'" @input="changed" @paste="paste"></div>
 		</div>
 		<p v-if="linkError" class="ed-error" role="alert">{{ linkError }}</p>
 		<p v-if="hint" class="ed-hint">{{ hint }}</p>

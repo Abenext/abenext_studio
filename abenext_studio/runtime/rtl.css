@@ -1,0 +1,15 @@
+/* Only on right-to-left websites (engine/language.py). Sections use start and end instead of left and right, so
+   little is needed here: joined letters, mirrored signs, and things that keep their own direction. */
+html[dir="rtl"] body *, html[dir="rtl"] body *::before, html[dir="rtl"] body *::after { letter-spacing: 0 !important; } /* spacing tears joined letters apart */
+html[dir="rtl"] :is(h1, h2, h3, h4, .stu-display) { line-height: 1.32 !important; }
+html[dir="rtl"] .stu-lead, html[dir="rtl"] p { line-height: 1.8; }
+html[dir="rtl"] .stu-eyebrow { font-size: calc(var(--stu-fs-label) * 1.12); }
+.stu-flip { scale: -1 1; } /* arrows point along the line; a property of its own, so hover movement is mirrored too */
+/* Addresses and numbers are read from left to right. */
+html[dir="rtl"] :is(a[href^="tel:"], a[href^="mailto:"], code, pre) { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] :is(input[type="tel"], input[type="email"], input[type="url"]) { direction: ltr; text-align: right; }
+/* Lines and curves that are drawn from the start side. */
+html[dir="rtl"] .stu-c-timeline-progress__list::before { transform-origin: right center; }
+html[dir="rtl"] .stu-c-timeline-progress--v-horizontal .stu-c-timeline-progress__list::before { background-image: linear-gradient(270deg, var(--stu-brand), var(--stu-border)); }
+html[dir="rtl"] :is(.stu-c-hero-product-stage__path, .stu-c-hero-ecosystem__path, .stu-c-cta-band__lines) { scale: -1 1; }
+html[dir="rtl"] [data-stu-anim="scene-cycle"] [data-stu-cycle-bar] { transform-origin: right center; }

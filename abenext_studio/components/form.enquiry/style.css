@@ -18,7 +18,7 @@
 .stu-c-form-enquiry__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .stu-c-form-enquiry__foot p { font-size: var(--stu-fs-small); max-width: 46ch; }
 .stu-c-form-enquiry__foot .stu-btn[disabled] { opacity: 0.6; cursor: progress; }
-.stu-c-form-enquiry__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.stu-c-form-enquiry__hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .stu-c-form-enquiry__done, .stu-c-form-enquiry__error { display: none; gap: 12px; align-items: flex-start; padding: 16px; border-radius: var(--stu-r-md); margin-bottom: 16px; }
 .stu-c-form-enquiry__done { background: var(--stu-success-tint); color: var(--stu-ink); }
 .stu-c-form-enquiry__done .stu-icon { color: var(--stu-success); flex: none; }

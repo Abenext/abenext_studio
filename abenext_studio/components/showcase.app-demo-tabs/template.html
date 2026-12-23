@@ -6,7 +6,7 @@
 <span class="stu-app__ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><circle cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="{{ value | int }} 100" data-stu-ring/></svg><span>{{ text }}{% if label %}<small>{{ label }}</small>{% endif %}</span></span>
 {%- endmacro %}
 {% macro scene_body(sc) -%}
-{% set wait = sc.wait_label or "Working" %}
+{% set wait = sc.wait_label or word("Working") %}
 <div class="stu-app__scene" aria-hidden="true">
 	<div class="stu-app__head">
 		<div><p class="stu-app__title">{{ sc.title or sc.name }}</p>{% if sc.subtitle %}<span class="stu-app__sub">{{ sc.subtitle }}</span>{% endif %}</div>
@@ -21,7 +21,7 @@
 	{% elif sc.layout == "chat" %}
 	<div class="stu-app__chat">{% for m in sc.chat %}<p class="stu-app__bubble stu-app__bubble--{{ m['from'] or 'them' }}" data-stu-step>{{ m.text }}</p>{% endfor %}</div>
 	{% else %}
-	{% if sc.rows %}<ul class="stu-app__rows">{% for r in sc.rows %}<li class="stu-app__row{% if sc.layout == 'message' and loop.first %} is-sel{% endif %}" data-stu-step><div><b>{{ r.label }}</b>{% if r.detail %}<small>{{ r.detail }}</small>{% endif %}</div><span class="stu-app__val">{{ r.value or "" }}</span>{% if r.status %}{{ st(r, wait) }}{% else %}<span></span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+	{% if sc.rows %}<ul class="stu-app__rows">{% for r in sc.rows %}<li class="stu-app__row{% if sc.layout == 'message' and loop.first %} is-sel{% endif %}" data-stu-step><div><b>{{ r.label }}</b>{% if r.detail %}<small>{{ r.detail }}</small>{% endif %}</div><span class="stu-app__val"><bdi>{{ r.value or "" }}</bdi></span>{% if r.status %}{{ st(r, wait) }}{% else %}<span></span>{% endif %}</li>{% endfor %}</ul>{% endif %}
 	{% if sc.layout == "message" and sc.message %}
 	<div class="stu-app__msg" data-stu-step>
 		{% if sc.message_to %}<span class="stu-app__to">{{ icon("mail", size=14) }}{{ sc.message_to }}</span>{% endif %}

@@ -17,7 +17,7 @@
 			{% if record.image and record.image.src %}
 			<figure class="stu-c-collection-detail__media" {{ anim("media") }}>
 				{{ img(record.image, "stu-c-collection-detail__img", sizes="(min-width: 900px) 50vw, 100vw", eager=true) }}
-				{% if record.image.credit %}<figcaption class="stu-c-collection-detail__credit">{{ record.image.credit }}{% if record.image.illustrative %} · Illustrative image{% endif %}</figcaption>{% elif record.image.illustrative %}<figcaption class="stu-c-collection-detail__credit">Illustrative image</figcaption>{% endif %}
+				{% if record.image.credit %}<figcaption class="stu-c-collection-detail__credit">{{ record.image.credit }}{% if record.image.illustrative %} · Illustrative image{% endif %}</figcaption>{% elif record.image.illustrative %}<figcaption class="stu-c-collection-detail__credit">{{ word("Illustrative image") }}</figcaption>{% endif %}
 			</figure>
 			{% endif %}
 		</div>
@@ -25,7 +25,7 @@
 		<div class="stu-c-collection-detail__content{% if not (props.show_facts and facts) %} stu-c-collection-detail__content--single{% endif %}">
 			{% if props.show_facts and facts %}
 			<dl class="stu-c-collection-detail__facts">
-				{% for f in facts %}<div><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>{% endfor %}
+				{% for f in facts %}<div><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}<bdi>{{ f.value }}</bdi>{% endif %}</dd></div>{% endfor %}
 			</dl>
 			{% endif %}
 			<div class="stu-c-collection-detail__texts">

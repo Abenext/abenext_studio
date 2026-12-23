@@ -15,7 +15,9 @@ publication copies only the sizes it uses to /files/studio/a/<sha256>.webp (engi
 image is never reachable by visitors, and replacing or deleting an image never changes what an existing
 publication shows.
 
-SVG, fonts, video and documents are not accepted yet (known issue K23).
+An SVG has no sizes: the drawing is rebuilt from allowed parts (engine/svg.py) and that one file is kept, also as the
+original. A business's own fonts are stored next to the pictures (engine/own_fonts.py). Video and documents are not
+accepted yet (known issue K23).
 """
 
 import hashlib
@@ -45,7 +47,9 @@ TYPES = {
 	"image/png": ("PNG", ".png"),
 	"image/webp": ("WEBP", ".webp"),
 	"image/gif": ("GIF", ".gif"),
+	"image/svg+xml": ("SVG", ".svg"),
 }
+PRIVATE_TYPES = {".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2"}
 
 
 class MediaError(frappe.ValidationError):
@@ -98,20 +102,41 @@ def sniff(data: bytes) -> str:
 		return "image/webp"
 	if data[:6] in (b"GIF87a", b"GIF89a"):
 		return "image/gif"
-	head = data[:512].lstrip().lower()
-	if head.startswith(b"<svg") or head.startswith(b"<?xml"):
-		raise MediaError(_("SVG files can't be uploaded to the media library yet. Use PNG, JPEG or WebP."))
-	raise MediaError(_("This file isn't a JPEG, PNG, WebP or GIF image."))
+	if data[:2] == b"\x1f\x8b":
+		raise MediaError(_("This file is compressed. Save the drawing as SVG instead of SVGZ."))
+	raise MediaError(_("This file isn't a JPEG, PNG, WebP, GIF or SVG image."))
+
+
+def _process_svg(data: bytes) -> dict:
+	from abenext_studio.engine import svg
+
+	try:
+		drawing = svg.clean(data)
+	except svg.SvgError as e:
+		raise MediaError(str(e)) from e
+	clean = drawing["data"]
+	size = {
+		"width": drawing["width"], "height": drawing["height"], "format": "svg", "bytes": len(clean),
+		"sha256": hashlib.sha256(clean).hexdigest(), "data": clean,
+	}  # fmt: skip
+	note = _("It contains text that isn't turned into shapes, so its letters can look different on other devices. In your drawing program, convert the text to outlines and upload it again.")
+	return {
+		"mime": "image/svg+xml", "width": size["width"], "height": size["height"], "sizes": [size],
+		"original": clean, "note": note if drawing["has_text"] else None,
+	}  # fmt: skip
 
 
 def process(data: bytes) -> dict:
 	"""Check and decode an image and make its WebP sizes. Returns dimensions, type and sizes (with bytes)."""
+	from abenext_studio.engine import svg
 	from PIL import Image, ImageOps
 
 	if not data:
 		raise MediaError(_("The file is empty."))
 	if len(data) > max_upload_bytes():
 		raise MediaError(_("The file is larger than {0} MB.").format(max_upload_bytes() // (1024 * 1024)))
+	if svg.looks_like(data):
+		return _process_svg(data)
 	mime = sniff(data)
 	expected = TYPES[mime][0]
 	old_limit = Image.MAX_IMAGE_PIXELS
@@ -175,14 +200,30 @@ def private_dir() -> str:
 	return os.path.join(storage.private_root(), "media")
 
 
-def private_path(sha: str) -> str | None:
+def private_path(sha: str, ext: str | None = None) -> str | None:
+	"""Where a private file is, or with `ext` where it goes."""
 	if not (isinstance(sha, str) and len(sha) == 64 and all(c in "0123456789abcdef" for c in sha)):
 		return None
-	return os.path.join(private_dir(), f"{sha}.webp")
+	if ext:
+		return os.path.join(private_dir(), f"{sha}{ext}")
+	paths = [os.path.join(private_dir(), f"{sha}{e}") for e in PRIVATE_TYPES]
+	return next((p for p in paths if os.path.isfile(p)), paths[0])
 
 
-def store_private(data: bytes, sha: str) -> str:
+def private_ext(sha: str) -> str:
+	return os.path.splitext(private_path(sha) or ".webp")[1]
+
+
+def remove_file(sha: str) -> bool:
 	path = private_path(sha)
+	if path and os.path.isfile(path):
+		os.remove(path)
+		return True
+	return False
+
+
+def store_private(data: bytes, sha: str, ext: str = ".webp") -> str:
+	path = private_path(sha, ext)
 	os.makedirs(private_dir(), exist_ok=True)
 	if not os.path.exists(path):
 		tmp = os.path.join(private_dir(), f".tmp-{secrets.token_hex(6)}")
@@ -210,10 +251,7 @@ def remove_unused_sizes(shas) -> int:
 	for sha in set(shas):
 		if frappe.db.exists("Studio Asset Derivative", {"sha256": sha, "parenttype": "Studio Asset"}):
 			continue
-		path = private_path(sha)
-		if path and os.path.isfile(path):
-			os.remove(path)
-			removed += 1
+		removed += remove_file(sha)
 	return removed
 
 
@@ -266,7 +304,7 @@ def _apply(asset, data: bytes, filename: str, info: dict):
 	asset.sha256 = hashlib.sha256(data).hexdigest()
 	asset.set("derivatives", [])
 	for size in info["sizes"]:
-		store_private(size["data"], size["sha256"])
+		store_private(size["data"], size["sha256"], f".{size['format']}")
 		asset.append("derivatives", {k: size[k] for k in ("width", "height", "format", "bytes", "sha256")})
 	asset.status = "Ready"
 
@@ -274,6 +312,7 @@ def _apply(asset, data: bytes, filename: str, info: dict):
 @licensed
 def create_asset(data: bytes, filename: str, title: str | None = None, alt: str | None = None, website=None):
 	info = process(data)
+	data = info.get("original") or data
 	_check_quota(len(data) + sum(s["bytes"] for s in info["sizes"]))
 	asset = frappe.new_doc("Studio Asset")
 	asset.title = (title or "").strip()[:140] or _title_from(filename)
@@ -284,6 +323,7 @@ def create_asset(data: bytes, filename: str, title: str | None = None, alt: str 
 	asset.insert(ignore_permissions=True)
 	original = _attach_original(asset, data, filename, info["mime"])
 	asset.db_set("file", original.name, update_modified=False)
+	asset.flags.studio_note = info.get("note")
 	return asset
 
 
@@ -291,6 +331,7 @@ def create_asset(data: bytes, filename: str, title: str | None = None, alt: str 
 def replace_asset(asset, data: bytes, filename: str):
 	"""New image for the same asset: drafts show it at once, publications keep their own copies."""
 	info = process(data)
+	data = info.get("original") or data
 	_check_quota(len(data) + sum(s["bytes"] for s in info["sizes"]), exclude=asset.name)
 	old_shas = [d.sha256 for d in asset.derivatives]
 	old_file = asset.file
@@ -299,6 +340,7 @@ def replace_asset(asset, data: bytes, filename: str):
 	asset.save(ignore_permissions=True)
 	original = _attach_original(asset, data, filename, info["mime"])
 	asset.db_set("file", original.name, update_modified=False)
+	asset.flags.studio_note = info.get("note")
 	if old_file and old_file != original.name and frappe.db.exists("File", old_file):
 		frappe.delete_doc("File", old_file, ignore_permissions=True, force=True)
 	remove_unused_sizes(old_shas)
@@ -422,6 +464,8 @@ def asset_payload(asset, with_references: bool = False) -> dict:
 		"height": asset.height,
 		"bytes": asset.bytes,
 		"mime": asset.mime,
+		"vector": asset.mime == "image/svg+xml",
+		"note": asset.flags.studio_note,
 		"original_name": asset.original_name,
 		"modified": str(asset.modified),
 		"thumb": preview_url(asset.name, thumb.width) if thumb else None,

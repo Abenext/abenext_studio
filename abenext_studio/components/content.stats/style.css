@@ -7,7 +7,7 @@
 .stu-c-content-stats--v-boxed .stu-c-content-stats__wrap.stu-surface-dark .stu-c-content-stats__item { background: var(--stu-surface-dark-elevated); }
 .stu-c-content-stats__value { margin: 0; font-family: var(--stu-font-heading); font-size: var(--stu-fs-h1); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--stu-brand); font-variant-numeric: tabular-nums; }
 .stu-c-content-stats__wrap.stu-surface-dark .stu-c-content-stats__value { color: var(--stu-ink-inverse); }
-.stu-c-content-stats__suffix { font-size: 0.6em; margin-left: 2px; }
+.stu-c-content-stats__suffix { font-size: 0.6em; margin-inline-start: 2px; }
 .stu-c-content-stats__label { color: var(--stu-ink-muted); font-weight: 600; }
 .stu-c-content-stats__wrap.stu-surface-dark .stu-c-content-stats__label { color: var(--stu-ink-inverse); opacity: 0.8; }
 .stu-c-content-stats__note { margin-top: 24px; text-align: center; font-size: var(--stu-fs-small); }

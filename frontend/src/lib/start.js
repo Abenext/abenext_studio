@@ -22,7 +22,7 @@ export function previewPage(location) {
 // The form's answers, with every field present so inputs have something to show.
 export function toForm(data, defaults = {}) {
 	return {
-		business: { name: "", tagline: "", description: "", country: defaults.country || "", email: "", phone: "", whatsapp: "", address: "", ...(data.business || {}) },
+		business: { language: "English", name: "", tagline: "", description: "", country: defaults.country || "", email: "", phone: "", whatsapp: "", address: "", ...(data.business || {}) },
 		template: { id: null, ...(data.template || {}) },
 		look: { brand: null, heading: null, body: null, logo: null, logo_on_dark: null, ...(data.look || {}) },
 		parts: { off: [...((data.parts || {}).off || [])] },

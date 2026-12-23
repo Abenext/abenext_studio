@@ -1,6 +1,6 @@
 {
 	"id": "collection.detail",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"name": "Record details",
 	"category": "content",
 	"description": "The main content of a collection detail page: the record's title, summary, image, text fields and key facts. Use it on a page whose type is Collection detail.",

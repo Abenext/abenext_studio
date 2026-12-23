@@ -65,7 +65,7 @@ MENU_ITEM_KEYS = {"label", "page", "anchor", "url", "icon", "description", "badg
 RECORD_KEYS = {"title", "slug", "studio_status", "sort_order", "values"}
 WEBSITE_KEYS = {
 	"website_name", "company_name", "tagline", "contact_email", "contact_phone", "whatsapp", "address",
-	"social_links", "title_suffix", "organization_logo",
+	"social_links", "language", "title_suffix", "organization_logo",
 }  # fmt: skip
 
 

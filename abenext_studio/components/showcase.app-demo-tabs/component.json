@@ -1,6 +1,6 @@
 {
 	"id": "showcase.app-demo-tabs",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"name": "Product demos",
 	"category": "features",
 	"description": "Tabs for each tool or feature. Each tab explains it beside an illustrated product window that plays a short scripted demo, with a Replay button. Upcoming items can be marked as not available yet.",

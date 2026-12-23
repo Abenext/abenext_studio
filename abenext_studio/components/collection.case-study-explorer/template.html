@@ -57,7 +57,7 @@
 							<div class="stu-c-collection-case-study-explorer__flow-head">
 								{% if props.steps_label %}<h4 class="stu-c-collection-case-study-explorer__sub">{{ props.steps_label }}</h4>{% endif %}
 								{% set kinds = steps | map(attribute="kind") | select | unique | list %}
-								{% if kinds %}<ul class="stu-c-collection-case-study-explorer__legend" aria-label="Kinds of step">{% for k in kinds %}<li class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ k | lower | replace(' ', '-') }}">{{ kname(k) }}</li>{% endfor %}</ul>{% endif %}
+								{% if kinds %}<ul class="stu-c-collection-case-study-explorer__legend" aria-label="{{ word("Kinds of step") }}">{% for k in kinds %}<li class="stu-c-collection-case-study-explorer__kind stu-c-collection-case-study-explorer__kind--{{ k | lower | replace(' ', '-') }}">{{ kname(k) }}</li>{% endfor %}</ul>{% endif %}
 							</div>
 							<ol class="stu-c-collection-case-study-explorer__steps" role="list" {{ anim("steps") }}>
 								{% for st in steps %}

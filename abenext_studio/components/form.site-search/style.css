@@ -2,7 +2,7 @@
 .stu-c-form-site-search--v-stacked .stu-c-form-site-search__grid { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
 .stu-c-form-site-search__main { display: grid; gap: 14px; }
 .stu-c-form-site-search__main > * { margin: 0; }
-.stu-c-form-site-search__form { display: flex; align-items: center; gap: 10px; max-width: 560px; padding: 6px 6px 6px 16px; border: 1px solid var(--stu-border-strong); border-radius: var(--stu-r-lg); background: var(--stu-surface); box-shadow: var(--stu-shadow-sm); }
+.stu-c-form-site-search__form { display: flex; align-items: center; gap: 10px; max-width: 560px; padding: 6px; padding-inline-start: 16px; border: 1px solid var(--stu-border-strong); border-radius: var(--stu-r-lg); background: var(--stu-surface); box-shadow: var(--stu-shadow-sm); }
 .stu-c-form-site-search__form:focus-within { border-color: var(--stu-focus-ring); box-shadow: 0 0 0 3px var(--stu-surface-tint); }
 .stu-c-form-site-search__form svg { flex: none; color: var(--stu-ink-muted); }
 .stu-c-form-site-search__form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--stu-ink); padding: 8px 0; }

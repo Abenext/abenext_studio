@@ -182,7 +182,7 @@ async function create() {
 const template = computed(() => (info.value && info.value.templates || []).find((t) => t.id === (form.value && form.value.template.id)) || null);
 const noTemplate = computed(() => Boolean(info.value && info.value.templates) && !info.value.templates.some((t) => t.installable));
 const brand = computed(() => form.value.look.brand || (template.value && template.value.swatches.brand) || "#1d4ed8");
-const fontOptions = computed(() => [{ value: "", label: "As in the template" }, ...info.value.fonts.filter((f) => f.kind !== "mono").map((f) => ({ value: f.stack, label: f.name + (f.kind === "serif" ? " (serif)" : "") }))]);
+const fontOptions = computed(() => [{ value: "", label: "As in the template" }, ...info.value.fonts.filter((f) => f.kind !== "mono").map((f) => ({ value: f.stack, label: f.name + (f.own ? " (your font)" : f.scripts.includes("arabic") ? " (Arabic and Latin letters)" : f.kind === "serif" ? " (serif)" : "") }))]);
 const isOn = (key) => !form.value.parts.off.includes(key);
 const partNames = computed(() => ((template.value && template.value.parts) || []).filter((p) => isOn(p.key)).map((p) => p.label));
 const picker = reactive({ open: false, field: null });
@@ -244,6 +244,7 @@ onBeforeUnmount(() => {
 							<StudioField v-model="company" label="Copy from ERPNext" type="select" :options="[{ value: '', label: 'Choose a company' }, ...info.companies.map((c) => ({ value: c, label: c }))]" hint="Fills in the name, country, email and phone. ERPNext isn't changed." />
 							<StudioButton :disabled="!company" @click="copyCompany">Copy</StudioButton>
 						</div>
+						<StudioField v-model="form.business.language" label="Language of the website" type="select" :options="info.languages.map((l) => ({ value: l, label: l }))" :hint="form.business.language === 'English' ? null : `Pages run from right to left, with ${form.business.language} fonts and form labels. The template's sample texts stay in English until you replace them.`" />
 						<StudioField v-model="form.business.name" label="Business name" required :maxlength="info.limits.name" :error="fieldError('name')" />
 						<StudioField v-model="form.business.description" label="What does it do?" type="textarea" :maxlength="info.limits.description" hint="One or two sentences, shown at the end of every page and in search results." />
 						<StudioField v-model="form.business.tagline" label="Tagline" :maxlength="info.limits.tagline" hint="Optional. A few words that go with the name." />
@@ -296,7 +297,7 @@ onBeforeUnmount(() => {
 
 					<div v-else>
 						<dl class="st-review">
-							<div><dt>Business</dt><dd>{{ form.business.name }}<small>{{ [form.business.email, form.business.phone].filter(Boolean).join(" · ") }}</small></dd><dd><button type="button" class="sc-link" @click="go('business')">Change<span class="stu-sr-only"> the business details</span></button></dd></div>
+							<div><dt>Business</dt><dd><bdi>{{ form.business.name }}</bdi><small>{{ [form.business.language, form.business.email, form.business.phone].filter(Boolean).join(" · ") }}</small></dd><dd><button type="button" class="sc-link" @click="go('business')">Change<span class="stu-sr-only"> the business details</span></button></dd></div>
 							<div><dt>Template</dt><dd>{{ template ? template.name : "Not chosen" }}</dd><dd><button type="button" class="sc-link" @click="go('template')">Change<span class="stu-sr-only"> the template</span></button></dd></div>
 							<div><dt>Look</dt><dd class="st-look"><i :style="{ background: brand }" aria-hidden="true"></i>{{ form.look.logo ? "Your logo" : "Name instead of a logo" }}</dd><dd><button type="button" class="sc-link" @click="go('look')">Change<span class="stu-sr-only"> the look</span></button></dd></div>
 							<div><dt>Parts</dt><dd>{{ ["Home", "Contact", ...partNames].join(", ") }}</dd><dd><button type="button" class="sc-link" @click="go('parts')">Change<span class="stu-sr-only"> the parts</span></button></dd></div>

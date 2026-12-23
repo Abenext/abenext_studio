@@ -21,6 +21,10 @@ def icon_names() -> frozenset:
 	return frozenset(_icons())
 
 
+# Icons that point along the line of text; on right-to-left pages they are mirrored.
+DIRECTIONAL = frozenset({"arrow-left", "arrow-right", "chevron-left", "chevron-right", "send", "log-in", "log-out", "arrow-up-right"})
+
+
 def render_icon(name: str, cls: str = "", label: str | None = None, size: int = 24) -> Markup:
 	nodes = _icons().get(name)
 	if not nodes:

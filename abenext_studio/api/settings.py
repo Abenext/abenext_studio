@@ -5,7 +5,7 @@ from frappe import _
 
 from abenext_studio.api._util import get_website_name, only_keys, parse
 from abenext_studio.api.website import website_payload
-from abenext_studio.engine import media, retention
+from abenext_studio.engine import language, media, retention
 from abenext_studio.engine.routing import STATIC_RESERVED
 from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
@@ -21,6 +21,7 @@ def get_settings() -> dict:
 	return {
 		"website": website_payload(doc),
 		"networks": [n for n in networks if n],
+		"languages": list(language.LANGUAGES),
 		"countries": frappe.get_all("Country", pluck="name", order_by="name asc"),
 		"site_domain": frappe.local.site,
 		"can": {"design": has_capability("design"), "administer": has_capability("administer")},

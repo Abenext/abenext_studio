@@ -29,7 +29,7 @@
 			</nav>
 			{% endfor %}
 			{% if loose %}
-			<nav class="stu-c-nav-footer-columns__col" aria-label="More links">
+			<nav class="stu-c-nav-footer-columns__col" aria-label="{{ word("More links") }}">
 				<ul role="list">{% for it in loose %}<li>{% if it.href %}<a href="{{ it.href }}"{% if it.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ it.label }}</a>{% else %}<span>{{ it.label }}</span>{% endif %}</li>{% endfor %}</ul>
 			</nav>
 			{% endif %}
@@ -44,6 +44,6 @@
 			</div>
 			{% endif %}
 		</div>
-		<div class="stu-c-nav-footer-columns__bottom"><p>{% if props.legal_text %}{{ props.legal_text }}{% else %}© {{ site.year }} {{ site.company }}. All rights reserved.{% endif %}</p></div>
+		<div class="stu-c-nav-footer-columns__bottom"><p>{% if props.legal_text %}{{ props.legal_text }}{% else %}© {{ site.year }} {{ site.company }}. {{ word("All rights reserved.") }}{% endif %}</p></div>
 	</div>
 </footer>

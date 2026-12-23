@@ -10,8 +10,8 @@
 .stu-c-hero-blueprint__img { display: block; width: 100%; height: auto; border-radius: var(--stu-r-md); }
 .stu-c-hero-blueprint--v-framed .stu-c-hero-blueprint__frame { padding: 14px; border: 1.5px solid currentColor; }
 .stu-c-hero-blueprint--v-framed .stu-c-hero-blueprint__frame::before, .stu-c-hero-blueprint--v-framed .stu-c-hero-blueprint__frame::after { content: ""; position: absolute; width: 26px; height: 26px; border: solid var(--stu-brand); }
-.stu-c-hero-blueprint--v-framed .stu-c-hero-blueprint__frame::before { left: -7px; top: -7px; border-width: 4px 0 0 4px; }
-.stu-c-hero-blueprint--v-framed .stu-c-hero-blueprint__frame::after { right: -7px; bottom: -7px; border-width: 0 4px 4px 0; }
+.stu-c-hero-blueprint--v-framed .stu-c-hero-blueprint__frame::before { inset-inline-start: -7px; top: -7px; border-width: 4px 0 0; border-inline-start-width: 4px; }
+.stu-c-hero-blueprint--v-framed .stu-c-hero-blueprint__frame::after { inset-inline-end: -7px; bottom: -7px; border-width: 0 0 4px; border-inline-end-width: 4px; }
 .stu-c-hero-blueprint__frame figcaption { margin-top: 12px; font-family: var(--stu-font-mono); font-size: var(--stu-fs-label); }
 .stu-c-hero-blueprint__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 32px; margin: clamp(36px, 5vw, 64px) 0 0; padding-top: 24px; border-top: 1.5px solid currentColor; }
 .stu-c-hero-blueprint__facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }

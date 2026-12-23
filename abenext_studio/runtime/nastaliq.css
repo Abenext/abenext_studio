@@ -1,0 +1,10 @@
+/* Nastaliq letters hang well above and below the line, so lines need more room (engine/language.py). */
+html[lang] :is(h1, h2, h3, h4, .stu-display) { line-height: 1.75 !important; font-weight: 700; }
+html[lang] :is(p, li, dd, dt, td, th, label, summary, blockquote, figcaption, legend) { line-height: 2.15; }
+html[lang] .stu-display { font-size: calc(var(--stu-fs-display) * 0.82); }
+html[lang] .stu-h1 { font-size: calc(var(--stu-fs-h1) * 0.86); }
+html[lang] .stu-h2 { font-size: calc(var(--stu-fs-h2) * 0.88); }
+html[lang] .stu-c-hero-collage__h span { text-underline-offset: 0.62em !important; text-decoration-thickness: 0.07em !important; } /* below the letters */
+html[lang] .stu-lead { line-height: 2.2; }
+html[lang] .stu-btn { line-height: 1.9; padding-block: 4px 8px; }
+html[lang] :is(input, select, textarea, button) { line-height: 2; }

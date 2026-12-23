@@ -1,7 +1,7 @@
 """Media library API (architecture §16): upload, list, describe, replace, archive, restore, delete.
 
 Uploads go through engine/media.py, so every image is type-checked by its content, decoded safely,
-resized to private WebP sizes and never public until a publication uses it.
+resized to private WebP sizes (an SVG is rebuilt instead) and never public until a publication uses it.
 """
 
 import frappe
@@ -123,8 +123,8 @@ def replace_asset(name: str) -> dict:
 	files = _uploads()
 	if len(files) != 1:
 		frappe.throw(_("Choose one image to replace this one with."))
-	media.replace_asset(asset, files[0][1], files[0][0])
-	return _payload(frappe.get_doc("Studio Asset", name), refs=True)
+	note = media.replace_asset(asset, files[0][1], files[0][0]).flags.studio_note
+	return {**_payload(frappe.get_doc("Studio Asset", name), refs=True), "note": note}
 
 
 def _set_status(name: str, status: str) -> dict:

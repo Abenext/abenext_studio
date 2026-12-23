@@ -1,7 +1,7 @@
 /* Cookie banner and the "Cookie choices" line (engine/analytics.py, runtime/consent.js). Only in publications
    that use an analytics provider which sets cookies. Both start hidden, so nothing shows without JavaScript. */
 .stu-consent {
-	position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; max-width: 520px; max-height: calc(100vh - 32px);
+	position: fixed; z-index: 90; inset-inline-start: 16px; inset-inline-end: 16px; bottom: 16px; max-width: 520px; max-height: calc(100vh - 32px);
 	overflow: auto; padding: 20px 22px; background: var(--stu-surface); color: var(--stu-ink);
 	border: 1px solid var(--stu-border); border-radius: var(--stu-r-lg); box-shadow: var(--stu-shadow-lg);
 }
@@ -15,5 +15,5 @@
 }
 .stu-consent-again button:hover { color: var(--stu-ink); }
 .stu-consent[hidden], .stu-consent-again[hidden] { display: none; }
-@media (max-width: 480px) { .stu-consent { left: 10px; right: 10px; bottom: 10px; padding: 16px; } }
+@media (max-width: 480px) { .stu-consent { inset-inline-start: 10px; inset-inline-end: 10px; bottom: 10px; padding: 16px; } }
 @media print { .stu-consent, .stu-consent-again { display: none; } }

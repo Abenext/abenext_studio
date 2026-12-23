@@ -20,7 +20,7 @@ before adding the dependency.
 | Inter | variable | SIL OFL 1.1 | `public/fonts/inter.woff2` | Licence file included |
 | Manrope | variable | SIL OFL 1.1 | `public/fonts/manrope.woff2` | Licence file included |
 | IBM Plex Mono | 400, 500 | SIL OFL 1.1 | `public/fonts/` | Licence file included |
-| Website font library: Inter, Manrope, Plus Jakarta Sans, DM Sans, Outfit, Sora, Poppins, Montserrat, Work Sans, Nunito Sans, Source Sans 3, Space Grotesk, Rubik, Lora, Playfair Display, Fraunces, Source Serif 4, IBM Plex Mono, JetBrains Mono | Fontsource 5.3 | SIL OFL 1.1 | `public/fonts/site/` | One licence file per family included; built by `scripts/update_fonts.py` |
+| Website font library: Inter, Manrope, Plus Jakarta Sans, DM Sans, Outfit, Sora, Poppins, Montserrat, Work Sans, Nunito Sans, Source Sans 3, Space Grotesk, Rubik, Lora, Playfair Display, Fraunces, Source Serif 4, IBM Plex Mono, JetBrains Mono, Cairo, Tajawal, IBM Plex Sans Arabic, Noto Sans Arabic, Noto Kufi Arabic, Noto Naskh Arabic, Noto Nastaliq Urdu | Fontsource 5.3 | SIL OFL 1.1 | `public/fonts/site/` | One licence file per family included; built by `scripts/update_fonts.py` |
 | Abenext logo | — | Abenext proprietary | `public/images/abenext-logo.png` | Original approved logo, unmodified |
 | Studio app mark | — | Abenext proprietary | `public/images/studio-mark.svg` | Created for the Frappe apps screen; uses brand colours, not the logo |
 

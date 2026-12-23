@@ -190,7 +190,7 @@ const setTab = (t) => router.replace({ query: t === "publications" ? { tab: t } 
 			<div v-else-if="documents" class="rv-grid">
 				<StudioCard class="rv-docs" tag="nav" aria-label="Items with versions">
 					<label class="stu-sr-only" for="rv-search">Search items</label>
-					<input id="rv-search" v-model="search" class="rv-search" type="search" placeholder="Search pages, menus, content…" />
+					<input id="rv-search" v-model="search" class="rv-search" type="search" dir="auto" placeholder="Search pages, menus, content…" />
 					<div v-for="g in groups" :key="g.label" class="rv-group">
 						<h2>{{ g.label }}</h2>
 						<button v-for="d in g.items" :key="docKey(d)" type="button" class="rv-doc" :aria-current="chosen && docKey(chosen) === docKey(d) ? 'true' : undefined" @click="choose(d)">

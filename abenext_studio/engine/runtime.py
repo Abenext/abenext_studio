@@ -19,6 +19,7 @@ Paths:
   /studio-preview/start/draft?page=<key>                 a page of the website the start wizard is preparing
   /studio-preview/template-media/<id>?file=<name>         a picture that template uses
   /studio-preview/media/<asset>?w=<width>       a media library image size (drafts, previews, the shell)
+  /studio-preview/font/<sha256>                 a file of one of the business's own fonts
 
 A collection detail page previews `&record=<record name>` (or the collection's first record).
 
@@ -123,7 +124,7 @@ def media_response(name: str) -> Response:
 	return Response(
 		data,
 		status=200,
-		mimetype="image/webp",
+		mimetype=media.PRIVATE_TYPES[media.private_ext(size.sha256)],
 		headers=_headers(
 			{
 				"Cache-Control": "private, max-age=300",
@@ -131,6 +132,24 @@ def media_response(name: str) -> Response:
 				"ETag": f'"{size.sha256}"',
 			}
 		),
+	)
+
+
+def font_response(sha: str) -> Response:
+	"""One of the business's own font files. The caller has checked who may see it."""
+	from abenext_studio.engine import media
+
+	if not frappe.db.exists("Studio Font File", {"sha256": sha}):
+		return _not_found()
+	try:
+		data = media.read_private(sha)
+	except media.MediaError:
+		return _not_found()
+	return Response(
+		data,
+		status=200,
+		mimetype="font/woff2",
+		headers=_headers({"Cache-Control": "private, max-age=86400", "Content-Security-Policy": "default-src 'none'; sandbox"}),
 	)
 
 
@@ -163,6 +182,8 @@ class StudioPreviewRenderer:
 				return self.motion(ident)
 			if kind == "media":
 				return self.media(ident)
+			if kind == "font":
+				return font_response(ident)
 			if kind == "brand" and ident == "sample":
 				return self.brand_sample()
 			if kind == "template":

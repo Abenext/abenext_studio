@@ -8,6 +8,7 @@
  "engine": "InnoDB",
  "field_order": [
   "website_name",
+  "language",
   "slug",
   "status",
   "col1",
@@ -59,6 +60,14 @@
    "reqd": 1,
    "in_list_view": 1,
    "bold": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Language",
+   "options": "English\nArabic\nUrdu",
+   "default": "English",
+   "description": "Direction of the pages and the language of fixed words such as form labels"
   },
   {
    "fieldname": "slug",
@@ -344,7 +353,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-23 15:30:00.000000",
+ "modified": "2026-12-23 20:30:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COLOR_GROUPS, applyPreset, cleanHex, firstFont, presetOf } from "@/lib/branding";
+import { COLOR_GROUPS, applyPreset, cleanHex, firstFont, presetOf, weightName } from "@/lib/branding";
 
 const presets = { corners: { square: { sm: 0, md: 0 }, soft: { sm: 4, md: 6 } }, scale: { regular: { h1: [32, 48] } }, density: { regular: [64, 112] } };
 const tokens = { type: { scale: { h1: [32, 48] }, families: {} }, shape: { radius: { md: 6, sm: 4 }, shadow: {} }, space: { section: [60, 100], base: 4 } };
@@ -25,5 +25,14 @@ describe("branding", () => {
 		const keys = COLOR_GROUPS.flatMap((g) => Object.keys(g.keys));
 		expect(new Set(keys).size).toBe(33);
 		expect(keys.length).toBe(33);
+	});
+});
+
+describe("weightName", () => {
+	it("says what a font file is", () => {
+		expect(weightName("400", "normal")).toBe("Regular");
+		expect(weightName("700", "italic")).toBe("Bold, italic");
+		expect(weightName("350", "normal")).toBe("Weight 350");
+		expect(weightName("100 900", "normal")).toBe("All weights from 100 to 900");
 	});
 });

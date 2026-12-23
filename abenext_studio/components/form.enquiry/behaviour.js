@@ -2,6 +2,7 @@
    (capability "forms"); this script makes no network requests. Without JavaScript the browser posts the
    form and the server sends the visitor back to #<section>-sent or #<section>-error. */
 StudioComponents.register("form.enquiry", function (el) {
+	function word(text) { return (window.StudioWords || {})[text] || text; }
 	var form = el.querySelector("[data-stu-form]");
 	if (!form) return;
 	var sent = el.querySelector(".stu-c-form-enquiry__done"), error = el.querySelector(".stu-c-form-enquiry__error");
@@ -10,7 +11,7 @@ StudioComponents.register("form.enquiry", function (el) {
 	/* A product page links here with ?about=<product>; it only starts the message, which visitors can change. */
 	var about = (new URLSearchParams(window.location.search).get("about") || "").trim().slice(0, 140);
 	var message = form.querySelector('textarea[name="message"]');
-	if (about && message && !message.value) message.value = "I'm interested in: " + about + "\n\n";
+	if (about && message && !message.value) message.value = word("I'm interested in: ") + about + "\n\n";
 	function show(box, text) {
 		sent.classList.remove("is-shown"); error.classList.remove("is-shown");
 		if (!box) return;
@@ -27,7 +28,7 @@ StudioComponents.register("form.enquiry", function (el) {
 		if (missing.length) {
 			e.preventDefault();
 			missing.forEach(function (f) { f.setAttribute("aria-invalid", "true"); });
-			show(error, "Please fill in your name, a valid email and your message.");
+			show(error, word("Please fill in your name, a valid email and your message."));
 			missing[0].focus();
 		} else {
 			show(null);

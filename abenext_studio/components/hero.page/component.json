@@ -1,6 +1,6 @@
 {
 	"id": "hero.page",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Page header",
 	"category": "hero",
 	"description": "The top of an inner page: breadcrumb, status tags, heading, introduction, buttons, and either an 'at a glance' card or a photo. Can add Product or Service data for search engines.",

@@ -1,6 +1,6 @@
 {
 	"id": "content.stats",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Key numbers",
 	"category": "content",
 	"description": "Up to four numbers with labels, such as years in business or orders delivered. Numbers can count up when they appear.",
