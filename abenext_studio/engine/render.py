@@ -751,7 +751,7 @@ def head_script_hash() -> str:
 	return "'sha256-" + base64.b64encode(hashlib.sha256(HEAD_SCRIPT.encode()).digest()).decode() + "'"
 
 
-def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
+def build_bundle(ctx: RenderContext, extra_css: str = "", consent: bool = False) -> tuple[str, str]:
 	"""(css, js) for everything the context rendered: theme, base, components, presets, runtime."""
 	reg = get_registry()
 	css = [
@@ -770,6 +770,8 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 		preset = reg.preset(pid)
 		if preset.css:
 			css.append(preset.css)
+	if consent:
+		css.append(_read_engine_file("runtime", "consent.css"))
 	if extra_css:
 		css.append(extra_css)
 	css_text = "\n".join(_strip_css(c) for c in css if c)
@@ -784,6 +786,7 @@ def build_bundle(ctx: RenderContext, extra_css: str = "") -> tuple[str, str]:
 				if any("forms" in c.capabilities for c in ctx.used_components.values())
 				else []
 			),
+			*([_strip_js(_read_engine_file("runtime", "consent.js"))] if consent else []),
 			*js,
 			"if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',StudioMotion.start);}else{StudioMotion.start();}",
 		]
@@ -849,11 +852,12 @@ def public_document(
 	head_extra: str = "",
 	structured_data: str = "",
 	icon_tags: str = "",
+	consent: tuple[str, str] = ("", ""),
 ) -> str:
 	"""Published page: external, content-addressed bundles; hashed inline scripts; no nonce.
 
-	head_extra and structured_data are trusted engine markup only (analytics tags from engine/analytics.py,
-	JSON-LD from engine/seo.py)."""
+	head_extra, structured_data and consent are trusted engine markup only (analytics tags and the cookie banner
+	from engine/analytics.py, JSON-LD from engine/seo.py). The banner comes first, so keyboard users reach it first."""
 	extra = '<meta name="robots" content="noindex">' if noindex else ""
 	if canonical:
 		extra += f'<link rel="canonical" href="{escape(canonical)}">'
@@ -867,7 +871,7 @@ def public_document(
 		_head(title, description, theme_color, lang, extra, icon_tags)
 		+ f"<script>{HEAD_SCRIPT}</script>"
 		+ f'<link rel="stylesheet" href="{escape(css_url)}">{head_extra}</head>'
-		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
+		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{consent[0]}{body}{consent[1]}'
 		+ f'<script src="{escape(js_url)}" defer></script></body></html>'
 	)
 

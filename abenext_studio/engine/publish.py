@@ -74,7 +74,8 @@ MENU_ITEM_KEYS = (
 WEBSITE_KEYS = (
 	"name", "website_name", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
-	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id", "title_suffix", "organization_logo",
+	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id",
+	"consent_text", "consent_page", "title_suffix", "organization_logo",
 	"logo_on_dark", "favicon",
 	"robots_txt",
 )  # fmt: skip
@@ -452,6 +453,15 @@ def validate_snapshot(snap: dict) -> dict:
 					warnings,
 					f"{location} menu: “{it.get('label')}” points to #{it['anchor']}, which doesn't exist on that page. Visitors land at the top.",
 				)
+	from abenext_studio.engine import analytics
+
+	tracking = analytics.settings_of(snap["website"])
+	if analytics.needs_consent(tracking):
+		if not tracking["consent_page"]:
+			add(warnings, "The cookie banner doesn't link to a privacy page. Choose one under Integrations, Website analytics.")
+		elif tracking["consent_page"] not in by_name or tracking["consent_page"] in detail_names:
+			title = frappe.db.get_value("Studio Page", tracking["consent_page"], "title") or tracking["consent_page"]
+			add(errors, f"The cookie banner links to “{title}”, which isn't included in the website.")
 	redirect_errors, redirect_warnings = redirects.check_rows(
 		snap.get("redirects") or [], seen_routes, snap["website"]["name"]
 	)
@@ -558,7 +568,14 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	if ctx.problems:
 		raise PublishError("; ".join(p["message"] for p in ctx.problems[:5]))
 
-	css, js = build_bundle(ctx)
+	from abenext_studio.engine import analytics
+
+	tracking = analytics.settings_of(website)
+	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(tracking)
+	policy = next((p for p, _body in rendered if p["name"] == tracking["consent_page"]), None)
+	consent = analytics.consent_html(tracking, policy)
+
+	css, js = build_bundle(ctx, consent=bool(consent[0]))
 	font_tags = fonts.preload_tags(ctx.tokens, ctx.assets)
 	icon = (snap.get("assets") or {}).get(website.get("favicon"))
 	icon_tags = brand.icon_tags(icon, ctx.assets) if icon else ""
@@ -566,9 +583,6 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	js_url = ctx.assets.add_bytes(js.encode(), ".js", "js", "bundle")
 	theme_color = snap["tokens"]["colors"]["brand"]
 	domain = (website.get("primary_domain") or "").strip().lower()
-	from abenext_studio.engine import analytics
-
-	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(analytics.settings_of(website))
 
 	base = f"https://{domain}" if domain else None
 	org_ld, titles = "", {p["route"]: p["title"] for p, _body in rendered}
@@ -600,6 +614,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				head_extra=font_tags + analytics_tags,
 				structured_data=structured,
 				icon_tags=icon_tags,
+				consent=consent,
 			).encode()
 			gz = _gzip(html)
 			sha = _sha(html)
@@ -627,6 +642,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			noindex=True,
 			head_extra=font_tags + analytics_tags,
 			icon_tags=icon_tags,
+			consent=consent,
 		).encode()
 		nf_gz = _gzip(nf)
 		with open(os.path.join(tmp, "404.html.gz"), "wb") as f:
@@ -653,7 +669,8 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			"assets": sorted(ctx.assets.records.values(), key=lambda a: a["url"]),
 			"csp_script_hashes": [head_script_hash(), *analytics_hashes],
 			"csp_sources": analytics_sources,
-			"analytics": analytics.settings_of(website)["provider"] if analytics_tags else analytics.NONE,
+			"analytics": tracking["provider"] if analytics_sources else analytics.NONE,
+			"analytics_consent": bool(consent[0]),
 			"captured_revs": snap["captured_revs"],
 		}
 		manifest_bytes = json.dumps(manifest, sort_keys=True, indent=1).encode()

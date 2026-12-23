@@ -253,6 +253,7 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 						<p v-if="status.analytics.provider === 'None' && status.analytics.live_provider && status.analytics.live_provider !== 'None'" class="pb-meta">
 							The live website still sends {{ status.analytics.live_provider }} until you publish.
 						</p>
+						<p v-if="status.analytics.live_unasked" class="pb-meta">The live website was published before the cookie banner existed and loads Google Analytics without asking. Publish again to fix this.</p>
 						<p v-for="n in status.analytics.notes" :key="n" class="pb-small">{{ n }}</p>
 						<StudioButton v-if="status.can_administer" size="sm" icon="ChartLine" class="pb-analytics__btn" @click="analyticsOpen = true">Change analytics</StudioButton>
 					</div>
