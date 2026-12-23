@@ -42,7 +42,9 @@ DOMAIN = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]
 
 # Public keys of abenext.com shipped with this release (key id -> base64). Keys published later are fetched from
 # abenext.com over HTTPS when an entitlement names one that isn't known here.
-SHIPPED_KEYS: dict[str, str] = {}
+SHIPPED_KEYS: dict[str, str] = {
+	"prod-20261212-190608": "37+gkoxKJgH6XUE7Qe5Zidbm+kfUG8GRvGbNhzn26b0=",
+}
 
 
 class LicenceReadOnly(frappe.ValidationError):

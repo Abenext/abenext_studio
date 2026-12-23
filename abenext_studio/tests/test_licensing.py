@@ -132,6 +132,21 @@ class TestStates(LicenceCase):
 		store(envelope(key=key, kid="test-2026-12"))
 		self.expect("read_only", "invalid_entitlement")
 
+	def test_shipped_keys_are_usable(self):
+		"""abenext.com's key comes with the app and wins over a fetched key with the same name."""
+		self.assertTrue(licence.SHIPPED_KEYS)
+		for kid, key in licence.SHIPPED_KEYS.items():
+			self.assertFalse(kid.startswith("test-"))
+			raw = base64.b64decode(key, validate=True)
+			self.assertEqual(len(raw), 32)
+			prime = 2**255 - 19
+			y = int.from_bytes(raw, "little") & (2**255 - 1)
+			d = -121665 * pow(121666, -1, prime) % prime
+			x2 = (y * y - 1) * pow(d * y * y + 1, -1, prime) % prime
+			self.assertEqual(pow(x2, (prime - 1) // 2, prime), 1, f"{kid} isn't a point on the curve")
+			fetched = frappe._dict(trusted_keys=json.dumps({kid: "something else"}))
+			self.assertEqual(licence._trusted_keys(fetched)[kid], key)
+
 	def test_clock_set_back(self):
 		licence._store({"last_issued_at": int(time.time()) + 3600})
 		self.expect("read_only", "clock_invalid")
@@ -432,7 +447,7 @@ class TestServer(LicenceCase):
 			licence.refresh()
 		self.expect("active")
 		self.assertEqual([c[0] for c in server.calls], ["entitlement", "keys"])
-		self.assertEqual(set(licence._trusted_keys()), {"next"})
+		self.assertEqual(set(licence._trusted_keys()), {"next", *licence.SHIPPED_KEYS})
 
 	def test_automatic_refresh_only_when_due_and_not_too_often(self):
 		server = Server()
