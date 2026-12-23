@@ -44,6 +44,7 @@ def get_branding() -> dict:
 			images[name] = media.asset_payload(frappe.get_doc("Studio Asset", name))
 	return {
 		"identity": {f: website.get(f) or None for f in IDENTITY_FIELDS},
+		"website": website.name,
 		"website_rev": website.draft_rev,
 		"home_page": website.home_page,
 		"images": images,

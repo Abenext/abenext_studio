@@ -10,6 +10,7 @@ import OwnFonts from "@/components/branding/OwnFonts.vue";
 import BrandPreview from "@/components/branding/BrandPreview.vue";
 import ColorField from "@/components/branding/ColorField.vue";
 import MediaPicker from "@/components/editor/MediaPicker.vue";
+import PresenceNote from "@/components/PresenceNote.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
@@ -245,6 +246,7 @@ onBeforeUnmount(() => {
 		<template v-else>
 			<p v-if="state.error" class="ed-note is-bad" role="alert"><StudioIcon name="CircleAlert" :size="16" /><span>{{ state.error }} <button v-if="state.conflict" type="button" class="br-link" @click="load">Open the newer version</button></span></p>
 			<p v-if="!canDesign" class="ed-note"><StudioIcon name="Lock" :size="16" /><span>Changing the logo, colours and fonts needs the Website Designer role.</span></p>
+			<PresenceNote :place="`branding:${data.website}`" what="the branding" :rev="data.website_rev + data.theme.draft_rev" :busy="state.saving" :dirty="dirty" @reload="load" />
 			<div class="br-grid">
 				<div class="br-forms">
 					<StudioCard title="Name and logo">

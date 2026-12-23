@@ -7,6 +7,7 @@ import { boot, can } from "@/lib/boot";
 import { act, blankItem, find, problems as check, toItems, toTree } from "@/lib/menuTree";
 import "@/styles/editor.css";
 import IconField from "@/components/editor/IconField.vue";
+import PresenceNote from "@/components/PresenceNote.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
@@ -191,6 +192,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
 				<button v-for="m in menus" :key="m.name" type="button" :aria-pressed="m.name === current ? 'true' : 'false'" @click="choose(m)">{{ m.location === "Other" ? m.menu_name : m.location }}</button>
 			</div>
 			<p v-if="!canDesign" class="ed-note"><StudioIcon name="Lock" :size="16" /><span>Changing menus needs the Website Designer role.</span></p>
+			<PresenceNote :place="`menu:${menu.name}`" what="this menu" :rev="menu.draft_rev" :busy="state.saving" :dirty="dirty" @reload="load(current)" />
 			<p v-if="state.error" class="ed-note is-bad" role="alert"><StudioIcon name="CircleAlert" :size="16" /><span>{{ state.error }} <button v-if="state.conflict" type="button" class="mn-link" @click="load(current)">Open the newer version</button></span></p>
 
 			<div class="mn-grid">

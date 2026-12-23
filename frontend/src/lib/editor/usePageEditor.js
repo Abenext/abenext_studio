@@ -96,6 +96,29 @@ export function usePageEditor(name) {
 		}
 	}
 
+	/** Someone saved a newer version and nothing here is unsaved: show theirs, keeping place and selection.
+	 * `r` is what the server says is newest (api.presence.beat). Returns whose changes were taken over, or null. */
+	async function catchUp(r) {
+		const block = Object.entries(r.blocks || {}).find(([id, b]) => blocks[id] && b.rev > blocks[id].draft_rev);
+		const newerPage = r.rev > rev;
+		if (!newerPage && !block) return null;
+		const quiet = () => status.value === "saved" && !saving && !closed && !restorable.value;
+		if (!quiet()) return null; // saving tells them apart, as always
+		const before = sections.value;
+		const fresh = await call("abenext_studio.api.editor.open_page", { name });
+		if (!quiet() || sections.value !== before) return null;
+		data.value = fresh;
+		Object.assign(schemas, fresh.schemas);
+		for (const b of fresh.blocks) blocks[b.name] = b;
+		adopt(fresh.page);
+		history.clear(); // undoing further back would undo their work
+		historyTick.value++;
+		if (!sections.value.some((s) => s.section_id === selectedId.value)) selectedId.value = null;
+		scope.all();
+		render();
+		return newerPage ? r.by : block[1].by;
+	}
+
 	// ---------------------------------------------------------------- changing
 
 	/** `id`: the only section whose settings changed; without it, anything on the page may have. */
@@ -391,7 +414,7 @@ export function usePageEditor(name) {
 	return {
 		loading, loadError, data, page, sections, selected, selectedId, hoveredId, problems, status, saveError, conflict,
 		restorable, record, canvasUrl, announce, can, dirty, canUndo, canRedo, range,
-		load, setValue, patchSection, undo, redo, moveTo, moveBy, duplicate, toggleHidden, remove, add, replay,
+		load, catchUp, setValue, patchSection, undo, redo, moveTo, moveBy, duplicate, toggleHidden, remove, add, replay,
 		connect, select, hover, canvasReady, reloadCanvas, showRecord, save, restoreKept, discardKept, close,
 		schemaOf, landmarkOf, nameOf, indexOf, blocks, areaOf, sharedFor, useShared, useOwn, share,
 	};

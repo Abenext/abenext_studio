@@ -43,11 +43,12 @@ function serverMessage(data) {
 	return (data && (data.exception || data.message)) || null;
 }
 
-export async function call(method, params = {}, { http = "GET", fetchImpl = globalThis.fetch } = {}) {
+export async function call(method, params = {}, { http = "GET", keepalive = false, fetchImpl = globalThis.fetch } = {}) {
 	let url = `/api/method/${method}`;
 	const init = {
 		method: http,
 		credentials: "same-origin",
+		...(keepalive ? { keepalive } : {}), // still sent when the tab closes
 		headers: { Accept: "application/json", "X-Frappe-CSRF-Token": globalThis.csrf_token || "" },
 	};
 	if (http === "GET") {

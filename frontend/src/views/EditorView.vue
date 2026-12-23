@@ -5,6 +5,7 @@ import { call } from "@/lib/api";
 import { copyText } from "@/lib/clipboard";
 import { fieldFor, asText, differences, pathText } from "@/lib/editor/sections";
 import { usePageEditor } from "@/lib/editor/usePageEditor";
+import { describe, usePresence } from "@/lib/presence";
 import { rememberPage } from "@/lib/editor/lastPage";
 import "@/styles/editor.css";
 import { can as allowed } from "@/lib/boot";
@@ -59,6 +60,30 @@ function showInspector() {
 	if (!isWide.value) left.value = false;
 }
 
+// ---------------------------------------------------------------- who else is here
+const caughtUp = ref("");
+let caughtTimer = null;
+const { people, used } = usePresence(
+	() => ({ place: ed.page.value ? `page:${props.page}` : null, spot: ed.selectedId.value, block: ed.selected.value && ed.selected.value.block }),
+	async (r) => {
+		const by = await ed.catchUp(r).catch(() => null);
+		if (!by) return;
+		caughtUp.value = r.by_me && by === r.by ? "You saved this page somewhere else. You now see that version." : `${by} saved changes. You now see the newest version.`;
+		clearTimeout(caughtTimer);
+		caughtTimer = setTimeout(() => (caughtUp.value = ""), 12000);
+	}
+);
+const company = computed(() =>
+	describe(people.value, {
+		spot: ed.selectedId.value,
+		spotName: (id) => {
+			const s = ed.sections.value.find((x) => x.section_id === id);
+			return s ? ed.nameOf(s) : "";
+		},
+		blocks: ed.sections.value.map((s) => s.block).filter(Boolean),
+	})
+);
+
 // ---------------------------------------------------------------- shared with the form controls
 const focusPath = ref(null);
 const picker = reactive({ open: false, use: null });
@@ -84,6 +109,7 @@ function picked(asset) {
 
 // ---------------------------------------------------------------- selecting on the page
 function onCanvasSelect({ id, text, image }) {
+	used();
 	ed.select(id);
 	showInspector();
 	const s = ed.selected.value;
@@ -261,6 +287,7 @@ onBeforeUnmount(() => {
 	wide.removeEventListener("change", onWide);
 	window.removeEventListener("keydown", onKey);
 	window.removeEventListener("beforeunload", beforeUnload);
+	clearTimeout(caughtTimer);
 	ed.close();
 });
 </script>
@@ -313,6 +340,8 @@ onBeforeUnmount(() => {
 			<div class="ev-notices" aria-live="polite">
 				<LicenceBanner />
 				<div v-if="!ed.can.value.edit_content && !allowed('edit_content')" class="ev-notice"><StudioIcon name="Lock" :size="16" /><span>You can look at this page. Editing it needs the Content Editor or Website Designer role.</span></div>
+				<div v-if="company" class="ev-notice is-info"><StudioIcon name="Users" :size="16" /><span>{{ company }}</span></div>
+				<div v-if="caughtUp" class="ev-notice is-info"><StudioIcon name="RefreshCw" :size="16" /><span>{{ caughtUp }}</span></div>
 				<div v-if="ed.restorable.value" class="ev-notice">
 					<StudioIcon name="History" :size="16" />
 					<span>This device has changes to this page that weren't saved.<template v-if="ed.restorable.value.base_rev !== ed.page.value.draft_rev"> The page has been saved since then, so check the result.</template></span>
@@ -339,7 +368,7 @@ onBeforeUnmount(() => {
 
 			<div class="ev-body" :class="{ 'is-wide': isWide }">
 				<aside v-show="left" id="ev-left" class="ev-side ev-side--left" aria-label="Page structure">
-					<StructurePanel :ed="ed" :design="design" @add="library.open = true" @delete="(id) => (removing = id)" @chosen="showInspector" />
+					<StructurePanel :ed="ed" :people="people" :design="design" @add="library.open = true" @delete="(id) => (removing = id)" @chosen="showInspector" />
 				</aside>
 				<main id="stu-main" class="ev-main" tabindex="-1">
 					<EditorCanvas :ed="ed" :width="current.width" :label="current.label" :fit="fit" @select="onCanvasSelect" @shortcut="shortcut" />
@@ -430,6 +459,7 @@ onBeforeUnmount(() => {
 .ev-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 18px; border-bottom: 1px solid var(--stu-border); background: var(--stu-warning-bg); color: #5c3600; font-size: 13.5px; }
 .ev-notice > span, .ev-notice > div { flex: 1; min-width: 220px; }
 .ev-notice > :deep(svg) { flex: none; }
+.ev-notice.is-info { background: var(--stu-info-bg); color: var(--stu-text); }
 .ev-notice.is-bad { background: var(--stu-error-bg); color: #7a1710; }
 .ev-diff { margin: 8px 0 2px; padding-left: 18px; }
 .ev-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; height: 38px; padding: 0 10px; border-top: 1px solid var(--stu-border); font-size: 12.5px; color: var(--stu-text-2); }

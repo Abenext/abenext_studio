@@ -6,6 +6,7 @@ import { computed, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { fileSize, timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
+import PresenceNote from "@/components/PresenceNote.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
@@ -423,6 +424,7 @@ function textType(t) {
 		<!-- record editor -->
 		<StudioDialog :open="editor.open" variant="drawer" :title="editorTitle" :subtitle="collection ? collection.label : null" width="560px" @close="editor.open = false">
 			<template v-if="collection">
+				<PresenceNote :place="editor.open && editor.record ? `record:${current}:${editor.record.name}` : null" what="this entry" :rev="editor.record ? editor.record.draft_rev : 0" :busy="editor.saving" dirty @reload="reloadRecord" />
 				<div v-if="editor.error" class="ct-dialog-error" role="alert">
 					<StudioIcon name="CircleAlert" :size="15" /><span>{{ editor.error }}</span>
 					<StudioButton v-if="editor.conflict" size="sm" @click="reloadRecord">Load their version</StudioButton>

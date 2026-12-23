@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, reactive, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { boot, can } from "@/lib/boot";
 import { versionTitle } from "@/lib/history";
@@ -40,7 +40,23 @@ async function load() {
 		loading.value = false;
 	}
 }
-onMounted(load);
+// Who is in the visual editor, so two people don't open the same page by accident.
+const editing = ref({});
+let editingTimer = null;
+async function loadEditing() {
+	clearTimeout(editingTimer);
+	if (!document.hidden) editing.value = await call("abenext_studio.api.presence.pages").catch(() => ({}));
+	if (!left) editingTimer = setTimeout(loadEditing, 15000);
+}
+let left = false;
+onMounted(() => {
+	load();
+	loadEditing();
+});
+onBeforeUnmount(() => {
+	left = true;
+	clearTimeout(editingTimer);
+});
 
 function flash(msg) {
 	notice.value = msg;
@@ -408,6 +424,7 @@ const designLock = "Needs the Website Designer role";
 								<span class="pg-title__icon"><StudioIcon :name="p.is_home ? 'LayoutDashboard' : 'FileText'" :size="16" /></span>
 								<button class="pg-title__btn" type="button" @click.stop="openEdit(p)">{{ p.title }}</button>
 								<StudioBadge v-if="p.is_home" tone="brand">Home</StudioBadge>
+								<StudioBadge v-if="editing[p.name]" tone="info">{{ editing[p.name].length === 1 ? `${editing[p.name][0]} is editing` : `${editing[p.name].length} people are editing` }}</StudioBadge>
 							</div>
 						</td>
 						<td><span class="stu-mono pg-route">{{ p.route }}</span></td>
