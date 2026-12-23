@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { boot, can } from "@/lib/boot";
+import { versionTitle } from "@/lib/history";
 import { slugify, timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
@@ -334,7 +335,6 @@ async function addSection(componentId) {
 	}
 }
 
-const REASON = { Created: "Created", Manual: "Saved version", "Autosave checkpoint": "Checkpoint", "Pre-publish": "Before publishing", "Pre-restore": "Before restore", "Template install": "Template" };
 const designLock = "Needs the Website Designer role";
 </script>
 
@@ -550,12 +550,13 @@ const designLock = "Needs the Website Designer role";
 				<ul v-if="edit.revisions.length" class="pg-revs">
 					<li v-for="r in edit.revisions.slice(0, 5)" :key="r.name">
 						<span class="stu-mono">rev {{ r.draft_rev }}</span>
-						<span>{{ REASON[r.reason] || r.reason }}</span>
+						<span>{{ versionTitle(r) }}</span>
 						<span class="pg-revs__who">{{ r.author_name }} · {{ timeAgo(r.creation) }}</span>
 						<button v-if="canDesign && r.draft_rev !== edit.page.draft_rev" type="button" class="pg-revs__restore" @click="askRestore(r)">Restore</button>
 					</li>
 				</ul>
 				<p v-else class="pg-muted">No saved versions yet.</p>
+				<p v-if="canEdit && edit.page" class="pg-muted pg-all"><RouterLink :to="{ path: '/revisions', query: { item: `Studio Page:${edit.page.name}` } }">Compare and see all versions</RouterLink></p>
 				<StudioButton v-if="canEdit" size="sm" icon="History" :disabled="edit.savingVersion" @click="saveVersion">
 					{{ edit.savingVersion ? "Saving version…" : "Save a version" }}
 				</StudioButton>

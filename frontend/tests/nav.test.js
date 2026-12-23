@@ -1,6 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { NAV_GROUPS, NAV_ITEMS, findNavItem } from "../src/lib/nav";
-import { AREAS } from "../src/lib/areas";
 
 describe("navigation", () => {
 	it("matches the approved information architecture groups", () => {
@@ -10,17 +10,14 @@ describe("navigation", () => {
 		expect(new Set(NAV_ITEMS.map((i) => i.key)).size).toBe(NAV_ITEMS.length);
 		expect(new Set(NAV_ITEMS.map((i) => i.path)).size).toBe(NAV_ITEMS.length);
 	});
-	it("describes every planned area and names its milestone", () => {
-		for (const item of NAV_ITEMS.filter((i) => i.status === "planned")) {
-			expect(AREAS[item.key], item.key).toBeTruthy();
-			expect(item.milestone, item.key).toBeTruthy();
-		}
+	it("opens a real screen for every item", () => {
+		const router = readFileSync("src/router.js", "utf8");
+		const views = router.match(/const VIEWS = \{(.*?)\}/s)[1];
+		for (const item of NAV_ITEMS.filter((i) => i.key !== "overview")) expect(views, item.key).toContain(`${item.key}:`);
 	});
 	it("finds items by key", () => {
 		expect(findNavItem("motion").capability).toBe("design");
-		expect(findNavItem("publish").status).toBe("ready"); // every Studio role can see publishing status
+		expect(findNavItem("publish").capability).toBeUndefined(); // every Studio role can see publishing status
 		expect(findNavItem("nope")).toBeNull();
-		expect(findNavItem("media").status).toBe("ready");
-		expect(findNavItem("content").status).toBe("ready");
 	});
 });

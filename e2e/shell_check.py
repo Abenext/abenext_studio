@@ -16,7 +16,7 @@ import sys
 from playwright.async_api import async_playwright
 
 USERS = {
-	"admin": ("Administrator", "admin"),
+	"admin": ("sana.admin@studio.test", "Studio#Dev2026"),
 	"content": ("ayesha.content@studio.test", "Studio#Dev2026"),
 	"designer": ("omar.designer@studio.test", "Studio#Dev2026"),
 	"noaccess": ("sara.noaccess@studio.test", "Studio#Dev2026"),
@@ -77,7 +77,7 @@ async def main(base, chrome, out):
 			overflow = await page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
 			check(f"overview has no horizontal overflow ({vp_name})", not overflow)
 			await page.goto(f"{base}/studio/branding")
-			await page.wait_for_selector(".area-card")
+			await page.wait_for_selector(".bp iframe")
 			await page.wait_for_timeout(400)
 			await page.screenshot(path=f"{out}/area-branding-{vp_name}.png", full_page=True)
 			if vp_name == "phone":
@@ -149,14 +149,12 @@ async def main(base, chrome, out):
 			caps["edit_content"] and not caps["design"] and not caps["publish"] and not caps["administer"],
 			json.dumps(caps),
 		)
-		await page.goto(f"{base}/studio/branding")
-		await page.wait_for_selector(".area-card")
-		await page.wait_for_timeout(500)
+		await page.goto(f"{base}/studio/integrations")
+		await page.wait_for_selector(".sc-problem")
 		check(
-			"content editor sees the no-access state on Branding",
-			await page.is_visible("text=You don't have access to this area"),
+			"content editor is told Integrations needs another role",
+			await page.is_visible("text=You don't have permission to do this in Abenext Studio."),
 		)
-		await page.screenshot(path=f"{out}/area-branding-content-editor.png", full_page=True)
 		await page.goto(f"{base}/studio")
 		await page.wait_for_selector(".ov-check")
 		await page.wait_for_timeout(500)

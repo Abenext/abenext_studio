@@ -61,6 +61,8 @@ const CHECK_ICON = { done: "Check", todo: "Info", later: "History" };
 const CHECK_LABEL = { done: "Done", todo: "To do", later: "Coming later" };
 const CHECK_TONE = { done: "success", todo: "warning", later: "neutral" };
 
+const CHECK_LINK = { theme: "/branding", content: "/editor", navigation: "/menus", details: "/settings", publish: "/publish" };
+
 const quick = [
 	{ to: "/editor", icon: "PanelsTopLeft", title: "Edit website", text: "Text, images and layout, on the page itself" },
 	{ to: "/pages", icon: "FileText", title: "Manage pages", text: "Pages, addresses and search settings" },
@@ -102,7 +104,7 @@ const quick = [
 						</div>
 						<div class="ov-preview__cards"><i></i><i></i><i></i></div>
 					</div>
-					<p class="ov-preview__cap">Live preview arrives with rendering (milestone 1.4)</p>
+					<p class="ov-preview__cap">Illustration</p>
 				</div>
 				<footer class="ov-site__foot">
 					<span>
@@ -160,15 +162,8 @@ const quick = [
 							business systems you already use.
 						</p>
 						<div class="ov-welcome__actions">
-							<StudioButton variant="primary" icon="ArrowRight" disabled aria-describedby="ov-create-note">
-								Create my website
-							</StudioButton>
-							<StudioButton to="/templates" icon="LayoutGrid">Explore templates</StudioButton>
+							<StudioButton to="/templates" variant="primary" icon="LayoutGrid">Explore templates</StudioButton>
 						</div>
-						<p id="ov-create-note" class="ov-note">
-							<StudioIcon name="Info" :size="15" />
-							Website creation becomes available once the website data model and templates are in place.
-						</p>
 					</div>
 					<div class="ov-preview" aria-hidden="true">
 						<div class="ov-preview__win">
@@ -201,7 +196,7 @@ const quick = [
 					<li v-for="c in overview.checklist" :key="c.key" class="ov-check" :class="`is-${c.state}`">
 						<span class="ov-check__icon"><StudioIcon :name="CHECK_ICON[c.state]" :size="14" :stroke-width="2.4" /></span>
 						<div>
-							<b>{{ c.label }}</b>
+							<b><RouterLink v-if="CHECK_LINK[c.key]" :to="CHECK_LINK[c.key]">{{ c.label }}</RouterLink><template v-else>{{ c.label }}</template></b>
 							<p>{{ c.detail }}</p>
 						</div>
 						<StudioBadge :tone="CHECK_TONE[c.state]">{{ CHECK_LABEL[c.state] }}</StudioBadge>
@@ -213,7 +208,7 @@ const quick = [
 					<b>{{ overview.analytics.provider }}</b> is set up.
 					<a v-if="overview.analytics.report_url" :href="overview.analytics.report_url" target="_blank" rel="noopener noreferrer">Open reports <StudioIcon name="ExternalLink" :size="13" /></a>
 				</p>
-				<p v-else class="ov-analytics__text">Analytics not set up. <RouterLink to="/publish">Settings</RouterLink></p>
+				<p v-else class="ov-analytics__text">Analytics not set up. <RouterLink to="/integrations">Set up</RouterLink></p>
 			</StudioCard>
 			<StudioCard v-if="!site" title="Studio status" subtitle="Live checks on this site" class="ov-status" aria-live="polite">
 				<template #actions>

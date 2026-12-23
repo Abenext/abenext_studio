@@ -7,7 +7,7 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api._util import get_readable, get_website_name, only_keys, parse
-from abenext_studio.engine import blocks
+from abenext_studio.engine import blocks, history
 from abenext_studio.engine.public_runtime import live_info
 from abenext_studio.engine.revisions import cas_save, create_revision, lock_and_check
 from abenext_studio.engine.routing import check_route, registered_owner, slugify
@@ -266,9 +266,6 @@ def get_preview_link(name: str) -> dict:
 	return {"url": f"/studio-preview/page/{name}?t={token}", "expires_in": preview_tokens.ttl_seconds()}
 
 
-RESTORE_FIELDS = ("title", "seo_title", "seo_description", "canonical_override", "noindex")
-
-
 @frappe.whitelist(methods=["POST"])
 def restore_revision(name: str, revision: str, base_rev: int | None) -> dict:
 	"""Copy a saved version back into the draft (§13.7). The live website is untouched until published.
@@ -279,15 +276,5 @@ def restore_revision(name: str, revision: str, base_rev: int | None) -> dict:
 	rev = frappe.get_doc("Studio Revision", revision)
 	if rev.ref_doctype != "Studio Page" or rev.ref_name != name:
 		frappe.throw(_("That version belongs to another page."))
-	data = json.loads(rev.data or "{}")
-
-	def apply(doc):
-		create_revision(doc, "Pre-restore")
-		for field in RESTORE_FIELDS:
-			doc.set(field, data.get(field))
-		doc.set("sections", [])
-		for row in data.get("sections") or []:
-			doc.append("sections", {k: row.get(k) for k in (*SECTION_FIELDS, "mode", "origin_id")})
-
-	doc = cas_save("Studio Page", name, base_rev, apply)
+	doc, _left_out = history.restore(rev, base_rev)
 	return page_payload(doc)
