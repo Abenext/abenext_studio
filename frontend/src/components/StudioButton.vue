@@ -14,13 +14,14 @@ const props = defineProps({
 });
 
 const tag = computed(() => (props.disabled ? "button" : props.to ? "router-link" : props.href ? "a" : "button"));
+// Only the one that applies: an empty href on a router link would remove the address the link works out itself.
+const address = computed(() => (tag.value === "router-link" ? { to: props.to } : tag.value === "a" ? { href: props.href } : {}));
 </script>
 
 <template>
 	<component
 		:is="tag"
-		:to="!disabled ? to : undefined"
-		:href="!disabled ? href : undefined"
+		v-bind="address"
 		:type="tag === 'button' ? type : undefined"
 		:disabled="tag === 'button' ? disabled : undefined"
 		:aria-disabled="disabled ? 'true' : undefined"

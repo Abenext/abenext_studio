@@ -107,3 +107,6 @@ def daily():
 			purge(website)
 		except Exception:
 			frappe.log_error(title=f"Studio retention failed for {website}")
+	from abenext_studio.engine import start
+
+	start.purge()

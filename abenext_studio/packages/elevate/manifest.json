@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "elevate",
  "name": "Elevate",
- "version": "0.2.3",
+ "version": "0.3.0",
  "summary": "A light, product-led website for technology and service companies: animated hero, services, industries, case studies, a clear process and a strong call to action.",
  "author": {
   "name": "Abenext",
@@ -31,12 +31,12 @@
    "timeline.progress": "^1.0.0",
    "content.split-list": "^1.0.0",
    "cta.band": "^1.0.0",
-   "content.rich-text": "^1.1.0",
    "features.grid": "^1.0.0",
    "hero.page": "^1.0.0",
    "hero.product-stage": "^1.0.0",
    "features.service-grid": "^1.0.0",
-   "showcase.app-demo-tabs": "^1.0.0"
+   "showcase.app-demo-tabs": "^1.0.0",
+   "form.enquiry": "^1.0.0"
   },
   "presets": {
    "reveal": "^1.0.0",
@@ -59,5 +59,78 @@
   "work-detail",
   "service-detail",
   "contact"
+ ],
+ "sample": {
+  "short_name": "Brightline",
+  "description": "Brightline Systems plans, builds and supports business software for growing companies. This is sample content: replace it with your own.",
+  "claims": [
+   "home:hero:stats"
+  ]
+ },
+ "parts": [
+  {
+   "key": "services",
+   "label": "Services",
+   "description": "What you offer, with a page for each service",
+   "pages": [
+    "service-detail"
+   ],
+   "sections": [
+    "home:services"
+   ],
+   "content_types": [
+    "studio.service"
+   ]
+  },
+  {
+   "key": "product",
+   "label": "Product demos",
+   "description": "Animated examples of software screens",
+   "sections": [
+    "home:product"
+   ]
+  },
+  {
+   "key": "industries",
+   "label": "Industries",
+   "description": "The kinds of customers you work with",
+   "sections": [
+    "home:industries"
+   ],
+   "content_types": [
+    "studio.industry"
+   ]
+  },
+  {
+   "key": "projects",
+   "label": "Projects",
+   "description": "Your finished work, with a page for each project",
+   "pages": [
+    "work",
+    "work-detail"
+   ],
+   "sections": [
+    "home:projects"
+   ],
+   "content_types": [
+    "studio.case-study"
+   ]
+  },
+  {
+   "key": "process",
+   "label": "How you work",
+   "description": "The steps from first contact to finished work",
+   "sections": [
+    "home:process"
+   ]
+  },
+  {
+   "key": "why",
+   "label": "Why choose you",
+   "description": "Short reasons to work with you",
+   "sections": [
+    "home:why"
+   ]
+  }
  ]
 }
