@@ -106,6 +106,15 @@ const setPreset = (kind, name) => change(applyPreset(kind, name, tokens.value, d
 const setEyebrow = (v) => change({ ...tokens.value, details: { ...(tokens.value.details || {}), eyebrow: v } });
 
 const SYSTEM = { sans: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", mono: "ui-monospace, SFMono-Regular, Menlo, monospace" };
+const fontLabel = (f) => f.name + (f.scripts.includes("arabic") ? " (Arabic and Latin letters)" : f.kind === "serif" ? " (serif)" : "");
+// On an Arabic or Urdu website: the fonts whose Arabic letters come from the language's own font.
+const completed = computed(() => {
+	const l = data.value.language;
+	if (!l.script) return [];
+	return ["heading", "body"].map((r) => data.value.fonts.find((f) => f.name === firstFont(tokens.value.type.families[r]))).filter((f, i, all) => f && !f.scripts.includes(l.script) && all.indexOf(f) === i).map((f) => f.name);
+});
+const SAMPLE = { Arabic: "نص تجريبي: كلمات بسيطة وسهلة القراءة. 0123456789", Urdu: "نمونہ متن: سادہ الفاظ، پڑھنے میں آسان۔ 0123456789" };
+const sampleFont = (role) => (data.value.language.font ? tokens.value.type.families[role].replace(/^([^,]+)/, `$1, '${data.value.language.font}'`) : tokens.value.type.families[role]);
 function fontOptions(role) {
 	const mono = role === "mono";
 	const list = data.value.fonts.filter((f) => (f.kind === "mono") === mono);
@@ -115,7 +124,7 @@ function fontOptions(role) {
 	return [
 		...(own ? [{ value: now, label: `${name} (not part of Studio)` }] : []),
 		{ value: mono ? SYSTEM.mono : SYSTEM.sans, label: "Standard font of each device" },
-		...list.map((f) => ({ value: f.stack, label: f.name + (f.kind === "serif" ? " (serif)" : "") })),
+		...list.map((f) => ({ value: f.stack, label: fontLabel(f) })),
 	];
 }
 function fontValue(role) {
@@ -273,14 +282,15 @@ onBeforeUnmount(() => {
 					</StudioCard>
 
 					<StudioCard title="Fonts" subtitle="Sent from your own website, so they look the same for every visitor.">
-						<div class="br-sample" aria-hidden="true">
-							<p :style="{ fontFamily: tokens.type.families.heading, fontWeight: 700 }">{{ identity.website_name || "Your website" }}</p>
-							<p :style="{ fontFamily: tokens.type.families.body }">Body text: simple words, easy to read. 0123456789</p>
+						<div class="br-sample" aria-hidden="true" :dir="data.language.script ? 'rtl' : undefined">
+							<p :style="{ fontFamily: sampleFont('heading'), fontWeight: 700 }">{{ identity.website_name || "Your website" }}</p>
+							<p :style="{ fontFamily: sampleFont('body') }">{{ SAMPLE[data.language.name] || "Body text: simple words, easy to read. 0123456789" }}</p>
 						</div>
 						<div class="br-two">
 							<StudioField label="Headings" type="select" :options="fontOptions('heading')" :model-value="fontValue('heading')" :disabled="!canDesign" @update:model-value="(v) => setFont('heading', v)" />
 							<StudioField label="Text" type="select" :options="fontOptions('body')" :model-value="fontValue('body')" :disabled="!canDesign" @update:model-value="(v) => setFont('body', v)" />
 						</div>
+						<p v-if="completed.length" class="ed-hint">{{ completed.join(" and ") }} {{ completed.length === 1 ? "has" : "have" }} no {{ data.language.name }} letters, so {{ data.language.font }} is used for those. Names in Latin letters keep your font.</p>
 						<p v-if="check && check.missing_fonts.length" class="ed-note"><StudioIcon name="TriangleAlert" :size="16" /><span>{{ check.missing_fonts.join(" and ") }} {{ check.missing_fonts.length === 1 ? "isn't" : "aren't" }} part of Studio. Visitors who don't have {{ check.missing_fonts.length === 1 ? "it" : "them" }} see a standard font.</span></p>
 						<div class="br-two">
 							<StudioField label="Technical text" type="select" hint="Codes and numbers in a typewriter style." :options="fontOptions('mono')" :model-value="fontValue('mono')" :disabled="!canDesign" @update:model-value="(v) => setFont('mono', v)" />

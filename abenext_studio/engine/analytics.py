@@ -15,6 +15,8 @@ from urllib.parse import urlsplit
 
 from frappe import _
 
+from abenext_studio.engine import language
+
 NONE = "None"
 PLAUSIBLE = "Plausible"
 GA4 = "Google Analytics 4"
@@ -96,21 +98,22 @@ def head_tags(settings: dict) -> tuple[str, list[str], dict]:
 	return "", [], {k: list(v) for k, v in _GA_SOURCES.items()}
 
 
-def consent_html(settings: dict, policy: dict | None = None) -> tuple[str, str]:
+def consent_html(settings: dict, policy: dict | None = None, lang=None) -> tuple[str, str]:
 	"""(banner, "Cookie choices" line) for a page, or empty strings when the provider needs no consent.
 
 	Both are hidden until runtime/consent.js runs. `policy` is the published page the banner links to."""
 	if not needs_consent(settings) or validate(settings):
 		return "", ""
 	link = f' <a href="{escape(policy["route"])}">{escape(policy["title"])}</a>' if policy else ""
-	text = escape(settings.get("consent_text") or CONSENT_TEXT)
+	w = lambda text: escape((lang or language.ENGLISH).word(text))  # noqa: E731
+	text = escape(settings["consent_text"]) if settings.get("consent_text") else w(CONSENT_TEXT)
 	banner = (
-		f'<section class="stu-consent" data-stu-consent="{escape(settings["id"])}" aria-label="Cookies" hidden>'
+		f'<section class="stu-consent" data-stu-consent="{escape(settings["id"])}" aria-label="{w("Cookies")}" hidden>'
 		f'<p>{text}{link}</p><div class="stu-consent__buttons">'
-		'<button type="button" class="stu-btn stu-btn--secondary" data-stu-choice="no">Decline</button>'
-		'<button type="button" class="stu-btn stu-btn--secondary" data-stu-choice="yes">Accept</button></div></section>'
+		f'<button type="button" class="stu-btn stu-btn--secondary" data-stu-choice="no">{w("Decline")}</button>'
+		f'<button type="button" class="stu-btn stu-btn--secondary" data-stu-choice="yes">{w("Accept")}</button></div></section>'
 	)
-	again = '<div class="stu-consent-again" data-stu-consent-again hidden><button type="button">Cookie choices</button></div>'
+	again = f'<div class="stu-consent-again" data-stu-consent-again hidden><button type="button">{w("Cookie choices")}</button></div>'
 	return banner, again
 
 

@@ -234,7 +234,7 @@ const inUse = computed(() => refs.value && refs.value.pages.length + refs.value.
 				<label class="ml-search">
 					<StudioIcon name="Search" :size="16" />
 					<span class="stu-sr-only">Search images</span>
-					<input type="search" :value="filter.search" placeholder="Search by name or description" @input="onSearch($event.target.value)" />
+					<input type="search" dir="auto" :value="filter.search" placeholder="Search by name or description" @input="onSearch($event.target.value)" />
 				</label>
 				<p v-if="state" class="ml-usage">
 					<span>{{ fileSize(state.used_bytes) }}<template v-if="state.quota_bytes"> of {{ fileSize(state.quota_bytes) }}</template> used</span>

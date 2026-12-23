@@ -1,6 +1,6 @@
 {
 	"id": "cta.band",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"name": "Call to action",
 	"category": "cta",
 	"description": "A bold band that asks visitors to take the next step, with a heading, short text and up to two buttons.",

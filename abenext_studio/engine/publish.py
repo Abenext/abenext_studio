@@ -28,12 +28,13 @@ import os
 import secrets
 import shutil
 import traceback
+from html import escape
 
 import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from abenext_studio.engine import blocks, brand, fonts, leases, redirects, robots
+from abenext_studio.engine import blocks, brand, fonts, language, leases, redirects, robots
 from abenext_studio.engine import schema as S
 from abenext_studio.engine import seo, storage
 from abenext_studio.engine.assets import AssetCollector, AssetError, resolve_source
@@ -72,7 +73,7 @@ MENU_ITEM_KEYS = (
 	"opens_new_tab",
 )
 WEBSITE_KEYS = (
-	"name", "website_name", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
+	"name", "website_name", "language", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
 	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id",
 	"consent_text", "consent_page", "title_suffix", "organization_logo",
@@ -505,12 +506,16 @@ def _sha(data: bytes) -> str:
 	return hashlib.sha256(data).hexdigest()
 
 
-NOT_FOUND_BODY = (
-	'<div class="stu-container stu-section-y">'
-	'<p class="stu-eyebrow">404</p><h1 class="stu-h1">Page not found</h1>'
-	'<p class="stu-lead">The page you were looking for isn\'t here. It may have moved.</p>'
-	'<p class="stu-btns"><a class="stu-btn stu-btn--primary" href="/">Go to the home page</a></p></div>'
-)
+NOT_FOUND_TEXT = "The page you were looking for isn't here. It may have moved."
+
+
+def not_found_body(lang) -> str:
+	return (
+		'<div class="stu-container stu-section-y">'
+		f'<p class="stu-eyebrow">404</p><h1 class="stu-h1">{escape(lang.word("Page not found"))}</h1>'
+		f'<p class="stu-lead">{escape(lang.word(NOT_FOUND_TEXT))}</p>'
+		f'<p class="stu-btns"><a class="stu-btn stu-btn--primary" href="/">{escape(lang.word("Go to the home page"))}</a></p></div>'
+	)
 
 
 def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
@@ -564,7 +569,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	foot_html = render_sections(ctx, [s for mark, s in chrome_rows if mark == "contentinfo"]).replace(
 		'<main id="main" tabindex="-1"></main>', ""
 	)
-	not_found_body = f'{head_html}<main id="main" tabindex="-1">{NOT_FOUND_BODY}</main>{foot_html}'
+	missing_html = f'{head_html}<main id="main" tabindex="-1">{not_found_body(ctx.lang)}</main>{foot_html}'
 	if ctx.problems:
 		raise PublishError("; ".join(p["message"] for p in ctx.problems[:5]))
 
@@ -573,10 +578,10 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	tracking = analytics.settings_of(website)
 	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(tracking)
 	policy = next((p for p, _body in rendered if p["name"] == tracking["consent_page"]), None)
-	consent = analytics.consent_html(tracking, policy)
+	consent = analytics.consent_html(tracking, policy, ctx.lang)
 
 	css, js = build_bundle(ctx, consent=bool(consent[0]))
-	font_tags = fonts.preload_tags(ctx.tokens, ctx.assets)
+	font_tags = fonts.preload_tags(ctx.tokens, ctx.assets, ctx.lang.script, ctx.lang.companion(ctx.tokens))
 	icon = (snap.get("assets") or {}).get(website.get("favicon"))
 	icon_tags = brand.icon_tags(icon, ctx.assets) if icon else ""
 	css_url = ctx.assets.add_bytes(css.encode(), ".css", "css", "bundle")
@@ -609,6 +614,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				theme_color=theme_color,
 				css_url=css_url,
 				js_url=js_url,
+				lang=ctx.lang,
 				noindex=bool(page.get("noindex")),
 				canonical=canonical,
 				head_extra=font_tags + analytics_tags,
@@ -633,12 +639,13 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			if page.get("record"):
 				routes[page["route"]]["record"] = page["record"]
 		nf = public_document(
-			not_found_body,
-			title=f"Page not found · {website['website_name']}",
+			missing_html,
+			title=f"{ctx.lang.word('Page not found')} · {website['website_name']}",
 			description=None,
 			theme_color=theme_color,
 			css_url=css_url,
 			js_url=js_url,
+			lang=ctx.lang,
 			noindex=True,
 			head_extra=font_tags + analytics_tags,
 			icon_tags=icon_tags,
@@ -671,6 +678,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 			"csp_sources": analytics_sources,
 			"analytics": tracking["provider"] if analytics_sources else analytics.NONE,
 			"analytics_consent": bool(consent[0]),
+			"language": ctx.lang.name,
 			"captured_revs": snap["captured_revs"],
 		}
 		manifest_bytes = json.dumps(manifest, sort_keys=True, indent=1).encode()

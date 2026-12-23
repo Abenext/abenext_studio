@@ -28,7 +28,7 @@
 					{% if w.nav %}<ul class="stu-c-hero-ecosystem__side">{% for n in w.nav %}<li{% if loop.index0 == (w.active or 0) %} class="is-on"{% endif %}>{{ n }}</li>{% endfor %}</ul>{% endif %}
 					<div class="stu-c-hero-ecosystem__main">
 						{% if w.title %}<strong class="stu-c-hero-ecosystem__title">{{ w.title }}</strong>{% endif %}
-						{% if w.kpis %}<div class="stu-c-hero-ecosystem__kpis">{% for k in w.kpis %}<div class="stu-c-hero-ecosystem__kpi"><small>{{ k.label }}</small><b>{{ k.value }}</b></div>{% endfor %}</div>{% endif %}
+						{% if w.kpis %}<div class="stu-c-hero-ecosystem__kpis">{% for k in w.kpis %}<div class="stu-c-hero-ecosystem__kpi"><small>{{ k.label }}</small><b><bdi>{{ k.value }}</bdi></b></div>{% endfor %}</div>{% endif %}
 						{% if w.bars %}<div class="stu-c-hero-ecosystem__chart">{% for b in w.bars %}<span class="stu-c-hero-ecosystem__b stu-c-hero-ecosystem__b--h{{ ((b | int) // 5 * 5) if b >= 5 else 5 }}{% if loop.index is even %} is-strong{% endif %}"></span>{% endfor %}</div>{% endif %}
 					</div>
 				</div>

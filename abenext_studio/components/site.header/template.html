@@ -13,7 +13,7 @@
 			{%- endif -%}
 		</a>
 		{% if items %}
-		<nav class="stu-c-site-header__nav" aria-label="Main">
+		<nav class="stu-c-site-header__nav" aria-label="{{ word("Main") }}">
 			<ul class="stu-c-site-header__list">
 				{% for it in items %}
 				<li>{% if it.href %}<a href="{{ it.href }}"{% if it.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ it.label }}</a>{% else %}<span>{{ it.label }}</span>{% endif %}</li>
@@ -26,8 +26,8 @@
 		{% endif %}
 		{% if items %}
 		<details class="stu-c-site-header__mobile">
-			<summary class="stu-c-site-header__toggle">{{ icon("menu", "stu-c-site-header__toggle-icon") }}<span>{{ props.menu_label or "Menu" }}</span></summary>
-			<nav class="stu-c-site-header__sheet" aria-label="Main">
+			<summary class="stu-c-site-header__toggle">{{ icon("menu", "stu-c-site-header__toggle-icon") }}<span>{{ props.menu_label or word("Menu") }}</span></summary>
+			<nav class="stu-c-site-header__sheet" aria-label="{{ word("Main") }}">
 				<ul>
 					{% for it in items %}
 					<li>

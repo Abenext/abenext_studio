@@ -37,7 +37,7 @@ MENU_ITEM_FIELDS = (
 )  # fmt: skip
 WEBSITE_FIELDS = (
 	"website_name", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp", "address",
-	"title_suffix", "organization_logo", "logo_on_dark", "favicon",
+	"language", "title_suffix", "organization_logo", "logo_on_dark", "favicon",
 )  # fmt: skip
 MAX_CHANGES = 200
 MAX_TEXT = 160

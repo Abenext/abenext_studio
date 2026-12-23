@@ -18,7 +18,7 @@
 .stu-c-collection-detail__text { display: grid; gap: 12px; }
 .stu-c-collection-detail__body { display: grid; gap: 1em; color: var(--stu-ink-muted); }
 .stu-c-collection-detail__body :is(h2, h3, h4) { margin-top: 0.6em; color: var(--stu-ink); }
-.stu-c-collection-detail__body :is(ul, ol) { padding-left: 1.3em; display: grid; gap: 0.4em; }
+.stu-c-collection-detail__body :is(ul, ol) { padding-inline-start: 1.3em; display: grid; gap: 0.4em; }
 .stu-c-collection-detail__body li::marker { color: var(--stu-brand); }
 .stu-c-collection-detail__body strong { color: var(--stu-ink); }
 .stu-c-collection-detail__draft, .stu-c-collection-detail__empty { padding: 10px 14px; border: 1px dashed var(--stu-border); border-radius: var(--stu-r-md); color: var(--stu-ink-muted); }

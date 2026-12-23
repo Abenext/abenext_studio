@@ -12,7 +12,7 @@
 .stu-c-content-two-panels__links a:hover span:first-of-type { color: var(--stu-link); }
 .stu-c-content-two-panels__links a:focus-visible, .stu-c-content-two-panels__cta:focus-visible { outline: 2px solid var(--stu-focus-ring); outline-offset: 2px; border-radius: var(--stu-r-sm); }
 .stu-c-content-two-panels__links svg { flex: none; color: var(--stu-brand); }
-.stu-c-content-two-panels__links .stu-st { margin-left: auto; }
+.stu-c-content-two-panels__links .stu-st { margin-inline-start: auto; }
 .stu-c-content-two-panels__cta { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--stu-link); text-decoration: none; }
 .stu-c-content-two-panels__panel { min-width: 0; }
 @media (max-width: 1079.98px) { .stu-c-content-two-panels__links { grid-template-columns: minmax(0, 1fr); } }

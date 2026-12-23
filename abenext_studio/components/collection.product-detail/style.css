@@ -26,7 +26,7 @@
 .stu-c-collection-product-detail__ask p { margin: 0; font-size: var(--stu-fs-small); }
 .stu-c-collection-product-detail__body { display: grid; gap: 1em; color: var(--stu-ink-muted); }
 .stu-c-collection-product-detail__wrap.stu-surface-dark .stu-c-collection-product-detail__body { color: inherit; }
-.stu-c-collection-product-detail__body :is(ul, ol) { display: grid; gap: 0.4em; padding-left: 1.3em; }
+.stu-c-collection-product-detail__body :is(ul, ol) { display: grid; gap: 0.4em; padding-inline-start: 1.3em; }
 .stu-c-collection-product-detail__others { margin-top: var(--stu-section-y); }
 .stu-c-collection-product-detail__others ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; margin: 22px 0 0; padding: 0; list-style: none; }
 .stu-c-collection-product-detail__others li { position: relative; display: grid; align-content: start; gap: 8px; }

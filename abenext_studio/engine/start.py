@@ -15,7 +15,7 @@ from frappe.utils import add_days, now_datetime, validate_email_address, validat
 from frappe.utils.synchronization import filelock
 
 from abenext_studio.engine import content as collections
-from abenext_studio.engine import fonts, packages, palette
+from abenext_studio.engine import fonts, language, packages, palette
 from abenext_studio.engine.theme import _HEX
 
 DOCTYPE = "Studio Onboarding Session"
@@ -50,6 +50,9 @@ def _business(d: dict) -> dict:
 			raise StartError(_("{0} isn't a phone number.").format(out[f]))
 	if out["country"] and not frappe.db.exists("Country", out["country"]):
 		raise StartError(_("Choose a country from the list."))
+	out["language"] = d.get("language") or language.DEFAULT
+	if out["language"] not in language.LANGUAGES:
+		raise StartError(_("Choose a language from the list."))
 	return out
 
 
@@ -244,7 +247,7 @@ def personalise(pkg: dict, data: dict) -> dict:
 	images = {"organization_logo": look.get("logo"), "logo_on_dark": look.get("logo_on_dark")}
 	pkg["details"] = {
 		**{k: v for k, v in images.items() if v and frappe.db.exists("Studio Asset", v)},
-		**({"country": business["country"]} if business.get("country") else {}),
+		**{k: business[k] for k in ("country", "language") if business.get(k)},
 	}
 	return pkg
 

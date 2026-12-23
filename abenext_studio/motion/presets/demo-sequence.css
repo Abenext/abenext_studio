@@ -9,14 +9,14 @@
 	background: var(--stu-surface-alt); color: var(--stu-ink-subtle);
 }
 [data-stu-anim="demo-sequence"].stu-ds-run [data-stu-step]:not(.stu-ds-done) .stu-st::before {
-	content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent;
+	content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; border-inline-end-color: transparent;
 	animation: stu-m-demo-sequence-spin 800ms linear infinite;
 }
 [data-stu-anim="demo-sequence"] [data-stu-meter], [data-stu-anim="demo-sequence"] [data-stu-ring] {
 	transition: width 600ms var(--stu-ease-standard), stroke-dasharray 700ms var(--stu-ease-standard);
 }
 [data-stu-anim="demo-sequence"] .stu-ds-caret::after {
-	content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -0.15em;
+	content: ""; display: inline-block; width: 1.5px; height: 1em; margin-inline-start: 1px; vertical-align: -0.15em;
 	background: currentColor; animation: stu-m-demo-sequence-blink 900ms steps(1) infinite;
 }
 [data-stu-anim="demo-sequence"] .stu-ds-replay {

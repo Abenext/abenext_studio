@@ -7,7 +7,7 @@ from frappe import _
 
 from abenext_studio.api._util import get_website_name, only_keys, parse
 from abenext_studio.api.theme import theme_payload
-from abenext_studio.engine import brand, fonts, media, palette
+from abenext_studio.engine import brand, fonts, language, media, palette
 from abenext_studio.engine.revisions import cas_save
 from abenext_studio.engine.theme import _HEX
 from abenext_studio.licensing import licence
@@ -23,6 +23,7 @@ def get_branding() -> dict:
 	require_capability("open_studio")
 	website = frappe.get_doc("Studio Website", get_website_name())
 	website.check_permission("read")
+	lang = language.of(website)
 	theme = theme_payload(frappe.get_doc("Studio Theme", website.theme))
 	images = {}
 	for field in IMAGE_FIELDS:
@@ -38,6 +39,7 @@ def get_branding() -> dict:
 		"check": brand.check(theme["tokens"]),
 		"fonts": fonts.library(),
 		"font_faces": fonts.all_faces(),
+		"language": {"name": lang.name, "script": lang.script, "font": lang.font},
 		"presets": brand.presets(),
 		"can": {k: has_capability(k) and not licence.is_read_only() for k in ("edit_content", "design")},
 	}

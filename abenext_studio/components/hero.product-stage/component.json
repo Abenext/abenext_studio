@@ -1,6 +1,6 @@
 {
 	"id": "hero.product-stage",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Product hero",
 	"category": "hero",
 	"description": "An opening with a headline and buttons beside an illustrated product window. The window moves through a few tabbed scenes of sample data, each with a short scripted demo, and key figures count up underneath.",

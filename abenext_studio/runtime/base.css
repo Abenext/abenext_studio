@@ -28,7 +28,7 @@ a:hover { color: var(--stu-link-hover); }
 ::selection { background: var(--stu-surface-tint); color: var(--stu-ink); }
 
 .stu-skip {
-	position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px;
+	position: absolute; inset-inline-start: 12px; top: -60px; z-index: 100; padding: 10px 16px;
 	background: var(--stu-surface-dark); color: var(--stu-ink-inverse); border-radius: var(--stu-r-md);
 	font-weight: 600; text-decoration: none; transition: top 150ms;
 }
@@ -95,16 +95,16 @@ a:hover { color: var(--stu-link-hover); }
    Everything inside is sample data drawn with HTML; the markup is already the final, readable state. */
 .stu-app {
 	position: relative; background: var(--stu-surface); border: 1px solid var(--stu-border); border-radius: var(--stu-r-xl);
-	box-shadow: var(--stu-shadow-lg); overflow: hidden; font-size: 13px; line-height: 1.45; color: var(--stu-ink); text-align: left;
+	box-shadow: var(--stu-shadow-lg); overflow: hidden; font-size: 13px; line-height: 1.45; color: var(--stu-ink); text-align: start;
 }
 .stu-app__bar {
 	display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 9px 14px;
 	border-bottom: 1px solid var(--stu-border); background: var(--stu-surface-alt);
 }
 .stu-app__bar > i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--stu-border-strong); }
-.stu-app__crumb { min-width: 0; margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--stu-ink-subtle); font-size: 12px; }
+.stu-app__crumb { min-width: 0; margin-inline-start: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--stu-ink-subtle); font-size: 12px; }
 .stu-app__crumb strong { color: var(--stu-ink); font-weight: 650; }
-.stu-app__live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; font-style: normal; color: var(--stu-success); white-space: nowrap; }
+.stu-app__live { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; font-style: normal; color: var(--stu-success); white-space: nowrap; }
 .stu-app__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .stu-app__live.is-soon { color: var(--stu-ink-subtle); }
 .stu-app__scene { display: grid; gap: 12px; padding: 16px; }
@@ -148,8 +148,8 @@ a:hover { color: var(--stu-link-hover); }
 .stu-app__to .stu-icon { width: 14px; height: 14px; }
 .stu-app__msg p { min-height: 4.35em; }
 .stu-app__chat { display: grid; gap: 8px; padding: 12px; border-radius: var(--stu-r-lg); background: var(--stu-surface-alt); }
-.stu-app__bubble { justify-self: start; max-width: 84%; padding: 8px 12px; border: 1px solid var(--stu-border); border-radius: 14px 14px 14px 4px; background: var(--stu-surface); }
-.stu-app__bubble--us { justify-self: end; border-color: transparent; border-radius: 14px 14px 4px 14px; background: var(--stu-surface-tint); }
+.stu-app__bubble { justify-self: start; max-width: 84%; padding: 8px 12px; border: 1px solid var(--stu-border); border-radius: 14px; border-end-start-radius: 4px; background: var(--stu-surface); }
+.stu-app__bubble--us { justify-self: end; border-color: transparent; border-radius: 14px; border-end-end-radius: 4px; background: var(--stu-surface-tint); }
 .stu-app__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .stu-app__btn { padding: 6px 12px; border: 1px solid var(--stu-border-strong); border-radius: var(--stu-r-sm); font-size: 12px; font-weight: 650; }
 .stu-app__btn--primary { border-color: transparent; background: var(--stu-action); color: var(--stu-action-on); }

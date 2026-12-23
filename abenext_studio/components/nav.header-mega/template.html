@@ -16,7 +16,7 @@
 			{%- endif -%}
 		</a>
 		{% if items %}
-		<nav class="stu-c-nav-header-mega__nav" aria-label="Main">
+		<nav class="stu-c-nav-header-mega__nav" aria-label="{{ word("Main") }}">
 			<ul class="stu-c-nav-header-mega__list">
 				{% for it in items %}
 				<li class="stu-c-nav-header-mega__item">
@@ -69,8 +69,8 @@
 		{% endif %}
 		{% if items %}
 		<details class="stu-c-nav-header-mega__mobile">
-			<summary class="stu-c-nav-header-mega__toggle">{{ icon("menu", size=22) }}<span>{{ props.menu_label or "Menu" }}</span></summary>
-			<nav class="stu-c-nav-header-mega__sheet" aria-label="Main">
+			<summary class="stu-c-nav-header-mega__toggle">{{ icon("menu", size=22) }}<span>{{ props.menu_label or word("Menu") }}</span></summary>
+			<nav class="stu-c-nav-header-mega__sheet" aria-label="{{ word("Main") }}">
 				<ul role="list">
 					{% for it in items %}
 					<li>

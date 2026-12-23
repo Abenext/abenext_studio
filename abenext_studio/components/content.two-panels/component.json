@@ -1,6 +1,6 @@
 {
 	"id": "content.two-panels",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"name": "Two panels",
 	"category": "content",
 	"description": "Two side-by-side panels, one light and one dark, each with a heading, text, a list of links with optional status badges and a link below. Good for introducing two areas of a business.",

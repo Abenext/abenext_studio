@@ -19,6 +19,7 @@ Templates receive only data and a small set of helpers:
 ``rich(html)``         sanitised rich text (sanitised again here, whatever is stored)
 ``anim(target)``       data attributes for an animation target (preset + validated options)
 ``menu(location)``     the website's Header/Footer menu as nested items with resolved links
+``word(text)``         a fixed word of the section in the website's language (engine/language.py)
 ``hide_m(name)``       the "hide on mobile" class when the section hides that element
 =====================  ==================================================================
 """
@@ -33,9 +34,9 @@ from dataclasses import dataclass, field
 import frappe
 from markupsafe import Markup, escape
 
-from abenext_studio.engine import blocks, fonts
+from abenext_studio.engine import blocks, fonts, language
 from abenext_studio.engine import schema as S
-from abenext_studio.engine.icons import icon_names, render_icon
+from abenext_studio.engine.icons import DIRECTIONAL, icon_names, render_icon
 from abenext_studio.engine.registry import DETAIL_COMPONENTS, NONE_PRESET, Component, get_registry
 from abenext_studio.engine.sanitize import is_public_image, is_safe_url, sanitize_rich_text
 from abenext_studio.engine.theme import default_tokens
@@ -208,6 +209,10 @@ class RenderContext:
 						order_by="idx asc",
 					)
 		return ctx
+
+	@property
+	def lang(self) -> "language.Language":
+		return language.of(self.website)
 
 	# -- links
 
@@ -644,6 +649,8 @@ def render_section(ctx: RenderContext, row, index: int, heading: str = "h2") -> 
 		return Markup("<img " + " ".join(attrs) + ">")
 
 	def icon(name, cls: str = "", label: str | None = None, size: int = 24) -> Markup:
+		if ctx.lang.rtl and name in DIRECTIONAL:
+			cls = f"{cls} stu-flip"
 		return render_icon(name, cls, label, size) if name in ctx.icons else Markup("")
 
 	variables = {
@@ -664,6 +671,7 @@ def render_section(ctx: RenderContext, row, index: int, heading: str = "h2") -> 
 		"icon": icon,
 		"rich": lambda html: Markup(sanitize_rich_text(html)),
 		"anim": anim,
+		"word": ctx.lang.word,
 		"menu": ctx.menu,
 		"hide_m": lambda name: "stu-hide-m" if name in hidden_m else "",
 		"items": ctx.items,
@@ -755,8 +763,8 @@ def build_bundle(ctx: RenderContext, extra_css: str = "", consent: bool = False)
 	"""(css, js) for everything the context rendered: theme, base, components, presets, runtime."""
 	reg = get_registry()
 	css = [
-		fonts.css(ctx.tokens, ctx.assets),
-		theme_css(ctx.tokens),
+		fonts.css(ctx.tokens, ctx.assets, ctx.lang.companion(ctx.tokens)),
+		theme_css(ctx.lang.tokens(ctx.tokens)),
 		_read_engine_file("runtime", "base.css"),
 		_read_engine_file("motion", "core.css"),
 	]
@@ -772,6 +780,7 @@ def build_bundle(ctx: RenderContext, extra_css: str = "", consent: bool = False)
 			css.append(preset.css)
 	if consent:
 		css.append(_read_engine_file("runtime", "consent.css"))
+	css += [_read_engine_file("runtime", name) for name in ctx.lang.stylesheets(ctx.tokens)]
 	if extra_css:
 		css.append(extra_css)
 	css_text = "\n".join(_strip_css(c) for c in css if c)
@@ -779,6 +788,7 @@ def build_bundle(ctx: RenderContext, extra_css: str = "", consent: bool = False)
 	js_text = "\n".join(
 		[
 			f"window.StudioMotionMeta={_js_json(_motion_meta(ctx))};",
+			*([f"window.StudioWords={_js_json(ctx.lang.script_words())};"] if ctx.lang.words else []),
 			_strip_js(_read_engine_file("motion", "core.js")),
 			*preset_js,
 			*(
@@ -794,10 +804,12 @@ def build_bundle(ctx: RenderContext, extra_css: str = "", consent: bool = False)
 	return css_text, js_text
 
 
-def _head(title: str, description: str | None, theme_color: str, lang: str, extra: str = "", icons: str = "") -> str:
+def _head(
+	title: str, description: str | None, theme_color: str, lang: "language.Language", extra: str = "", icons: str = ""
+) -> str:
 	desc = f'<meta name="description" content="{escape(description)}">' if description else ""
 	return (
-		f'<!doctype html><html lang="{escape(lang)}"><head><meta charset="utf-8">'
+		f'<!doctype html><html {lang.attributes}><head><meta charset="utf-8">'
 		'<meta name="viewport" content="width=device-width, initial-scale=1">'
 		f"<title>{escape(title)}</title>{desc}{extra}"
 		+ (icons or '<link rel="icon" href="data:,">')
@@ -811,12 +823,13 @@ def assemble(
 	*,
 	title: str,
 	description: str | None,
-	lang: str = "en",
+	lang: "language.Language | None" = None,
 	extra_css: str = "",
 	extra_js: str = "",
 ) -> RenderedPage:
 	"""Draft preview document: the CSS/JS the page uses, inlined under a per-response nonce."""
 	nonce = secrets.token_urlsafe(18)
+	lang = lang or ctx.lang
 	css, js = build_bundle(ctx, extra_css)
 	html = (
 		_head(
@@ -830,7 +843,7 @@ def assemble(
 		+ f'<style nonce="{nonce}">'
 		+ css.replace("</", "<\\/")
 		+ "</style></head>"
-		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{body}'
+		+ f'<body><a class="stu-skip" href="#main">{escape(lang.word("Skip to content"))}</a>{body}'
 		+ f'<script nonce="{nonce}">'
 		+ (js + extra_js).replace("</script", "<\\/script")
 		+ "</script></body></html>"
@@ -848,7 +861,7 @@ def public_document(
 	js_url: str,
 	noindex: bool = False,
 	canonical: str | None = None,
-	lang: str = "en",
+	lang: "language.Language | None" = None,
 	head_extra: str = "",
 	structured_data: str = "",
 	icon_tags: str = "",
@@ -858,6 +871,7 @@ def public_document(
 
 	head_extra, structured_data and consent are trusted engine markup only (analytics tags and the cookie banner
 	from engine/analytics.py, JSON-LD from engine/seo.py). The banner comes first, so keyboard users reach it first."""
+	lang = lang or language.ENGLISH
 	extra = '<meta name="robots" content="noindex">' if noindex else ""
 	if canonical:
 		extra += f'<link rel="canonical" href="{escape(canonical)}">'
@@ -871,7 +885,7 @@ def public_document(
 		_head(title, description, theme_color, lang, extra, icon_tags)
 		+ f"<script>{HEAD_SCRIPT}</script>"
 		+ f'<link rel="stylesheet" href="{escape(css_url)}">{head_extra}</head>'
-		+ f'<body><a class="stu-skip" href="#main">Skip to content</a>{consent[0]}{body}{consent[1]}'
+		+ f'<body><a class="stu-skip" href="#main">{escape(lang.word("Skip to content"))}</a>{consent[0]}{body}{consent[1]}'
 		+ f'<script src="{escape(js_url)}" defer></script></body></html>'
 	)
 

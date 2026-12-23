@@ -1,5 +1,6 @@
 /* Products: shows one category at a time. Without this script every product is shown and the choices stay hidden. */
 StudioComponents.register("collection.products", function (el) {
+	function word(text) { return (window.StudioWords || {})[text] || text; }
 	var filter = el.querySelector("[data-stu-filter]");
 	if (!filter) return;
 	var list = el.querySelector("ul"), count = filter.querySelector("[data-stu-count]");
@@ -14,7 +15,7 @@ StudioComponents.register("collection.products", function (el) {
 				if (!c.hidden) shown++;
 			});
 			list.classList.toggle("is-filtered", Boolean(kind));
-			count.textContent = shown === 1 ? "1 product shown" : shown + " products shown";
+			count.textContent = shown === 1 ? word("1 product shown") : word("{0} products shown").replace("{0}", shown);
 		});
 	});
 	filter.hidden = false;

@@ -6,10 +6,10 @@
 			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
 			{% if props.lead %}<p class="stu-lead" data-stu-item>{{ props.lead }}</p>{% endif %}
 			<form class="stu-c-form-site-search__form" action="{{ props.action }}" method="get" role="search" data-stu-item>
-				<label class="stu-sr" for="{{ sid }}-q">{{ props.label or props.placeholder or "Search" }}</label>
+				<label class="stu-sr" for="{{ sid }}-q">{{ props.label or props.placeholder or word("Search") }}</label>
 				{{ icon("search", size=20) }}
 				<input id="{{ sid }}-q" name="{{ props.param or 'q' }}" type="search" placeholder="{{ props.placeholder or '' }}" maxlength="100" autocomplete="off">
-				<button class="stu-btn stu-btn--primary" type="submit">{{ props.button_label or "Search" }}</button>
+				<button class="stu-btn stu-btn--primary" type="submit">{{ props.button_label or word("Search") }}</button>
 			</form>
 		</div>
 		{% if variant == 'split' and props.links %}

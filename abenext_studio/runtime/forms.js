@@ -5,6 +5,7 @@
 (function () {
 	var ENDPOINT = "/api/method/abenext_studio.api.forms.submit_enquiry";
 	var TOKEN = "/api/method/abenext_studio.api.forms.form_token";
+	function word(text) { return (window.StudioWords || {})[text] || text; }
 	function emit(form, name, detail) { form.dispatchEvent(new CustomEvent(name, { detail: detail || {} })); }
 	function enhance(form) {
 		if (form.getAttribute("action") !== ENDPOINT || form.dataset.stuFormReady) return;
@@ -28,9 +29,9 @@
 				.then(function (res) {
 					var m = res.j.message || {};
 					if (res.ok && m.ok) { form.reset(); emit(form, "stu:form-sent", { message: m.message }); return; }
-					emit(form, "stu:form-error", { message: res.status === 429 ? "Too many messages from this connection. Please try again later." : m.message || "" });
+					emit(form, "stu:form-error", { message: res.status === 429 ? word("Too many messages from this connection. Please try again later.") : m.message || "" });
 				})
-				.catch(function () { emit(form, "stu:form-error", { message: "We couldn't reach the server. Please check your connection and try again." }); })
+				.catch(function () { emit(form, "stu:form-error", { message: word("We couldn't reach the server. Please check your connection and try again.") }); })
 				.then(function () { if (btn) btn.disabled = false; });
 		});
 	}

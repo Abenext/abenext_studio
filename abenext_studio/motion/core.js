@@ -84,10 +84,12 @@
 		return tpl.content.firstChild;
 	}
 
+	function word(text) { return (window.StudioWords || {})[text] || text; }
+
 	function setControl(btn, paused) {
 		btn.setAttribute("aria-pressed", paused ? "true" : "false");
-		btn.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
-		btn.title = paused ? "Play animation" : "Pause animation";
+		btn.setAttribute("aria-label", word(paused ? "Play animation" : "Pause animation"));
+		btn.title = word(paused ? "Play animation" : "Pause animation");
 		btn.replaceChildren(makeIcon(paused ? PLAY_ICON : PAUSE_ICON));
 	}
 

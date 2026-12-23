@@ -71,8 +71,19 @@ def validate_route_format(route: str) -> None:
 			)
 
 
+# Arabic and Urdu letters in Latin ones, only to suggest an address; the same list is in the shell (lib/format.js).
+LATIN = {
+	"ا": "a", "أ": "a", "إ": "i", "آ": "a", "ب": "b", "پ": "p", "ت": "t", "ٹ": "t", "ث": "th", "ج": "j", "چ": "ch", "ح": "h",
+	"خ": "kh", "د": "d", "ڈ": "d", "ذ": "dh", "ر": "r", "ڑ": "r", "ز": "z", "ژ": "zh", "س": "s", "ش": "sh", "ص": "s", "ض": "d",
+	"ط": "t", "ظ": "z", "ع": "a", "غ": "gh", "ف": "f", "ق": "q", "ك": "k", "ک": "k", "گ": "g", "ل": "l", "م": "m", "ن": "n",
+	"ں": "n", "ه": "h", "ہ": "h", "ھ": "h", "ة": "a", "و": "w", "ؤ": "w", "ي": "y", "ی": "y", "ى": "a", "ئ": "y", "ے": "e",
+}  # fmt: skip
+_MARKS = re.compile("[\u0621\u0640\u064b-\u0655\u0670]")  # vowel signs, hamza and the stretching line
+
+
 def slugify(text: str) -> str:
-	text = re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
+	text = "".join(LATIN.get(c, c) for c in _MARKS.sub("", (text or "").lower()))
+	text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 	return re.sub(r"-{2,}", "-", text)[:80] or "page"
 
 

@@ -4,6 +4,14 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Arabic and Urdu)
+- Websites in Arabic or Urdu: pages run from right to left, and form labels, messages, the cookie banner and "Page not found" are translated. Choose the language in Settings or in the start wizard.
+- Seven fonts with Arabic letters, including Noto Nastaliq Urdu. If the brand's font has no Arabic letters, a matching one is added for them.
+- Arabic and Urdu page titles suggest addresses in Latin letters.
+
+### Fixed (tables)
+- Values such as "+18,400" keep their sign on the correct side in right-to-left pages.
+
 ### Added (Forge)
 - Forge, a technical template for manufacturers and engineering companies (concept).
 - Sections: hero on drawing paper, capabilities table, close-up with numbered points, picture rows.

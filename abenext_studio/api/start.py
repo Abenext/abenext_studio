@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from abenext_studio.api._util import parse
-from abenext_studio.engine import fonts, media, packages, start
+from abenext_studio.engine import fonts, language, media, packages, start
 from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
 
@@ -49,6 +49,7 @@ def get_start() -> dict:
 		"fonts": fonts.library(),
 		"font_faces": fonts.all_faces(),
 		"countries": frappe.get_all("Country", pluck="name", order_by="name asc"),
+		"languages": list(language.LANGUAGES),
 		"country": frappe.db.get_single_value("System Settings", "country") or "",
 		"companies": _companies(),
 		"limits": start.LIMITS,

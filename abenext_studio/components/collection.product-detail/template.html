@@ -12,21 +12,21 @@
 			{% if pics %}
 			<div class="stu-c-collection-product-detail__pics" data-stu-pics>
 				{% for p in pics %}<figure data-stu-pic>{{ img(p.image, "stu-c-collection-product-detail__img", sizes="(min-width: 900px) 50vw, 100vw", eager=loop.first) }}{% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}</figure>{% endfor %}
-				{% if pics | length > 1 %}<div class="stu-c-collection-product-detail__thumbs" role="group" aria-label="Pictures" data-stu-thumbs hidden>
-					{% for p in pics %}<button type="button" aria-label="Picture {{ loop.index }} of {{ pics | length }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ img(p.image, "stu-c-collection-product-detail__thumb", sizes="96px") }}</button>{% endfor %}
+				{% if pics | length > 1 %}<div class="stu-c-collection-product-detail__thumbs" role="group" aria-label="{{ word("Pictures") }}" data-stu-thumbs hidden>
+					{% for p in pics %}<button type="button" aria-label="{{ word("Picture {0} of {1}").replace("{0}", loop.index | string).replace("{1}", pics | length | string) }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ img(p.image, "stu-c-collection-product-detail__thumb", sizes="96px") }}</button>{% endfor %}
 				</div>{% endif %}
 			</div>
 			{% endif %}
 			<div class="stu-c-collection-product-detail__text" {{ anim("intro") }}>
 				{% if v["category"] %}<p class="stu-eyebrow" data-stu-item>{{ v["category"] }}</p>{% endif %}
 				<{{ section.heading }} class="stu-h1" data-stu-item>{{ record.title }}</{{ section.heading }}>
-				{% if v["price_text"] %}<p class="stu-c-collection-product-detail__price" data-stu-item>{{ v["price_text"] }}</p>{% endif %}
+				{% if v["price_text"] %}<p class="stu-c-collection-product-detail__price" data-stu-item><bdi>{{ v["price_text"] }}</bdi></p>{% endif %}
 				{% if record.summary %}<p class="stu-lead" data-stu-item>{{ record.summary }}</p>{% endif %}
 				{% if preview and record.unapproved %}<p class="stu-c-collection-product-detail__draft" data-stu-item>Draft: this product isn't approved, so it won't be published yet.</p>{% endif %}
 				{% if choices %}
 				<div data-stu-item>
 					{% if props.options_heading %}<h2 class="stu-h4 stu-c-collection-product-detail__sub">{{ props.options_heading }}</h2>{% endif %}
-					<dl class="stu-c-collection-product-detail__options">{% for o in choices %}<div><dt>{{ o.label }}</dt><dd>{{ o.value }}</dd></div>{% endfor %}</dl>
+					<dl class="stu-c-collection-product-detail__options">{% for o in choices %}<div><dt>{{ o.label }}</dt><dd><bdi>{{ o.value }}</bdi></dd></div>{% endfor %}</dl>
 				</div>
 				{% endif %}
 				{% if ask and props.cta.label %}
@@ -44,12 +44,12 @@
 		{% set others = (near + (all | rejectattr("values.category", "equalto", v["category"]) | list))[: (props.others if props.others is defined and props.others is not none else 3)] %}
 		{% if others %}
 		<section class="stu-c-collection-product-detail__others">
-			<h2 class="stu-h3">{{ props.others_heading or "Other products" }}</h2>
+			<h2 class="stu-h3">{{ props.others_heading or word("Other products") }}</h2>
 			<ul role="list" {{ anim("others") }}>
 				{% for o in others %}<li data-stu-item>
 					<div class="stu-c-collection-product-detail__other{% if not (o.image and o.image.src) %} is-plain{% endif %}">{% if o.image and o.image.src %}{{ img(o.image, "stu-c-collection-product-detail__img", sizes="(min-width: 900px) 25vw, 50vw") }}{% else %}{{ icon("package", size=40) }}{% endif %}</div>
 					<h3 class="stu-h4">{% if o.href %}<a href="{{ o.href }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</h3>
-					{% if o["values"]["price_text"] %}<p class="stu-muted">{{ o["values"]["price_text"] }}</p>{% endif %}
+					{% if o["values"]["price_text"] %}<p class="stu-muted"><bdi>{{ o["values"]["price_text"] }}</bdi></p>{% endif %}
 				</li>{% endfor %}
 			</ul>
 		</section>

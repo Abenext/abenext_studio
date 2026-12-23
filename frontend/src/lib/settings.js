@@ -1,5 +1,5 @@
 // The Settings form: which fields it holds and what changed since it was loaded.
-export const WEBSITE_FIELDS = ["website_name", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp", "address", "title_suffix", "primary_domain"];
+export const WEBSITE_FIELDS = ["website_name", "language", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp", "address", "title_suffix", "primary_domain"];
 
 export function websiteForm(website) {
 	const form = Object.fromEntries(WEBSITE_FIELDS.map((f) => [f, website[f] || ""]));

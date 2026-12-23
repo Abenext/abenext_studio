@@ -14,10 +14,15 @@ export function timeAgo(value, now = new Date()) {
 	return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 
+// Arabic and Urdu letters in Latin ones, to suggest an address; the same list as in engine/routing.py.
+const LATIN = { ا: "a", أ: "a", إ: "i", آ: "a", ب: "b", پ: "p", ت: "t", ٹ: "t", ث: "th", ج: "j", چ: "ch", ح: "h", خ: "kh", د: "d", ڈ: "d", ذ: "dh", ر: "r", ڑ: "r", ز: "z", ژ: "zh", س: "s", ش: "sh", ص: "s", ض: "d", ط: "t", ظ: "z", ع: "a", غ: "gh", ف: "f", ق: "q", ك: "k", ک: "k", گ: "g", ل: "l", م: "m", ن: "n", ں: "n", ه: "h", ہ: "h", ھ: "h", ة: "a", و: "w", ؤ: "w", ي: "y", ی: "y", ى: "a", ئ: "y", ے: "e" };
+
 export function slugify(text) {
 	return (
 		String(text || "")
 			.toLowerCase()
+			.replace(/[\u0621\u0640\u064b-\u0655\u0670]/g, "")
+			.replace(/[\u0600-\u06ff]/g, (c) => LATIN[c] || " ")
 			.replace(/[^a-z0-9]+/g, "-")
 			.replace(/^-+|-+$/g, "")
 			.replace(/-{2,}/g, "-")

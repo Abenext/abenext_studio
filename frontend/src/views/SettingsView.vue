@@ -126,6 +126,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
 		<div v-if="form" class="st-grid">
 			<StudioCard title="Business" subtitle="Used by headers, footers and what search engines show about you">
 				<StudioField v-model="form.website_name" label="Website name" :maxlength="140" required />
+				<StudioField v-model="form.language" label="Language of the website" type="select" :options="data.languages.map((l) => ({ value: l, label: l }))" :hint="form.language === 'English' ? 'Arabic and Urdu pages run from right to left.' : `Pages run from right to left, and fixed words such as form labels are in ${form.language}. The rest appears as you wrote it.`" />
 				<StudioField v-model="form.company_name" label="Company name" :maxlength="140" />
 				<StudioField v-model="form.tagline" label="Tagline" :maxlength="140" hint="Follows the website name in the home page's search title." />
 				<StudioField v-model="form.country" label="Country" type="select" :options="[{ value: '', label: 'Not set' }, ...data.countries.map((c) => ({ value: c, label: c }))]" />

@@ -4,7 +4,7 @@
 	<div class="stu-container stu-c-hero-page__grid">
 		<div class="stu-c-hero-page__text" {{ anim("entrance") }}>
 			{% if props.breadcrumbs %}
-			<nav class="stu-c-hero-page__crumbs" aria-label="Breadcrumb" data-stu-item><ol>
+			<nav class="stu-c-hero-page__crumbs" aria-label="{{ word("Breadcrumb") }}" data-stu-item><ol>
 				{% for c in props.breadcrumbs %}<li>{% if c.target and not loop.last %}<a {{ link_attrs(c.target) }}>{{ c.label }}</a>{% else %}<span{% if loop.last %} aria-current="page"{% endif %}>{{ c.label }}</span>{% endif %}</li>{% endfor %}
 			</ol></nav>
 			{% endif %}
@@ -20,7 +20,7 @@
 			{% endif %}
 		</div>
 		{% if variant == 'card' and props.card and (props.card.title or props.card.points) %}
-		<aside class="stu-c-hero-page__card" aria-label="At a glance" {{ anim("aside") }}>
+		<aside class="stu-c-hero-page__card" aria-label="{{ word("At a glance") }}" {{ anim("aside") }}>
 			{% if props.card.icon %}<span class="stu-c-hero-page__icon" aria-hidden="true">{{ icon(props.card.icon, size=34) }}</span>{% endif %}
 			{% if props.card.title %}<h2 class="stu-h4">{{ props.card.title }}</h2>{% endif %}
 			{% if props.card.points %}<ul role="list">{% for pt in props.card.points %}<li>{{ icon("check", size=18) }}<span>{{ pt }}</span></li>{% endfor %}</ul>{% endif %}

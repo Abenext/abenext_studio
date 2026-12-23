@@ -25,9 +25,11 @@ StudioMotion.register("marquee", {
 		StudioMotion.reveal(el);
 		var width = track.scrollWidth / 2;
 		var seconds = Math.max(4, width / Math.max(10, o.speed || 40));
+		/* Right-to-left pages lay the words out from the right, so they move the other way. */
+		var away = "translateX(" + (getComputedStyle(el).direction === "rtl" ? "" : "-") + width + "px)";
 		var frames = o.direction === "right"
-			? [{ transform: "translateX(-" + width + "px)" }, { transform: "translateX(0)" }]
-			: [{ transform: "translateX(0)" }, { transform: "translateX(-" + width + "px)" }];
+			? [{ transform: away }, { transform: "translateX(0)" }]
+			: [{ transform: "translateX(0)" }, { transform: away }];
 		var anim = track.animate(frames, { duration: seconds * 1000, iterations: Infinity, easing: "linear" });
 		anim.pause();
 		var hover = false;

@@ -46,7 +46,7 @@
 .stu-c-collection-cards__photo-img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform 900ms var(--stu-ease-standard); }
 .stu-c-collection-cards__photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(180deg, transparent, var(--stu-surface)); pointer-events: none; }
 .stu-c-collection-cards__wrap.stu-surface-dark .stu-c-collection-cards__photo::after { background: linear-gradient(180deg, transparent, var(--stu-surface-dark-elevated)); }
-.stu-c-collection-cards__ghost { position: absolute; right: 8%; top: 8%; color: var(--stu-ink-inverse); opacity: 0.2; }
+.stu-c-collection-cards__ghost { position: absolute; inset-inline-end: 8%; top: 8%; color: var(--stu-ink-inverse); opacity: 0.2; }
 .stu-c-collection-cards__ghost .stu-icon { width: 160px; height: 160px; stroke-width: 1.2; }
 .stu-c-collection-cards__photo-body { position: relative; display: flex; flex: 1; flex-direction: column; gap: 8px; margin-top: -34px; padding: 0 26px 22px; }
 .stu-c-collection-cards__badge {

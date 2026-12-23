@@ -21,6 +21,6 @@
 		{% endif %}
 	</div>
 	{% if props.facts %}
-	<div class="stu-container {{ hide_m('facts') }}"><dl class="stu-c-hero-blueprint__facts" {{ anim("facts") }}>{% for f in props.facts %}<div data-stu-item><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl></div>
+	<div class="stu-container {{ hide_m('facts') }}"><dl class="stu-c-hero-blueprint__facts" {{ anim("facts") }}>{% for f in props.facts %}<div data-stu-item><dt>{{ f.label }}</dt><dd><bdi>{{ f.value }}</bdi></dd></div>{% endfor %}</dl></div>
 	{% endif %}
 </div>

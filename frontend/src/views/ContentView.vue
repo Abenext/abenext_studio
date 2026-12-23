@@ -371,7 +371,7 @@ function textType(t) {
 						<label class="ct-search">
 							<StudioIcon name="Search" :size="16" />
 							<span class="stu-sr-only">Search {{ collection.plural_label }}</span>
-							<input type="search" :value="filter.search" placeholder="Search by title" @input="onSearch($event.target.value)" />
+							<input type="search" dir="auto" :value="filter.search" placeholder="Search by title" @input="onSearch($event.target.value)" />
 						</label>
 					</div>
 					<div class="ct-table-wrap">
@@ -491,7 +491,7 @@ function textType(t) {
 			<label class="ct-search ct-search--picker">
 				<StudioIcon name="Search" :size="16" />
 				<span class="stu-sr-only">Search images</span>
-				<input type="search" v-model="picker.search" placeholder="Search by name or description" @input="loadPicker" />
+				<input type="search" dir="auto" v-model="picker.search" placeholder="Search by name or description" @input="loadPicker" />
 			</label>
 			<p v-if="picker.error" class="ct-dialog-error" role="alert"><StudioIcon name="CircleAlert" :size="15" />{{ picker.error }}</p>
 			<p v-else-if="!picker.loading && !picker.assets.length" class="ct-muted ct-picker-empty">No images. Upload them in the media library first.</p>

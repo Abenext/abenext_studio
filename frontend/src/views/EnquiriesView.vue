@@ -169,7 +169,7 @@ onMounted(async () => {
 			<StudioCard class="en-side" :padded="false">
 				<div class="en-tools">
 					<label class="stu-sr-only" for="en-search">Search enquiries</label>
-					<input id="en-search" v-model="search" class="en-search" type="search" placeholder="Search name, email or message" />
+					<input id="en-search" v-model="search" class="en-search" type="search" dir="auto" placeholder="Search name, email or message" />
 					<div class="en-tabs" role="group" aria-label="Show">
 						<button v-for="t in tabs" :key="t.label" type="button" :aria-pressed="status === t.value" @click="setStatus(t.value)">{{ t.label }} <span>{{ t.count }}</span></button>
 					</div>

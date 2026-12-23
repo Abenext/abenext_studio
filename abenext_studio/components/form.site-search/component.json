@@ -1,6 +1,6 @@
 {
 	"id": "form.site-search",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Search box",
 	"category": "content",
 	"description": "A heading and a search box that sends visitors to a search page on this site (such as the Help Center), with an optional list of links beside it. Works without JavaScript.",

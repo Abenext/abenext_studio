@@ -37,11 +37,19 @@ def stack(font: dict) -> str:
 
 
 def library() -> list[dict]:
-	return [{"id": f["id"], "name": f["name"], "kind": f["kind"], "stack": stack(f)} for f in _by_name().values()]
+	return [
+		{"id": f["id"], "name": f["name"], "kind": f["kind"], "stack": stack(f), "scripts": f.get("scripts") or []}
+		for f in _by_name().values()
+	]
 
 
 def first_name(families: str) -> str:
 	return (families or "").split(",")[0].strip().strip("'\"")
+
+
+def covers(families: str, script: str) -> bool:
+	"""Whether the first font of a list has the letters of this script."""
+	return script in (_by_name().get(first_name(families).lower()) or {}).get("scripts", [])
 
 
 def used(tokens: dict) -> list[dict]:
@@ -77,17 +85,26 @@ def faces(fonts: list[dict], assets=None) -> str:
 	)
 
 
-def css(tokens: dict, assets=None) -> str:
-	return faces(used(tokens), assets)
+def css(tokens: dict, assets=None, companion: str | None = None) -> str:
+	"""`companion` is a font whose Arabic letters go with fonts that have none (engine/language.py)."""
+	fonts = used(tokens)
+	if companion:
+		font = _by_name()[companion.lower()]
+		if font not in fonts:
+			fonts = [*fonts, {**font, "faces": [f for f in font["faces"] if f.get("script") == "arabic"]}]
+	return faces(fonts, assets)
 
 
-def preload_tags(tokens: dict, assets) -> str:
+def preload_tags(tokens: dict, assets, script: str | None = None, companion: str | None = None) -> str:
 	"""Fetch the body and heading fonts early, so text doesn't change its look while the page loads. Only fonts
 	that come as one file for all weights: preloading several files would slow the first view down."""
 	tags = []
 	for role in ("body", "heading"):
-		font = _by_name().get(first_name(tokens["type"]["families"][role]).lower())
-		basic = [f for f in font["faces"] if f["basic"]] if font else []
+		families = tokens["type"]["families"][role]
+		if script and not covers(families, script):
+			families = companion or families
+		font = _by_name().get(first_name(families).lower())
+		basic = [f for f in font["faces"] if f["basic"] and f.get("script") == script] if font else []
 		if len(basic) == 1:
 			tag = f'<link rel="preload" as="font" type="font/woff2" crossorigin href="{_url(basic[0]["file"], assets)}">'
 			if tag not in tags:

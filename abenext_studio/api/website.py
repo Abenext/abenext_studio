@@ -9,7 +9,7 @@ from frappe.utils import get_fullname
 
 from abenext_studio.api import enquiries
 from abenext_studio.api._util import get_website_name, only_keys, parse, plain
-from abenext_studio.engine import analytics, robots, seo
+from abenext_studio.engine import analytics, language, robots, seo
 from abenext_studio.engine.revisions import cas_save
 from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import has_capability, require_capability
@@ -17,6 +17,7 @@ from abenext_studio.permissions import has_capability, require_capability
 WEBSITE_FIELDS = (
 	"website_name", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp",
 	"address", "social_links", "theme", "home_page", "primary_domain",
+	"language",
 	"title_suffix",
 )  # fmt: skip
 
@@ -39,6 +40,7 @@ def website_payload(doc) -> dict:
 		"contact_phone": doc.contact_phone,
 		"whatsapp": doc.whatsapp,
 		"address": doc.address,
+		"language": doc.language or language.DEFAULT,
 		"title_suffix": doc.title_suffix,
 		"social_links": [{"network": r.network, "url": r.url} for r in doc.social_links],
 		"draft_rev": doc.draft_rev,

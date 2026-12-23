@@ -12,9 +12,9 @@
 .stu-c-hero-collage__pics { position: relative; aspect-ratio: 1 / 1; }
 .stu-c-hero-collage__pic { position: absolute; overflow: hidden; border-radius: var(--stu-r-xl); box-shadow: var(--stu-shadow-lg); background: var(--stu-surface-alt); }
 .stu-c-hero-collage__img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.stu-c-hero-collage__pic:nth-child(1) { left: 0; top: 4%; width: 68%; height: 68%; }
-.stu-c-hero-collage__pic:nth-child(2) { right: 0; top: 38%; width: 46%; height: 46%; }
-.stu-c-hero-collage__pic:nth-child(3) { left: 14%; bottom: 0; width: 34%; height: 34%; }
+.stu-c-hero-collage__pic:nth-child(1) { inset-inline-start: 0; top: 4%; width: 68%; height: 68%; }
+.stu-c-hero-collage__pic:nth-child(2) { inset-inline-end: 0; top: 38%; width: 46%; height: 46%; }
+.stu-c-hero-collage__pic:nth-child(3) { inset-inline-start: 14%; bottom: 0; width: 34%; height: 34%; }
 .stu-c-hero-collage__pics--1 .stu-c-hero-collage__pic { inset: 0; width: 100%; height: 100%; }
 .stu-c-hero-collage--s-tilt .stu-c-hero-collage__pic:nth-child(1) .stu-c-hero-collage__img { transform: scale(1.02); }
 .stu-c-hero-collage--s-tilt .stu-c-hero-collage__pic:nth-child(1) { rotate: -3deg; }

@@ -6,7 +6,7 @@
 			{% for s in props.stats %}
 			<div class="stu-c-content-stats__item" data-stu-item>
 				<dt class="stu-c-content-stats__label">{{ s.label }}</dt>
-				<dd class="stu-c-content-stats__value">{% if s.prefix %}<span>{{ s.prefix }}</span>{% endif %}<span {{ anim("numbers") }}>{{ s.value }}</span>{% if s.suffix %}<span class="stu-c-content-stats__suffix">{{ s.suffix }}</span>{% endif %}</dd>
+				<dd class="stu-c-content-stats__value"><bdi>{% if s.prefix %}<span>{{ s.prefix }}</span>{% endif %}<span {{ anim("numbers") }}>{{ s.value }}</span>{% if s.suffix %}<span class="stu-c-content-stats__suffix">{{ s.suffix }}</span>{% endif %}</bdi></dd>
 			</div>
 			{% endfor %}
 		</dl>

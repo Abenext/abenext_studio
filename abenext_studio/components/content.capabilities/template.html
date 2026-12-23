@@ -9,12 +9,12 @@
 		</div>
 		{% endif %}
 		<table class="stu-c-content-capabilities__table" role="table"{% if props.heading %} aria-labelledby="{{ section.id }}-t"{% endif %}>
-			<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{{ props.name_label or "Name" }}</th>{% for c in cols %}{% if c %}<th scope="col" role="columnheader">{{ c }}</th>{% endif %}{% endfor %}</tr></thead>
+			<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{{ props.name_label or word("Name") }}</th>{% for c in cols %}{% if c %}<th scope="col" role="columnheader">{{ c }}</th>{% endif %}{% endfor %}</tr></thead>
 			<tbody role="rowgroup">
 				{% for r in props.rows %}
 				<tr role="row">
 					<th scope="row" role="rowheader"><span class="stu-c-content-capabilities__name">{% if r.icon %}{{ icon(r.icon, size=24) }}{% endif %}<span>{{ r.name }}{% if r.text %}<small class="{{ hide_m('text') }}">{{ r.text }}</small>{% endif %}</span></span></th>
-					{% for c in cols %}{% if c %}{% set v = r["value_" ~ loop.index] %}<td role="cell"{% if not v %} class="is-empty"{% endif %}><span class="stu-c-content-capabilities__label" aria-hidden="true">{{ c }}</span><span>{{ v or "–" }}</span></td>{% endif %}{% endfor %}
+					{% for c in cols %}{% if c %}{% set v = r["value_" ~ loop.index] %}<td role="cell"{% if not v %} class="is-empty"{% endif %}><span class="stu-c-content-capabilities__label" aria-hidden="true">{{ c }}</span><bdi>{{ v or "–" }}</bdi></td>{% endif %}{% endfor %}
 				</tr>
 				{% endfor %}
 			</tbody>
