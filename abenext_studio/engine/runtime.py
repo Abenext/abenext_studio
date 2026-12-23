@@ -16,6 +16,7 @@ Paths:
   /studio-preview/brand/sample                  the Branding screen's sample page
   /studio-preview/motion/<preset>?options=<json> a live demo of an animation preset
   /studio-preview/template/<id>?page=<key>&record=<slug>  a page of a template package, before installing it
+  /studio-preview/start/draft?page=<key>                 a page of the website the start wizard is preparing
   /studio-preview/template-media/<id>?file=<name>         a picture that template uses
   /studio-preview/media/<asset>?w=<width>       a media library image size (drafts, previews, the shell)
 
@@ -166,6 +167,8 @@ class StudioPreviewRenderer:
 				return self.brand_sample()
 			if kind == "template":
 				return self.template(ident)
+			if kind == "start" and ident == "draft":
+				return self.start()
 			if kind == "template-media":
 				return self.template_media(ident)
 		except frappe.DoesNotExistError:
@@ -238,6 +241,17 @@ class StudioPreviewRenderer:
 		rendered = template_preview.render(
 			pkg, frappe.form_dict.get("page") or "home", frappe.form_dict.get("record")
 		)
+		return _html(rendered) if rendered else _not_found()
+
+	def start(self) -> Response:
+		"""The template with the start wizard's answers so far. Nothing is created."""
+		from abenext_studio.engine import start, template_preview
+
+		pkg = start.current_package() if has_capability("administer") else None
+		if not pkg:
+			return _not_found()
+		form = frappe.form_dict
+		rendered = template_preview.render(pkg, form.get("page") or "home", form.get("record"), start.PREVIEW)
 		return _html(rendered) if rendered else _not_found()
 
 	def template_media(self, template_id: str) -> Response:

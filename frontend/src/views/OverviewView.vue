@@ -67,7 +67,7 @@ const quick = [
 	{ to: "/editor", icon: "PanelsTopLeft", title: "Edit website", text: "Text, images and layout, on the page itself" },
 	{ to: "/pages", icon: "FileText", title: "Manage pages", text: "Pages, addresses and search settings" },
 	{ to: "/branding", icon: "Palette", title: "Edit branding", text: "Logo, colours and fonts" },
-	{ to: "/templates", icon: "LayoutGrid", title: "Explore templates", text: "Elevate, Canvas and Forge" },
+	{ to: "/templates", icon: "LayoutGrid", title: "Explore templates", text: "Complete websites to start from" },
 	{ to: "/media", icon: "Image", title: "Manage images", text: "Uploads, alt text and credits" },
 ];
 </script>
@@ -162,7 +162,8 @@ const quick = [
 							business systems you already use.
 						</p>
 						<div class="ov-welcome__actions">
-							<StudioButton to="/templates" variant="primary" icon="LayoutGrid">Explore templates</StudioButton>
+							<StudioButton v-if="can('administer')" to="/start" variant="primary" icon="WandSparkles">Create my website</StudioButton>
+							<StudioButton to="/templates" :variant="can('administer') ? 'secondary' : 'primary'" icon="LayoutGrid">Explore templates</StudioButton>
 						</div>
 					</div>
 					<div class="ov-preview" aria-hidden="true">

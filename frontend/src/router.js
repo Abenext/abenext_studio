@@ -39,6 +39,7 @@ for (const group of NAV_GROUPS) {
 		});
 	}
 }
+routes.push({ path: "/start", name: "start", component: () => import("./views/StartView.vue"), meta: { title: "Create your website" } });
 // The editor fills the screen, without the shell's menu.
 routes.push({ path: "/editor/:page", name: "editor-page", component: EditorView, props: true, meta: { title: "Visual editor", full: true } });
 routes.push({ path: "/:pathMatch(.*)*", name: "not-found", component: NotFoundView, meta: { title: "Not found" } });

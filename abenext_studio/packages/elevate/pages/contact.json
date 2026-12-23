@@ -29,13 +29,14 @@
    }
   },
   {
-   "key": "intro",
-   "component": "content.rich-text",
-   "variant": "side-heading",
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
    "props": {
     "eyebrow": "Contact",
     "heading": "Let's talk about your business",
-    "body": "<p>Tell us how your business runs today and what you would like to change. We reply within one working day.</p><p><strong>Email:</strong> hello@brightline.example.com<br><strong>Phone:</strong> +1 555 0190</p><p>The enquiry form arrives with the forms milestone; this sample page keeps contact details only.</p>"
+    "lead": "Tell us how your business runs today and what you would like to change.",
+    "button_label": "Send message"
    }
   },
   {
