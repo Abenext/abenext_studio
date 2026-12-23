@@ -14,12 +14,13 @@ const CAPS = [
 	["manage_templates", "Install and manage templates"],
 	["manage_integrations", "Connect ERPNext and other systems"],
 	["administer", "Studio settings, roles and retention"],
+	["manage_enquiries", "Read and answer website enquiries"],
 	["view_analytics", "See the website overview and enquiry counts"],
 ];
 const ROLES = [
 	["Studio Administrator", "Full control of Studio"],
 	["Website Designer", "Pages, sections, layout, style, motion and theme"],
-	["Content Editor", "Text, images and business content, without changing the design"],
+	["Content Editor", "Text, images and business content, without changing the design; answers enquiries"],
 	["Website Publisher", "Publishing, rollback and domains"],
 	["Media Manager", "Uploads and the media library"],
 	["Analytics Viewer", "Read-only overview"],

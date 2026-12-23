@@ -18,11 +18,12 @@ const MenusView = () => import("./views/MenusView.vue");
 
 const BrandingView = () => import("./views/BrandingView.vue");
 
+const EnquiriesView = () => import("./views/EnquiriesView.vue");
 const IntegrationsView = () => import("./views/IntegrationsView.vue");
 const RevisionsView = () => import("./views/RevisionsView.vue");
 const SettingsView = () => import("./views/SettingsView.vue");
 
-const VIEWS = { licence: LicenceView, integrations: IntegrationsView, revisions: RevisionsView, settings: SettingsView, branding: BrandingView, menus: MenusView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
+const VIEWS = { licence: LicenceView, enquiries: EnquiriesView, integrations: IntegrationsView, revisions: RevisionsView, settings: SettingsView, branding: BrandingView, menus: MenusView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
 const NotFoundView = () => import("./views/NotFoundView.vue");
 
 const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];

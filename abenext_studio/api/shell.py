@@ -4,6 +4,7 @@ import frappe
 from frappe.utils import get_fullname
 
 import abenext_studio
+from abenext_studio.api import enquiries
 from abenext_studio.licensing import licence
 from abenext_studio.permissions import get_capabilities, get_studio_roles, require_capability
 
@@ -35,6 +36,7 @@ def build_boot() -> dict:
 	user = frappe.session.user
 	full_name = get_fullname(user)
 	installed = frappe.get_installed_apps()
+	capabilities = get_capabilities(user)
 	return {
 		"user": {
 			"name": user,
@@ -43,7 +45,8 @@ def build_boot() -> dict:
 			"image": frappe.db.get_value("User", user, "user_image") or None,
 		},
 		"roles": get_studio_roles(user),
-		"capabilities": get_capabilities(user),
+		"capabilities": capabilities,
+		"enquiries_new": enquiries.new_count() if capabilities["manage_enquiries"] else 0,
 		"environment": {
 			"studio_version": abenext_studio.__version__,
 			"frappe_version": frappe.__version__,

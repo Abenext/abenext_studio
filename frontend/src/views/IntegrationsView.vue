@@ -90,7 +90,7 @@ const analyticsState = computed(() => {
 				<p class="sc-text">
 					<template v-if="data.enquiries.total">
 						{{ plural(data.enquiries.total, "enquiry", "enquiries") }} so far, {{ data.enquiries.recent }} in the last 30 days. The last one came {{ timeAgo(data.enquiries.last) }}.
-						<a href="/app/studio-enquiry" target="_blank" rel="noopener">Open enquiries</a>
+						<RouterLink to="/enquiries">Open enquiries</RouterLink>
 					</template>
 					<template v-else>No enquiries yet.</template>
 					Every enquiry is saved here first, whatever happens to the email or ERPNext.

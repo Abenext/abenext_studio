@@ -4,6 +4,13 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (enquiries)
+- Enquiries screen: read, search, reply, set a status, add notes, sort out spam, delete and export. The menu shows how
+  many are new, and the Overview shows numbers (R82).
+
+### Changed (enquiries)
+- The Analytics Viewer role no longer reads visitors' messages, only numbers (R82).
+
 ### Added (revision history, settings, integrations)
 - Revision history: versions of pages, header and footer, menus, design, business details and content. Compare with the
   draft in plain words, preview a page version and put one back. Publications are there too (R78).

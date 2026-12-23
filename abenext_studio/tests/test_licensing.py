@@ -43,6 +43,9 @@ ALLOWED_READ_ONLY = {
 	"publish.check": "checks only",
 	"publish.set_public_routing": "what the site serves stays the owner's choice",
 	"forms.submit_enquiry": "visitors' messages always arrive",
+	"enquiries.set_status": "visitors can always be answered",
+	"enquiries.save_notes": "visitors can always be answered",
+	"enquiries.delete_enquiry": "personal data can always be deleted",
 	"licence.activate": "the way back",
 	"licence.check": "the way back",
 	"licence.refresh_if_due": "the way back",
@@ -246,6 +249,17 @@ class TestViewOnly(PublishingCase):
 		self.assertEqual(set(data["can"].values()), {False})
 		editor.render_draft(page, json.dumps(data["page"]["sections"]))
 		self.refused(pages_api.save_page, page, data["page"]["draft_rev"], {"title": "x"})
+
+	def test_visitors_can_still_be_answered(self):
+		from abenext_studio.api import enquiries
+
+		name = frappe.get_doc(
+			{"doctype": "Studio Enquiry", "full_name": "Sara", "email": "sara@example.com", "message": "Hello"}
+		).insert().name
+		self.expire()
+		self.assertEqual(enquiries.set_status(name, "Contacted")["enquiry"]["status"], "Contacted")
+		self.assertEqual(enquiries.save_notes(name, "Called", "")["enquiry"]["notes"], "Called")
+		enquiries.delete_enquiry(name)
 
 	def test_viewing_and_serving_choice_still_work(self):
 		self.publish()
