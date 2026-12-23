@@ -1,7 +1,7 @@
 // Steps and helpers of the start wizard.
 export const STEPS = [
-	{ key: "business", label: "Business", title: "Tell us about the business", lead: "This appears on the website. You can change everything later." },
 	{ key: "template", label: "Template", title: "Choose a template", lead: "A complete website with sample content, ready to make your own." },
+	{ key: "business", label: "Business", title: "Tell us about the business", lead: "This appears on the website. You can change everything later." },
 	{ key: "look", label: "Look", title: "Make it yours", lead: "Add the logo and one colour. Studio works out the rest, so text stays easy to read." },
 	{ key: "parts", label: "Parts", title: "What should the website have?", lead: "Turn off what you don't need. Menus and buttons follow." },
 	{ key: "review", label: "Review", title: "Ready to create", lead: "This makes a draft. Nothing is public until you publish." },

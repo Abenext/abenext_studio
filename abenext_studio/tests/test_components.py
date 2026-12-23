@@ -28,6 +28,11 @@ from abenext_studio.tests.test_data_model import StudioTestCase, attempt, reset_
 ENGINE_COMPONENTS = frappe.get_app_path("abenext_studio", "components")
 ENGINE_PRESETS = frappe.get_app_path("abenext_studio", "motion", "presets")
 EXPECTED_COMPONENTS = {
+	"collection.product-detail",
+	"collection.products",
+	"content.ticker",
+	"hero.collage",
+	"media.gallery",
 	"site.header", "site.footer", "hero.split", "features.grid", "cards.list", "cta.band",
 	"content.rich-text", "content.stats", "media.image", "collection.cards", "collection.detail",
 	"nav.header-mega", "nav.footer-columns", "timeline.progress", "content.split-list",

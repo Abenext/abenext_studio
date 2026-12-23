@@ -266,7 +266,7 @@ def create_detail_page(key: str, route: str | None = None) -> dict:
 				sections.append(row)
 			elif landmark == "contentinfo":
 				chrome_after.append(row)
-	detail = reg.latest("collection.detail")
+	detail = reg.latest("collection.product-detail" if key == "studio.product" else "collection.detail")
 	if not detail:
 		frappe.throw(_("The Record details component isn't installed."))
 	row = detail.default_section()
@@ -278,6 +278,9 @@ def create_detail_page(key: str, route: str | None = None) -> dict:
 	if listing:
 		props["back"] = {"type": "page", "page": listing}
 		props["back_label"] = _("All {0}").format(ct["plural_label"].lower())
+	contact = frappe.db.get_value("Studio Page", {"website": website.name, "route": "/contact"}, "name")
+	if props.get("cta") and contact:
+		props["cta"] = {**props["cta"], "target": {"type": "page", "page": contact}}
 	row["props"] = json.dumps(props, sort_keys=True)
 	for f in ("style", "animation"):
 		row[f] = json.dumps(row.get(f) or {}, sort_keys=True) if row.get(f) else None

@@ -1,6 +1,6 @@
 {
 	"id": "nav.footer-columns",
-	"version": "1.1.1",
+	"version": "1.1.2",
 	"name": "Footer with columns",
 	"category": "site",
 	"description": "Logo or name, a short description, columns of links from the website's Footer menu (each top-level item with links becomes a column), contact details and social links.",

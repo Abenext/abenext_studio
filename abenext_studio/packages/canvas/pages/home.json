@@ -1,0 +1,270 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_title": "Papaya Print House · Printed the way you meant it",
+ "seo_description": "Sample print shop website.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Papaya Print House",
+    "cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Printed to order",
+    "heading": "Your idea.",
+    "accent": "On everything.",
+    "lead": "T-shirts, mugs, bags and posters with your own design, for one person or the whole team.",
+    "primary_cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    },
+    "points": [
+     "See it before we print",
+     "Small and large orders"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:tshirt-sun.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:mug-word.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:tote-flower.webp"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "key": "words",
+   "component": "content.ticker",
+   "props": {
+    "words": [
+     "T-shirts",
+     "Hoodies",
+     "Caps",
+     "Mugs",
+     "Cotton bags",
+     "Stickers",
+     "Posters"
+    ],
+    "icon": "star"
+   }
+  },
+  {
+   "key": "products",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "products",
+   "props": {
+    "eyebrow": "Products",
+    "heading": "Pick a favourite, make it yours",
+    "collection": "studio.product",
+    "limit": 6,
+    "show_filter": true,
+    "all_label": "Everything",
+    "link_label": "View",
+    "more": {
+     "label": "All products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   }
+  },
+  {
+   "key": "methods",
+   "component": "features.grid",
+   "anchor": "methods",
+   "props": {
+    "eyebrow": "How we print",
+    "heading": "The right print for each piece",
+    "items": [
+     {
+      "icon": "palette",
+      "title": "Screen print",
+      "text": "Strong, lasting colours. Best for larger orders with few colours."
+     },
+     {
+      "icon": "layers",
+      "title": "Digital transfer",
+      "text": "Photos and fine detail, from a single piece."
+     },
+     {
+      "icon": "scissors",
+      "title": "Embroidery",
+      "text": "Stitched logos for caps, polo shirts and workwear."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt",
+    "columns": "3"
+   }
+  },
+  {
+   "key": "how",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "how",
+   "props": {
+    "eyebrow": "How it works",
+    "heading": "From idea to doorstep",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Tell us your idea",
+      "text": "A sketch, a logo file or a few words. Add how many you need and when."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "See it first",
+      "text": "You get a picture of the finished piece and a price before anything is made."
+     },
+     {
+      "icon": "printer",
+      "title": "We make it",
+      "text": "Once you agree, your order goes to print."
+     },
+     {
+      "icon": "package",
+      "title": "It reaches you",
+      "text": "Collect it, or have it delivered."
+     }
+    ]
+   }
+  },
+  {
+   "key": "gallery",
+   "component": "media.gallery",
+   "variant": "mosaic",
+   "anchor": "gallery",
+   "props": {
+    "eyebrow": "Gallery",
+    "heading": "Off the press",
+    "lead": "Sample pictures. Show your own finished work here.",
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:printing.webp"
+      },
+      "caption": "Pulled by hand"
+     },
+     {
+      "image": {
+       "asset": "media:hoodie-word.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:poster-open-day.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:stickers.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:cap-bolt.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:team-shirts.webp"
+      },
+      "caption": "One design, many colours"
+     },
+     {
+      "image": {
+       "asset": "media:mug-flower.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:tshirt-shapes.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:tote-shapes.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:hoodie-bolt.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Have an idea? Send it over.",
+    "text": "A sketch or a sentence is enough to start.",
+    "primary_cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Papaya Print House prints clothing, gifts and paper in small and large numbers. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

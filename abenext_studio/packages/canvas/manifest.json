@@ -1,0 +1,98 @@
+{
+ "format": "abenext-studio-template",
+ "format_version": 1,
+ "id": "canvas",
+ "name": "Canvas",
+ "version": "0.1.0",
+ "summary": "A bold, colourful website for print shops, makers and small brands: picture collage, products with categories and their own pages, how ordering works, and quote requests that name the product.",
+ "author": {
+  "name": "Abenext",
+  "url": "https://abenext.com"
+ },
+ "licence": {
+  "type": "commercial",
+  "tier": "premium",
+  "file": "LICENCE.md"
+ },
+ "categories": [
+  "shop",
+  "printing",
+  "retail"
+ ],
+ "motion_level": "medium",
+ "status": "concept",
+ "engine": ">=1.0.0 <2.0.0",
+ "requires": {
+  "components": {
+   "nav.header-mega": "^1.0.0",
+   "nav.footer-columns": "^1.0.0",
+   "hero.collage": "^1.0.0",
+   "hero.page": "^1.0.0",
+   "content.ticker": "^1.0.0",
+   "collection.products": "^1.0.0",
+   "collection.product-detail": "^1.0.0",
+   "media.gallery": "^1.0.0",
+   "timeline.progress": "^1.0.0",
+   "features.grid": "^1.0.0",
+   "content.faq": "^1.0.0",
+   "cta.band": "^1.0.0",
+   "form.enquiry": "^1.2.0"
+  },
+  "presets": {
+   "reveal": "^1.0.0",
+   "hover-lift": "^1.0.0",
+   "marquee": "^1.0.0"
+  },
+  "content_types": [
+   "studio.product"
+  ]
+ },
+ "pages": [
+  "home",
+  "products",
+  "product-detail",
+  "how-it-works",
+  "contact"
+ ],
+ "sample": {
+  "short_name": "Papaya",
+  "description": "Papaya Print House prints clothing, gifts and paper in small and large numbers. This is sample content: replace it with your own."
+ },
+ "parts": [
+  {
+   "key": "words",
+   "label": "Moving word band",
+   "description": "What you make, passing by below the first screen",
+   "sections": [
+    "home:words"
+   ]
+  },
+  {
+   "key": "methods",
+   "label": "Ways you make it",
+   "description": "Your techniques or materials, in short cards",
+   "sections": [
+    "home:methods"
+   ]
+  },
+  {
+   "key": "how",
+   "label": "How ordering works",
+   "description": "The steps from idea to delivery, with a page of questions and answers",
+   "pages": [
+    "how-it-works"
+   ],
+   "sections": [
+    "home:how"
+   ]
+  },
+  {
+   "key": "gallery",
+   "label": "Picture gallery",
+   "description": "Finished work in large and small tiles",
+   "sections": [
+    "home:gallery"
+   ]
+  }
+ ]
+}

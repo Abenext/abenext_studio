@@ -78,7 +78,7 @@ class TestStart(StudioTestCase):
 
 	def test_closing_and_continuing(self):
 		first = api.get_start()
-		self.assertEqual((first["state"]["rev"], first["state"]["step"], first["has_website"]), (0, "business", False))
+		self.assertEqual((first["state"]["rev"], first["state"]["step"], first["has_website"]), (0, "template", False))
 		self.answer("business", {"name": "  Maple   Bakery "}, go_to="template")
 		again = api.get_start()["state"]
 		self.assertEqual((again["step"], again["data"]["business"]["name"]), ("template", "Maple Bakery"))
@@ -134,7 +134,12 @@ class TestStart(StudioTestCase):
 	# ---------------------------------------------------------------- applying them
 
 	def test_every_choice_of_parts_gives_a_valid_website(self):
-		pkg = packages.load("elevate")
+		for template in ("elevate", "canvas"):
+			self.every_choice(template)
+
+	def every_choice(self, template):
+		pkg = packages.load(template)
+		sample = pkg["manifest"]["sample"]["short_name"]
 		keys = [p["key"] for p in pkg["manifest"]["parts"]]
 		for n in range(len(keys) + 1):
 			for off in itertools.combinations(keys, n):
@@ -145,11 +150,14 @@ class TestStart(StudioTestCase):
 				if n in (0, 1, len(keys)):
 					for page in out["pages"]:
 						ctx_page = template_preview.render(out, page)
-						self.assertNotIn("Brightline", ctx_page.html, (off, page))
-		self.assertEqual(packages.load("elevate"), pkg, "the template itself isn't changed")
+						self.assertNotIn(sample, ctx_page.html, (off, page))
+		self.assertEqual(packages.load(template), pkg, "the template itself isn't changed")
 
 	def test_long_names_fit_everywhere(self):
-		pkg = packages.load("elevate")
+		for template in ("elevate", "canvas"):
+			self.long_names(packages.load(template))
+
+	def long_names(self, pkg):
 		for name in ("W" * 60, "Khan, Sons & Partners International", "The Very Long Name Of A Family Business In Springfield Ltd.", "Al"):
 			long = {k: "d" * n for k, n in start.LIMITS.items() if k in ("tagline", "description")}
 			report = packages.check(start.personalise(pkg, {"business": {**BUSINESS, **long, "name": name}}))

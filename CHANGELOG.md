@@ -4,6 +4,15 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Canvas)
+- Canvas, a bold template for print shops, makers and small brands (concept), with products and a page for each product.
+- Products collection: category, price text, pictures, choices. "Ask for a quote" puts the product's name in the enquiry.
+- Sections: hero with a picture collage, moving word band, products with categories, product page, picture gallery.
+- The template library and the start wizard show a picture of each template; the wizard asks for the template first.
+
+### Fixed (footer)
+- Long email addresses in the footer wrap instead of widening the page on small laptops.
+
 ### Added (start wizard)
 - Create a website in five steps: business details, template, logo and colour, parts, review. A live preview shows the
   result all along, answers are kept when the wizard is closed, and the outcome is a draft (R85). With ERPNext, the

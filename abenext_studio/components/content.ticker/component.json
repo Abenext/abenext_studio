@@ -1,0 +1,91 @@
+{
+	"id": "content.ticker",
+	"version": "1.0.0",
+	"name": "Moving word band",
+	"category": "content",
+	"description": "A band of short words that moves slowly across the page, such as what you make. It stands still for visitors who prefer less motion.",
+	"tags": [
+		"words",
+		"band",
+		"marquee"
+	],
+	"variants": [
+		{
+			"id": "band",
+			"name": "Coloured band"
+		},
+		{
+			"id": "outline",
+			"name": "Lines above and below"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"words"
+		],
+		"properties": {
+			"words": {
+				"type": "array",
+				"minItems": 2,
+				"maxItems": 14,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Words",
+				"items": {
+					"type": "string",
+					"maxLength": 40
+				}
+			},
+			"icon": {
+				"$ref": "studio://icon",
+				"x-role": "design",
+				"x-widget": "icon",
+				"title": "Sign between the words"
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"size": {
+				"enum": [
+					"regular",
+					"large"
+				],
+				"default": "regular",
+				"title": "Size"
+			}
+		}
+	},
+	"animations": {
+		"targets": {
+			"words": {
+				"label": "Words",
+				"kind": "group",
+				"allowed": [
+					"marquee",
+					"none"
+				],
+				"default": "marquee"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none"
+	},
+	"defaults": {
+		"variant": "band",
+		"props": {
+			"words": [
+				"First thing",
+				"Second thing",
+				"Third thing",
+				"Fourth thing"
+			],
+			"icon": "star"
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}

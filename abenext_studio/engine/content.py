@@ -79,7 +79,7 @@ MAX_LIST_FIELDS = 8
 STANDARD_DEFINITIONS = os.path.join(
 	os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content_types"
 )
-STANDARD_ORDER = ("studio.service", "studio.industry", "studio.case-study")
+STANDARD_ORDER = ("studio.service", "studio.industry", "studio.case-study", "studio.product")
 
 ROLE_PERMISSIONS = (
 	(STUDIO_ADMINISTRATOR, dict(read=1, write=1, create=1, delete=1, export=1, import_=1, report=1)),

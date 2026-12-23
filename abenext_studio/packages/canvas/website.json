@@ -1,0 +1,14 @@
+{
+ "website_name": "Papaya Print House",
+ "company_name": "Papaya Print House",
+ "tagline": "Printed the way you meant it",
+ "contact_email": "hello@papaya.example.com",
+ "contact_phone": "+1 555 0142",
+ "address": "18 Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/papaya/instagram"
+  }
+ ]
+}

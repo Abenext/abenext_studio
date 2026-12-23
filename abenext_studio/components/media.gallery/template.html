@@ -1,0 +1,16 @@
+{% set pics = (props.pictures or []) | selectattr("image") | selectattr("image.src") | list %}
+<div class="stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-media-gallery__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		<ul class="stu-c-media-gallery__list" role="list" {{ anim("pictures") }}>
+			{% for p in pics %}<li data-stu-item><figure>{{ img(p.image, "stu-c-media-gallery__img", sizes="(min-width: 900px) 50vw, 100vw") }}{% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}</figure></li>{% endfor %}
+		</ul>
+		{% if props.more and props.more.label and link(props.more.target) %}<div class="stu-c-media-gallery__more"><a class="stu-btn stu-btn--secondary" {{ link_attrs(props.more.target) }}>{{ props.more.label }}{{ icon("arrow-right") }}</a></div>{% endif %}
+	</div>
+</div>

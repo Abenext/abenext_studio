@@ -1,0 +1,76 @@
+{
+ "key": "products",
+ "title": "Products",
+ "route": "/products",
+ "status": "Included",
+ "seo_description": "Sample products page.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Papaya Print House",
+    "cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "Products",
+    "heading": "Everything we print on",
+    "lead": "Choose a product, then tell us what goes on it."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 48,
+    "show_filter": true,
+    "all_label": "Everything",
+    "link_label": "View"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Have an idea? Send it over.",
+    "text": "A sketch or a sentence is enough to start.",
+    "primary_cta": {
+     "label": "Get a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Papaya Print House prints clothing, gifts and paper in small and large numbers. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

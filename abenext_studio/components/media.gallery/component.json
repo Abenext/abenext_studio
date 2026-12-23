@@ -1,0 +1,206 @@
+{
+	"id": "media.gallery",
+	"version": "1.0.0",
+	"name": "Picture gallery",
+	"category": "media",
+	"description": "Pictures in a lively pattern of large and small tiles, each with an optional caption. For finished work, a workshop or an event.",
+	"tags": [
+		"gallery",
+		"pictures",
+		"portfolio"
+	],
+	"variants": [
+		{
+			"id": "mosaic",
+			"name": "Large and small tiles"
+		},
+		{
+			"id": "even",
+			"name": "Equal tiles"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"pictures"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 120,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"pictures": {
+				"type": "array",
+				"minItems": 1,
+				"maxItems": 12,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Pictures",
+				"items": {
+					"type": "object",
+					"required": [
+						"image"
+					],
+					"properties": {
+						"image": {
+							"$ref": "studio://image",
+							"x-widget": "image",
+							"title": "Picture"
+						},
+						"caption": {
+							"type": "string",
+							"maxLength": 100,
+							"x-widget": "text",
+							"title": "Caption"
+						}
+					}
+				}
+			},
+			"more": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Button below the pictures"
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "default",
+				"title": "Background"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"lead": "Introduction"
+		}
+	},
+	"animations": {
+		"targets": {
+			"intro": {
+				"label": "Introduction entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"pictures": {
+				"label": "Pictures",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h2"
+		]
+	},
+	"defaults": {
+		"variant": "mosaic",
+		"props": {
+			"eyebrow": "Our work",
+			"heading": "Made here",
+			"pictures": [
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					},
+					"caption": "A short caption"
+				},
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					}
+				},
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					}
+				},
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					}
+				},
+				{
+					"image": {
+						"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+						"alt": "",
+						"decorative": true,
+						"width": 1200,
+						"height": 800
+					}
+				}
+			]
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}

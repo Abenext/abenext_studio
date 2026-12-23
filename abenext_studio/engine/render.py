@@ -36,7 +36,7 @@ from markupsafe import Markup, escape
 from abenext_studio.engine import blocks, fonts
 from abenext_studio.engine import schema as S
 from abenext_studio.engine.icons import icon_names, render_icon
-from abenext_studio.engine.registry import NONE_PRESET, Component, get_registry
+from abenext_studio.engine.registry import DETAIL_COMPONENTS, NONE_PRESET, Component, get_registry
 from abenext_studio.engine.sanitize import is_public_image, is_safe_url, sanitize_rich_text
 from abenext_studio.engine.theme import default_tokens
 
@@ -966,7 +966,7 @@ def render_component_demo(
 	if variant in component.variant_ids:
 		row["variant"] = variant
 	row["section_id"] = "s_demo"
-	if component.id == "collection.detail":
+	if component.id in DETAIL_COMPONENTS:
 		ctx.record = ctx.sample_item(0)
 	elif component.id == "collection.cards" and not website:
 		ctx.demo = True

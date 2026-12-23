@@ -262,7 +262,8 @@ onBeforeUnmount(() => {
 							<li v-for="t in info.templates" :key="t.id">
 								<label :class="{ 'is-on': form.template.id === t.id, 'is-off': !t.installable }">
 									<input v-model="form.template.id" type="radio" name="template" :value="t.id" :disabled="!t.installable" />
-									<span class="st-swatch" aria-hidden="true" :style="{ background: `linear-gradient(135deg, ${(t.swatches || {})['surface-dark'] || '#0b1530'}, ${(t.swatches || {}).brand || '#4f46e5'})` }"></span>
+									<img v-if="t.thumbnail" class="st-swatch" :src="t.thumbnail" alt="" width="960" height="600" />
+									<span v-else class="st-swatch" aria-hidden="true" :style="{ background: `linear-gradient(135deg, ${(t.swatches || {})['surface-dark'] || '#0b1530'}, ${(t.swatches || {}).brand || '#4f46e5'})` }"></span>
 									<span><b>{{ t.name }}</b><small>{{ t.summary }}</small><small v-if="!t.installable" class="st-why">{{ [...(t.errors || []), ...(t.missing || [])][0] || "Concept: it can be previewed but not used yet." }}</small></span>
 								</label>
 							</li>
@@ -347,10 +348,10 @@ onBeforeUnmount(() => {
 .st-colours button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--stu-navy); }
 .st-reset { margin-top: 8px; font-size: 13px; }
 .st-templates, .st-parts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.st-templates label { display: grid; grid-template-columns: auto 64px 1fr; gap: 14px; align-items: center; padding: 14px; border: 1.5px solid var(--stu-border); border-radius: 12px; cursor: pointer; }
+.st-templates label { display: grid; grid-template-columns: auto 132px 1fr; gap: 14px; align-items: center; padding: 14px; border: 1.5px solid var(--stu-border); border-radius: 12px; cursor: pointer; }
 .st-templates .is-on { border-color: var(--stu-action); }
 .st-templates .is-off { cursor: not-allowed; }
-.st-swatch { width: 64px; height: 48px; border-radius: 8px; }
+.st-swatch { display: block; width: 132px; height: 82px; border: 1px solid var(--stu-border); border-radius: 8px; object-fit: cover; object-position: top; }
 small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--stu-text-2); }
 .st-why { color: var(--stu-warning); }
 .st-parts li > label, .st-parts li:first-child { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--stu-border); border-radius: 12px; }
@@ -376,6 +377,9 @@ small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; font
 }
 @media (max-width: 640px) {
 	.st-form { padding: 18px; }
+	.st-templates label { grid-template-columns: auto 1fr; }
+	.st-swatch { grid-column: 2; }
+	.st-templates label > :last-child { grid-column: 1 / -1; }
 	.st-two { grid-template-columns: minmax(0, 1fr); }
 	.st-steps span { display: none; }
 	.st-steps .is-now span { display: inline; }
