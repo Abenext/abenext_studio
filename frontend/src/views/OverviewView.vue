@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { call } from "@/lib/api";
-import { boot, refreshBoot } from "@/lib/boot";
+import { boot, can, refreshBoot } from "@/lib/boot";
 import { timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
@@ -202,6 +202,12 @@ const quick = [
 						<StudioBadge :tone="CHECK_TONE[c.state]">{{ CHECK_LABEL[c.state] }}</StudioBadge>
 					</li>
 				</ul>
+			</StudioCard>
+			<StudioCard v-if="overview && overview.enquiries" title="Enquiries" class="ov-analytics">
+				<p class="ov-analytics__text">
+					<b>{{ overview.enquiries.new }} new</b>, {{ overview.enquiries.recent }} in the last 30 days.
+					<RouterLink v-if="can('manage_enquiries')" to="/enquiries">Open enquiries</RouterLink>
+				</p>
 			</StudioCard>
 			<StudioCard v-if="overview && overview.analytics" title="Analytics" class="ov-analytics">
 				<p v-if="overview.analytics.configured" class="ov-analytics__text">

@@ -8,6 +8,7 @@ const empty = {
 	roles: [],
 	capabilities: {},
 	environment: {},
+	enquiries_new: 0,
 	website: { exists: false, data_model_available: false },
 };
 

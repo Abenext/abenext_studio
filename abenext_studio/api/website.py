@@ -7,10 +7,11 @@ import frappe
 from frappe import _
 from frappe.utils import get_fullname
 
+from abenext_studio.api import enquiries
 from abenext_studio.api._util import get_website_name, only_keys, parse
 from abenext_studio.engine import analytics, robots, seo
 from abenext_studio.engine.revisions import cas_save
-from abenext_studio.permissions import require_capability
+from abenext_studio.permissions import has_capability, require_capability
 
 WEBSITE_FIELDS = (
 	"website_name", "company_name", "tagline", "country", "contact_email", "contact_phone", "whatsapp",
@@ -160,6 +161,7 @@ def get_overview() -> dict:
 			"menus": frappe.db.count("Studio Menu", {"website": name}),
 		},
 		"checklist": checklist(doc),
+		"enquiries": enquiries.summary() if has_capability("view_analytics") or has_capability("manage_enquiries") else None,
 		"analytics": analytics.describe(analytics.settings_of(doc)),
 	}
 
