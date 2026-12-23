@@ -1,0 +1,25 @@
+{% set cols = [props.column_1, props.column_2, props.column_3] %}
+<div class="stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-content-capabilities__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" id="{{ section.id }}-t" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		<table class="stu-c-content-capabilities__table" role="table"{% if props.heading %} aria-labelledby="{{ section.id }}-t"{% endif %}>
+			<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">{{ props.name_label or "Name" }}</th>{% for c in cols %}{% if c %}<th scope="col" role="columnheader">{{ c }}</th>{% endif %}{% endfor %}</tr></thead>
+			<tbody role="rowgroup">
+				{% for r in props.rows %}
+				<tr role="row">
+					<th scope="row" role="rowheader"><span class="stu-c-content-capabilities__name">{% if r.icon %}{{ icon(r.icon, size=24) }}{% endif %}<span>{{ r.name }}{% if r.text %}<small class="{{ hide_m('text') }}">{{ r.text }}</small>{% endif %}</span></span></th>
+					{% for c in cols %}{% if c %}{% set v = r["value_" ~ loop.index] %}<td role="cell"{% if not v %} class="is-empty"{% endif %}><span class="stu-c-content-capabilities__label" aria-hidden="true">{{ c }}</span><span>{{ v or "–" }}</span></td>{% endif %}{% endfor %}
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+		{% if props.note %}<p class="stu-c-content-capabilities__note">{{ props.note }}</p>{% endif %}
+		{% if props.more and props.more.label and link(props.more.target) %}<div class="stu-c-content-capabilities__more"><a class="stu-btn stu-btn--secondary" {{ link_attrs(props.more.target) }}>{{ props.more.label }}{{ icon("arrow-right") }}</a></div>{% endif %}
+	</div>
+</div>

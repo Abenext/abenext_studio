@@ -1,0 +1,14 @@
+{
+ "website_name": "Tarnwell Engineering",
+ "company_name": "Tarnwell Engineering",
+ "tagline": "Parts you can build on",
+ "contact_email": "sales@tarnwell.example",
+ "contact_phone": "+1 555 0176",
+ "address": "Unit 6, Example Works, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/tarnwell/linkedin"
+  }
+ ]
+}

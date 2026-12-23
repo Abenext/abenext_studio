@@ -21,7 +21,8 @@ content can live outside the product (C5).
 
 A template can name its optional ``parts`` (pages, sections and collections someone may leave out) and what is
 ``sample`` text about the fictional business: its short name, its description, and ``claims`` such as "120+ projects",
-which must never end up beside a real business's name. The start wizard uses both (engine/start.py).
+which must never end up beside a real business's name, and ``placeholders``, sample values such as a machine's size with
+the request that takes their place ("Add your size"). The start wizard uses both (engine/start.py).
 
 "Create website from package" works only on a site without a Studio website (one website per site, D6). It
 runs step by step, records every created record, and on any failure removes what it created, so a failed
@@ -258,6 +259,9 @@ def _check_parts(m: dict, pkg: dict) -> list[str]:
 			s.get("key") == section and prop in (s.get("props") or {}) for s in (pkg["pages"][page] or {}).get("sections") or []
 		):
 			errors.append(_("The sample claim {0} isn't in the template.").format(claim))
+	placeholders = (m.get("sample") or {}).get("placeholders") or {}
+	if not isinstance(placeholders, dict) or not all(isinstance(v, str) and v for kv in placeholders.items() for v in kv):
+		errors.append(_("Sample placeholders must pair a sample text with what replaces it."))
 	return errors
 
 

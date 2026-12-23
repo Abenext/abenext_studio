@@ -1,0 +1,25 @@
+<div class="stu-section-y stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.eyebrow or props.heading or props.lead %}
+		<div class="stu-c-content-picture-rows__intro" {{ anim("intro") }}>
+			{% if props.eyebrow %}<p class="stu-eyebrow" data-stu-item>{{ props.eyebrow }}</p>{% endif %}
+			{% if props.heading %}<{{ section.heading }} class="stu-h2" data-stu-item>{{ props.heading }}</{{ section.heading }}>{% endif %}
+			{% if props.lead %}<p class="stu-lead {{ hide_m('lead') }}" data-stu-item>{{ props.lead }}</p>{% endif %}
+		</div>
+		{% endif %}
+		{% set tag = "h3" if props.heading else "h2" %}
+		<{{ "ol" if style.numbers else "ul" }} class="stu-c-content-picture-rows__list" role="list" {{ anim("rows") }}>
+			{% for r in props.rows %}
+			<li class="{% if not (r.image and r.image.src) %}is-plain{% endif %}" data-stu-item>
+				{% if r.image and r.image.src %}<div class="stu-c-content-picture-rows__media">{{ img(r.image, "stu-c-content-picture-rows__img", sizes="(min-width: 900px) 50vw, 100vw") }}</div>{% endif %}
+				<div class="stu-c-content-picture-rows__text">
+					{% if style.numbers %}<span class="stu-c-content-picture-rows__n" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>{% endif %}
+					<{{ tag }} class="stu-h3">{{ r.title }}</{{ tag }}>
+					{% if r.text %}<p>{{ r.text }}</p>{% endif %}
+					{% if r.link and r.link.label and link(r.link.target) %}<a class="stu-c-content-picture-rows__link" {{ link_attrs(r.link.target) }}>{{ r.link.label }}{{ icon("arrow-right", size=18) }}</a>{% endif %}
+				</div>
+			</li>
+			{% endfor %}
+		</{{ "ol" if style.numbers else "ul" }}>
+	</div>
+</div>

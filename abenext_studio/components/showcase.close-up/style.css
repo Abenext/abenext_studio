@@ -1,0 +1,18 @@
+.stu-c-showcase-close-up__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.stu-c-showcase-close-up--v-picture-right .stu-c-showcase-close-up__picture { order: 2; }
+.stu-c-showcase-close-up__picture { position: relative; overflow: hidden; border-radius: var(--stu-r-lg); background: var(--stu-surface-alt); }
+.stu-c-showcase-close-up__img { display: block; width: 100%; height: auto; }
+.stu-c-showcase-close-up__picture > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stu-c-showcase-close-up__ring { fill: var(--stu-brand); opacity: 0.25; transition: opacity 200ms; }
+.stu-c-showcase-close-up__dot { fill: var(--stu-brand); stroke: var(--stu-brand-on); stroke-width: 3; }
+.stu-c-showcase-close-up__picture text { fill: var(--stu-brand-on); font-family: var(--stu-font-heading); font-weight: 700; }
+.stu-c-showcase-close-up__picture .is-on .stu-c-showcase-close-up__ring { opacity: 0.75; }
+.stu-c-showcase-close-up__text { display: grid; gap: 26px; }
+.stu-c-showcase-close-up__intro { display: grid; gap: 12px; }
+.stu-c-showcase-close-up__points { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--stu-border-strong); }
+.stu-c-showcase-close-up__points li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--stu-border-strong); }
+.stu-c-showcase-close-up__points b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--stu-r-sm); background: var(--stu-brand); color: var(--stu-brand-on); font-family: var(--stu-font-heading); font-size: var(--stu-fs-small); }
+.stu-c-showcase-close-up__points h3 { margin: 0; padding-top: 4px; }
+.stu-c-showcase-close-up__points p { margin: 4px 0 0; font-size: var(--stu-fs-small); }
+@media (max-width: 899.98px) { .stu-c-showcase-close-up__grid { grid-template-columns: minmax(0, 1fr); } .stu-c-showcase-close-up--v-picture-right .stu-c-showcase-close-up__picture { order: 0; } }
+@media (prefers-reduced-motion: reduce) { .stu-c-showcase-close-up__ring { transition: none; } }

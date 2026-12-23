@@ -1,0 +1,79 @@
+{
+ "key": "products",
+ "title": "Products",
+ "route": "/products",
+ "status": "Included",
+ "seo_description": "Sample products page.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Tarnwell Engineering",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "Products",
+    "heading": "Standard parts, and yours",
+    "lead": "Order these as they are, or send a drawing and we'll make your version."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 48,
+    "show_filter": true,
+    "all_label": "All parts",
+    "link_label": "Details"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Send us your drawing.",
+    "text": "Add the material and the number of parts, and we'll come back with a price.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tarnwell Engineering makes machined and cast parts for builders of machines. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

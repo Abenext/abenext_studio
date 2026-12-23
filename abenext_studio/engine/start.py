@@ -281,6 +281,7 @@ def _put_business(pkg: dict, b: dict):
 		pkg["pages"]["home"]["seo_description"] = b["description"]
 	names = {was.get("website_name"): b["name"], was.get("company_name"): b["name"], sample.get("short_name"): _short(b["name"])}
 	names = {k: v for k, v in names.items() if k}
+	placeholders = sample.get("placeholders") or {}
 	pattern = re.compile("|".join(re.escape(k) for k in sorted(names, key=len, reverse=True))) if names else None
 
 	def put(value):
@@ -292,6 +293,8 @@ def _put_business(pkg: dict, b: dict):
 			return value
 		if b.get("description") and value == sample.get("description"):
 			return b["description"]
+		if value in placeholders:
+			return placeholders[value]
 		if not pattern:
 			return value
 		rich = "</" in value  # the package's own HTML: the name must stay text in it

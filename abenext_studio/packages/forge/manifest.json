@@ -1,0 +1,113 @@
+{
+ "format": "abenext-studio-template",
+ "format_version": 1,
+ "id": "forge",
+ "name": "Forge",
+ "version": "0.1.0",
+ "summary": "A solid, technical website for manufacturers and engineering companies: drawing-paper hero, products with specifications, a capabilities table, a close-up with numbered details, and quote requests that name the part.",
+ "author": {
+  "name": "Abenext",
+  "url": "https://abenext.com"
+ },
+ "licence": {
+  "type": "commercial",
+  "tier": "premium",
+  "file": "LICENCE.md"
+ },
+ "categories": [
+  "manufacturing",
+  "engineering",
+  "b2b"
+ ],
+ "motion_level": "low",
+ "status": "concept",
+ "engine": ">=1.0.0 <2.0.0",
+ "requires": {
+  "components": {
+   "nav.header-mega": "^1.0.0",
+   "nav.footer-columns": "^1.0.0",
+   "hero.blueprint": "^1.0.0",
+   "hero.page": "^1.0.0",
+   "collection.products": "^1.0.0",
+   "collection.product-detail": "^1.0.0",
+   "collection.cards": "^1.0.0",
+   "content.capabilities": "^1.0.0",
+   "content.picture-rows": "^1.0.0",
+   "content.faq": "^1.0.0",
+   "showcase.close-up": "^1.0.0",
+   "cta.band": "^1.0.0",
+   "form.enquiry": "^1.2.0"
+  },
+  "presets": {
+   "reveal": "^1.0.0",
+   "hover-lift": "^1.0.0"
+  },
+  "content_types": [
+   "studio.product",
+   "studio.industry"
+  ]
+ },
+ "pages": [
+  "home",
+  "products",
+  "product-detail",
+  "capabilities",
+  "contact"
+ ],
+ "sample": {
+  "short_name": "Tarnwell",
+  "description": "Tarnwell Engineering makes machined and cast parts for builders of machines. This is sample content: replace it with your own.",
+  "claims": [
+   "home:hero:facts"
+  ],
+  "placeholders": {
+   "600 × 400 × 300 mm": "Add your size",
+   "Ø 400 × 1,200 mm": "Add your size",
+   "250 kg": "Add your weight",
+   "1,500 × 3,000 mm": "Add your size",
+   "± 0.02 mm": "Add your tolerance",
+   "± 0.8 mm": "Add your tolerance",
+   "± 0.2 mm": "Add your tolerance"
+  }
+ },
+ "parts": [
+  {
+   "key": "capabilities",
+   "label": "Capabilities",
+   "description": "A table of what you can make, with a page about how you work",
+   "pages": [
+    "capabilities"
+   ],
+   "sections": [
+    "home:capabilities"
+   ]
+  },
+  {
+   "key": "close-up",
+   "label": "Product close-up",
+   "description": "One product with its details explained by number",
+   "sections": [
+    "home:close-up"
+   ]
+  },
+  {
+   "key": "making",
+   "label": "How it's made",
+   "description": "Large pictures from raw material to delivery",
+   "sections": [
+    "home:making"
+   ]
+  },
+  {
+   "key": "industries",
+   "label": "Industries",
+   "description": "The kinds of customers you make parts for",
+   "sections": [
+    "home:industries"
+   ],
+   "content_types": [
+    "studio.industry"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+	"id": "hero.blueprint",
+	"version": "1.0.0",
+	"name": "Hero on drawing paper",
+	"category": "hero",
+	"description": "A technical opening on squared paper: a statement beside a framed drawing or photo, with a row of short facts below. For manufacturers, engineers and builders.",
+	"tags": [
+		"hero",
+		"manufacturing",
+		"engineering",
+		"technical"
+	],
+	"variants": [
+		{
+			"id": "framed",
+			"name": "Picture in a drawing frame"
+		},
+		{
+			"id": "plain",
+			"name": "Picture without a frame"
+		}
+	],
+	"props_schema": {
+		"type": "object",
+		"required": [
+			"heading"
+		],
+		"properties": {
+			"eyebrow": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Small heading above"
+			},
+			"heading": {
+				"type": "string",
+				"maxLength": 110,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Heading"
+			},
+			"lead": {
+				"type": "string",
+				"maxLength": 320,
+				"x-role": "content",
+				"x-widget": "textarea",
+				"title": "Introduction"
+			},
+			"primary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Main button"
+			},
+			"secondary_cta": {
+				"$ref": "#/$defs/cta",
+				"x-role": "content",
+				"title": "Second button"
+			},
+			"image": {
+				"$ref": "studio://image",
+				"x-widget": "image",
+				"title": "Picture",
+				"x-role": "content"
+			},
+			"image_label": {
+				"type": "string",
+				"maxLength": 60,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Label on the frame, for example a drawing's name"
+			},
+			"facts": {
+				"type": "array",
+				"maxItems": 4,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Facts below",
+				"items": {
+					"type": "object",
+					"required": [
+						"value",
+						"label"
+					],
+					"properties": {
+						"value": {
+							"type": "string",
+							"maxLength": 24,
+							"x-widget": "text",
+							"title": "Fact, such as a figure"
+						},
+						"label": {
+							"type": "string",
+							"maxLength": 60,
+							"x-widget": "text",
+							"title": "What it means"
+						}
+					}
+				}
+			}
+		},
+		"$defs": {
+			"cta": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 40,
+						"x-widget": "text",
+						"title": "Label"
+					},
+					"target": {
+						"$ref": "studio://link",
+						"x-widget": "link",
+						"title": "Link"
+					}
+				}
+			}
+		}
+	},
+	"style_schema": {
+		"type": "object",
+		"properties": {
+			"surface": {
+				"enum": [
+					"default",
+					"alt",
+					"tint",
+					"dark"
+				],
+				"default": "dark",
+				"title": "Background"
+			},
+			"grid": {
+				"type": "boolean",
+				"default": true,
+				"title": "Squared paper behind"
+			}
+		}
+	},
+	"responsive": {
+		"hideable": {
+			"secondary_cta": "Second button",
+			"facts": "Facts"
+		}
+	},
+	"animations": {
+		"targets": {
+			"entrance": {
+				"label": "Text entrance",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"media": {
+				"label": "Picture",
+				"kind": "element",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			},
+			"facts": {
+				"label": "Facts",
+				"kind": "group",
+				"allowed": [
+					"reveal",
+					"none"
+				],
+				"default": "reveal"
+			}
+		}
+	},
+	"a11y": {
+		"landmark": "none",
+		"heading_levels": [
+			"h1"
+		]
+	},
+	"defaults": {
+		"variant": "framed",
+		"props": {
+			"eyebrow": "Precision parts",
+			"heading": "Made to your drawing",
+			"lead": "One or two sentences about what you make and for whom.",
+			"primary_cta": {
+				"label": "Request a quote",
+				"target": {
+					"type": "anchor",
+					"anchor": "main"
+				}
+			},
+			"image": {
+				"src": "/assets/abenext_studio/images/placeholders/landscape.svg",
+				"alt": "",
+				"decorative": true,
+				"width": 1200,
+				"height": 800
+			},
+			"image_label": "Drawing 01"
+		},
+		"style": {}
+	},
+	"engine": ">=1.0.0 <2.0.0"
+}

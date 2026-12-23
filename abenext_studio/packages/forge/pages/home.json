@@ -1,0 +1,287 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_title": "Tarnwell Engineering · Parts you can build on",
+ "seo_description": "Sample engineering company website.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Tarnwell Engineering",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Machined and cast parts",
+    "heading": "From your drawing to the finished part.",
+    "lead": "Single pieces and series, made to your material, size and tolerance, and checked before they leave.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    },
+    "image": {
+     "asset": "media:drawing.webp"
+    },
+    "image_label": "Sample drawing: flange",
+    "facts": [
+     {
+      "value": "30 years",
+      "label": "Making parts"
+     },
+     {
+      "value": "14",
+      "label": "Machines on the floor"
+     },
+     {
+      "value": "4 weeks",
+      "label": "Usual time to deliver"
+     }
+    ]
+   }
+  },
+  {
+   "key": "products",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "products",
+   "props": {
+    "eyebrow": "Products",
+    "heading": "Parts we make every week",
+    "collection": "studio.product",
+    "limit": 6,
+    "show_filter": true,
+    "all_label": "All parts",
+    "link_label": "Details",
+    "more": {
+     "label": "All products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   }
+  },
+  {
+   "key": "capabilities",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "capabilities",
+   "props": {
+    "name_label": "Process",
+    "column_1": "Materials",
+    "column_2": "Largest part",
+    "column_3": "Tolerance",
+    "rows": [
+     {
+      "icon": "settings-2",
+      "name": "Milling",
+      "text": "Flat faces, pockets, slots and drilled patterns.",
+      "value_1": "Steel, stainless, aluminium",
+      "value_2": "600 × 400 × 300 mm",
+      "value_3": "± 0.02 mm"
+     },
+     {
+      "icon": "refresh-cw",
+      "name": "Turning",
+      "text": "Shafts, bushes, flanges and threads.",
+      "value_1": "Steel, stainless, brass",
+      "value_2": "Ø 400 × 1,200 mm",
+      "value_3": "± 0.02 mm"
+     },
+     {
+      "icon": "flame",
+      "name": "Casting",
+      "text": "Housings and heavy parts, finished in our own shop.",
+      "value_1": "Grey iron, ductile iron",
+      "value_2": "250 kg",
+      "value_3": "± 0.8 mm"
+     },
+     {
+      "icon": "layers",
+      "name": "Sheet and welding",
+      "text": "Cut, bent and welded brackets, frames and covers.",
+      "value_1": "Steel, stainless",
+      "value_2": "1,500 × 3,000 mm",
+      "value_3": "± 0.2 mm"
+     }
+    ],
+    "note": "Sample values. Replace them with what your machines really do.",
+    "eyebrow": "Capabilities",
+    "heading": "What our shop can do",
+    "more": {
+     "label": "How we work",
+     "target": {
+      "type": "page",
+      "page": "@capabilities"
+     }
+    }
+   }
+  },
+  {
+   "key": "close-up",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "close-up",
+   "props": {
+    "eyebrow": "Up close",
+    "heading": "Built to be serviced, not replaced",
+    "lead": "Sample details of a sample valve. Show one of your own products here.",
+    "image": {
+     "asset": "media:valve-wide.webp"
+    },
+    "points": [
+     {
+      "title": "Handle you can turn in gloves",
+      "text": "Wide, painted and easy to see from a distance.",
+      "x": 50,
+      "y": 17
+     },
+     {
+      "title": "Cover with two bolts",
+      "text": "Open it on site and change the seal without removing the valve.",
+      "x": 41,
+      "y": 46
+     },
+     {
+      "title": "Cast body",
+      "text": "One piece, painted inside and out.",
+      "x": 57,
+      "y": 71
+     },
+     {
+      "title": "Standard flanges",
+      "text": "Fits the pipework you already have.",
+      "x": 19,
+      "y": 60
+     }
+    ],
+    "cta": {
+     "label": "Ask about this valve",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "making",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "making",
+   "props": {
+    "eyebrow": "How it's made",
+    "heading": "One roof, from metal to pallet",
+    "rows": [
+     {
+      "image": {
+       "asset": "media:casting.webp"
+      },
+      "title": "Cast",
+      "text": "Heavy shapes start as liquid metal in a sand mould. We make the moulds here, so changes stay quick."
+     },
+     {
+      "image": {
+       "asset": "media:milling.webp"
+      },
+      "title": "Machined",
+      "text": "Mills and lathes bring every face, bore and thread to size."
+     },
+     {
+      "image": {
+       "asset": "media:measuring.webp"
+      },
+      "title": "Measured",
+      "text": "We check the dimensions that matter on your drawing and note them for you."
+     },
+     {
+      "image": {
+       "asset": "media:packing.webp"
+      },
+      "title": "Packed",
+      "text": "Parts are cleaned, protected against rust and packed for the way they travel."
+     }
+    ]
+   },
+   "style": {
+    "numbers": true
+   }
+  },
+  {
+   "key": "industries",
+   "component": "collection.cards",
+   "variant": "icons",
+   "anchor": "industries",
+   "props": {
+    "eyebrow": "Industries",
+    "heading": "Who builds with our parts",
+    "collection": "studio.industry",
+    "limit": 6
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Send us your drawing.",
+    "text": "Add the material and the number of parts, and we'll come back with a price.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tarnwell Engineering makes machined and cast parts for builders of machines. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

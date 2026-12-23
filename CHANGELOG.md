@@ -4,6 +4,11 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Forge)
+- Forge, a technical template for manufacturers and engineering companies (concept).
+- Sections: hero on drawing paper, capabilities table, close-up with numbered points, picture rows.
+- The start wizard replaces a template's sample limits, such as sizes and tolerances, with "Add your size".
+
 ### Added (Canvas)
 - Canvas, a bold template for print shops, makers and small brands (concept), with products and a page for each product.
 - Products collection: category, price text, pictures, choices. "Ask for a quote" puts the product's name in the enquiry.

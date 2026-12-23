@@ -23,7 +23,11 @@ async def main(base, chrome, out):
 		at = lambda key: f"{base}/studio-preview/template/canvas?page={key}"  # noqa: E731
 		await page.goto(f"{base}/studio/templates")
 		await page.locator(".tp-shot img").first.wait_for()
-		check("the library shows pictures of the templates", await page.evaluate("[...document.querySelectorAll('.tp-shot img')].every(i => i.complete && i.naturalWidth)"))
+		shots = page.locator(".tp-shot img")
+		for i in range(await shots.count()):  # they load when they come into view
+			await shots.nth(i).scroll_into_view_if_needed()
+		await page.wait_for_function("[...document.querySelectorAll('.tp-shot img')].every(i => i.complete)")
+		check("the library shows pictures of the templates", await page.evaluate("[...document.querySelectorAll('.tp-shot img')].every(i => i.naturalWidth)"))
 		await page.screenshot(path=f"{out}/canvas-library.png")
 
 		await page.goto(at("products"))

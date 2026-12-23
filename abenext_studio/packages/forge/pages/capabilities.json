@@ -1,0 +1,169 @@
+{
+ "key": "capabilities",
+ "title": "Capabilities",
+ "route": "/capabilities",
+ "status": "Included",
+ "seo_description": "Sample capabilities page.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Tarnwell Engineering",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "Capabilities",
+    "heading": "What we make, and how we check it",
+    "lead": "Sample page. Describe your own machines, materials and checks."
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "capabilities",
+   "props": {
+    "name_label": "Process",
+    "column_1": "Materials",
+    "column_2": "Largest part",
+    "column_3": "Tolerance",
+    "rows": [
+     {
+      "icon": "settings-2",
+      "name": "Milling",
+      "text": "Flat faces, pockets, slots and drilled patterns.",
+      "value_1": "Steel, stainless, aluminium",
+      "value_2": "600 × 400 × 300 mm",
+      "value_3": "± 0.02 mm"
+     },
+     {
+      "icon": "refresh-cw",
+      "name": "Turning",
+      "text": "Shafts, bushes, flanges and threads.",
+      "value_1": "Steel, stainless, brass",
+      "value_2": "Ø 400 × 1,200 mm",
+      "value_3": "± 0.02 mm"
+     },
+     {
+      "icon": "flame",
+      "name": "Casting",
+      "text": "Housings and heavy parts, finished in our own shop.",
+      "value_1": "Grey iron, ductile iron",
+      "value_2": "250 kg",
+      "value_3": "± 0.8 mm"
+     },
+     {
+      "icon": "layers",
+      "name": "Sheet and welding",
+      "text": "Cut, bent and welded brackets, frames and covers.",
+      "value_1": "Steel, stainless",
+      "value_2": "1,500 × 3,000 mm",
+      "value_3": "± 0.2 mm"
+     }
+    ],
+    "note": "Sample values. Replace them with what your machines really do.",
+    "heading": "Processes and limits"
+   }
+  },
+  {
+   "key": "checks",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "props": {
+    "heading": "Every order takes the same path",
+    "rows": [
+     {
+      "image": {
+       "asset": "media:drawing.webp"
+      },
+      "title": "We read the drawing with you",
+      "text": "If a tolerance is tighter than the part needs, we say so before we quote. It often lowers the price."
+     },
+     {
+      "image": {
+       "asset": "media:measuring.webp"
+      },
+      "title": "We measure the first part",
+      "text": "The series starts after the first part matches your drawing."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "anchor": "questions",
+   "props": {
+    "eyebrow": "Questions",
+    "heading": "Before you send a request",
+    "questions": [
+     {
+      "question": "Which drawings can you work with?",
+      "answer": "A PDF with dimensions is enough to quote. For machining, a 3D file such as STEP helps."
+     },
+     {
+      "question": "Do you make single parts?",
+      "answer": "Yes. Single parts and small series are welcome. The price for each part goes down with larger numbers."
+     },
+     {
+      "question": "Can you supply the material certificate?",
+      "answer": "Say so in your request, and we'll include it in the quote."
+     },
+     {
+      "question": "What if I only have an old part?",
+      "answer": "Send photos and the main dimensions. We can measure a sample and make a drawing from it."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Send us your drawing.",
+    "text": "Add the material and the number of parts, and we'll come back with a price.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tarnwell Engineering makes machined and cast parts for builders of machines. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
