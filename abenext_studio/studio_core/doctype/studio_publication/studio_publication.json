@@ -66,7 +66,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Capturing\nValidating\nRendering\nReady\nLive\nSuperseded\nFailed\nPurged",
+   "options": "Queued\nCapturing\nValidating\nRendering\nReady\nLive\nSuperseded\nFailed\nPurged",
    "read_only": 1
   },
   {

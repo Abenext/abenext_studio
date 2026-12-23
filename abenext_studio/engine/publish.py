@@ -83,6 +83,7 @@ WEBSITE_KEYS = (
 
 # Test hooks (tests only): called with the publication name at the named stage.
 TEST_HOOKS: dict = {}
+MAX_RECORDS = 10_000  # approved records of one collection
 
 
 class PublishValidationError(frappe.ValidationError):
@@ -211,7 +212,7 @@ def _capture_collections(revs: dict) -> dict:
 
 	out = {}
 	for ct in C.installed():
-		records = C.list_records(ct, statuses=("Approved",), limit=2000)
+		records = C.list_records(ct, statuses=("Approved",), limit=MAX_RECORDS + 1)
 		for r in records:
 			revs[f"{ct['doctype']}:{r['name']}"] = r["draft_rev"]
 		out[ct["key"]] = {
@@ -454,6 +455,9 @@ def validate_snapshot(snap: dict) -> dict:
 					warnings,
 					f"{location} menu: “{it.get('label')}” points to #{it['anchor']}, which doesn't exist on that page. Visitors land at the top.",
 				)
+	for c in (snap.get("collections") or {}).values():
+		if len(c.get("records") or []) > MAX_RECORDS:
+			add(errors, f"{c.get('label')}: a website can have at most {MAX_RECORDS} approved entries of one kind. Archive the ones you don't need.")
 	from abenext_studio.engine import analytics
 
 	tracking = analytics.settings_of(snap["website"])
@@ -522,8 +526,18 @@ def not_found_body(lang) -> str:
 	)
 
 
-def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
-	"""Render every route and write the immutable artifact. Returns manifest, checksum, size and assets."""
+def count_routes(snap: dict) -> int:
+	colls = snap.get("collections") or {}
+	return sum(
+		len((colls.get(p.get("content_type")) or {}).get("records") or []) if p.get("page_type") == "Collection detail" else 1
+		for p in snap["pages"]
+	)
+
+
+def render_snapshot(snap: dict, seq: int, publication: str, tick=None) -> dict:
+	"""Render every route and write the immutable artifact. Returns manifest, checksum, size and assets.
+
+	`tick(total)` is called before every piece of work, so a long publication can report how far it is."""
 	website = snap["website"]
 	root = os.path.join(publications_root(), website["name"])
 	final = publication_dir(website["name"], seq)
@@ -535,10 +549,13 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	ctx.assets = AssetCollector()
 	rendered = []
 	colls = snap.get("collections") or {}
+	tick = tick or (lambda _total: None)
+	total = 2 * count_routes(snap)  # every page is drawn, then written
 	for page in snap["pages"]:
 		if page.get("page_type") == "Collection detail":
 			c = colls.get(page.get("content_type")) or {"records": []}
 			for r in c["records"]:
+				tick(total)
 				ctx.record = ctx.item(page["content_type"], r)
 				body = render_sections(ctx, page["sections"])
 				seo_title, seo_description = seo.record_seo(r, page, website)
@@ -555,6 +572,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 				rendered.append((detail, body))
 			ctx.record = None
 			continue
+		tick(total)
 		body = render_sections(ctx, page["sections"])
 		rendered.append((page, body))
 	# 404: the home page's header and footer around a not-found message
@@ -607,6 +625,7 @@ def render_snapshot(snap: dict, seq: int, publication: str) -> dict:
 	try:
 		routes, size = {}, 0
 		for page, body in rendered:
+			tick(total)
 			canonical = page.get("canonical_override") or (f"{base}{page['route']}" if base else None)
 			structured = (org_ld + seo.breadcrumbs(page["route"], titles, base)) if base and not page.get("noindex") else ""
 			if structured and page.get("record") and page.get("content_type") == seo.CASE_STUDY:
@@ -792,38 +811,46 @@ def _mark_published_revs(captured_revs: dict):
 # ---------------------------------------------------------------- publish
 
 
+def new_publication(website: str, note: str | None, status: str, **values):
+	"""The record of a publication that starts now or waits for a background worker. The caller commits."""
+	frappe.db.sql(
+		"update `tabStudio Website` set publication_seq = coalesce(publication_seq, 0) + 1 where name = %s", website
+	)
+	seq = frappe.db.sql("select publication_seq from `tabStudio Website` where name = %s", website)[0][0]
+	return frappe.get_doc(
+		{
+			"doctype": "Studio Publication",
+			"website": website,
+			"seq": seq,
+			"title": f"#{seq}" + (f" · {note}" if note else ""),
+			"status": status,
+			"note": (note or "")[:140],
+			"published_by": frappe.session.user,
+			"started_at": now_datetime(),
+			"engine_version": ENGINE_VERSION,
+			"app_version": frappe.get_attr("abenext_studio.__version__"),
+			**values,
+		}
+	).insert(ignore_permissions=True)
+
+
 @licensed
-def publish(website: str, note: str | None = None) -> str:
-	"""Publish the website's current drafts. Returns the new live publication's name."""
+def publish(website: str, note: str | None = None, waiting: str | None = None) -> str:
+	"""Publish the website's current drafts. Returns the new live publication's name.
+
+	`waiting` is the publication a background worker takes over (engine/publish_queue.py)."""
+	from abenext_studio.engine.publish_queue import Progress
+
 	lease = leases.acquire(website, "publish")
-	pub_name, base = None, None
+	pub_name, base = waiting, None
 	try:
 		fence = leases.take_fence(website)
-		frappe.db.sql(
-			"update `tabStudio Website` set publication_seq = coalesce(publication_seq, 0) + 1 where name = %s",
-			website,
-		)
-		seq, base = frappe.db.sql(
-			"select publication_seq, live_publication from `tabStudio Website` where name = %s", website
-		)[0]
-		pub = frappe.get_doc(
-			{
-				"doctype": "Studio Publication",
-				"website": website,
-				"seq": seq,
-				"title": f"#{seq}" + (f" · {note}" if note else ""),
-				"status": "Capturing",
-				"note": (note or "")[:140],
-				"published_by": frappe.session.user,
-				"started_at": now_datetime(),
-				"base_publication": base,
-				"fence": fence,
-				"engine_version": ENGINE_VERSION,
-				"app_version": frappe.get_attr("abenext_studio.__version__"),
-			}
-		)
-		pub.insert(ignore_permissions=True)
-		pub_name = pub.name
+		base = frappe.db.sql("select live_publication from `tabStudio Website` where name = %s", website)[0][0]
+		if waiting:
+			_set(waiting, status="Capturing", base_publication=base, fence=fence)
+		else:
+			pub_name = new_publication(website, note, "Capturing", base_publication=base, fence=fence).name
+		seq = frappe.db.get_value("Studio Publication", pub_name, "seq")
 		frappe.db.commit()
 
 		snap = capture(website)  # one consistent read; nothing is committed until it's done
@@ -844,7 +871,9 @@ def publish(website: str, note: str | None = None) -> str:
 		frappe.db.commit()
 		lease.renew()
 
-		result = render_snapshot(snap, seq, pub_name)
+		progress = Progress(pub_name, lease)
+		result = render_snapshot(snap, seq, pub_name, progress.tick)
+		lease.renew()
 		for asset in result["assets"]:
 			frappe.get_doc({"doctype": "Studio Publication Asset", "publication": pub_name, **asset}).insert(
 				ignore_permissions=True

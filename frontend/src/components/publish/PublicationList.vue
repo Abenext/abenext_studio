@@ -11,8 +11,8 @@ import StudioIcon from "@/components/StudioIcon.vue";
 const props = defineProps({ status: { type: Object, required: true } });
 const emit = defineEmits(["changed", "failed"]);
 
-const STATUS_TONE = { Live: "success", Superseded: "neutral", Failed: "error", Ready: "info", Purged: "neutral", Capturing: "info", Validating: "info", Rendering: "info" };
-const STATUS_LABEL = { Live: "Live", Superseded: "Earlier version", Failed: "Failed", Ready: "Not switched", Purged: "Removed", Capturing: "In progress", Validating: "In progress", Rendering: "In progress" };
+const STATUS_TONE = { Live: "success", Superseded: "neutral", Failed: "error", Ready: "info", Purged: "neutral", Queued: "info", Capturing: "info", Validating: "info", Rendering: "info" };
+const STATUS_LABEL = { Live: "Live", Superseded: "Earlier version", Failed: "Failed", Ready: "Not switched", Purged: "Removed", Queued: "Waiting", Capturing: "In progress", Validating: "In progress", Rendering: "In progress" };
 const restore = reactive({ open: false, pub: null, busy: false, error: "" });
 function askRestore(pub) {
 	Object.assign(restore, { open: true, pub, busy: false, error: "" });

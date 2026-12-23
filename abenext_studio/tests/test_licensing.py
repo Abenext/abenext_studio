@@ -41,6 +41,7 @@ ALLOWED_READ_ONLY = {
 	"editor.render_draft": "checks only",  # draws unsaved sections; saves nothing
 	"domains.check": "checks only",
 	"publish.check": "checks only",
+	"publish.stop": "only keeps the live website as it is",
 	"publish.set_public_routing": "what the site serves stays the owner's choice",
 	"forms.submit_enquiry": "visitors' messages always arrive",
 	"enquiries.set_status": "visitors can always be answered",

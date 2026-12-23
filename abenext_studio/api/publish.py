@@ -7,7 +7,7 @@ from frappe import _
 from frappe.utils import get_fullname
 
 from abenext_studio.api._util import get_website_name
-from abenext_studio.engine import preview_tokens
+from abenext_studio.engine import preview_tokens, publish_queue
 from abenext_studio.engine import publish as engine
 from abenext_studio.engine.public_runtime import live_info
 from abenext_studio.licensing.licence import licensed
@@ -138,6 +138,7 @@ def _pending_content(website: str, live_revs: dict) -> list[dict]:
 def get_status() -> dict:
 	require_capability("open_studio")
 	website = get_website_name()
+	publish_queue.settle(website)
 	w = frappe.db.get_value(
 		"Studio Website",
 		website,
@@ -163,6 +164,7 @@ def get_status() -> dict:
 		"website": website,
 		"website_name": w.website_name,
 		"live": _summary(live) if live else None,
+		"running": _running(website),
 		"routing": w.public_routing or "Studio pages",
 		"domain": (w.primary_domain or frappe.local.site).strip().lower(),
 		"routing_options": ROUTING_OPTIONS,
@@ -231,11 +233,50 @@ def _readable(fn, *args, **kwargs):
 		raise
 
 
+def _running(website: str) -> dict | None:
+	"""The publication being made right now, for the progress bar."""
+	row = frappe.get_all(
+		"Studio Publication",
+		filters={"website": website, "status": ["in", publish_queue.RUNNING]},
+		fields=["name", "seq", "status", "published_by"],
+		order_by="seq desc",
+		limit=1,
+	)
+	if not row:
+		return None
+	return {**row[0], "by": get_fullname(row[0].published_by), **publish_queue.progress(row[0].name)}
+
+
+@frappe.whitelist(methods=["GET"])
+def get_progress(publication: str) -> dict:
+	"""How far a publication is, and once it's finished what came of it."""
+	require_capability("open_studio")
+	website = get_website_name()
+	publish_queue.settle(website)
+	row = frappe.db.get_value("Studio Publication", {"name": publication, "website": website}, PUB_FIELDS, as_dict=True)
+	if not row:
+		raise frappe.DoesNotExistError
+	out = _summary(row)
+	if row.status in publish_queue.RUNNING:
+		return {**out, "running": True, **publish_queue.progress(publication)}
+	report = json.loads(row.validation_report) if row.status == "Failed" and row.validation_report else None
+	return {**out, "running": row.status == "Ready", "report": report if report and not report["ok"] else None}
+
+
+@frappe.whitelist(methods=["POST"])
+def stop(publication: str) -> dict:
+	"""Stop a publication that hasn't gone live yet."""
+	require_capability("publish")
+	publish_queue.stop(get_website_name(), publication)
+	return get_progress(publication)
+
+
 @frappe.whitelist(methods=["POST"])
 @licensed
 def publish(note: str | None = None) -> dict:
+	"""Publish the drafts. A large website comes back with the status "Queued"; follow it with get_progress."""
 	require_capability("publish")
-	name = _readable(engine.publish, get_website_name(), note=(note or "").strip() or None)
+	name = _readable(publish_queue.publish, get_website_name(), note=(note or "").strip() or None)
 	row = frappe.db.get_value("Studio Publication", name, PUB_FIELDS, as_dict=True)
 	return _summary(row)
 

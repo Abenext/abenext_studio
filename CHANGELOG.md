@@ -4,6 +4,12 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (background publishing)
+- Websites with more than 60 pages are published in the background, with a progress bar and a Stop button. You can close the screen meanwhile.
+
+### Fixed (large collections)
+- Approved entries after the first 2,000 of a collection were left out of a publication without a word. The limit is now 10,000, and Studio says when it's reached.
+
 ### Changed (templates)
 - Elevate, Canvas and Forge are production templates (1.0.0) and can be used on every site.
 - The checks before publishing point out texts, example figures and names that are still the template's. Values left open, such as "Add your size", stop the publication.
