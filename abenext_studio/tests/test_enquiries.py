@@ -95,6 +95,12 @@ class TestEnquiries(StudioTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			api.save_notes(name, "x" * 2001, "Quote sent")
 
+	def test_text_is_shown_as_it_was_typed(self):
+		name = self.add(message="Sizes <10 & >20?")
+		self.assertEqual(api.get_enquiry(name)["message"], "Sizes <10 & >20?")
+		api.save_notes(name, "<b>call</b> <x>", "")
+		api.save_notes(name, "Called", api.get_enquiry(name)["notes"])
+
 	def test_what_the_visitor_wrote_cant_be_changed(self):
 		name = self.add()
 		doc = frappe.get_doc("Studio Enquiry", name)

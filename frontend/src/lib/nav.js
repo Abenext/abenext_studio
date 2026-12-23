@@ -25,6 +25,7 @@ export const NAV_GROUPS = [
 		label: "Manage",
 		items: [
 			{ key: "integrations", label: "Integrations", icon: "Plug", path: "/integrations", capability: "manage_integrations" },
+			{ key: "reviews", label: "Client review", icon: "MessageCircle", path: "/reviews", capability: "manage_reviews", badge: "reviews_open" },
 			{ key: "publish", label: "Publish & domains", icon: "Globe", path: "/publish" },
 			{ key: "revisions", label: "Revision history", icon: "History", path: "/revisions", capability: "edit_content" },
 			{ key: "access", label: "Access & roles", icon: "ShieldCheck", path: "/access" },

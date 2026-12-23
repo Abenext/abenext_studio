@@ -23,7 +23,7 @@
 | K19 | 1.4 | Tests | The browser check sends two publishes at the same moment, but a fast dev server may finish one before the other starts; overlapping publishes are proven deterministically by the server tests (lease, fencing, lost lease) | Info | — |
 | K20 | 1.4 | Publishing | Forms and live data sources (the manifest's dynamic exceptions, §13.4) don't exist yet | Expected | Forms / data sources milestones |
 | K21 | 1.4 | Deployment | Production nginx should serve `/files/studio/a/` with long immutable caching (deployment guide); not configured on any server yet | Info | When Studio is first installed on a server |
-| K22 | 1.4 | Preview | Preview links work only for signed-in Studio users (R30); a client can't review a draft without a login | Medium | Decide whether to add expiring client-review links |
+| K22 | 1.4 | Preview | Preview links work only for signed-in Studio users (R30); a client can't review a draft without a login | Medium | Fixed in 2.6 (client review links, R83) |
 | K23 | 1.5 | Media | Only JPEG, PNG, WebP and static GIF can be uploaded; SVG, fonts, video and documents later (R33) | Expected | Later milestone |
 | K24 | 1.5 | Shell | Choosing a media library image or a collection inside a section's settings needs the visual editor; until then use the API or Desk (records already have an image picker) | Expected | Fixed in 2.1 (visual editor) |
 | K25 | 1.5 | Media | Uploads are processed inside the request (about a second for a large photo) | Low | Background processing if needed |
@@ -50,3 +50,4 @@
 | K48 | 2.4 | Enquiries | Studio has no inbox of its own yet: enquiries are read in Desk (Studio Enquiry), linked from Integrations for administrators | Medium | Fixed in 2.5 (Enquiries screen) |
 | K49 | 2.4 | Revision history | A whole publication can be put live again but not back into the drafts in one step; each item's published version can be. Versions from publishing are never cleaned up, so a site that publishes very often slowly collects them | Low | Restore a publication to the drafts; clean up versions of removed publications |
 | K50 | 2.5 | Enquiries | Replies are written in the person's own mail program, so Studio doesn't show them; the menu's count updates when a screen loads, not live | Low | Send replies from Studio if clients ask for it |
+| K51 | 2.6 | Client review | Enquiry forms don't send inside a review (previews never send), and comments belong to a page, not to a spot on it | Low | Comments pinned to a section, if clients ask |

@@ -9,6 +9,7 @@ const empty = {
 	capabilities: {},
 	environment: {},
 	enquiries_new: 0,
+	reviews_open: 0,
 	website: { exists: false, data_model_available: false },
 };
 

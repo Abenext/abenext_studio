@@ -104,6 +104,10 @@ class StudioWebsite(StudioDraftDocument):
 			frappe.db.delete("Studio Publication Asset", {"publication": ["in", pubs]})
 		frappe.db.delete("Studio Publication", {"website": self.name})
 		frappe.db.delete("Studio Publish Log", {"website": self.name})
+		links = frappe.get_all("Studio Review Link", filters={"website": self.name}, pluck="name")
+		if links:
+			frappe.db.delete("Studio Review Comment", {"review_link": ["in", links]})
+			frappe.db.delete("Studio Review Link", {"website": self.name})
 		from abenext_studio.engine.publish import publications_root
 		from abenext_studio.engine.retention import _rmtree
 

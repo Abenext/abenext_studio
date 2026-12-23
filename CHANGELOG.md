@@ -4,6 +4,14 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (client review)
+- Client review: send a private link to the draft website. Clients look through it without a login, comment on each page
+  and approve it. The team answers, marks comments done and sees what changed since an approval (R83).
+
+### Fixed (header, enquiries)
+- Mega menu header 1.1.2: a full menu no longer runs off the screen between 1024 and 1110 pixels wide.
+- Messages with < or > show as they were typed.
+
 ### Added (enquiries)
 - Enquiries screen: read, search, reply, set a status, add notes, sort out spam, delete and export. The menu shows how
   many are new, and the Overview shows numbers (R82).

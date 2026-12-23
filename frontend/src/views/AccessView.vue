@@ -15,6 +15,8 @@ const CAPS = [
 	["manage_integrations", "Connect ERPNext and other systems"],
 	["administer", "Studio settings, roles and retention"],
 	["manage_enquiries", "Read and answer website enquiries"],
+	["manage_reviews", "Answer clients' comments on the draft"],
+	["share_drafts", "Send clients a link to the draft"],
 	["view_analytics", "See the website overview and enquiry counts"],
 ];
 const ROLES = [

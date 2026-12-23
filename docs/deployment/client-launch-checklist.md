@@ -29,7 +29,7 @@ Copy this list for each client. "Client" items need the client's written confirm
 - [ ] Primary domain, business name, organisation logo and social links filled in
 - [ ] Redirects for the old website's addresses.
 - [ ] Read on a phone, a tablet and a computer
-- [ ] Preview shown to the client, and publishing approved in writing (client). Previews need a Studio login (K22)
+- [ ] Preview shown to the client, and publishing approved in writing (client). Use **Client review**: the client comments and approves there
 
 ## 4. Going live
 

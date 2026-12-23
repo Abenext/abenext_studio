@@ -103,6 +103,36 @@ def _html(rendered) -> Response:
 	)
 
 
+def media_response(name: str) -> Response:
+	"""One stored size of a media library picture. The caller has checked who may see it."""
+	from abenext_studio.engine import media
+
+	asset = frappe.get_doc("Studio Asset", name)
+	try:
+		width = int(frappe.form_dict.get("w") or 0)
+	except ValueError:
+		width = 0
+	size = media.pick(asset.derivatives, width)
+	if not size:
+		return _not_found()
+	try:
+		data = media.read_private(size.sha256)
+	except media.MediaError:
+		return _not_found()
+	return Response(
+		data,
+		status=200,
+		mimetype="image/webp",
+		headers=_headers(
+			{
+				"Cache-Control": "private, max-age=300",
+				"Content-Security-Policy": "default-src 'none'; sandbox",
+				"ETag": f'"{size.sha256}"',
+			}
+		),
+	)
+
+
 class StudioPreviewRenderer:
 	def __init__(self, path=None, http_status_code=None):
 		self.path = (path or "").strip("/ ")
@@ -230,36 +260,11 @@ class StudioPreviewRenderer:
 
 	def media(self, name: str) -> Response:
 		"""A private image size. Only Studio users get here; visitors and other users get "not found"."""
-		from abenext_studio.engine import media
-
 		if not frappe.db.exists("Studio Asset", name) or not frappe.has_permission(
 			"Studio Asset", "read", name
 		):
 			return _not_found()
-		asset = frappe.get_doc("Studio Asset", name)
-		try:
-			width = int(frappe.form_dict.get("w") or 0)
-		except ValueError:
-			width = 0
-		size = media.pick(asset.derivatives, width)
-		if not size:
-			return _not_found()
-		try:
-			data = media.read_private(size.sha256)
-		except media.MediaError:
-			return _not_found()
-		return Response(
-			data,
-			status=200,
-			mimetype="image/webp",
-			headers=_headers(
-				{
-					"Cache-Control": "private, max-age=300",
-					"Content-Security-Policy": "default-src 'none'; sandbox",
-					"ETag": f'"{size.sha256}"',
-				}
-			),
-		)
+		return media_response(name)
 
 	def publication(self, seq: str) -> Response:
 		from abenext_studio.engine.public_runtime import public_csp, read_publication_page
