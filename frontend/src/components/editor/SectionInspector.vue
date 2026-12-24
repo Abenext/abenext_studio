@@ -1,6 +1,9 @@
 <script setup>
 // Settings of the selected section, in tabs. Every control comes from the component's own description.
 import { computed, nextTick, ref, watch } from "vue";
+import { applyToSection } from "@/lib/ai";
+import { call } from "@/lib/api";
+import WriteHelp from "@/components/ai/WriteHelp.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioField from "@/components/StudioField.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
@@ -70,6 +73,11 @@ function setPreset(key, preset) {
 	ed.replay(id.value);
 }
 
+// texts from the AI: for the section as it is now, taken over as one step that Undo reverses
+const askAi = (task, notes) =>
+	call("abenext_studio.api.ai.suggest_section", { component: s.value.component, component_version: s.value.component_version, props: s.value.props, task, notes, page: ed.page.value.name }, { http: "POST" });
+const takeOver = (texts) => ed.patchSection(id.value, (section) => applyToSection(section, texts));
+
 // someone clicked words or a picture on the page: open its control
 watch(
 	() => props.focusPath,
@@ -123,6 +131,7 @@ watch(
 				<!-- a new section gets new controls, so nothing typed for one lands in another -->
 				<fieldset id="ed-tabpanel" :key="`${id}-${tab}`" class="si-body" :role="tabs.length > 1 ? 'tabpanel' : undefined" :aria-labelledby="tabs.length > 1 ? `ed-tab-${tab}` : undefined" :disabled="!ed.can.value.edit_content">
 					<template v-if="tab === 'content'">
+						<WriteHelp v-if="contentProps.length && ed.can.value.edit_content" :ask="askAi" :what="`“${ed.nameOf(s)}”`" undo="Undo brings the old texts back." @apply="takeOver" />
 						<SchemaField v-for="[key, node] in contentProps" :key="key" :node="node" :name="key" :path="['props', key]" :defs="schema.props_schema.$defs || {}" :value="s.props[key]" :required="(schema.props_schema.required || []).includes(key)" />
 						<p v-if="!contentProps.length" class="ed-hint">This section has no text or images of its own.</p>
 					</template>

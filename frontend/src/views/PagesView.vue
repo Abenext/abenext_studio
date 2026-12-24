@@ -5,6 +5,8 @@ import { boot, can } from "@/lib/boot";
 import { versionTitle } from "@/lib/history";
 import { slugify, timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
+import { applyToForm } from "@/lib/ai";
+import WriteHelp from "@/components/ai/WriteHelp.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
@@ -173,6 +175,8 @@ async function loadPreviewLink() {
 		edit.previewUrl = null;
 	}
 }
+const askAi = (task, notes) =>
+	call("abenext_studio.api.ai.suggest_search", { page: edit.page.name, task, notes, seo_title: edit.form.seo_title, seo_description: edit.form.seo_description }, { http: "POST" });
 const EDIT_FIELDS = ["title", "route", "status", "seo_title", "seo_description", "noindex"];
 const dirtyFields = computed(() => EDIT_FIELDS.filter((f) => (edit.form[f] ?? "") !== (edit.original[f] ?? "")));
 
@@ -552,6 +556,7 @@ const designLock = "Needs the Website Designer role";
 				<p v-if="canDesign && dirtyFields.length" class="pg-muted pg-small">Save your changes before adding a section.</p>
 
 				<h3 class="pg-section">Search engines</h3>
+				<WriteHelp v-if="canEdit" :ask="askAi" what="this page in search results" @apply="(texts) => applyToForm(edit.form, texts)" />
 				<StudioField v-model="edit.form.seo_title" label="SEO title" :recommended="60" hint="Shown as the page title in search results." :disabled="!canEdit" />
 				<StudioField
 					v-model="edit.form.seo_description"

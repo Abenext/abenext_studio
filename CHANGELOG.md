@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (writing help)
+- "Write with AI" for sections, products and other records, and search results: write from notes, improve, shorten or translate. You choose which suggestions go into the draft. Off until a key for Google Gemini or Anthropic Claude is set.
+
 ### Added (sign-up)
 - Customers can create their own website: they confirm their email, you approve them, they enter an activation code and choose a password. Off until the server's owner sets it up (`docs/deployment/self-service.md`).
 

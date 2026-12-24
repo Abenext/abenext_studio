@@ -8,7 +8,7 @@
 | **Last updated** | 24 Dec 2026 |
 | **Current phase** | Phase 2 — Studio UI (isolated development). Phase 1 is built; milestone 1.8 waits for the owner's review |
 | **Current milestone** | 1.8 Launch readiness for client websites — **1.8a domain check done 21 Dec 2026, 1.8b redirects and robots.txt and 1.8c case-study structured data done 22 Dec 2026** (branch `milestone-1.7a`). 1.7 closed 21 Dec 2026: abenext.com stays on the website app (R61) |
-| **Next milestone** | AI writing help. Client websites are built by the owner |
+| **Next milestone** | The owner chooses. The announced plan is built. Client websites are built by the owner |
 | **Licensing** | Studio uses the shared licensing API v2 (product `abenext_studio`, codes `ABX-STUD-…`). Expiry rule R44: published websites stay online; editing and publishing stop until renewal. **Built 22 Dec 2026 on branch `studio-licensing`** (R66), tested against `abenext_server` running locally; the server needed no change. Before merging: a Studio plan and licence on abenext.com, and activation of every site in use |
 | **App version** | 0.1.0.dev6 |
 | **Branch** | `main` |
@@ -39,6 +39,7 @@
 | 2.14 Publishing large websites in the background, with progress and Stop | ✅ | R93. Python tests 419, shell 63, browser 9 with a real worker and 1,511 pages (local) |
 | 3.1 ERPNext products: choose items, live price and stock, enquiries that name the item | ✅ | R94, R95. Python tests 446, with and without ERPNext v15; shell 68, browser 16 with a real ERPNext (local) |
 | 3.2 Self-service sign-up: email link, approval, activation code, a site of their own in seconds; off by default | 🟡 | R96. Python tests 474, browser 19 over nginx, HTTPS and gunicorn with a local licensing server (local). Not tried on a public server; waits for the owner's decisions (domain, server, plan and trial, privacy policy) |
+| 3.3 Writing help from AI: sections, search results and records; own key or the host's; made-up numbers and links pointed out | 🟡 | R97. Python tests 491, shell 72, browser 18 with a stand-in for the AI service (local). Needs one test with a real key |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

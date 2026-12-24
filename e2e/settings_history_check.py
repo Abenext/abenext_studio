@@ -140,7 +140,7 @@ async def integrations(page, api, base, out):
 	await page.wait_for_timeout(600)
 	body = await page.locator("main").inner_text()
 	check("integrations: ERPNext's card says what is true here", ("ERPNext isn't installed" in body) == (not state["crm"]["available"]))
-	await page.get_by_role("button", name="Set up" if state["analytics"]["provider"] == "None" else "Change", exact=True).click()
+	await page.locator(".stu-card", has=page.get_by_role("heading", name="Website analytics")).get_by_role("button", name="Set up" if state["analytics"]["provider"] == "None" else "Change", exact=True).click()
 	provider = page.get_by_role("dialog", name="Website analytics").get_by_label("Provider")
 	await provider.wait_for()
 	check("integrations: analytics can be chosen here", await provider.locator("option").count() == 3)

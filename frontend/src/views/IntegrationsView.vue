@@ -4,6 +4,7 @@ import { computed, onMounted, reactive, ref } from "vue";
 import { call } from "@/lib/api";
 import { timeAgo } from "@/lib/format";
 import "@/styles/screens.css";
+import AiCard from "@/components/ai/AiCard.vue";
 import ErpProductsCard from "@/components/erp/ErpProductsCard.vue";
 import AnalyticsDialog from "@/components/publish/AnalyticsDialog.vue";
 import StudioBadge from "@/components/StudioBadge.vue";
@@ -147,6 +148,8 @@ const analyticsState = computed(() => {
 				</StudioCard>
 
 				<ErpProductsCard />
+
+				<AiCard />
 
 				<StudioCard>
 					<div class="in-head"><span class="in-icon"><StudioIcon name="ChartLine" :size="20" /></span><StudioBadge :tone="analyticsState.tone" dot>{{ analyticsState.label }}</StudioBadge></div>
