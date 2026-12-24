@@ -1,0 +1,35 @@
+/* Sign-up page (www/studio-signup.html). The colours and fonts are Studio's own (frontend/src/styles/tokens.css). */
+@font-face { font-family: "Inter"; src: url("/assets/abenext_studio/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/assets/abenext_studio/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #f5f7fa; color: #000b20; font: 16px/1.55 "Inter", system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.su-top { display: flex; align-items: center; gap: 10px; padding: 22px 24px; }
+.su-top span { padding-inline-start: 10px; border-inline-start: 1px solid #cbd5e1; color: #c20d49; font: 700 18px/1.4 "Manrope", sans-serif; }
+.su-main { display: grid; justify-items: center; padding: 24px 16px 64px; }
+.su-card { width: 100%; max-width: 480px; padding: 32px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgb(0 11 32 / 5%); }
+h1 { margin: 0; font: 800 26px/1.25 "Manrope", sans-serif; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+p { margin: 12px 0 0; color: #526178; overflow-wrap: anywhere; }
+p strong { color: #000b20; }
+a { color: #c20d49; }
+label { display: block; margin: 20px 0 6px; font-size: 14px; font-weight: 600; }
+input:not([type="checkbox"]) { width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: inherit; font: inherit; }
+input[aria-invalid="true"] { border-color: #b42318; }
+:focus-visible { outline: 3px solid #f8cfdd; outline-offset: 1px; border-color: #c20d49; }
+.su-address { display: flex; align-items: center; gap: 6px; }
+.su-address input { flex: 1; }
+.su-address span { flex: 0 1 auto; color: #526178; font-size: 15px; overflow-wrap: anywhere; }
+.su-note { margin-top: 6px; font-size: 13.5px; }
+.su-note.is-good { color: #16794b; }
+.su-note.is-bad { color: #b42318; }
+.su-mono { font-variant-numeric: tabular-nums; text-transform: uppercase; }
+.su-mono::placeholder { color: #6b7a90; }
+.su-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.su-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: #c20d49; }
+.su-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.su-error { padding: 10px 14px; border-radius: 9px; background: #fde8e8; color: #b42318; font-size: 14.5px; }
+.su-button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; margin-top: 22px; padding: 0 22px; border: 0; border-radius: 9px; background: #c20d49; color: #fff; font: 700 15.5px/1.2 "Inter", sans-serif; text-decoration: none; cursor: pointer; }
+form .su-button { width: 100%; }
+.su-button:hover { background: #a90b40; }
+.su-button:disabled { opacity: 0.6; cursor: progress; }
+@media (max-width: 420px) { .su-card { padding: 24px 18px; } .su-address { display: block; } .su-address span { display: block; margin-top: 6px; } }
