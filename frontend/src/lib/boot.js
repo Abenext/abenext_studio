@@ -10,6 +10,7 @@ const empty = {
 	environment: {},
 	enquiries_new: 0,
 	reviews_open: 0,
+	customers: false,
 	website: { exists: false, data_model_available: false },
 	licence: { state: "read_only", reason: null, message: null, activated: false, needs_refresh: false },
 };

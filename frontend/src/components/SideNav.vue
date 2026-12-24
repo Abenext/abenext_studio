@@ -1,5 +1,5 @@
 <script setup>
-import { NAV_GROUPS } from "@/lib/nav";
+import { navGroups } from "@/lib/nav";
 import { boot, can } from "@/lib/boot";
 import StudioIcon from "./StudioIcon.vue";
 import StudioLogo from "./StudioLogo.vue";
@@ -33,7 +33,7 @@ function locked(item) {
 		</div>
 
 		<div class="stu-nav__scroll">
-			<div v-for="group in NAV_GROUPS" :key="group.label" class="stu-nav__group">
+			<div v-for="group in navGroups(boot)" :key="group.label" class="stu-nav__group">
 				<p class="stu-nav__label" :aria-hidden="collapsed && !mobile ? 'true' : undefined">{{ group.label }}</p>
 				<ul role="list">
 					<li v-for="item in group.items" :key="item.key">

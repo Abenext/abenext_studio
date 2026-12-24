@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { NAV_GROUPS, NAV_ITEMS, findNavItem } from "../src/lib/nav";
+import { NAV_GROUPS, NAV_ITEMS, findNavItem, navGroups } from "../src/lib/nav";
 
 describe("navigation", () => {
 	it("matches the approved information architecture groups", () => {
@@ -14,6 +14,11 @@ describe("navigation", () => {
 		const router = readFileSync("src/router.js", "utf8");
 		const views = router.match(/const VIEWS = \{(.*?)\}/s)[1];
 		for (const item of NAV_ITEMS.filter((i) => i.key !== "overview")) expect(views, item.key).toContain(`${item.key}:`);
+	});
+	it("shows Customers only on the sign-up site", () => {
+		const keys = (boot) => navGroups(boot).flatMap((g) => g.items.map((i) => i.key));
+		expect(keys({})).not.toContain("customers");
+		expect(keys({ customers: true })).toHaveLength(NAV_ITEMS.length);
 	});
 	it("finds items by key", () => {
 		expect(findNavItem("motion").capability).toBe("design");

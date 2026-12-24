@@ -56,6 +56,8 @@ ALLOWED_READ_ONLY = {
 	"signup.request": "only on the sign-up site; changes no website",
 	"signup.confirm": "only on the sign-up site; changes no website",
 	"signup.create": "only on the sign-up site; the new website has its own licence",
+	"customers.look_again": "only on the sign-up site; reads the other sites and changes none",
+	"customers.answer": "only on the sign-up site; changes no website",
 	"people.invite": "access can always be managed; changes no website",
 	"people.resend": "access can always be managed; changes no website",
 	"people.set_roles": "access can always be managed; changes no website",

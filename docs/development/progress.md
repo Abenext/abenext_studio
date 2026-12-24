@@ -42,6 +42,7 @@
 | 3.3 Writing help from AI: sections, search results and records; own key or the host's; made-up numbers and links pointed out | 🟡 | R97. Python tests 491, shell 72, browser 18 with a stand-in for the AI service (local). Needs one test with a real key |
 | 3.4 People: invite, choose roles, remove access; safe on sites that also run ERPNext | ✅ | R98. Python tests 504, shell 72, browser 13 with email and 13 without (local) |
 | 3.5 A customer's own domain: ask in Studio, DNS watched, connected with one command | 🟡 | R99, R100. Python tests 517, shell 72, browser 9 with real nginx, bench and certbot and a stand-in for Let's Encrypt (local). Not tried on a public server |
+| 3.6 Customers: every website on the server, its licence, use and waiting domain; approve requests; one command for updates | ✅ | R101. Python tests 529, shell 75, browser 14 with real sites (local) |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

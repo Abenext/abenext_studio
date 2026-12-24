@@ -5,6 +5,7 @@ from frappe.utils import get_fullname
 
 import abenext_studio
 from abenext_studio.api import enquiries, reviews
+from abenext_studio.engine import customers
 from abenext_studio.licensing import licence
 from abenext_studio.permissions import get_capabilities, get_studio_roles, require_capability
 
@@ -58,6 +59,7 @@ def build_boot() -> dict:
 		"reviews_open": reviews.open_count() if capabilities["manage_reviews"] else 0,
 		"website": _website_summary(),
 		"licence": licence.describe(),
+		"customers": customers.is_available(user),
 	}
 
 
