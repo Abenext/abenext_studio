@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (people)
+- Access & roles: invite colleagues by email, choose what they may do, and take access away. No need for Desk.
+
 ### Added (writing help)
 - "Write with AI" for sections, products and other records, and search results: write from notes, improve, shorten or translate. You choose which suggestions go into the draft. Off until a key for Google Gemini or Anthropic Claude is set.
 

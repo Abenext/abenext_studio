@@ -11,6 +11,7 @@ required_apps = ["frappe"]
 website_route_rules = [
 	{"from_route": "/studio/<path:app_path>", "to_route": "studio"},
 	{"from_route": "/studio-signup/<token>", "to_route": "studio-signup"},
+	{"from_route": "/studio-invite/<token>", "to_route": "studio-invite"},
 ]
 
 before_install = "abenext_studio.install.ensure_roles"

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="referrer" content="no-referrer">
+	<title>Invitation · Abenext Studio</title>
+	<link rel="icon" type="image/svg+xml" href="/assets/abenext_studio/images/studio-mark.svg">
+	<link rel="stylesheet" href="/assets/abenext_studio/signup/signup.css">
+</head>
+<body>
+	<header class="su-top"><img src="/assets/abenext_studio/images/abenext-logo.png" alt="Abenext" height="30"><span>studio</span></header>
+	<main class="su-main">
+		<section class="su-card" id="card" aria-live="polite">
+		{%- if problem %}
+			<h1>This invitation doesn't work</h1>
+			<p>{{ problem | e }}</p>
+			<p><a class="su-button" href="/login?redirect-to=/studio">Log in</a></p>
+		{%- else %}
+			<h1>Welcome, {{ person | e }}</h1>
+			<p>You're invited to work on the website of <strong>{{ website | e }}</strong>. Choose a password to start.</p>
+			<form id="accept"><p class="su-error" role="alert" hidden></p><button class="su-button">Choose a password</button></form>
+		{%- endif %}
+		</section>
+	</main>
+	<script>window.su = {{ {"csrf": csrf_token, "token": token} | tojson }};</script>
+	<script src="/assets/abenext_studio/signup/signup.js" defer></script>
+</body>
+</html>

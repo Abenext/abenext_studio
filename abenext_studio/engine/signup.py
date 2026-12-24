@@ -24,9 +24,10 @@ from urllib.parse import urlsplit
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_to_date, cint, escape_html, now_datetime, validate_email_address
+from frappe.utils import add_days, add_to_date, cint, now_datetime, validate_email_address
 from frappe.utils.synchronization import filelock
 
+from abenext_studio.engine import mail
 from abenext_studio.licensing.licence import CODE, PORTAL
 
 DOCTYPE = "Studio Sign-up"
@@ -78,18 +79,9 @@ def problems(s=None) -> list[str]:
 		out.append(_("Enter the domain under which websites get their address."))
 	if not s.privacy_url:
 		out.append(_("Enter the address of your privacy policy."))
-	if not _can_mail():
+	if not mail.can_send():
 		out.append(_("This site can't send email. Set up an outgoing email account."))
 	return out
-
-
-def _can_mail() -> bool:
-	from frappe.email.doctype.email_account.email_account import EmailAccount
-
-	try:
-		return bool(EmailAccount.find_default_outgoing())
-	except Exception:
-		return False
 
 
 def require_open():
@@ -368,19 +360,11 @@ def _hand_over(site: str, doc, code: str) -> dict:
 # ---------------------------------------------------------------- emails
 
 
-def _mail(to: str, subject: str, lines: list[str], button: tuple[str, str] | None = None, small: str | None = None):
-	parts = [f"<p>{escape_html(line)}</p>" for line in lines]
-	if button:
-		label, link = map(escape_html, button)
-		parts.append(f'<p><a href="{link}" style="display:inline-block;background:#c20d49;color:#ffffff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600">{label}</a></p>')
-		parts.append(f'<p style="font-size:13px;color:#526178">{link}</p>')
-	if small:
-		parts.append(f'<p style="font-size:13px;color:#526178">{escape_html(small)}</p>')
+def _mail(*args, **kwargs):
 	try:
-		frappe.sendmail(recipients=[to], subject=subject, message="\n".join(parts), now=True)
-	except Exception as e:
-		frappe.log_error(title="Studio sign-up: an email couldn't be sent")
-		raise SignupError(_("The email couldn't be sent. Please try again later.")) from e
+		mail.send(*args, **kwargs)
+	except mail.MailError as e:
+		raise SignupError(str(e)) from e
 
 
 def _quietly(*args, **kwargs):
