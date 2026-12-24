@@ -40,7 +40,7 @@ page_renderer = [
 # Hourly: renews the licence's signed entitlement when it's due (every six hours).
 scheduler_events = {
 	"daily": ["abenext_studio.engine.retention.daily", "abenext_studio.engine.signup.purge", "abenext_studio.engine.ai.purge"],
-	"hourly": ["abenext_studio.licensing.licence.scheduled_refresh"],
+	"hourly": ["abenext_studio.licensing.licence.scheduled_refresh", "abenext_studio.engine.own_domain.watch"],
 }
 
 # Generated collection DocTypes have no controller of their own (architecture §11.1): one hook validates

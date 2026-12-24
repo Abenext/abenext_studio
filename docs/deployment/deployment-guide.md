@@ -7,6 +7,7 @@
 |---|---|
 | Update a site that already has Studio | [`upgrade.md`](upgrade.md) |
 | Set up a separate bench for client websites | [`hosting-guide.md`](hosting-guide.md) |
+| Connect a customer's own domain | [`own-domain.md`](own-domain.md) |
 | Take a client's website live | [`client-launch-checklist.md`](client-launch-checklist.md) |
 
 ## Making a release

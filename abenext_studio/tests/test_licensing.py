@@ -61,6 +61,8 @@ ALLOWED_READ_ONLY = {
 	"people.set_roles": "access can always be managed; changes no website",
 	"people.remove": "access can always be taken away",
 	"people.accept": "access can always be managed; changes no website",
+	"domains.look": "looks at the DNS; changes no website",
+	"domains.withdraw": "takes a request back; changes no website",
 	"licence.activate": "the way back",
 	"licence.check": "the way back",
 	"licence.refresh_if_due": "the way back",

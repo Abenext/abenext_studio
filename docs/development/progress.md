@@ -41,6 +41,7 @@
 | 3.2 Self-service sign-up: email link, approval, activation code, a site of their own in seconds; off by default | 🟡 | R96. Python tests 474, browser 19 over nginx, HTTPS and gunicorn with a local licensing server (local). Not tried on a public server; waits for the owner's decisions (domain, server, plan and trial, privacy policy) |
 | 3.3 Writing help from AI: sections, search results and records; own key or the host's; made-up numbers and links pointed out | 🟡 | R97. Python tests 491, shell 72, browser 18 with a stand-in for the AI service (local). Needs one test with a real key |
 | 3.4 People: invite, choose roles, remove access; safe on sites that also run ERPNext | ✅ | R98. Python tests 504, shell 72, browser 13 with email and 13 without (local) |
+| 3.5 A customer's own domain: ask in Studio, DNS watched, connected with one command | 🟡 | R99, R100. Python tests 517, shell 72, browser 9 with real nginx, bench and certbot and a stand-in for Let's Encrypt (local). Not tried on a public server |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

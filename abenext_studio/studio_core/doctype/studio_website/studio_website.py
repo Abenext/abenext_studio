@@ -32,6 +32,9 @@ class StudioWebsite(StudioDraftDocument):
 				).format(existing[0]),
 				frappe.DuplicateEntryError,
 			)
+		if frappe.conf.get("studio_signup"):
+			# a site made for one customer has nothing else to show: their address opens their website
+			self.public_routing = "Studio pages and home page"
 
 	def validate(self):
 		self.slug = (self.slug or "").strip().lower()
