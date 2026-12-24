@@ -81,7 +81,7 @@ for f in sites/*/site_config.json; do bench --site "$(basename "$(dirname "$f")"
 ```
 
 - **Backups** must include the new customers' sites: `bench --site all backup --with-files`, copied off the server.
-- **A customer's own domain:** `hosting-guide.md`, step 4, from `bench setup add-domain`.
+- **A customer's own domain:** [`own-domain.md`](own-domain.md).
 - **Close it:** untick **Accept new customers**. Existing websites aren't affected.
 - Studio never deletes a customer's site. Requests that were never confirmed are deleted after 7 days, declined and
   unused ones after 30.

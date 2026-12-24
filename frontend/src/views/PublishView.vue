@@ -7,6 +7,7 @@ import { timeAgo } from "@/lib/format";
 import { progressText } from "@/lib/publishing";
 import AnalyticsDialog from "@/components/publish/AnalyticsDialog.vue";
 import PublicationList from "@/components/publish/PublicationList.vue";
+import DomainCard from "@/components/publish/DomainCard.vue";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
@@ -332,10 +333,7 @@ const LOG_LABEL = { Publish: "Published", Rollback: "Restored", Pin: "Kept forev
 					</div>
 
 					<div class="pb-routing pb-analytics">
-						<p class="pb-label">Domain</p>
-						<p class="pb-meta"><span class="stu-mono">{{ status.domain }}</span></p>
-						<p class="pb-small">Check that the domain points to this server and has a working HTTPS certificate. Studio shows what to set up; it never changes your DNS or server.</p>
-						<StudioButton v-if="status.can_publish" size="sm" icon="Globe" class="pb-analytics__btn" @click="checkDomain()">Check domain</StudioButton>
+<DomainCard :can-check="status.can_publish" :can-ask="status.can_administer" @check="checkDomain" />
 					</div>
 				</StudioCard>
 

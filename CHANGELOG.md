@@ -4,6 +4,12 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (own domain)
+- Publish & domains: ask for a domain of your own. Studio shows the DNS records, looks every hour and says when it's ready. The server's owner connects it with one command (`docs/deployment/own-domain.md`), without stopping other websites.
+
+### Fixed (sign-up)
+- A new customer's address opened a login page instead of their published home page.
+
 ### Added (people)
 - Access & roles: invite colleagues by email, choose what they may do, and take access away. No need for Desk.
 

@@ -336,6 +336,17 @@ class TestHandOver(FrappeTestCase):
 			frappe.db.set_value("User", self.EMAIL, "last_password_reset_date", frappe.utils.today())
 			self.assertIn("/login", signup_site.hand_over(self.order)["link"])  # never a new link for a used account
 
+	def test_the_customers_address_opens_their_website(self):
+		from abenext_studio.api.website import create_website
+		from abenext_studio.tests.test_start import clear
+
+		for conf, routing in (({"studio_signup": "abc"}, "Studio pages and home page"), ({}, "Studio pages")):
+			clear()
+			with patch.dict(frappe.local.conf, conf):
+				create_website("Bloom", "signup-routing")
+			self.assertEqual(frappe.db.get_value("Studio Website", {}, "public_routing"), routing)
+		clear()
+
 	def test_a_code_is_needed_even_after_a_wrong_one(self):
 		licence._store({"entitlement": None})
 		with patch.dict(frappe.local.conf, {"studio_signup": "abc"}):
