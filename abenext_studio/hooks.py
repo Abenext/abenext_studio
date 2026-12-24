@@ -39,7 +39,7 @@ page_renderer = [
 # Daily clean-up of old publications and unreferenced public files (keeps live, pinned, recent).
 # Hourly: renews the licence's signed entitlement when it's due (every six hours).
 scheduler_events = {
-	"daily": ["abenext_studio.engine.retention.daily", "abenext_studio.engine.signup.purge", "abenext_studio.engine.ai.purge"],
+	"daily": ["abenext_studio.engine.retention.daily", "abenext_studio.engine.signup.purge", "abenext_studio.engine.customers.daily", "abenext_studio.engine.ai.purge"],
 	"hourly": ["abenext_studio.licensing.licence.scheduled_refresh", "abenext_studio.engine.own_domain.watch"],
 }
 

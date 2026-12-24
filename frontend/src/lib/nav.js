@@ -28,6 +28,8 @@ export const NAV_GROUPS = [
 			{ key: "reviews", label: "Client review", icon: "MessageCircle", path: "/reviews", capability: "manage_reviews", badge: "reviews_open" },
 			{ key: "publish", label: "Publish & domains", icon: "Globe", path: "/publish" },
 			{ key: "revisions", label: "Revision history", icon: "History", path: "/revisions", capability: "edit_content" },
+			// only on the site where customers sign up, for the server's owner
+			{ key: "customers", label: "Customers", icon: "Store", path: "/customers", only: "customers" },
 			{ key: "licence", label: "Licence", icon: "KeyRound", path: "/licence" },
 			{ key: "access", label: "Access & roles", icon: "ShieldCheck", path: "/access" },
 			{ key: "settings", label: "Settings", icon: "Settings", path: "/settings", capability: "edit_content" },
@@ -36,6 +38,11 @@ export const NAV_GROUPS = [
 ];
 
 export const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+
+// The groups with the areas this site has.
+export function navGroups(boot) {
+	return NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.only || boot[i.only]) }));
+}
 
 export function findNavItem(key) {
 	return NAV_ITEMS.find((i) => i.key === key) || null;

@@ -24,7 +24,9 @@ const ReviewsView = () => import("./views/ReviewsView.vue");
 const RevisionsView = () => import("./views/RevisionsView.vue");
 const SettingsView = () => import("./views/SettingsView.vue");
 
-const VIEWS = { licence: LicenceView, reviews: ReviewsView, enquiries: EnquiriesView, integrations: IntegrationsView, revisions: RevisionsView, settings: SettingsView, branding: BrandingView, menus: MenusView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
+const CustomersView = () => import("./views/CustomersView.vue");
+
+const VIEWS = { customers: CustomersView, licence: LicenceView, reviews: ReviewsView, enquiries: EnquiriesView, integrations: IntegrationsView, revisions: RevisionsView, settings: SettingsView, branding: BrandingView, menus: MenusView, editor: EditorIndexView, access: AccessView, pages: PagesView, motion: MotionView, publish: PublishView, media: MediaView, content: ContentView, templates: TemplatesView };
 const NotFoundView = () => import("./views/NotFoundView.vue");
 
 const routes = [{ path: "/", name: "overview", component: OverviewView, meta: { title: "Overview" } }];

@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (customers)
+- Customers, only on the sign-up site: every website on the server with its licence, last use and waiting domain, new requests to approve or decline, and the commands for what has to be done.
+
 ### Added (own domain)
 - Publish & domains: ask for a domain of your own. Studio shows the DNS records, looks every hour and says when it's ready. The server's owner connects it with one command (`docs/deployment/own-domain.md`), without stopping other websites.
 

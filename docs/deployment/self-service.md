@@ -72,7 +72,11 @@ Go through it once yourself before you link to it.
 
 ## 6. Afterwards
 
-- **See how it stands:** `bench --site start.sites.example.com execute abenext_studio.signup.status`
+- **See all websites:** open Studio on the sign-up site, then **Customers**. You need the roles System Manager and a Studio
+  one (Administrator has both). It shows licences that end, websites nobody uses, domains that wait
+  for you and sites that aren't updated, and you can approve requests there. Studio looks at every site once a day, and
+  when you press **Look again**. It needs the bench's background workers.
+- **See how it stands in the terminal:** `bench --site start.sites.example.com execute abenext_studio.signup.status`
 - **After updating Studio's code**, update every site, spare ones included. This is for a bench where every site has
   Studio:
 
