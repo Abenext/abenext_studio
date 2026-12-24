@@ -1,5 +1,6 @@
 <script setup>
-import { boot } from "@/lib/boot";
+import { boot, can } from "@/lib/boot";
+import PeopleCard from "@/components/PeopleCard.vue";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioCard from "@/components/StudioCard.vue";
 import StudioIcon from "@/components/StudioIcon.vue";
@@ -35,9 +36,11 @@ const ROLES = [
 			<p class="stu-eyebrow">Manage</p>
 			<h1 class="acc-title">Access &amp; roles</h1>
 			<p class="acc-lead">
-				What you can do in Studio. These permissions are checked on the server every time, whatever the screen shows.
+				Who works on the website, and what you can do yourself. Permissions are checked on the server every time, whatever the screen shows.
 			</p>
 		</header>
+
+		<PeopleCard v-if="can('administer')" class="acc-people" />
 
 		<div class="acc-grid">
 			<StudioCard title="Your roles" :subtitle="boot.user.name">
@@ -51,7 +54,7 @@ const ROLES = [
 						<StudioBadge v-else tone="neutral">Not assigned</StudioBadge>
 					</li>
 				</ul>
-				<p class="acc-note">Roles are assigned to users in Desk by a System Manager or Studio Administrator.</p>
+				<p v-if="!can('administer')" class="acc-note">A Studio Administrator can change your roles.</p>
 			</StudioCard>
 
 			<StudioCard title="What you can do">
@@ -82,8 +85,9 @@ const ROLES = [
 	color: var(--stu-text-2);
 	max-width: 680px;
 }
+.acc-people { margin-top: 28px; }
 .acc-grid {
-	margin-top: 28px;
+	margin-top: 20px;
 	display: grid;
 	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 	gap: 20px;

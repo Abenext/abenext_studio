@@ -1,4 +1,4 @@
-// Sign-up page: sends each step and shows what came back. The server decides everything.
+// Sign-up and invitation pages: sends each step and shows what came back. The server decides everything.
 (() => {
 	const card = document.getElementById("card");
 	const form = card.querySelector("form");
@@ -16,12 +16,12 @@
 			return "Something went wrong. Please try again in a minute.";
 		}
 	}
-	async function call(method, params, post = true) {
+	async function call(method, params, post = true, api = "signup") {
 		const query = post ? "" : `?${new URLSearchParams(params)}`;
 		const init = post ? { method: "POST", headers: { "Content-Type": "application/json", "X-Frappe-CSRF-Token": window.su.csrf }, body: JSON.stringify(params) } : {};
 		let response;
 		try {
-			response = await fetch(`/api/method/abenext_studio.api.signup.${method}${query}`, { ...init, headers: { Accept: "application/json", ...init.headers } });
+			response = await fetch(`/api/method/abenext_studio.api.${api}.${method}${query}`, { ...init, headers: { Accept: "application/json", ...init.headers } });
 		} catch (e) {
 			throw new Error("The connection was lost. Check your internet and try again.");
 		}
@@ -90,6 +90,8 @@
 			} else if (form.id === "confirm") {
 				await call("confirm", { token: window.su.token, address: value.address });
 				location.reload();
+			} else if (form.id === "accept") {
+				location.assign((await call("accept", { token: window.su.token }, true, "people")).path);
 			} else {
 				button.textContent = "Creating your website…";
 				const r = await call("create", { token: window.su.token, code: value.code || null });

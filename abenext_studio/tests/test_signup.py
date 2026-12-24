@@ -34,7 +34,7 @@ class SignupCase(FrappeTestCase):
 		self.patches = [
 			patch.dict(frappe.local.conf, {"studio_signup_desk": 1, "ssl_certificate": "/c.pem", "ssl_certificate_key": "/k.pem"}),
 			patch.object(signup, "_sites", lambda: self.sites),
-			patch.object(signup, "_can_mail", lambda: True),
+			patch.object(signup.mail, "can_send", lambda: True),
 			patch.object(frappe, "sendmail", lambda **kw: self.mails.append(kw)),
 			patch.object(signup, "_hand_over", self.hand_over),
 		]
