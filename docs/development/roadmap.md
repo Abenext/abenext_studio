@@ -13,6 +13,6 @@ commitments.
 | 4 | Private beta, Forge template, update flow, v16 compatibility | ⬜ |
 | 5 | Distribution and ERP packs | ⬜ |
 | 6 | Commercial: licensing, entitlements, pricing, hosting, agency | ⬜ |
-| 7 | AI-assisted drafts (never auto-publish) | ⬜ |
+| 7 | AI-assisted drafts (never auto-publish) | 🟡 |
 
 Production migration of abenext.com happens only after Phase 1.7 passes and you approve the migration plan.

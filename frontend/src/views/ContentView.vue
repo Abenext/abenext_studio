@@ -9,6 +9,8 @@ import { batches } from "@/lib/erpProducts";
 import { fileSize, timeAgo } from "@/lib/format";
 import StudioBadge from "@/components/StudioBadge.vue";
 import PresenceNote from "@/components/PresenceNote.vue";
+import { applyToForm } from "@/lib/ai";
+import WriteHelp from "@/components/ai/WriteHelp.vue";
 import StudioButton from "@/components/StudioButton.vue";
 import StudioCard from "@/components/StudioCard.vue";
 import StudioDialog from "@/components/StudioDialog.vue";
@@ -183,6 +185,7 @@ async function loadLinkOptions(c) {
 	}
 	editor.links = out;
 }
+const askAi = (task, notes) => call("abenext_studio.api.ai.suggest_record", { key: current.value, values: editor.form, task, notes }, { http: "POST" });
 function openNew() {
 	const c = collection.value;
 	Object.assign(editor, { open: true, record: null, form: blankForm(c), error: "", conflict: false, images: {}, pictures: {} });
@@ -484,6 +487,7 @@ function textType(t) {
 					</div>
 
 					<h3 class="ct-form__section">Content</h3>
+					<WriteHelp v-if="canEdit" :ask="askAi" :what="editor.form.title ? `“${editor.form.title}”` : `this ${collection.label.toLowerCase()}`" @apply="(texts) => applyToForm(editor.form, texts)" />
 					<template v-for="f in collection.fields" :key="f.fieldname">
 						<div v-if="f.fieldtype === 'Image'" class="ct-image">
 							<p class="ct-image__label">{{ f.label }}</p>
