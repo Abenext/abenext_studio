@@ -29,3 +29,4 @@
 .stu-c-content-capabilities--v-table .stu-c-content-capabilities__table td.is-empty { display: none; }
 .stu-c-content-capabilities--v-table .stu-c-content-capabilities__label { display: block; }
 }
+.stu-c-content-capabilities--s-values-text .stu-c-content-capabilities__table td { font-family: inherit; }

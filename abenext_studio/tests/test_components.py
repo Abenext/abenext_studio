@@ -31,6 +31,7 @@ EXPECTED_COMPONENTS = {
 	"collection.product-detail",
 	"collection.products",
 	"content.ticker",
+	"content.value-strip",
 	"hero.collage",
 	"hero.blueprint",
 	"content.capabilities",

@@ -1,7 +1,7 @@
 {
  "actions": [],
  "creation": "2026-12-12 21:45:00.000000",
- "modified": "2026-12-23 13:00:00.000000",
+ "modified": "2026-12-26 06:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "doctype": "DocType",
@@ -28,6 +28,7 @@
   "lead",
   "section_message",
   "message",
+  "answers",
   "notes",
   "section_source",
   "website",
@@ -111,6 +112,12 @@
    "fieldname": "message",
    "fieldtype": "Small Text",
    "label": "Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "answers",
+   "fieldtype": "Long Text",
+   "label": "Answers to the form's questions",
    "read_only": 1
   },
   {

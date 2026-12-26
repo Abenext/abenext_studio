@@ -1,6 +1,6 @@
 {
 	"id": "content.capabilities",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"name": "Capabilities table",
 	"category": "content",
 	"description": "What you can make, as a clear table: one row for each process or machine with up to three details such as materials, sizes and tolerances. On phones each row becomes a card.",
@@ -170,6 +170,14 @@
 				],
 				"default": "default",
 				"title": "Background"
+			},
+			"values": {
+				"enum": [
+					"figures",
+					"text"
+				],
+				"default": "figures",
+				"title": "Values are figures or text"
 			}
 		}
 	},

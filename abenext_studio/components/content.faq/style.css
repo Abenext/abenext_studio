@@ -1,5 +1,5 @@
 .stu-c-content-faq__grid { display: grid; gap: 24px; max-width: 860px; }
-.stu-c-content-faq--v-split .stu-c-content-faq__grid { max-width: none; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.stu-c-content-faq--v-split .stu-c-content-faq__grid { max-width: var(--stu-container, 1200px); grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 .stu-c-content-faq__intro { display: grid; gap: 12px; }
 .stu-c-content-faq__intro .stu-h2, .stu-c-content-faq__intro .stu-lead { margin: 0; }
 .stu-c-content-faq__list { display: grid; gap: 10px; }

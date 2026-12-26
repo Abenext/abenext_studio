@@ -28,3 +28,7 @@
 .stu-c-form-enquiry__done:target ~ .stu-c-form-enquiry__form, .stu-c-form-enquiry__done.is-shown ~ .stu-c-form-enquiry__form { display: none; }
 @media (max-width: 899.98px) { .stu-c-form-enquiry__grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 559.98px) { .stu-c-form-enquiry__form { grid-template-columns: minmax(0, 1fr); } }
+.stu-c-form-enquiry__field { align-content: start; }
+.stu-c-form-enquiry__field input[type="file"] { padding: 11px; border-style: dashed; cursor: pointer; }
+.stu-c-form-enquiry__field input::file-selector-button { margin-inline-end: 12px; padding: 7px 14px; border: 1px solid var(--stu-border-interactive); border-radius: var(--stu-r-sm); background: var(--stu-surface-alt); color: var(--stu-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.stu-c-form-enquiry__hint { margin: 0; color: var(--stu-ink-muted); font-size: var(--stu-fs-label); }

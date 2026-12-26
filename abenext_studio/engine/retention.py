@@ -98,7 +98,10 @@ def purge_unreferenced_files() -> int:
 
 def daily():
 	"""Scheduler entry point. Nothing is removed while Studio is view-only."""
+	from abenext_studio.engine import form_fields
 	from abenext_studio.licensing.licence import is_read_only
+
+	form_fields.purge()
 
 	if is_read_only():
 		return

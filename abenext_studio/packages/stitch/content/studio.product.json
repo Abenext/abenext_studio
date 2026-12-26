@@ -1,0 +1,167 @@
+[
+ {
+  "title": "Embroidered patches",
+  "slug": "embroidered-patches",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Raised thread and a classic texture. Choose the shape, the edge and the backing.",
+   "category": "Patches",
+   "image": "media:embroidered-patch.webp",
+   "gallery": [
+    {
+     "image": "media:mountain-badge.webp"
+    },
+    {
+     "image": "media:leaf-close-up.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Shape",
+     "value": "Round, shield, rectangle or your own"
+    },
+    {
+     "label": "Edge",
+     "value": "Overlocked or cut"
+    },
+    {
+     "label": "Backing",
+     "value": "Sew-on, iron-on, hook-and-loop, adhesive"
+    }
+   ],
+   "body": "<p>The classic patch: coloured thread on a woven base, with a raised edge.</p><ul><li>Strong colours and a texture you can feel</li><li>Suits logos with clear shapes</li></ul>"
+  }
+ },
+ {
+  "title": "Woven patches",
+  "slug": "woven-patches",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Fine details and crisp lettering on a smooth woven finish.",
+   "category": "Patches",
+   "image": "media:woven-labels.webp",
+   "gallery": [
+    {
+     "image": "media:team-shield.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Shape",
+     "value": "Rectangle, folded label or your own"
+    },
+    {
+     "label": "Edge",
+     "value": "Heat cut or overlocked"
+    },
+    {
+     "label": "Backing",
+     "value": "Sew-on, iron-on, hook-and-loop, adhesive"
+    }
+   ],
+   "body": "<p>Fine threads woven flat, so small letters stay readable.</p><ul><li>Smooth and light</li><li>Suits labels and detailed artwork</li></ul>"
+  }
+ },
+ {
+  "title": "PVC patches",
+  "slug": "pvc-patches",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Flexible, raised rubber badges for bags, jackets and outdoor use.",
+   "category": "Patches",
+   "image": "media:pvc-patch.webp",
+   "gallery": [
+    {
+     "image": "media:patch-collection.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Look",
+     "value": "Flat or raised layers"
+    },
+    {
+     "label": "Backing",
+     "value": "Hook-and-loop, sew-on"
+    }
+   ],
+   "body": "<p>Soft, flexible rubber with raised layers. Water runs off it.</p><ul><li>Suits bags, jackets and outdoor gear</li><li>Wipes clean</li></ul>"
+  }
+ },
+ {
+  "title": "Chenille letters",
+  "slug": "chenille-letters",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Soft looped yarn on felt, for jackets, teams and schools.",
+   "category": "Letters and names",
+   "image": "media:chenille-letters.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Base",
+     "value": "Felt in one or two layers"
+    },
+    {
+     "label": "Backing",
+     "value": "Sew-on, iron-on"
+    }
+   ],
+   "body": "<p>Looped yarn on felt, as on college jackets.</p>"
+  }
+ },
+ {
+  "title": "Name tapes",
+  "slug": "name-tapes",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Names and roles in one style for the whole team.",
+   "category": "Letters and names",
+   "image": "media:name-tapes.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Lettering",
+     "value": "Embroidered or woven"
+    },
+    {
+     "label": "Backing",
+     "value": "Sew-on, iron-on, hook-and-loop, adhesive"
+    }
+   ],
+   "body": "<p>Names and roles in the same size and style for the whole team.</p>"
+  }
+ },
+ {
+  "title": "Uniforms and caps",
+  "slug": "uniforms-and-caps",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "Polo shirts, workwear and caps with your logo stitched on.",
+   "category": "Team wear",
+   "image": "media:polo-chest.webp",
+   "gallery": [
+    {
+     "image": "media:cap-front.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Garments",
+     "value": "Polo shirts, jackets, workwear, caps"
+    },
+    {
+     "label": "Place",
+     "value": "Chest, back, sleeve or cap front"
+    }
+   ],
+   "body": "<p>We stitch your logo straight onto the garment, or add a patch.</p>"
+  }
+ }
+]

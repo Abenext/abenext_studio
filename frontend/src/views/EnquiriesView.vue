@@ -4,8 +4,8 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue"
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
 import { call } from "@/lib/api";
 import { boot } from "@/lib/boot";
-import { STATUSES, phoneLink, replyLink, toneOf, totalOf } from "@/lib/enquiries";
-import { timeAgo } from "@/lib/format";
+import { STATUSES, fileLink, phoneLink, replyLink, toneOf, totalOf } from "@/lib/enquiries";
+import { fileSize, timeAgo } from "@/lib/format";
 import "@/styles/screens.css";
 import StudioBadge from "@/components/StudioBadge.vue";
 import StudioButton from "@/components/StudioButton.vue";
@@ -178,7 +178,8 @@ onMounted(async () => {
 					<li v-for="r in rows" :key="r.name">
 						<button type="button" class="en-row" :class="{ 'is-new': r.status === 'New' }" :aria-current="item && item.name === r.name ? 'true' : undefined" @click="choose(r.name)">
 							<span class="en-row__top"><b>{{ r.full_name }}</b><time :datetime="r.creation">{{ timeAgo(r.creation) }}</time></span>
-							<span class="en-row__text">{{ r.message }}</span>
+							<span class="en-row__text">{{ r.message || r.answers.map((a) => `${a.label}: ${a.value}`).join(", ") }}</span>
+							<span v-if="r.files.length" class="en-row__files"><StudioIcon name="Paperclip" :size="13" />{{ r.files.length === 1 ? "1 file" : `${r.files.length} files` }}</span>
 							<StudioBadge v-if="r.status !== status" :tone="toneOf(r.status)">{{ r.status }}</StudioBadge>
 						</button>
 					</li>
@@ -205,12 +206,14 @@ onMounted(async () => {
 						<button v-for="s in STATUSES" :key="s.value" type="button" :aria-pressed="item.status === s.value" :disabled="Boolean(act.busy)" @click="mark(s.value)">{{ s.label }}</button>
 					</div>
 					<p v-if="act.error" class="sc-problem" role="alert"><StudioIcon name="CircleAlert" :size="16" />{{ act.error }}</p>
-					<p class="en-message">{{ item.message }}</p>
+					<p v-if="item.message" class="en-message">{{ item.message }}</p>
 					<dl class="en-facts">
 						<dt>Email</dt><dd><a :href="`mailto:${item.email}`">{{ item.email }}</a></dd>
 						<template v-if="item.phone"><dt>Phone</dt><dd><a :href="phoneLink(item.phone)">{{ item.phone }}</a></dd></template>
 						<template v-if="item.interest"><dt>Interested in</dt><dd>{{ item.interest }}</dd></template>
 						<template v-if="item.product"><dt>Product</dt><dd>{{ item.product }}<span v-if="item.item_code"> · ERPNext item {{ item.item_code }}</span></dd></template>
+						<template v-for="a in item.answers" :key="a.label"><dt>{{ a.label }}</dt><dd class="en-answer" dir="auto">{{ a.value }}</dd></template>
+						<template v-if="item.files.length"><dt>Files</dt><dd><ul class="en-files"><li v-for="f in item.files" :key="f.id"><a :href="fileLink(item, f)"><StudioIcon name="Download" :size="15" />{{ f.name }}</a> <span>{{ fileSize(f.size) }}</span></li></ul><p class="sc-small">These files come from a visitor. Open them only if you expected them.</p></dd></template>
 						<dt>Sent from</dt><dd class="stu-mono">{{ item.page_route || "/" }}</dd>
 						<template v-if="page.has_leads"><dt>ERPNext Lead</dt><dd><a v-if="item.lead" :href="`/app/lead/${encodeURIComponent(item.lead)}`" target="_blank" rel="noopener">{{ item.lead }}</a><template v-else>Not added</template></dd></template>
 					</dl>
@@ -280,4 +283,9 @@ onMounted(async () => {
 	.en-back { display: inline-block; }
 }
 @media (max-width: 480px) { .en-facts { grid-template-columns: 100px minmax(0, 1fr); } }
+.en-row__files { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--stu-text-2); }
+.en-answer { white-space: pre-line; overflow-wrap: anywhere; }
+.en-files { display: grid; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; }
+.en-files a { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.en-files span { font-size: 12.5px; color: var(--stu-text-2); }
 </style>

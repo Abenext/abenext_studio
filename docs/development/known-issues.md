@@ -57,7 +57,7 @@
 | ~~K53~~ | 2.8 | Templates | **Closed by R92 (24 Dec 2026).** Elevate, Canvas and Forge are production templates | — | — |
 | ~~K54~~ | 2.8 | Start wizard | **Closed by R92 (24 Dec 2026).** The checks before publishing list the pages that still have the template's texts | — | — |
 | K55 | 2.9 | Products | ~~Products are typed in Studio; they don't come from ERPNext items~~ **Fixed in 3.1** (R94). There's still no cart or payment | — | — |
-| K56 | 2.10 | Enquiry form | Visitors can't attach a file, such as a drawing, to an enquiry. Forge says the drawing is asked for by email | Medium | File uploads in the enquiry form, with size and type limits and a virus check |
+| ~~K56~~ | 2.10 | Enquiry form | **Closed by R102 (26 Dec 2026).** Visitors can send files with an enquiry | — | — |
 | K57 | 2.11 | Languages | The Arabic and Urdu fixed words weren't checked by a native speaker yet | Medium | A native speaker reads `engine/language.py` before the first Arabic or Urdu website goes live |
 | K58 | 2.11 | Languages | One website has one language: no language switch and no translated copies of a page. Studio itself and the client review bar are in English, and the templates' sample texts too | Medium | Two languages per website, if clients ask |
 | K59 | 2.11 | Tests | `e2e/components_check.py`, `forms_check.py`, `pages_check.py`, `publish_check.py` and `content_media_check.py` log in as Administrator with a default password, so they only run on sites that use it | Info | Use the users from `e2e/seed_users.py` |
@@ -70,3 +70,4 @@
 | K66 | 3.4 | People | An email address of a login can't be changed in Studio, and there's no second step at login (Frappe's own can be switched on in Desk). A role applies to the whole website, not to single pages | Low | — |
 | K67 | 3.5 | Own domain | Not tried with Let's Encrypt itself or on a public server. A domain behind a proxy such as Cloudflare's can only be connected with the proxy off. Websites published before the domain was connected name the old address to search engines until they're published again | Medium | Try it with the first real customer |
 | K68 | 3.6 | Customers | The list covers one server (bench). "Last used" is the last visit of someone with a login, not of a website's visitors. The owner gets no email when a licence is about to end; it shows in the list | Low | — |
+| K69 | 4.1 | Enquiry files | Files from visitors aren't scanned for viruses; Studio never opens them and says so beside them. The content check of DST and PES embroidery files looks only at their first bytes | Medium | A scanner on the server, if the owner wants one |

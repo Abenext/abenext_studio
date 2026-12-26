@@ -1,0 +1,10 @@
+<div class="stu-c-content-value-strip__wrap stu-surface-{{ style.surface }}">
+	<div class="stu-container">
+		{% if props.points %}<ul class="stu-c-content-value-strip__list" role="list" {{ anim("points") }}>
+			{% for p in props.points %}<li class="stu-c-content-value-strip__point" data-stu-item>
+				{% if variant == "icons" and p.icon %}{{ icon(p.icon, size=26) }}{% endif %}
+				<div>{% if p.title %}<strong>{{ p.title }}</strong>{% endif %}{% if p.text %}<p>{{ p.text }}</p>{% endif %}</div>
+			</li>{% endfor %}
+		</ul>{% endif %}
+	</div>
+</div>

@@ -1,0 +1,142 @@
+{
+ "key": "gallery",
+ "title": "Gallery",
+ "route": "/gallery",
+ "status": "Included",
+ "seo_description": "Sample gallery of patches and embroidery.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Thread & Field",
+    "cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "Gallery",
+    "heading": "Finished work",
+    "lead": "Sample pictures. Show your own patches, close-ups and uniforms here."
+   }
+  },
+  {
+   "key": "pictures",
+   "component": "media.gallery",
+   "variant": "mosaic",
+   "props": {
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:patch-collection.webp"
+      },
+      "caption": "A set for one team"
+     },
+     {
+      "image": {
+       "asset": "media:embroidered-patch.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:cap-front.webp"
+      },
+      "caption": "On a cap"
+     },
+     {
+      "image": {
+       "asset": "media:leaf-close-up.webp"
+      },
+      "caption": "Thread, close up"
+     },
+     {
+      "image": {
+       "asset": "media:woven-labels.webp"
+      },
+      "caption": "Woven labels"
+     },
+     {
+      "image": {
+       "asset": "media:pvc-patch.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:polo-chest.webp"
+      },
+      "caption": "Stitched on a polo shirt"
+     },
+     {
+      "image": {
+       "asset": "media:chenille-letters.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:team-shield.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:name-tapes.webp"
+      },
+      "caption": "Name tapes"
+     },
+     {
+      "image": {
+       "asset": "media:thread-spools.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:mountain-badge.webp"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Made to represent.",
+    "text": "Send your artwork and tell us how many you need.",
+    "primary_cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

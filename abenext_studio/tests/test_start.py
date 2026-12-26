@@ -136,7 +136,7 @@ class TestStart(StudioTestCase):
 	# ---------------------------------------------------------------- applying them
 
 	def test_every_choice_of_parts_gives_a_valid_website(self):
-		for template in ("elevate", "canvas", "forge"):
+		for template in ("elevate", "canvas", "forge", "stitch"):
 			self.every_choice(template)
 
 	def every_choice(self, template):
@@ -156,7 +156,7 @@ class TestStart(StudioTestCase):
 		self.assertEqual(packages.load(template), pkg, "the template itself isn't changed")
 
 	def test_long_names_fit_everywhere(self):
-		for template in ("elevate", "canvas", "forge"):
+		for template in ("elevate", "canvas", "forge", "stitch"):
 			self.long_names(packages.load(template))
 
 	def long_names(self, pkg):

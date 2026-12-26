@@ -1,0 +1,103 @@
+{
+ "key": "quote",
+ "title": "Quote",
+ "route": "/quote",
+ "status": "Included",
+ "seo_description": "Sample page to ask for a quote.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Thread & Field",
+    "cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    }
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Get a custom quote",
+    "heading": "Tell us what to stitch",
+    "lead": "The more you tell us, the more exact the price. A sketch is enough to start.",
+    "questions": [
+     {
+      "label": "Product",
+      "kind": "choice",
+      "choices": "Embroidered patches, Woven patches, PVC patches, Chenille letters, Name tapes, Uniforms and caps",
+      "required": true
+     },
+     {
+      "label": "Quantity",
+      "kind": "number",
+      "required": true
+     },
+     {
+      "label": "Size in mm",
+      "kind": "text"
+     },
+     {
+      "label": "Backing",
+      "kind": "choice",
+      "choices": "Not sure yet, Sew-on, Iron-on, Hook-and-loop, Adhesive"
+     },
+     {
+      "label": "When do you need them?",
+      "kind": "date"
+     }
+    ],
+    "message_label": "Anything else we should know?",
+    "ask_files": true,
+    "files_label": "Your artwork",
+    "button_label": "Send request",
+    "success_text": "Thank you. We've got your request and reply with a price by email.",
+    "privacy_note": "We use your details and artwork only to answer this request.",
+    "show_company": true,
+    "show_phone": true
+   }
+  },
+  {
+   "key": "next",
+   "component": "content.value-strip",
+   "variant": "plain",
+   "props": {
+    "points": [
+     {
+      "icon": "check",
+      "title": "This is a request, not an order",
+      "text": "Nothing is made until you agree."
+     },
+     {
+      "icon": "check",
+      "title": "You approve a sample first",
+      "text": "Design, size and price."
+     },
+     {
+      "icon": "check",
+      "title": "Your artwork stays private",
+      "text": "Only our team can open it."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

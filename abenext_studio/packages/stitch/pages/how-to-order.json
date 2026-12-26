@@ -1,0 +1,131 @@
+{
+ "key": "how-to-order",
+ "title": "How to order",
+ "route": "/how-to-order",
+ "status": "Included",
+ "seo_description": "Sample page about ordering.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Thread & Field",
+    "cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "How to order",
+    "heading": "Four steps, no surprises",
+    "lead": "Sample steps. Describe how ordering really works at your business."
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "vertical",
+   "props": {
+    "steps": [
+     {
+      "icon": "cloud-upload",
+      "title": "Send your artwork",
+      "text": "A logo file, a photo or a sketch. Add the size and how many you need."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Choose size and backing",
+      "text": "We help you pick the kind of patch, the edge and the backing."
+     },
+     {
+      "icon": "clipboard-check",
+      "title": "Approve the sample",
+      "text": "You see the design, the size and the price before anything is made."
+     },
+     {
+      "icon": "package",
+      "title": "We make and send it",
+      "text": "Once you agree, your order goes to production."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "questions",
+   "props": {
+    "eyebrow": "Questions",
+    "heading": "Good to know",
+    "questions": [
+     {
+      "question": "Can I order a custom shape?",
+      "answer": "Yes. Send the shape and the size, and you get a quote for it."
+     },
+     {
+      "question": "Will I see it before you make it?",
+      "answer": "Yes. You approve the design and the size first."
+     },
+     {
+      "question": "Which file is best?",
+      "answer": "A vector file such as SVG, PDF or AI is sharpest. A large PNG or a clear photo is enough to start."
+     },
+     {
+      "question": "How small can the details be?",
+      "answer": "Thin lines and tiny letters suit woven patches better than embroidered ones. We tell you what will be readable."
+     },
+     {
+      "question": "Can I use any logo?",
+      "answer": "Only a logo you own or may use. Please check this before you order."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Made to represent.",
+    "text": "Send your artwork and tell us how many you need.",
+    "primary_cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

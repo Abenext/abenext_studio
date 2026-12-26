@@ -17,6 +17,10 @@ StudioComponents.register("form.enquiry", function (el) {
 		var from = document.createElement("input");
 		from.type = "hidden"; from.name = "about"; from.value = about;
 		form.appendChild(from);
+		/* and picks it in a question that offers it */
+		Array.prototype.forEach.call(form.querySelectorAll("select"), function (s) {
+			Array.prototype.forEach.call(s.options, function (o) { if (o.text === about) s.value = o.value; });
+		});
 	}
 	function show(box, text) {
 		sent.classList.remove("is-shown"); error.classList.remove("is-shown");
@@ -31,10 +35,22 @@ StudioComponents.register("form.enquiry", function (el) {
 		var missing = fields.filter(function (f) { return !f.value.trim(); });
 		var email = form.querySelector('input[type="email"]');
 		if (email && email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) missing.push(email);
+		/* numbers and dates the browser itself finds wrong have an empty value */
+		Array.prototype.forEach.call(form.querySelectorAll('input[type="number"], input[type="date"]'), function (f) {
+			f.removeAttribute("aria-invalid");
+			if (missing.indexOf(f) < 0 && f.validity && !f.validity.valid) missing.push(f);
+		});
+		var files = form.querySelector("[data-stu-files]");
+		if (files) {
+			var most = Number(files.dataset.stuFiles), mb = Number(files.dataset.stuMb);
+			files.removeAttribute("aria-invalid");
+			if (files.files.length > most || Array.prototype.some.call(files.files, function (f) { return f.size > mb * 1048576; })) missing.push(files);
+		}
 		if (missing.length) {
 			e.preventDefault();
 			missing.forEach(function (f) { f.setAttribute("aria-invalid", "true"); });
-			show(error, word("Please fill in your name, a valid email and your message."));
+			var own = missing.some(function (f) { return /^(q\d+|files)$/.test(f.name); });
+			show(error, own ? word("Please fill in the marked fields.") : word("Please fill in your name, a valid email and your message."));
 			missing[0].focus();
 		} else {
 			show(null);

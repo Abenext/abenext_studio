@@ -1,0 +1,57 @@
+{
+ "key": "product-detail",
+ "title": "Product",
+ "route": "/products/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.product",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Thread & Field",
+    "cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    }
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.product-detail",
+   "variant": "pictures-left",
+   "props": {
+    "back_label": "All products",
+    "back": {
+     "type": "page",
+     "page": "@products"
+    },
+    "cta": {
+     "label": "Ask for a quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    },
+    "note": "Send your artwork with the request. You approve a sample before we start.",
+    "options_heading": "Choices",
+    "others_heading": "More to stitch",
+    "others": 3,
+    "collection": "studio.product"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
