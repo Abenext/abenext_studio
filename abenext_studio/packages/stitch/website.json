@@ -1,0 +1,14 @@
+{
+ "website_name": "Thread & Field",
+ "company_name": "Thread & Field",
+ "tagline": "Made to represent.",
+ "contact_email": "hello@threadandfield.example.com",
+ "contact_phone": "+1 555 0164",
+ "address": "27 Example Lane, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/threadandfield/instagram"
+  }
+ ]
+}

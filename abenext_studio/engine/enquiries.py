@@ -37,13 +37,14 @@ def to_lead(values: dict, page: str) -> str | None:
 		product = values.get("product")
 		if product and values.get("item_code"):
 			product = f"{product} (item {values['item_code']})"
-		note = "Website enquiry from {0}{1}:\n{5}Company: {2}\nPhone: {3}\n\n{4}".format(
+		note = "Website enquiry from {0}{1}:\n{5}Company: {2}\nPhone: {3}\n{6}\n{4}".format(
 			page,
 			f" (interested in {values['interest']})" if values.get("interest") else "",
 			values.get("company") or "-",
 			values.get("phone") or "-",
 			values["message"],
 			f"Product: {product}\n" if product else "",
+			"".join(f"{label}: {value}\n" for label, value in _more(values)),
 		)
 		frappe.get_doc(
 			{
@@ -59,6 +60,14 @@ def to_lead(values: dict, page: str) -> str | None:
 		frappe.db.rollback(save_point="studio_enquiry_lead")
 		frappe.log_error(title=LEAD_FAILED)
 		return None
+
+
+def _more(values: dict) -> list[tuple[str, str]]:
+	"""The answers to the form's own questions, and which files came along."""
+	out = [(a["label"], a["value"]) for a in values.get("answers") or []]
+	if values.get("files"):
+		out.append((_("Files (in Studio, Enquiries)"), ", ".join(values["files"])))
+	return out
 
 
 def _new_lead(values: dict) -> str:
@@ -90,8 +99,9 @@ def notify(enquiry: str, website, values: dict, page: str) -> None:
 			subject=_("New website enquiry from {0}").format(values["full_name"]),
 			message=frappe.render_template(
 				"<p><b>{{ v.full_name }}</b> ({{ v.email }}{% if v.company %}, {{ v.company }}{% endif %}) wrote from {{ page }}:</p>"
-				"<p style='white-space:pre-line'>{{ v.message }}</p>{% if v.interest %}<p>Interested in: {{ v.interest }}</p>{% endif %}{% if v.product %}<p>Product: {{ v.product }}{% if v.item_code %} ({{ v.item_code }}){% endif %}</p>{% endif %}",
-				{"v": {k: frappe.utils.escape_html(v) for k, v in values.items()}, "page": frappe.utils.escape_html(page)},
+				"{% if v.message %}<p style='white-space:pre-line'>{{ v.message }}</p>{% endif %}{% if v.interest %}<p>Interested in: {{ v.interest }}</p>{% endif %}{% if v.product %}<p>Product: {{ v.product }}{% if v.item_code %} ({{ v.item_code }}){% endif %}</p>{% endif %}"
+				"{% for label, value in more %}<p style='white-space:pre-line'>{{ label }}: {{ value }}</p>{% endfor %}",
+				{"v": {k: frappe.utils.escape_html(v) for k, v in values.items() if isinstance(v, str)}, "more": [[frappe.utils.escape_html(t) for t in row] for row in _more(values)], "page": frappe.utils.escape_html(page)},
 			),
 			reference_doctype="Studio Enquiry",
 			reference_name=enquiry,

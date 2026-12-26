@@ -6,6 +6,7 @@ counts at most. Nothing here checks the Studio licence: a business can always an
 
 import csv
 import io
+import json
 import re
 
 import frappe
@@ -13,15 +14,16 @@ from frappe import _
 from frappe.utils import add_days, now_datetime
 
 from abenext_studio.api._util import plain
+from abenext_studio.engine import form_fields
 from abenext_studio.permissions import require_capability
 
 STATUSES = ("New", "Contacted", "Closed", "Spam")
 PAGE = 30
 FIELDS = [
-	"name", "full_name", "email", "company", "phone", "status", "interest", "product", "item_code", "lead", "message", "notes",
+	"name", "full_name", "email", "company", "phone", "status", "interest", "product", "item_code", "lead", "message", "notes", "answers",
 	"page_route", "creation", "modified",
 ]  # fmt: skip
-SEARCHED = ("full_name", "email", "company", "phone", "message")
+SEARCHED = ("full_name", "email", "company", "phone", "message", "answers")
 PHONE = re.compile(r"^\+?[\d\s()./-]+$")
 MAX_NOTES = 2000
 
@@ -45,8 +47,14 @@ def _counts() -> dict:
 	return {s: found.get(s, 0) for s in STATUSES}
 
 
-def _payload(row) -> dict:
-	return {**{f: plain(row.get(f)) for f in FIELDS}, "creation": str(row.creation), "modified": str(row.modified)}
+def _answers(row) -> list[dict]:
+	return json.loads(row.get("answers") or "[]")
+
+
+def _payload(row, files: list | None = None) -> dict:
+	if files is None:
+		files = form_fields.files_of([row.name]).get(row.name) or []
+	return {**{f: plain(row.get(f)) for f in FIELDS}, "answers": _answers(row), "files": files, "creation": str(row.creation), "modified": str(row.modified)}
 
 
 def _query(status: str | None, search: str | None) -> dict:
@@ -79,8 +87,9 @@ def list_enquiries(status: str | None = None, search: str | None = None, start: 
 		limit_start=max(0, int(start)),
 		limit_page_length=PAGE + 1,
 	)
+	files = form_fields.files_of([r.name for r in rows[:PAGE]])
 	return {
-		"rows": [_payload(r) for r in rows[:PAGE]],
+		"rows": [_payload(r, files.get(r.name) or []) for r in rows[:PAGE]],
 		"more": len(rows) > PAGE,
 		"counts": _counts(),
 		"can_delete": bool(frappe.has_permission("Studio Enquiry", "delete")),
@@ -101,6 +110,21 @@ def _enquiry(name: str, permission: str):
 def get_enquiry(name: str) -> dict:
 	require_capability("manage_enquiries")
 	return _payload(_enquiry(name, "read"))
+
+
+@frappe.whitelist(methods=["GET"])
+def download_file(name: str, file: str):
+	"""A file a visitor sent, always as a download: it's never shown inside this website."""
+	require_capability("manage_enquiries")
+	_enquiry(name, "read")
+	if file not in [f["id"] for f in form_fields.files_of([name]).get(name) or []]:
+		raise frappe.DoesNotExistError(_("That file no longer exists."))
+	doc = frappe.get_doc("File", file)
+	with open(doc.get_full_path(), "rb") as f:
+		frappe.response["filecontent"] = f.read()
+	frappe.response["type"] = "download"
+	frappe.response["filename"] = doc.file_name
+	frappe.response["content_type"] = "application/octet-stream"
 
 
 @frappe.whitelist(methods=["POST"])
@@ -158,12 +182,15 @@ def export_enquiries(status: str | None = None, search: str | None = None):
 	out = io.StringIO()
 	writer = csv.writer(out)
 	writer.writerow(
-		[_("Received"), _("Name"), _("Email"), _("Company"), _("Phone"), _("Interested in"), _("Message"), _("Page"), _("Status"), _("Notes"), _("Lead")]
+		[_("Received"), _("Name"), _("Email"), _("Company"), _("Phone"), _("Interested in"), _("Message"), _("Page"), _("Status"), _("Notes"), _("Lead"), _("Answers"), _("Files")]
 	)
+	files = form_fields.files_of([r.name for r in rows])
 	for r in rows:
+		answers = "\n".join(f"{a['label']}: {a['value']}" for a in _answers(r))
 		writer.writerow(
 			[str(r.creation)[:16]]
 			+ [_cell(r.get(f)) for f in ("full_name", "email", "company", "phone", "interest", "message", "page_route", "status", "notes", "lead")]
+			+ [_cell(answers), _cell(", ".join(f["name"] for f in files.get(r.name) or []))]
 		)
 	frappe.response["type"] = "download"
 	frappe.response["filename"] = f"enquiries-{now_datetime():%Y-%m-%d}.csv"

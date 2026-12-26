@@ -1,14 +1,16 @@
 {
 	"id": "form.enquiry",
-	"version": "1.2.2",
+	"version": "1.3.0",
 	"name": "Enquiry form",
 	"category": "contact",
-	"description": "A contact form that saves each message as a Studio Enquiry and, with ERPNext, adds it to a Lead. Works without JavaScript and keeps working when the Studio licence lapses.",
+	"description": "A contact or quote form. Add your own questions and let visitors send files. Each message is saved as a Studio Enquiry and, with ERPNext, added to a Lead. Works without JavaScript and keeps working when the Studio licence lapses.",
 	"tags": [
 		"contact",
 		"enquiry",
 		"lead",
-		"form"
+		"form",
+		"quote",
+		"upload"
 	],
 	"engine": ">=1.0.0 <2.0.0",
 	"capabilities": [
@@ -58,6 +60,37 @@
 					"$ref": "#/$defs/choice"
 				}
 			},
+			"questions": {
+				"type": "array",
+				"maxItems": 12,
+				"x-role": "content",
+				"x-widget": "list",
+				"title": "Your own questions",
+				"items": {
+					"$ref": "#/$defs/question"
+				}
+			},
+			"message_label": {
+				"type": "string",
+				"maxLength": 80,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Name of the message field (empty: How can we help?)"
+			},
+			"ask_files": {
+				"type": "boolean",
+				"default": false,
+				"x-role": "design",
+				"x-widget": "toggle",
+				"title": "Let visitors send files"
+			},
+			"files_label": {
+				"type": "string",
+				"maxLength": 80,
+				"x-role": "content",
+				"x-widget": "text",
+				"title": "Name of the files field, for example Your artwork"
+			},
 			"button_label": {
 				"type": "string",
 				"maxLength": 40,
@@ -103,6 +136,41 @@
 						"maxLength": 80,
 						"x-widget": "text",
 						"title": "Choice"
+					}
+				}
+			},
+			"question": {
+				"type": "object",
+				"properties": {
+					"label": {
+						"type": "string",
+						"maxLength": 80,
+						"x-widget": "text",
+						"title": "Question"
+					},
+					"kind": {
+						"enum": [
+							"text",
+							"long",
+							"number",
+							"date",
+							"choice"
+						],
+						"default": "text",
+						"x-widget": "select",
+						"title": "Kind: text, long text, number, date or choice"
+					},
+					"choices": {
+						"type": "string",
+						"maxLength": 600,
+						"x-widget": "textarea",
+						"title": "Choices, separated by commas"
+					},
+					"required": {
+						"type": "boolean",
+						"default": false,
+						"x-widget": "toggle",
+						"title": "Must be answered"
 					}
 				}
 			}
@@ -158,7 +226,9 @@
 			"success_text": "Thank you. Your message has been sent, and we'll reply by email soon.",
 			"privacy_note": "We use these details only to reply to your enquiry.",
 			"show_company": true,
-			"show_phone": true
+			"show_phone": true,
+			"questions": [],
+			"ask_files": false
 		},
 		"style": {}
 	}

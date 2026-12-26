@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 import frappe
 from markupsafe import Markup, escape
 
-from abenext_studio.engine import blocks, fonts, language
+from abenext_studio.engine import blocks, fonts, form_fields, language
 from abenext_studio.engine import schema as S
 from abenext_studio.engine.icons import DIRECTIONAL, icon_names, render_icon
 from abenext_studio.engine.registry import DETAIL_COMPONENTS, NONE_PRESET, Component, get_registry
@@ -689,6 +689,8 @@ def render_section(ctx: RenderContext, row, index: int, heading: str = "h2") -> 
 		"rich": lambda html: Markup(sanitize_rich_text(html)),
 		"anim": anim,
 		"word": ctx.lang.word,
+		"form_questions": form_fields.questions,
+		"form_files": {"count": form_fields.MAX_FILES, "mb": form_fields.MAX_FILE_MB, "kinds": form_fields.KIND_NAMES, "accept": form_fields.ACCEPT},
 		"menu": ctx.menu,
 		"hide_m": lambda name: "stu-hide-m" if name in hidden_m else "",
 		"items": ctx.items,

@@ -1,0 +1,52 @@
+{
+ "Header": [
+  {
+   "label": "Products",
+   "page": "@products"
+  },
+  {
+   "label": "Backing options",
+   "page": "@backing-options"
+  },
+  {
+   "label": "How to order",
+   "page": "@how-to-order"
+  },
+  {
+   "label": "Gallery",
+   "page": "@gallery"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Products",
+   "children": [
+    {
+     "label": "All products",
+     "page": "@products"
+    },
+    {
+     "label": "Backing options",
+     "page": "@backing-options"
+    },
+    {
+     "label": "Gallery",
+     "page": "@gallery"
+    }
+   ]
+  },
+  {
+   "label": "Ordering",
+   "children": [
+    {
+     "label": "How to order",
+     "page": "@how-to-order"
+    },
+    {
+     "label": "Get a quote",
+     "page": "@quote"
+    }
+   ]
+  }
+ ]
+}

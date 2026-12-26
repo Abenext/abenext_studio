@@ -1,6 +1,6 @@
 {
 	"id": "hero.collage",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"name": "Hero with a picture collage",
 	"category": "hero",
 	"description": "A big, bold opening: large words beside or above up to three overlapping pictures. For shops, studios and makers whose work speaks for itself.",
@@ -18,6 +18,10 @@
 		{
 			"id": "below",
 			"name": "Pictures below the text"
+		},
+		{
+			"id": "framed",
+			"name": "One picture in a frame"
 		}
 	],
 	"props_schema": {

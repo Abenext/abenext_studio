@@ -4,6 +4,14 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Stitch and quote forms)
+- Enquiry forms can ask your own questions (text, number, date, choice) and let visitors send files, which stay private.
+- Stitch, a template for makers of patches, embroidery and uniforms (concept).
+- New section "Short promises"; products as wide cards; a hero with one framed picture; text values in the capabilities table.
+
+### Fixed
+- Questions beside a heading now line up with the rest of the page.
+
 ### Added (customers)
 - Customers, only on the sign-up site: every website on the server with its licence, last use and waiting domain, new requests to approve or decline, and the commands for what has to be done.
 

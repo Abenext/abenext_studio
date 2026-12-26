@@ -22,3 +22,5 @@ export const phoneLink = (phone) => `tel:${String(phone).replace(/[^\d+]/g, "")}
 
 // Everything except spam, as the "All" tab shows.
 export const totalOf = (counts) => counts.New + counts.Contacted + counts.Closed;
+
+export const fileLink = (enquiry, file) => `/api/method/abenext_studio.api.enquiries.download_file?${new URLSearchParams({ name: enquiry.name, file: file.id })}`;

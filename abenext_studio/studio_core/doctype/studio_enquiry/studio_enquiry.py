@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-WRITTEN_BY_VISITOR = ("full_name", "email", "company", "phone", "interest", "message", "page_route")
+WRITTEN_BY_VISITOR = ("full_name", "email", "company", "phone", "interest", "message", "answers", "page_route")
 
 
 class StudioEnquiry(Document):

@@ -1,0 +1,109 @@
+{
+ "format": "abenext-studio-template",
+ "format_version": 1,
+ "id": "stitch",
+ "name": "Stitch",
+ "version": "0.1.0",
+ "summary": "A warm, detailed website for makers of patches, embroidery, badges and uniforms: products with their own pages, a comparison of backings, a gallery, and a quote form that takes the customer's artwork.",
+ "author": {
+  "name": "Abenext",
+  "url": "https://abenext.com"
+ },
+ "licence": {
+  "type": "commercial",
+  "tier": "premium",
+  "file": "LICENCE.md"
+ },
+ "categories": [
+  "shop",
+  "apparel",
+  "manufacturing"
+ ],
+ "motion_level": "subtle",
+ "status": "concept",
+ "engine": ">=1.0.0 <2.0.0",
+ "requires": {
+  "components": {
+   "nav.header-mega": "^1.0.0",
+   "nav.footer-columns": "^1.0.0",
+   "hero.collage": "^1.1.0",
+   "hero.page": "^1.0.0",
+   "content.value-strip": "^1.0.0",
+   "collection.products": "^1.2.0",
+   "collection.product-detail": "^1.0.0",
+   "content.capabilities": "^1.1.0",
+   "media.gallery": "^1.0.0",
+   "timeline.progress": "^1.0.0",
+   "content.faq": "^1.0.0",
+   "cta.band": "^1.0.0",
+   "form.enquiry": "^1.3.0"
+  },
+  "presets": {
+   "reveal": "^1.0.0"
+  },
+  "content_types": [
+   "studio.product"
+  ]
+ },
+ "pages": [
+  "home",
+  "products",
+  "product-detail",
+  "backing-options",
+  "how-to-order",
+  "gallery",
+  "quote"
+ ],
+ "sample": {
+  "short_name": "Thread & Field",
+  "description": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+ },
+ "parts": [
+  {
+   "key": "promises",
+   "label": "Short promises",
+   "description": "Three short points below the first screen",
+   "sections": [
+    "home:promises"
+   ]
+  },
+  {
+   "key": "backings",
+   "label": "Backing options",
+   "description": "A page that compares sew-on, iron-on and other backings",
+   "pages": [
+    "backing-options"
+   ]
+  },
+  {
+   "key": "how",
+   "label": "How ordering works",
+   "description": "The steps from artwork to delivery, with a page of questions and answers",
+   "pages": [
+    "how-to-order"
+   ],
+   "sections": [
+    "home:how"
+   ]
+  },
+  {
+   "key": "gallery",
+   "label": "Gallery",
+   "description": "Finished work, on the home page and on a page of its own",
+   "pages": [
+    "gallery"
+   ],
+   "sections": [
+    "home:gallery"
+   ]
+  },
+  {
+   "key": "questions",
+   "label": "Questions",
+   "description": "Common questions on the home page",
+   "sections": [
+    "home:questions"
+   ]
+  }
+ ]
+}

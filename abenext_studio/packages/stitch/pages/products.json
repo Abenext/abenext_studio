@@ -1,0 +1,79 @@
+{
+ "key": "products",
+ "title": "Products",
+ "route": "/products",
+ "status": "Included",
+ "seo_description": "Sample page with every kind of patch.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Thread & Field",
+    "cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "Products",
+    "heading": "What we stitch, weave and mould",
+    "lead": "Choose a kind of patch, then tell us the size, the number and the backing."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "wide",
+   "props": {
+    "collection": "studio.product",
+    "limit": 48,
+    "show_filter": true,
+    "all_label": "Everything",
+    "link_label": "View details"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Made to represent.",
+    "text": "Send your artwork and tell us how many you need.",
+    "primary_cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

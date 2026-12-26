@@ -20,7 +20,7 @@
 			<div class="stu-c-form-enquiry__error" id="{{ fid }}-error" role="alert" tabindex="-1">
 				{{ icon("circle-alert", size=22) }}<p data-stu-error-text>{{ word("We couldn't send your message. Please check the details and try again.") }}</p>
 			</div>
-			<form class="stu-c-form-enquiry__form" method="post" action="/api/method/abenext_studio.api.forms.submit_enquiry" data-stu-form novalidate>
+			<form class="stu-c-form-enquiry__form" method="post" action="/api/method/abenext_studio.api.forms.submit_enquiry" data-stu-form novalidate{% if props.ask_files %} enctype="multipart/form-data"{% endif %}>
 				<input type="hidden" name="form" value="{{ fid }}">
 				<input type="hidden" name="page" value="" data-stu-page>
 				<div class="stu-c-form-enquiry__field">
@@ -43,9 +43,22 @@
 					<label for="{{ fid }}-interest">{{ word("I'm interested in") }}</label>
 					<select id="{{ fid }}-interest" name="interest">{% for c in props.interests %}{% if c.label %}<option>{{ c.label }}</option>{% endif %}{% endfor %}</select>
 				</div>{% endif %}
+				{% for q in form_questions(props) %}{% set qid = fid ~ "-q" ~ loop.index %}<div class="stu-c-form-enquiry__field{% if q.wide %} stu-c-form-enquiry__field--full{% endif %}">
+					<label for="{{ qid }}">{{ q.label }}{% if not q.required %} <span>{{ word("(optional)") }}</span>{% endif %}</label>
+					{% if q.kind == "choice" %}<select id="{{ qid }}" name="q{{ loop.index }}"{% if q.required %} required{% endif %}><option value="">{{ word("Choose…") }}</option>{% for c in q.options %}<option>{{ c }}</option>{% endfor %}</select>
+					{% elif q.kind == "long" %}<textarea id="{{ qid }}" name="q{{ loop.index }}" rows="3" maxlength="1000"{% if q.required %} required{% endif %}></textarea>
+					{% elif q.kind == "number" %}<input id="{{ qid }}" name="q{{ loop.index }}" type="number" min="0" step="any" inputmode="decimal"{% if q.required %} required{% endif %}>
+					{% elif q.kind == "date" %}<input id="{{ qid }}" name="q{{ loop.index }}" type="date"{% if q.required %} required{% endif %}>
+					{% else %}<input id="{{ qid }}" name="q{{ loop.index }}" type="text" maxlength="1000"{% if q.required %} required{% endif %}>{% endif %}
+				</div>{% endfor %}
+				{% if props.ask_files %}<div class="stu-c-form-enquiry__field stu-c-form-enquiry__field--full">
+					<label for="{{ fid }}-files">{{ props.files_label or word("Files") }} <span>{{ word("(optional)") }}</span></label>
+					<input id="{{ fid }}-files" name="files" type="file" multiple accept="{{ form_files.accept }}" data-stu-files="{{ form_files.count }}" data-stu-mb="{{ form_files.mb }}" aria-describedby="{{ fid }}-files-note">
+					<p class="stu-c-form-enquiry__hint" id="{{ fid }}-files-note">{{ word("Up to {0} files, {1} MB each: {2}").format(form_files.count, form_files.mb, form_files.kinds) }}</p>
+				</div>{% endif %}
 				<div class="stu-c-form-enquiry__field stu-c-form-enquiry__field--full">
-					<label for="{{ fid }}-message">{{ word("How can we help?") }}</label>
-					<textarea id="{{ fid }}-message" name="message" rows="5" maxlength="5000" required></textarea>
+					{% set told = form_questions(props) | selectattr("required") | list %}<label for="{{ fid }}-message">{{ props.message_label or word("How can we help?") }}{% if told %} <span>{{ word("(optional)") }}</span>{% endif %}</label>
+					<textarea id="{{ fid }}-message" name="message" rows="5" maxlength="5000"{% if not told %} required{% endif %}></textarea>
 				</div>
 				<div class="stu-c-form-enquiry__hp" aria-hidden="true">
 					<label for="{{ fid }}-url">{{ word("Leave this field empty") }}</label>

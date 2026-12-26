@@ -1,0 +1,259 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_title": "Thread & Field · Custom embroidery and patches",
+ "seo_description": "Sample website of a business that makes patches and embroidery.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Thread & Field",
+    "cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    }
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Custom embroidery and patches",
+    "heading": "Your identity,",
+    "accent": "stitched into every detail.",
+    "lead": "From embroidered badges to team uniforms, create pieces that carry your brand with confidence.",
+    "primary_cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    },
+    "points": [
+     "You approve a sample first",
+     "Any shape"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:hero-patches.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "default",
+    "tilt": true
+   }
+  },
+  {
+   "key": "promises",
+   "component": "content.value-strip",
+   "variant": "plain",
+   "props": {
+    "points": [
+     {
+      "icon": "check",
+      "title": "Choose your finish",
+      "text": "Embroidered, woven, PVC or chenille."
+     },
+     {
+      "icon": "check",
+      "title": "Make it yours",
+      "text": "Sew-on, iron-on, hook-and-loop or adhesive backing."
+     },
+     {
+      "icon": "check",
+      "title": "Approve before production",
+      "text": "Check the artwork, size, quantity and price first."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "products",
+   "component": "collection.products",
+   "variant": "wide",
+   "anchor": "products",
+   "props": {
+    "eyebrow": "Explore our offering",
+    "heading": "Patches, badges and team wear",
+    "collection": "studio.product",
+    "limit": 6,
+    "show_filter": false,
+    "link_label": "View details",
+    "more": {
+     "label": "All products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   }
+  },
+  {
+   "key": "how",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "how",
+   "props": {
+    "eyebrow": "A clear path",
+    "heading": "From idea to finished patch",
+    "steps": [
+     {
+      "icon": "cloud-upload",
+      "title": "Send your artwork",
+      "text": "A logo file, a photo or a sketch. Add the size and how many you need."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Choose size and backing",
+      "text": "We help you pick the kind of patch, the edge and the backing."
+     },
+     {
+      "icon": "clipboard-check",
+      "title": "Approve the sample",
+      "text": "You see the design, the size and the price before anything is made."
+     },
+     {
+      "icon": "package",
+      "title": "We make and send it",
+      "text": "Once you agree, your order goes to production."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "gallery",
+   "component": "media.gallery",
+   "variant": "mosaic",
+   "anchor": "gallery",
+   "props": {
+    "eyebrow": "Gallery",
+    "heading": "Look closer",
+    "lead": "Sample pictures. Show your own finished work here.",
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:leaf-close-up.webp"
+      },
+      "caption": "Every stitch counts"
+     },
+     {
+      "image": {
+       "asset": "media:patch-collection.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:team-shield.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:thread-spools.webp"
+      },
+      "caption": "Colours matched to your brand"
+     },
+     {
+      "image": {
+       "asset": "media:mountain-badge.webp"
+      }
+     }
+    ],
+    "more": {
+     "label": "See the gallery",
+     "target": {
+      "type": "page",
+      "page": "@gallery"
+     }
+    }
+   }
+  },
+  {
+   "key": "questions",
+   "component": "content.faq",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Good to know",
+    "heading": "Questions, answered.",
+    "questions": [
+     {
+      "question": "Can I order a custom shape?",
+      "answer": "Yes. Send the shape and the size, and you get a quote for it."
+     },
+     {
+      "question": "Will I see it before you make it?",
+      "answer": "Yes. You approve the design and the size first."
+     },
+     {
+      "question": "Which file is best?",
+      "answer": "A vector file such as SVG, PDF or AI is sharpest. A large PNG or a clear photo is enough to start."
+     },
+     {
+      "question": "How small can the details be?",
+      "answer": "Thin lines and tiny letters suit woven patches better than embroidered ones. We tell you what will be readable."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Made to represent.",
+    "text": "Send your artwork and tell us how many you need.",
+    "primary_cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
 	"id": "content.faq",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Questions and answers",
 	"category": "faq",
 	"description": "Questions that open to show their answer, with FAQ structured data for search engines. Works without JavaScript.",

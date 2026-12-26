@@ -1,0 +1,136 @@
+{
+ "key": "backing-options",
+ "title": "Backing options",
+ "route": "/backing-options",
+ "status": "Included",
+ "seo_description": "Sample comparison of patch backings.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Thread & Field",
+    "cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    }
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "props": {
+    "eyebrow": "Backing options",
+    "heading": "How your patch stays on",
+    "lead": "The backing decides where a patch can go and whether it can come off again."
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "props": {
+    "heading": "Compare the backings",
+    "name_label": "Backing",
+    "column_1": "How it holds",
+    "column_2": "Good for",
+    "column_3": "Can it come off?",
+    "rows": [
+     {
+      "name": "Sew-on",
+      "value_1": "Stitched on by hand or machine",
+      "value_2": "Uniforms and workwear that is washed often",
+      "value_3": "Only by cutting the thread"
+     },
+     {
+      "name": "Iron-on",
+      "value_1": "Heat melts a thin layer of glue",
+      "value_2": "Cotton and other cloth that takes heat",
+      "value_3": "Not cleanly"
+     },
+     {
+      "name": "Hook-and-loop",
+      "value_1": "Two strips that grip each other",
+      "value_2": "Jackets, bags and caps with changing patches",
+      "value_3": "Yes, as often as you like"
+     },
+     {
+      "name": "Adhesive",
+      "value_1": "Peel and stick",
+      "value_2": "Events and short use",
+      "value_3": "Yes, but it holds only once"
+     }
+    ],
+    "note": "Sample information. Check it against the materials you really use."
+   },
+   "style": {
+    "values": "text"
+   }
+  },
+  {
+   "key": "help",
+   "component": "content.value-strip",
+   "variant": "plain",
+   "props": {
+    "points": [
+     {
+      "icon": "check",
+      "title": "Washed often?",
+      "text": "Choose sew-on."
+     },
+     {
+      "icon": "check",
+      "title": "Changing names or teams?",
+      "text": "Choose hook-and-loop."
+     },
+     {
+      "icon": "check",
+      "title": "Not sure?",
+      "text": "Tell us the garment and we suggest one."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Made to represent.",
+    "text": "Send your artwork and tell us how many you need.",
+    "primary_cta": {
+     "label": "Get a custom quote",
+     "target": {
+      "type": "page",
+      "page": "@quote"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Thread & Field makes embroidered patches, badges and team wear. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
