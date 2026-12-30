@@ -613,9 +613,11 @@ class TestPublishContentAndMedia(ContentMediaCase):
 		self.service("Visit us")  # its detail route would be /services/visit-us: fine
 		self.add_sections(self.cards("studio.missing"))
 		detail = self.detail_page()
-		errors = engine.validate_snapshot(engine.capture(self.website))["errors"]
+		report = engine.validate_snapshot(engine.capture(self.website))
+		errors = report["errors"]
 		messages = " | ".join(e["message"] for e in errors)
-		self.assertIn("sample content", messages)
+		self.assertNotIn("example content", messages)
+		self.assertIn("example content", " | ".join(w["message"] for w in report["warnings"]))
 		self.assertIn("studio.missing isn't installed", messages)
 		# a record whose page would take an existing route
 		frappe.db.set_value("Studio Page", detail, "route", "/{slug}")

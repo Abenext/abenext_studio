@@ -51,7 +51,9 @@ class TestCustomersSite(StudioTestCase):
 		for template in ("elevate", "canvas", "forge"):
 			clear()
 			website = self.make(template)
-			self.assertTrue(any("sample content" in e["message"] for e in self.report(website)["errors"]), template)
+			report = self.report(website)
+			self.assertTrue(any("example content" in w["message"] for w in report["warnings"]), template)
+			self.assertFalse(any("example content" in e["message"] for e in report["errors"]), "example content doesn't stop publishing")
 			self.replace_samples()
 			for name in frappe.get_all("Studio Page", pluck="name"):
 				page = frappe.get_doc("Studio Page", name)

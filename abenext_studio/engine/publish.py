@@ -424,9 +424,10 @@ def validate_snapshot(snap: dict) -> dict:
 		for r in c["records"]:
 			where = f"{c['label']} “{r['title']}”"
 			if r.get("is_sample"):
+				# the website owner decides when example content is replaced; it doesn't stop publishing
 				add(
-					errors,
-					f"{where} is sample content. Replace it with real content or set it back to Draft.",
+					warnings,
+					f"{where} is still example content from the template. It will appear on the live website as it is; replace it in Content when you're ready.",
 				)
 			for f in image_fields:
 				name = r["values"].get(f["fieldname"])

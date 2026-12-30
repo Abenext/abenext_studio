@@ -66,10 +66,11 @@ class TestForge(StudioTestCase):
 		pkg["manifest"]["sample"]["placeholders"] = {"250 kg": ""}
 		self.assertTrue(any("placeholders" in e for e in packages.check(pkg)["errors"]))
 
-	def test_installs_and_only_sample_records_stop_publishing(self):
+	def test_installs_and_only_sample_records_are_flagged(self):
 		drop_website()
 		made = packages.create_website("forge")
-		errors = engine.validate_snapshot(engine.capture(made["website"]))["errors"]
-		self.assertTrue(errors and all("sample content" in e["message"] for e in errors), errors[:3])
+		report = engine.validate_snapshot(engine.capture(made["website"]))
+		self.assertEqual(report["errors"], [], report["errors"][:3])
+		self.assertTrue(any("example content" in w["message"] for w in report["warnings"]))
 		theme = frappe.db.get_value("Studio Website", made["website"], "theme")
 		self.assertIn("JetBrains", json.loads(frappe.db.get_value("Studio Theme", theme, "tokens"))["type"]["families"]["mono"])
