@@ -4,6 +4,10 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (accounts for several websites)
+- Software houses and other customers with a plan for several websites sign up once and create their clients' websites in the Studio console (`/studio-account`): new website, Open Studio without a second password, Remove. The plan decides how many websites and how much storage each one has. Off until switched on in Studio Sign-up Settings (`docs/deployment/accounts.md`).
+- The server helper keeps spare sites ready, connects customers' own domains with HTTPS and updates every website from a button on the Customers screen, without commands (`docs/deployment/server-helper.md`).
+
 ### Added (Stitch and quote forms)
 - Enquiry forms can ask your own questions (text, number, date, choice) and let visitors send files, which stay private.
 - Stitch, a template for makers of patches, embroidery and uniforms (concept).

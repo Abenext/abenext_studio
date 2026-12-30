@@ -228,7 +228,7 @@ def _request(endpoint: str, raw: bytes | None = None, headers: dict | None = Non
 	try:
 		response = requests.request(
 			"GET" if raw is None else "POST",
-			SERVER + endpoint,
+			_server() + endpoint,
 			data=raw,
 			headers=headers,
 			timeout=TIMEOUT,
@@ -241,6 +241,15 @@ def _request(endpoint: str, raw: bytes | None = None, headers: dict | None = Non
 	if not isinstance(message, dict):
 		raise LicenceError(_("abenext.com gave an unexpected answer. Try again later."))
 	return response.status_code, message
+
+
+def _server() -> str:
+	"""abenext.com. A development site may name a local licensing server instead, for end-to-end checks
+	(`studio_licence_server` in its config); every other site ignores it."""
+	local = frappe.conf.get("studio_licence_server")
+	if local and frappe.conf.get("developer_mode") and frappe.conf.get("allow_tests"):
+		return str(local).rstrip(".") + "."
+	return SERVER
 
 
 def _error_text(code: str | None) -> str:

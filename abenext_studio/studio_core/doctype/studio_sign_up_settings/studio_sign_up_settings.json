@@ -18,7 +18,10 @@
   "column_rules",
   "daily_limit",
   "per_person",
-  "notify"
+  "notify",
+  "helper_section",
+  "keep_spares",
+  "update_requested_on"
  ],
  "fields": [
   {
@@ -95,12 +98,32 @@
    "fieldtype": "Data",
    "label": "Tell this address about new customers",
    "options": "Email"
+  },
+  {
+   "fieldname": "helper_section",
+   "fieldtype": "Section Break",
+   "label": "Server helper"
+  },
+  {
+   "fieldname": "keep_spares",
+   "fieldtype": "Int",
+   "label": "Spare sites to keep ready",
+   "default": "5",
+   "non_negative": 1,
+   "description": "The server helper makes new ones when fewer are left. 0: five."
+  },
+  {
+   "fieldname": "update_requested_on",
+   "fieldtype": "Datetime",
+   "label": "Update asked for",
+   "read_only": 1,
+   "description": "Set by \"Update all websites\" on the Customers screen; cleared when the server helper is done."
   }
  ],
  "index_web_pages_for_search": 0,
  "istable": 0,
  "links": [],
- "modified": "2026-12-30 22:03:42.569081",
+ "modified": "2026-12-30 22:14:53.506181",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Sign-up Settings",

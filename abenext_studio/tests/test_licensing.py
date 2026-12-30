@@ -64,6 +64,7 @@ ALLOWED_READ_ONLY = {
 	"accounts.open_website": "only on the sign-up site; signs in on another website",
 	"accounts.remove_website": "only on the sign-up site; frees a place of the account's licence",
 	"customers.answer": "only on the sign-up site; changes no website",
+	"customers.update_all": "only on the sign-up site; asks the server helper to update the websites",
 	"people.invite": "access can always be managed; changes no website",
 	"people.resend": "access can always be managed; changes no website",
 	"people.set_roles": "access can always be managed; changes no website",

@@ -61,6 +61,19 @@ onBeforeUnmount(() => {
 	clearTimeout(timer);
 });
 
+async function updateAll() {
+	busy.value = "update";
+	problem.value = "";
+	try {
+		take(await call(`${API}.update_all`, {}, { http: "POST" }));
+		done.value = "The server helper starts updating within a minute.";
+	} catch (e) {
+		problem.value = e.message;
+	} finally {
+		busy.value = "";
+	}
+}
+
 async function answer(request, approve) {
 	busy.value = request.name;
 	done.value = "";
@@ -116,18 +129,43 @@ async function copy(text) {
 				<div v-if="data.update" class="cu-note is-warning">
 					<StudioIcon name="TriangleAlert" :size="16" />
 					<div>
-						{{ data.update.count === 1 ? "One site isn't" : `${data.update.count} sites aren't` }} updated to the installed Studio version, counting spare sites and this one. Update in the server's terminal, then look again:
-						<div class="cu-cmd"><code dir="ltr">{{ data.update.command }}</code><StudioButton size="sm" icon="Copy" aria-label="Copy the command that updates the websites" @click="copy(data.update.command)">{{ copied === data.update.command ? "Copied" : "Copy" }}</StudioButton></div>
+						{{ data.update.count === 1 ? "One site isn't" : `${data.update.count} sites aren't` }} updated to the installed Studio version, counting spare sites and this one.
+						<template v-if="data.helper">
+							<span v-if="data.helper.update_requested_on"> The server helper is updating them; look again in a few minutes.</span>
+							<div v-else class="cu-cmd"><StudioButton size="sm" icon="RefreshCw" :disabled="busy === 'update'" @click="updateAll">Update all websites</StudioButton></div>
+						</template>
+						<template v-else>
+							Update in the server's terminal, then look again:
+							<div class="cu-cmd"><code dir="ltr">{{ data.update.command }}</code><StudioButton size="sm" icon="Copy" aria-label="Copy the command that updates the websites" @click="copy(data.update.command)">{{ copied === data.update.command ? "Copied" : "Copy" }}</StudioButton></div>
+						</template>
 					</div>
 				</div>
 				<div v-if="data.few_spares" class="cu-note is-warning">
 					<StudioIcon name="TriangleAlert" :size="16" />
 					<div>
-						{{ data.spares === 0 ? "No spare sites are left, so no new website can be created." : `Only ${data.spares} spare ${data.spares === 1 ? "site is" : "sites are"} left for new customers.` }} Prepare more in the server's terminal:
-						<div class="cu-cmd"><code dir="ltr">{{ data.prepare }}</code><StudioButton size="sm" icon="Copy" aria-label="Copy the command for spare sites" @click="copy(data.prepare)">{{ copied === data.prepare ? "Copied" : "Copy" }}</StudioButton></div>
+						{{ data.spares === 0 ? "No spare sites are left, so no new website can be created." : `Only ${data.spares} spare ${data.spares === 1 ? "site is" : "sites are"} left for new customers.` }}
+						<template v-if="data.helper"> The server helper makes more within a few minutes.</template>
+						<template v-else>
+							Prepare more in the server's terminal:
+							<div class="cu-cmd"><code dir="ltr">{{ data.prepare }}</code><StudioButton size="sm" icon="Copy" aria-label="Copy the command for spare sites" @click="copy(data.prepare)">{{ copied === data.prepare ? "Copied" : "Copy" }}</StudioButton></div>
+						</template>
 					</div>
 				</div>
 			</div>
+
+			<StudioCard v-if="data.helper && data.helper.log.length" class="cu-requests">
+				<h2 class="sc-h2">Server helper</h2>
+				<ul class="cu-list">
+					<li v-for="(l, i) in data.helper.log" :key="i" class="cu-request">
+						<div class="cu-main">
+							<b>{{ l.action }}<template v-if="l.target"> · <span dir="ltr">{{ l.target }}</span></template></b>
+							<StudioBadge :tone="l.ok ? 'success' : 'error'" dot>{{ l.ok ? "Done" : "Didn't work" }}</StudioBadge>
+							<span class="cu-sub">{{ l.message }}</span>
+							<span class="cu-sub">{{ timeAgo(l.creation) }}</span>
+						</div>
+					</li>
+				</ul>
+			</StudioCard>
 
 			<StudioCard v-if="data.requests.length" class="cu-requests">
 				<h2 class="sc-h2">New requests</h2>

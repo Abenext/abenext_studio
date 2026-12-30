@@ -43,7 +43,7 @@
 			method: "new_website",
 			wait: "Creating the website… this takes a few seconds.",
 			params: (f) => ({ client: f.elements.client.value, address: f.elements.address.value, domain: f.elements.domain.value }),
-			after: (r) => r && r.link && window.open(r.link, "_blank", "noopener"),
+			tab: true, // the new website opens in Studio, signed in
 		},
 	};
 	for (const [id, step] of Object.entries(steps)) {
@@ -55,11 +55,17 @@
 		form.addEventListener("submit", async (event) => {
 			event.preventDefault();
 			busy(button, true, step.wait);
+			// open the tab now, while the click still counts; popup blockers refuse it later
+			const tab = step.tab ? window.open("", "_blank") : null;
 			try {
 				const result = await call(step.method, step.params(form));
-				if (step.after) step.after(result);
+				if (tab && result && result.link) {
+					tab.opener = null;
+					tab.location = result.link;
+				} else if (tab) tab.close();
 				window.location.reload();
 			} catch (e) {
+				if (tab) tab.close();
 				busy(button, false);
 				show(error, e.message);
 			}

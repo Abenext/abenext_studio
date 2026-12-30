@@ -28,3 +28,15 @@ def answer(name: str, approve: bool) -> dict:
 	except signup.SignupError as e:
 		frappe.throw(str(e), type(e))
 	return customers.overview()
+
+
+@frappe.whitelist(methods=["POST"])
+def update_all() -> dict:
+	"""The server helper updates Studio on every site of this bench at its next run (R105)."""
+	customers.require()
+	from abenext_studio.engine import helper
+
+	if not frappe.conf.get("studio_helper"):
+		frappe.throw(frappe._("The server helper isn't set up on this server. Update in the terminal instead."))
+	helper.request_update()
+	return customers.overview()

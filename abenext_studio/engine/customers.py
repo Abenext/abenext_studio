@@ -221,4 +221,14 @@ def overview() -> dict:
 		"few_spares": spares <= FEW_SPARES,
 		"prepare": f"bench --site {frappe.local.site} execute abenext_studio.signup.prepare --kwargs \"{{'count': 5}}\"",
 		"closed": signup.problems(),
+		"helper": _helper(),
 	}
+
+
+def _helper() -> dict | None:
+	"""The server helper (R105), when the server's owner set it up (`studio_helper` in this site's config)."""
+	if not frappe.conf.get("studio_helper"):
+		return None
+	from abenext_studio.engine import helper
+
+	return {"log": helper.recent(8), "update_requested_on": signup.settings().get("update_requested_on")}

@@ -25,7 +25,8 @@
   "installation_id",
   "licence_domain",
   "signing_secret",
-  "entitlement"
+  "entitlement",
+  "trusted_keys"
  ],
  "fields": [
   {
@@ -156,6 +157,13 @@
    "fieldname": "entitlement",
    "fieldtype": "Long Text",
    "label": "Entitlement",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "trusted_keys",
+   "fieldtype": "Long Text",
+   "label": "abenext.com keys",
    "read_only": 1,
    "hidden": 1
   }

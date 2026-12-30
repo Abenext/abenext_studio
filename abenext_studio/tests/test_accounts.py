@@ -300,3 +300,11 @@ class TestOnTheWebsite(FrappeTestCase):
 		with patch.dict(frappe.local.conf, {"studio_storage_mb": 100}):
 			self.assertEqual(media.quota_bytes(), min(before, 100 * 1024 * 1024) or 100 * 1024 * 1024)
 		self.assertEqual(media.quota_bytes(), before)
+
+	def test_a_local_licensing_server_only_on_development_test_sites(self):
+		local = "http://licence.localhost:8010/api/method/abenext_server.api_v2."
+		with patch.dict(frappe.local.conf, {"studio_licence_server": local, "developer_mode": 1, "allow_tests": 1}):
+			self.assertEqual(licence._server(), local)
+		for flags in ({"developer_mode": 0, "allow_tests": 1}, {"developer_mode": 1, "allow_tests": 0}):
+			with patch.dict(frappe.local.conf, {"studio_licence_server": local, **flags}):
+				self.assertEqual(licence._server(), licence.SERVER)

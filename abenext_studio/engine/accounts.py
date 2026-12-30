@@ -130,7 +130,17 @@ def _post(endpoint: str, raw: bytes, headers: dict) -> tuple[int, dict]:
 
 
 def _keys(account) -> dict:
-	return licence._trusted_keys(frappe._dict(trusted_keys=frappe.db.get_single_value(licence.DOCTYPE, "trusted_keys") or "{}"))
+	"""abenext.com's public keys: shipped with Studio, plus those it published to this account."""
+	return licence._trusted_keys(frappe._dict(trusted_keys=account.get("trusted_keys") or "{}"))
+
+
+def _remember_keys(account, fetched: dict):
+	if fetched:
+		try:
+			known = json.loads(account.get("trusted_keys") or "{}")
+		except ValueError:
+			known = {}
+		account.db_set("trusted_keys", json.dumps({**known, **fetched}))
 
 
 def _me(account) -> Installation:
@@ -141,7 +151,9 @@ def _accept(account, envelope, fetched: dict | None = None) -> dict:
 	keys = {**_keys(account), **(fetched or {})}
 	if isinstance(envelope, dict) and envelope.get("kid") not in keys:  # abenext.com signs with a newer key
 		try:
-			keys.update(licence._published_keys(licence._request("keys")[1].get("keys")))
+			published = licence._published_keys(licence._request("keys")[1].get("keys"))
+			keys.update(published)
+			_remember_keys(account, published)
 		except licence.LicenceError:
 			pass
 	try:
@@ -192,6 +204,7 @@ def activate(account, code: str):
 	payload = _accept(account, reply.get("entitlement"), fetched)
 	if not reply.get("licence_id") or not reply.get("signing_secret") or payload.get("licence_id") != reply["licence_id"]:
 		raise AccountError(_("abenext.com gave an unexpected answer. Ask Abenext for a new activation code."))
+	_remember_keys(account, fetched)
 	account.db_set({"licence_id": reply["licence_id"], "plan": payload.get("plan"), "entitlement": json.dumps(reply["entitlement"]), "last_synced": now_datetime(), "last_error": None})
 	set_encrypted_password(ACCOUNT, account.name, reply["signing_secret"], "signing_secret")
 	frappe.db.commit()  # nosemgrep: the code is spent; keep the credentials whatever happens next
