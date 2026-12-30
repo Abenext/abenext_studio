@@ -137,6 +137,7 @@ class TestOpening(AccountCase):
 		user = frappe.get_doc("User", "amira@example.com")
 		self.assertEqual(user.user_type, "Website User")
 		self.assertEqual({r.role for r in user.roles}, {accounts.ROLE})
+		self.assertEqual(frappe.db.get_value("Role", accounts.ROLE, "home_page"), "studio-account", "a new password leads to the console")
 		self.assertEqual(signup.describe(self.one()), {**signup.describe(self.one()), "status": "Ready", "accounts": True})
 		self.assertIn("/studio-account", self.mails[-2]["message"], "the welcome email points to the console")
 		again = signup.create(token, None)
@@ -213,7 +214,7 @@ class TestWebsites(AccountCase):
 
 	def test_taken_addresses_bad_names_and_no_spares(self):
 		self.new()
-		for address, text in (("crescent", "taken"), ("bloom", "taken"), ("www", "can't be used"), ("a", "3 to 40")):
+		for address, text in (("crescent", "taken"), ("www", "can't be used"), ("a", "3 to 40")):
 			with self.assertRaisesRegex(accounts.AccountError, text):
 				self.new("Other", address)
 		with self.assertRaisesRegex(accounts.AccountError, "client's name"):
@@ -226,6 +227,14 @@ class TestWebsites(AccountCase):
 			self.new("Late", "late")
 		self.assertEqual(len(self.server.places), used, "no place of the plan was used")
 		self.assertIn("No spare sites", self.mails[-1]["subject"])
+
+	def test_the_address_chosen_at_sign_up_is_the_accounts_own(self):
+		self.new("Bloom", "bloom")  # the account signed up as "bloom"
+		self.assertEqual(frappe.db.get_value(accounts.WEBSITE, {"address": "bloom"}, "status"), "Ready")
+		other = frappe.get_doc({**frappe.get_doc(signup.DOCTYPE, self.account.signup).as_dict(), "name": None, "address": "kept", "email": "x@example.com"})
+		other.db_insert()
+		with self.assertRaisesRegex(accounts.AccountError, "taken"):
+			self.new("Other", "kept")  # another sign-up's address stays theirs
 
 	def test_a_failed_hand_over_can_be_finished_without_a_second_place(self):
 		self.site_answer = {"message": "boom"}
