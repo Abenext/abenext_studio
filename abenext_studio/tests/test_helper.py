@@ -80,6 +80,11 @@ class TestDomainSteps(HelperCase):
 		self.assertEqual(self.configs, self.first)
 		self.assertEqual((helper.recent(1)[0]["ok"], helper.recent(1)[0]["message"]), (0, "certbot failed"))
 
+	def test_site_names_are_checked_against_the_bench(self):
+		self.assertTrue(helper.SITE.match("test_site"), "Frappe allows _ in site folder names")
+		self.assertFalse(helper.SITE.match("../etc"))
+		self.assertFalse(helper.SITE.match("-x"))
+
 	def test_nothing_without_a_request_or_with_someone_elses_domain(self):
 		self.assertFalse(helper.domain_prepare("shop.example", self.site)["ok"], "nobody asked for it")
 		self.assertFalse(helper.domain_prepare("shop.example", "not-a-site.example")["ok"])

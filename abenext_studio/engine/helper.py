@@ -24,7 +24,7 @@ from frappe.utils import add_to_date, cint, now_datetime
 from abenext_studio.engine import domains, own_domain, signup
 
 LOG = "Studio Helper Log"
-SITE = re.compile(r"^[a-z0-9][a-z0-9.-]{1,252}$")
+SITE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,252}$")  # site folder names; it must also be a site of this bench
 KEEP_SPARES = 5
 MOST_PER_RUN = 3  # domains connected in one run, so a run stays short
 
