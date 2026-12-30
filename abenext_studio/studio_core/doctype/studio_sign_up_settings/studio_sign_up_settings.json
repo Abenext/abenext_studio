@@ -11,6 +11,7 @@
   "base_domain",
   "privacy_url",
   "terms_url",
+  "accounts",
   "section_rules",
   "approve_first",
   "require_code",
@@ -47,6 +48,12 @@
    "fieldname": "terms_url",
    "fieldtype": "Data",
    "label": "Address of your terms"
+  },
+  {
+   "fieldname": "accounts",
+   "fieldtype": "Check",
+   "label": "Customers get an account for several websites",
+   "description": "For software houses and other customers with a plan for several websites. After signing up they enter their activation code once and create their websites in the Studio console (/studio-account). Off: each sign-up creates one website, as before."
   },
   {
    "fieldname": "section_rules",
@@ -93,7 +100,7 @@
  "index_web_pages_for_search": 0,
  "istable": 0,
  "links": [],
- "modified": "2026-12-24 04:30:00.000000",
+ "modified": "2026-12-30 22:03:42.569081",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Sign-up Settings",

@@ -147,6 +147,8 @@ def is_free(address: str, besides: str | None = None) -> bool:
 	held = {"address": address, "status": ["in", HOLDS]}
 	if besides:
 		held["name"] = ["!=", besides]
+	if frappe.db.table_exists("Studio Account Website") and frappe.db.exists("Studio Account Website", {"address": address, "status": ["!=", "Removed"]}):
+		return False
 	return not os.path.lexists(os.path.join(_sites(), site_name(address))) and not frappe.db.exists(DOCTYPE, held)
 
 
@@ -233,6 +235,7 @@ def describe(doc) -> dict:
 		"url": url(site) if doc.status == "Ready" else None,
 		"needs_code": bool(s.require_code) and doc.status in ("Approved", "Creating"),
 		"portal": PORTAL,
+		"accounts": bool(s.get("accounts")),
 	}
 
 
@@ -290,9 +293,22 @@ def create(token, code=None) -> dict:
 		if doc.status not in ("Approved", "Creating", "Ready"):
 			raise SignupError(_("Your website can't be created yet."))
 		if doc.status == "Ready" and doc.made_on < add_days(now_datetime(), -FIRST_LOGIN_DAYS):
+			if settings().get("accounts"):
+				return {"link": frappe.utils.get_url("/login?redirect-to=/studio-account")}
 			return {"link": f"{url(doc.site)}/login"}
 		if code and not CODE.match(code):
 			raise SignupError(_("An activation code looks like ABX-STUD-XXXX-XXXX-XXXX."))
+		if settings().get("accounts"):  # several websites: an account, and websites from its console (R104)
+			from abenext_studio.engine import accounts
+
+			result = accounts.open_from_signup(doc, code)
+			first = doc.status != "Ready"
+			doc.update({"status": "Ready", "made_on": doc.made_on or now_datetime(), "site": accounts.licence_domain(doc.address), "last_error": None})
+			doc.save(ignore_permissions=True)
+			frappe.db.commit()  # nosemgrep: before the lock is released
+			if first:
+				_welcome_account(doc)
+			return result
 		if settings().require_code and not code and doc.status == "Approved":
 			raise SignupError(_("Enter your activation code."))
 		site = _take_site(doc)
@@ -388,6 +404,16 @@ def _welcome(doc, site: str):
 		(_("Open Studio"), f"{url(site)}/studio"),
 	)
 	_tell_owner(_("New website: {0}").format(doc.business), doc)
+
+
+def _welcome_account(doc):
+	_quietly(
+		doc.email,
+		_("Your Studio account is ready"),
+		[_("Hello {0},").format(doc.person), _("your account for {0} is ready. Create websites for your clients in the Studio console:").format(doc.business)],
+		(_("Open the Studio console"), frappe.utils.get_url("/studio-account")),
+	)
+	_tell_owner(_("New Studio account: {0}").format(doc.business), doc)
 
 
 # ---------------------------------------------------------------- clean-up

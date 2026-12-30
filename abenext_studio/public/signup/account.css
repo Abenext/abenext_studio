@@ -1,0 +1,25 @@
+/* The Studio console of an account (/studio-account). Builds on signup.css. */
+.ac-main { gap: 20px; }
+.ac-out { margin-inline-start: auto; color: inherit; font-size: 14px; }
+.ac-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.ac-facts div { border: 1px solid #e6e8ee; border-radius: 10px; padding: 10px 12px; }
+.ac-facts dt { font-size: 13px; color: #5b6475; }
+.ac-facts dd { margin: 2px 0 0; font-weight: 600; }
+.ac-state.is-read_only { color: #b42318; }
+.ac-state.is-grace { color: #9a6700; }
+.ac-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ac-site { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; border: 1px solid #e6e8ee; border-radius: 12px; padding: 14px 16px; }
+.ac-site .su-error { grid-column: 1 / -1; margin: 0; }
+.ac-site__text { display: grid; gap: 2px; min-width: 0; }
+.ac-site__text .su-mono { overflow-wrap: anywhere; color: #5b6475; font-size: 14px; }
+.ac-site__do { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: flex-end; }
+.ac-domain, .ac-warn { font-size: 13px; color: #5b6475; }
+.ac-warn { color: #9a6700; }
+.ac-link { background: none; border: 0; padding: 0; font: inherit; color: #000b20; text-decoration: underline; cursor: pointer; }
+.ac-danger { color: #b42318; }
+.ac-inline { margin: 0; }
+.ac-optional { font-weight: 400; color: #5b6475; }
+@media (max-width: 560px) {
+	.ac-site { grid-template-columns: 1fr; }
+	.ac-site__do { justify-content: flex-start; }
+}
