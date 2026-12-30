@@ -9,6 +9,8 @@
 | Set up a separate bench for client websites | [`hosting-guide.md`](hosting-guide.md) |
 | Connect a customer's own domain | [`own-domain.md`](own-domain.md) |
 | Take a client's website live | [`client-launch-checklist.md`](client-launch-checklist.md) |
+| Let software houses create websites for their clients | [`accounts.md`](accounts.md) |
+| Keep spare sites, domains and updates going without commands | [`server-helper.md`](server-helper.md) |
 
 ## Making a release
 

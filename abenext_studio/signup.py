@@ -37,7 +37,9 @@ def prepare(count: int = 5, root_login: str = "root") -> dict:
 	count = int(count)
 	if not 1 <= count <= MOST:
 		return {"made": 0, "problem": f"Choose a number from 1 to {MOST}."}
-	order = json.dumps({"login": root_login, "password": getpass.getpass(f"Database password of {root_login}: ")})
+	# the server helper passes the password through a pipe (engine/helper.py); a person types it
+	password = sys.stdin.readline().rstrip("\n") if not sys.stdin.isatty() else getpass.getpass(f"Database password of {root_login}: ")
+	order = json.dumps({"login": root_login, "password": password})
 	made, problem = 0, None
 	for i in range(count):
 		name = f"spare-{secrets.token_hex(6)}"

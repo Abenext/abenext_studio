@@ -1,0 +1,53 @@
+# Accounts for several websites (software houses)
+
+A software house signs up once, enters its activation code once, and creates websites for its clients in the Studio console. It never runs a command. Plans decide how many websites (Single, 5, Unlimited) and how much storage each one has. Decisions: R104.
+
+**What has been tested** (30 Dec 2026, in the development workspace):
+- The whole journey with a real licensing server and real sites.
+- Sign-up and activation; creating two websites in a few seconds each; the plan's limit refusing a third.
+- Removing one, which made it view-only on the licensing server; the place used again.
+- Opening Studio on a website with a one-time link (a second use was refused).
+- The plan's storage on the website; the client's domain asked for.
+
+**Not tested:** a public server, real email, the abenext.com portal link.
+
+## 1. On abenext.com (the licensing server)
+
+Needs `abenext_server` with "one licence covers several websites" (pull request `studio-websites`).
+
+1. **Plans.** In **Abenext Product Plan**, for product Abenext Studio, one plan per package:
+   - **Websites per licence**: 1, 5, or 0 for unlimited;
+   - **Storage per website (MB)**;
+   - price and trial as for other plans.
+2. **Unlimited plans.** On a single licence, **Websites allowed (override)** sets a fair-use cap, or raises the plan's number for that customer.
+3. **Licences.** Create them as now: by checkout, or by hand in Desk with **Create Activation Code**. Leave the code's site empty; the account binds it to its own address.
+4. **Portal link.** In **Abenext Portal Settings**, set **Studio console address**, for example `https://start.sites.example.com/studio-account`. Studio licences in the portal then show "x of y websites" and a link to the console. The websites' own licences aren't listed one by one.
+
+## 2. On the sign-up desk
+
+In **Studio Sign-up Settings**, tick **Customers get an account for several websites**. Leave **An activation code is needed** ticked.
+
+- Sign-ups then create an account, not a website.
+- Existing websites and requests aren't affected.
+- Untick it to go back to one website per sign-up.
+
+With the server helper ([`server-helper.md`](server-helper.md)), spare sites and clients' domains need nothing from you.
+
+## What the software house sees
+
+1. **Sign up** at `/studio-signup`: business, an account name, name and email, then the link in the email.
+2. **Open the account:** enter the activation code once, then set a password.
+3. **The console, `/studio-account`:**
+   - **plan:** websites used of allowed, storage per website, licence state;
+   - **each website:** **Open Studio** (signs them in there, no second password), **View website** and **Remove**;
+   - **New website:** the client's name, an address under your domain, and the client's own domain if they have one.
+
+   A website works at its address straight away. A client without a domain keeps that address.
+4. **Inside Studio on each website,** they're Studio Administrator. They can invite their client as an editor (Access & roles).
+
+## Rules worth knowing
+
+- **One website is one Frappe site**, with its own data, backups and licence. The account's licence only decides how many there may be.
+- **Remove frees the place.** Studio on that website becomes view-only. The site and its published pages stay until you take them down; Studio never deletes a site.
+- **When the account's licence expires,** paused or suspended, every website under it becomes view-only. Published pages and enquiry forms stay online (R44). Renewing restores them all.
+- **Suspending an account** (**Status** on its record in Desk) stops the console from creating, opening or removing websites. The websites themselves stay as they are.

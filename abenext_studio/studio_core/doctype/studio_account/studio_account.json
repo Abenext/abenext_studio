@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-30 22:03:42.569081",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "account_name",
+  "slug",
+  "user",
+  "column_1",
+  "status",
+  "signup",
+  "licence_section",
+  "licence_id",
+  "plan",
+  "site_limit",
+  "sites_used",
+  "storage_mb",
+  "column_2",
+  "licence_state",
+  "last_synced",
+  "last_error",
+  "installation_id",
+  "licence_domain",
+  "signing_secret",
+  "entitlement",
+  "trusted_keys"
+ ],
+ "fields": [
+  {
+   "fieldname": "account_name",
+   "fieldtype": "Data",
+   "label": "Business",
+   "in_list_view": 1,
+   "reqd": 1,
+   "length": 60
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Account address",
+   "unique": 1,
+   "read_only": 1,
+   "description": "Reserved name; the account's licence is bound to <slug>.accounts.<base domain>, which is never a website."
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Login",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nSuspended",
+   "default": "Active",
+   "in_list_view": 1,
+   "description": "Suspended: the console can't create, open or remove websites. Existing websites aren't touched."
+  },
+  {
+   "fieldname": "signup",
+   "fieldtype": "Link",
+   "options": "Studio Sign-up",
+   "label": "Sign-up",
+   "read_only": 1
+  },
+  {
+   "fieldname": "licence_section",
+   "fieldtype": "Section Break",
+   "label": "Licence"
+  },
+  {
+   "fieldname": "licence_id",
+   "fieldtype": "Data",
+   "label": "Licence",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Data",
+   "label": "Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "site_limit",
+   "fieldtype": "Int",
+   "label": "Websites allowed",
+   "read_only": 1,
+   "description": "0: unlimited."
+  },
+  {
+   "fieldname": "sites_used",
+   "fieldtype": "Int",
+   "label": "Websites used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "storage_mb",
+   "fieldtype": "Int",
+   "label": "Storage per website (MB)",
+   "read_only": 1,
+   "description": "0: no limit from the plan."
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "licence_state",
+   "fieldtype": "Data",
+   "label": "Licence state",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_synced",
+   "fieldtype": "Datetime",
+   "label": "Last checked with abenext.com",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last problem",
+   "read_only": 1
+  },
+  {
+   "fieldname": "installation_id",
+   "fieldtype": "Data",
+   "label": "Installation",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "licence_domain",
+   "fieldtype": "Data",
+   "label": "Licence address",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "signing_secret",
+   "fieldtype": "Password",
+   "label": "Signing secret",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "entitlement",
+   "fieldtype": "Long Text",
+   "label": "Entitlement",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "trusted_keys",
+   "fieldtype": "Long Text",
+   "label": "abenext.com keys",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-30 22:03:42.569081",
+ "modified_by": "Administrator",
+ "module": "Studio Core",
+ "name": "Studio Account",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "account_name",
+ "search_fields": "slug,user"
+}

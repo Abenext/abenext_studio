@@ -11,13 +11,17 @@
   "base_domain",
   "privacy_url",
   "terms_url",
+  "accounts",
   "section_rules",
   "approve_first",
   "require_code",
   "column_rules",
   "daily_limit",
   "per_person",
-  "notify"
+  "notify",
+  "helper_section",
+  "keep_spares",
+  "update_requested_on"
  ],
  "fields": [
   {
@@ -47,6 +51,12 @@
    "fieldname": "terms_url",
    "fieldtype": "Data",
    "label": "Address of your terms"
+  },
+  {
+   "fieldname": "accounts",
+   "fieldtype": "Check",
+   "label": "Customers get an account for several websites",
+   "description": "For software houses and other customers with a plan for several websites. After signing up they enter their activation code once and create their websites in the Studio console (/studio-account). Off: each sign-up creates one website, as before."
   },
   {
    "fieldname": "section_rules",
@@ -88,12 +98,32 @@
    "fieldtype": "Data",
    "label": "Tell this address about new customers",
    "options": "Email"
+  },
+  {
+   "fieldname": "helper_section",
+   "fieldtype": "Section Break",
+   "label": "Server helper"
+  },
+  {
+   "fieldname": "keep_spares",
+   "fieldtype": "Int",
+   "label": "Spare sites to keep ready",
+   "default": "5",
+   "non_negative": 1,
+   "description": "The server helper makes new ones when fewer are left. 0: five."
+  },
+  {
+   "fieldname": "update_requested_on",
+   "fieldtype": "Datetime",
+   "label": "Update asked for",
+   "read_only": 1,
+   "description": "Set by \"Update all websites\" on the Customers screen; cleared when the server helper is done."
   }
  ],
  "index_web_pages_for_search": 0,
  "istable": 0,
  "links": [],
- "modified": "2026-12-24 04:30:00.000000",
+ "modified": "2026-12-30 22:14:53.506181",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Sign-up Settings",

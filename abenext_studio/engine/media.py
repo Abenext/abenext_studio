@@ -28,6 +28,7 @@ import warnings
 
 import frappe
 from frappe import _
+from frappe.utils import cint
 
 from abenext_studio.engine import storage
 from abenext_studio.licensing.licence import licensed
@@ -73,7 +74,13 @@ def max_upload_bytes() -> int:
 
 
 def quota_bytes() -> int:
-	return _setting("media_quota_mb", DEFAULT_QUOTA_MB) * 1024 * 1024
+	"""Studio Settings' storage, never more than the host's limit for this site (`studio_storage_mb` in its
+	site_config.json, which an account's plan sets; R104). A website can't raise that one itself."""
+	mine = _setting("media_quota_mb", DEFAULT_QUOTA_MB)
+	host = cint(frappe.conf.get("studio_storage_mb"))
+	if host:
+		mine = min(mine, host) if mine else host
+	return mine * 1024 * 1024
 
 
 def used_bytes(exclude: str | None = None) -> int:
