@@ -96,6 +96,9 @@ class TestCustomers(SignupCase):
 		self.assertEqual(kinds(), [])
 		self.assertEqual(kinds(licence={"paid_through": add_days(today(), 14)}), [("licence", "warning")])
 		self.assertEqual(kinds(licence={"paid_through": add_days(today(), 15)}), [])
+		with patch.object(customers, "getdate", wraps=customers.getdate) as day:
+			kinds(licence={"paid_through": add_days(today(), 14)})
+		self.assertIn((), [c.args for c in day.call_args_list], "today as the site counts it, not the server's clock")
 		self.assertEqual(kinds(licence={"state": "grace"}), [("licence", "error")])
 		self.assertEqual(kinds(licence={"state": "read_only", "message": "Paused."}), [("licence", "error")])
 		self.assertEqual(kinds(licence={"state": "read_only", "activated": False}), [("licence", "warning")])

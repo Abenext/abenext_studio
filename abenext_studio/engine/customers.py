@@ -11,7 +11,7 @@ import os
 import secrets
 import subprocess
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 import frappe
 from frappe import _
@@ -129,7 +129,7 @@ def _licence_notes(licence: dict) -> list[dict]:
 	if licence["state"] == "grace":
 		return [_note("licence", "error", _("The licence has ended. Editing stops after {0}.").format(format_date(licence["grace_until"], "d MMMM yyyy")))]
 	if licence.get("paid_through"):
-		left = (getdate(licence["paid_through"]) - date.today()).days
+		left = (getdate(licence["paid_through"]) - getdate()).days  # today in the site's time zone, as the licence counts it
 		if left <= LICENCE_DAYS:
 			return [_note("licence", "warning", _("The licence ends on {0}.").format(format_date(licence["paid_through"], "d MMMM yyyy")))]
 	return []

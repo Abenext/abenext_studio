@@ -164,6 +164,22 @@ class TestOpening(AccountCase):
 		with self.assertRaises(frappe.PermissionError):
 			api.overview()  # a System Manager has no account; Desk is where they look
 
+	def test_the_console_welcomes_visitors_without_showing_anything(self):
+		from abenext_studio.www import studio_account
+
+		self.opened()
+		frappe.set_user("Guest")
+		context = frappe._dict()
+		with patch.object(accounts, "enabled", return_value=True):
+			studio_account.get_context(context)
+		self.assertTrue(context.guest)
+		self.assertIsNone(context.state, "nothing about any account for visitors")
+		html = frappe.render_template("abenext_studio/www/studio-account.html", context)
+		self.assertIn('href="/studio-signup"', html)
+		self.assertIn("/login?redirect-to=/studio-account", html)
+		self.assertNotIn("Sign out", html)
+		frappe.set_user("Administrator")
+
 
 class TestWebsites(AccountCase):
 	def setUp(self):
