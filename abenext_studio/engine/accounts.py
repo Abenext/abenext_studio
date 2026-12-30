@@ -80,6 +80,8 @@ def require_active(account):
 def _role():
 	if not frappe.db.exists("Role", ROLE):
 		frappe.get_doc({"doctype": "Role", "role_name": ROLE, "desk_access": 0}).insert(ignore_permissions=True)
+	if frappe.db.get_value("Role", ROLE, "home_page") != "studio-account":
+		frappe.db.set_value("Role", ROLE, "home_page", "studio-account")  # after setting a password, the console, not /me
 
 
 # ---------------------------------------------------------------- opening an account (from the sign-up)
@@ -327,7 +329,8 @@ def new_website(account, client: str, address: str, domain: str | None = None) -
 		raise AccountError(_("Your Studio licence isn't active. Renew it on abenext.com to add websites."))
 	with filelock("studio_signup_create", timeout=TIMEOUT + 20):
 		frappe.db.commit()  # nosemgrep: see what the previous holder of the lock saved
-		if not signup.is_free(address) or frappe.db.exists(WEBSITE, {"address": address, "status": ["!=", "Removed"]}):
+		# the address chosen when signing up belongs to the account itself, for its first website
+		if not signup.is_free(address, besides=account.signup) or frappe.db.exists(WEBSITE, {"address": address, "status": ["!=", "Removed"]}):
 			raise AccountError(_("This address is taken. Choose another one."))
 		if not signup.spares():
 			signup._tell_owner(_("No spare sites are left for {0}").format(account.account_name), frappe._dict(business=account.account_name, person=client, email=account.user, address=address, name=account.name))
