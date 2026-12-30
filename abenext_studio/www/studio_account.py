@@ -10,10 +10,12 @@ no_cache = 1
 def get_context(context):
 	if not accounts.enabled():
 		raise frappe.PageDoesNotExistError
-	if frappe.session.user == "Guest":
-		frappe.local.flags.redirect_location = "/login?redirect-to=/studio-account"
-		raise frappe.Redirect
 	context.no_cache = 1
+	if frappe.session.user == "Guest":
+		# Software houses arrive here from their abenext.com portal: sign in, or open the account the first time.
+		context.guest, context.problem, context.state = True, None, None
+		return context
+	context.guest = False
 	context.csrf_token = frappe.sessions.get_csrf_token()
 	try:
 		account = accounts.for_user()

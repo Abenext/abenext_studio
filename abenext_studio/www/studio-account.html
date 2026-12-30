@@ -12,9 +12,16 @@
 </head>
 <body>
 	<header class="su-top"><img src="/assets/abenext_studio/images/abenext-logo.png" alt="Abenext" height="30"><span>studio</span>
-		<a class="ac-out" href="/?cmd=web_logout">Sign out</a></header>
+		{%- if not guest %}<a class="ac-out" href="/?cmd=web_logout">Sign out</a>{% endif %}</header>
 	<main class="su-main ac-main">
-	{%- if problem %}
+	{%- if guest %}
+		<section class="su-card" aria-labelledby="ac-welcome">
+			<h1 id="ac-welcome">Your Studio console</h1>
+			<p class="su-lead">Create and manage your clients' websites. Your Studio licence and its activation code are in your Abenext account.</p>
+			<p><a class="su-button" href="/login?redirect-to=/studio-account">Sign in</a></p>
+			<p class="su-note">First time here? <a href="/studio-signup">Open your account</a>. You'll need the activation code from your Abenext account.</p>
+		</section>
+	{%- elif problem %}
 		<section class="su-card"><h1>No account here</h1><p>{{ problem | e }}</p></section>
 	{%- else %}
 		{%- set s = state %}
@@ -100,7 +107,9 @@
 		{%- endif %}
 	{%- endif %}
 	</main>
+	{%- if not guest %}
 	<script>window.su = {{ {"csrf": csrf_token} | tojson }};</script>
 	<script src="/assets/abenext_studio/signup/account.js" defer></script>
+	{%- endif %}
 </body>
 </html>
