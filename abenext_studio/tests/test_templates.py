@@ -146,8 +146,8 @@ class TestTemplates(StudioTestCase):
 		self.assertNotIn("across finance, stock and people", html, "the highlighted service isn't repeated")
 		self.assertNotIn("placeholders/landscape.svg", html, "the product hero replaced the placeholder")
 		report = engine.validate_snapshot(engine.capture(w.name))
-		self.assertTrue(report["errors"], "sample content blocks publishing")
-		self.assertTrue(all("sample content" in e["message"] for e in report["errors"]), report["errors"][:3])
+		self.assertEqual(report["errors"], [], "example content doesn't block publishing")
+		self.assertTrue(any("example content" in w["message"] for w in report["warnings"]), "but it is pointed out")
 
 	def test_a_failed_installation_is_undone(self):
 		drop_website()

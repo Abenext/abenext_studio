@@ -1,3 +1,21 @@
+{#- The Studio console of an account (R104). account.js sends the actions; keep the ids, .ac-site, data-do and .su-error it uses. -#}
+{%- macro icon(name, size=20) -%}
+<svg class="ic" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if name == "globe" %}<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+{%- elif name == "storage" %}<path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01"/><path d="M10 16h.01"/>
+{%- elif name == "shield" %}<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
+{%- elif name == "plus" %}<path d="M5 12h14"/><path d="M12 5v14"/>
+{%- elif name == "edit" %}<path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z"/>
+{%- elif name == "external" %}<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+{%- elif name == "trash" %}<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+{%- elif name == "logout" %}<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+{%- elif name == "key" %}<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>
+{%- elif name == "refresh" %}<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+{%- elif name == "clock" %}<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+{%- elif name == "link" %}<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+{%- elif name == "sparkles" %}<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/>
+{%- endif %}</svg>
+{%- endmacro -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,78 +23,133 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
 	<meta name="referrer" content="no-referrer">
-	<title>Your websites · Abenext Studio</title>
+	<title>{% if state %}{{ state.account | e }} · {% endif %}Abenext Studio</title>
 	<link rel="icon" type="image/svg+xml" href="/assets/abenext_studio/images/studio-mark.svg">
-	<link rel="stylesheet" href="/assets/abenext_studio/signup/signup.css">
-	<link rel="stylesheet" href="/assets/abenext_studio/signup/account.css">
+	<link rel="stylesheet" href="/assets/abenext_studio/signup/console.css">
 </head>
-<body>
-	<header class="su-top"><img src="/assets/abenext_studio/images/abenext-logo.png" alt="Abenext" height="30"><span>studio</span>
-		{%- if not guest %}<a class="ac-out" href="/?cmd=web_logout">Sign out</a>{% endif %}</header>
-	<main class="su-main ac-main">
+<body class="cn">
+	<a class="cn-skip" href="#main">Skip to content</a>
+	<header class="cn-bar">
+		<div class="cn-bar__in">
+			<a class="cn-brand" href="/studio-account" aria-label="Abenext Studio console"><img src="/assets/abenext_studio/images/abenext-logo.png" alt="Abenext" height="26"><span>studio</span></a>
+			{%- if state %}<span class="cn-bar__account">{{ state.account | e }}</span>{% endif %}
+			{%- if not guest %}<a class="cn-ghost cn-bar__out" href="/?cmd=web_logout">{{ icon("logout", 18) }}<span>Sign out</span></a>{% endif %}
+		</div>
+	</header>
+	<main class="cn-main" id="main">
 	{%- if guest %}
-		<section class="su-card" aria-labelledby="ac-welcome">
-			<h1 id="ac-welcome">Your Studio console</h1>
-			<p class="su-lead">Create and manage your clients' websites. Your Studio licence and its activation code are in your Abenext account.</p>
-			<p><a class="su-button" href="/login?redirect-to=/studio-account">Sign in</a></p>
-			<p class="su-note">First time here? <a href="/studio-signup">Open your account</a>. You'll need the activation code from your Abenext account.</p>
+		<section class="cn-welcome cn-rise">
+			<span class="cn-eyebrow">{{ icon("sparkles", 16) }} Abenext Studio</span>
+			<h1>Your clients' websites, in one place</h1>
+			<p class="cn-lead">Create a website for each client, edit it in Studio and publish it, on Abenext's servers. Your Studio licence and its activation code are in your Abenext account.</p>
+			<div class="cn-choices">
+				<a class="cn-choice" href="/login?redirect-to=/studio-account">
+					<span class="cn-choice__ic">{{ icon("key", 22) }}</span>
+					<strong>Sign in</strong>
+					<span>You already have a Studio account.</span>
+				</a>
+				<a class="cn-choice" href="/studio-signup">
+					<span class="cn-choice__ic">{{ icon("plus", 22) }}</span>
+					<strong>Open your account</strong>
+					<span>First time here. You'll need your activation code.</span>
+				</a>
+			</div>
 		</section>
 	{%- elif problem %}
-		<section class="su-card"><h1>No account here</h1><p>{{ problem | e }}</p></section>
+		<section class="cn-card cn-narrow cn-rise"><h1>No account here</h1><p class="cn-lead">{{ problem | e }}</p></section>
 	{%- else %}
 		{%- set s = state %}
-		<section class="su-card ac-head" aria-labelledby="ac-title">
-			<h1 id="ac-title">{{ s.account | e }}</h1>
-			{%- if s.status != "Active" %}
-			<p class="su-error" role="alert">This account is suspended. Your websites stay as they are; contact Abenext.</p>
-			{%- endif %}
-			{%- if not s.activated %}
-			<p class="su-lead">Enter the activation code of your Studio licence. It's in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>. You only do this once.</p>
-			<form id="activate" class="ac-form" novalidate>
-				<label for="code">Activation code</label>
-				<input id="code" name="code" class="su-mono" placeholder="ABX-STUD-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
-				<p class="su-note">A code works once, for 24 hours.</p>
-				<p class="su-error" role="alert" hidden></p>
-				<button class="su-button">Activate</button>
-			</form>
-			{%- else %}
-			<dl class="ac-facts">
-				<div><dt>Websites</dt><dd>{{ s.sites_used }} of {{ s.site_limit if s.site_limit else "unlimited" }}</dd></div>
-				<div><dt>Storage per website</dt><dd>{{ ((s.storage_mb / 1024) | round(1) ~ " GB") if s.storage_mb else "As your plan allows" }}</dd></div>
-				<div><dt>Licence</dt><dd class="ac-state is-{{ s.state }}">{{ {"active": "Active", "grace": "Active, renewal due", "read_only": "Not active"}[s.state] }}</dd></div>
-			</dl>
-			{%- if s.state == "read_only" %}
-			<p class="su-error" role="alert">Your Studio licence isn't active, so websites can't be added or edited. Published websites stay online. Renew it in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>.</p>
-			{%- endif %}
-			<form id="refresh" class="ac-inline"><button class="ac-link">Check the licence again</button><p class="su-error" role="alert" hidden></p></form>
+		{%- set plan_name = "Unlimited websites" if not s.site_limit else ("Single website" if s.site_limit == 1 else s.site_limit ~ " websites") %}
+		<section class="cn-hero cn-rise">
+			<div>
+				<span class="cn-eyebrow">{{ icon("sparkles", 16) }} Studio console</span>
+				<h1 id="ac-title">{{ s.account | e }}</h1>
+				<p class="cn-lead">{% if s.activated %}Create, open and manage your clients' websites.{% else %}One step left: activate your Studio licence.{% endif %}</p>
+			</div>
+			{%- if s.activated and s.state != "read_only" and s.status == "Active" and not (s.site_limit and s.sites_used >= s.site_limit) %}
+			<a class="cn-btn" href="#ac-new">{{ icon("plus", 18) }}<span>New website</span></a>
 			{%- endif %}
 		</section>
 
-		{%- if s.activated %}
-		<section class="su-card" aria-labelledby="ac-sites">
-			<h2 id="ac-sites">Websites</h2>
+		{%- if s.status != "Active" %}
+		<p class="cn-alert is-bad cn-rise" role="alert">This account is suspended. Your websites stay as they are; contact Abenext.</p>
+		{%- endif %}
+
+		{%- if not s.activated %}
+		<section class="cn-card cn-narrow cn-rise" aria-labelledby="ac-activate">
+			<span class="cn-card__ic">{{ icon("key", 22) }}</span>
+			<h2 id="ac-activate">Activate your licence</h2>
+			<p class="cn-lead">Enter the activation code of your Studio licence. It's in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>. You only do this once.</p>
+			<form id="activate" class="cn-form" novalidate>
+				<label for="code">Activation code</label>
+				<input id="code" name="code" class="cn-code" placeholder="ABX-STUD-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+				<p class="cn-note">A code works once, for 24 hours.</p>
+				<p class="su-error cn-alert is-bad" role="alert" hidden></p>
+				<button class="su-button cn-btn cn-btn--wide">Activate</button>
+			</form>
+		</section>
+		{%- else %}
+		{%- set pct = ((s.sites_used * 100 / s.site_limit) | round | int) if s.site_limit else 0 %}
+		<section class="cn-stats" aria-label="Your plan">
+			<div class="cn-stat cn-rise" style="--d:1">
+				<span class="cn-stat__ic">{{ icon("globe") }}</span>
+				<span class="cn-stat__label">Websites</span>
+				<strong class="cn-stat__value">{{ s.sites_used }} <small>of {{ s.site_limit if s.site_limit else "unlimited" }}</small></strong>
+				{%- if s.site_limit %}<span class="cn-meter" role="img" aria-label="{{ s.sites_used }} of {{ s.site_limit }} websites used"><span style="--w:{{ [pct, 100] | min }}%"></span></span>{% endif %}
+			</div>
+			<div class="cn-stat cn-rise" style="--d:2">
+				<span class="cn-stat__ic">{{ icon("storage") }}</span>
+				<span class="cn-stat__label">Storage per website</span>
+				<strong class="cn-stat__value">{{ ((s.storage_mb / 1024) | round(1) ~ " GB") if s.storage_mb else "As your plan allows" }}</strong>
+				<span class="cn-stat__hint">{{ plan_name }} plan</span>
+			</div>
+			<div class="cn-stat cn-rise" style="--d:3">
+				<span class="cn-stat__ic">{{ icon("shield") }}</span>
+				<span class="cn-stat__label">Licence</span>
+				<strong class="cn-stat__value"><span class="cn-pill is-{{ s.state }}">{{ {"active": "Active", "grace": "Renewal due", "read_only": "Not active"}[s.state] }}</span></strong>
+				<form id="refresh" class="cn-inline"><button class="cn-textbtn">{{ icon("refresh", 15) }}<span>Check again</span></button><p class="su-error cn-alert is-bad" role="alert" hidden></p></form>
+			</div>
+		</section>
+		{%- if s.state == "read_only" %}
+		<p class="cn-alert is-bad cn-rise" role="alert">Your Studio licence isn't active, so websites can't be added or edited. Published websites stay online. Renew it in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>.</p>
+		{%- endif %}
+
+		<section class="cn-section" aria-labelledby="ac-sites">
+			<div class="cn-section__head">
+				<h2 id="ac-sites">Websites</h2>
+				{%- if s.websites %}<span class="cn-count">{{ s.websites | length }}</span>{% endif %}
+			</div>
 			{%- if not s.websites %}
-			<p class="su-lead">No websites yet. Create the first one below.</p>
+			<div class="cn-empty cn-rise">
+				<svg class="cn-empty__art" viewBox="0 0 220 140" aria-hidden="true" focusable="false"><rect x="18" y="16" width="184" height="112" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="2"/><rect x="18" y="16" width="184" height="22" rx="12" fill="#fdf0f4"/><circle cx="34" cy="27" r="3.5" fill="#f2115c"/><circle cx="46" cy="27" r="3.5" fill="#f8a5c1"/><circle cx="58" cy="27" r="3.5" fill="#fbd0df"/><rect x="34" y="52" width="86" height="10" rx="5" fill="#000b20" opacity=".85"/><rect x="34" y="70" width="120" height="7" rx="3.5" fill="#cbd5e1"/><rect x="34" y="84" width="98" height="7" rx="3.5" fill="#e2e8f0"/><rect x="34" y="102" width="52" height="14" rx="7" fill="#f2115c"/><rect x="134" y="52" width="52" height="64" rx="8" fill="#fdf0f4"/></svg>
+				<h3>No websites yet</h3>
+				<p>Create the first website for a client below. It works straight away at its own address.</p>
+			</div>
 			{%- else %}
-			<ul class="ac-list">
+			<ul class="cn-sites">
 			{%- for w in s.websites %}
-				<li class="ac-site" data-website="{{ w.name | e }}">
-					<div class="ac-site__text">
-						<strong>{{ w.client | e }}</strong>
-						<span class="su-mono">{{ w.site | e }}</span>
-						{%- if w.domain %}<span class="ac-domain">Own domain: {{ w.domain | e }}. It's connected by itself once its DNS points here; Studio shows the records under Publish & domains.</span>{% endif %}
-						{%- if w.status == "Creating" %}<span class="ac-warn">Not finished yet.</span>{% endif %}
+				<li class="ac-site cn-site cn-rise" style="--d:{{ loop.index }}" data-website="{{ w.name | e }}">
+					<div class="cn-site__top">
+						<span class="cn-avatar" aria-hidden="true">{{ (w.client or "?")[:1] | upper }}</span>
+						<div class="cn-site__name">
+							<strong>{{ w.client | e }}</strong>
+							<a class="cn-site__url" href="{{ w.url | e }}" target="_blank" rel="noopener">{{ w.site | e }}</a>
+						</div>
+						{%- if w.status == "Creating" %}<span class="cn-pill is-grace">{{ icon("clock", 13) }} Setting up</span>
+						{%- else %}<span class="cn-pill is-active">Ready</span>{% endif %}
 					</div>
-					<div class="ac-site__do">
+					{%- if w.domain %}<p class="cn-site__domain">{{ icon("link", 15) }}<span>Own domain <b>{{ w.domain | e }}</b>: connected by itself once its DNS points here. Studio shows the records under Publish &amp; domains.</span></p>{% endif %}
+					{%- if w.status == "Creating" %}<p class="cn-site__domain is-warn">Not finished yet. Press Finish to complete it; no extra place of your plan is used.</p>{% endif %}
+					<div class="cn-site__do">
 						{%- if w.status == "Creating" %}
-						<button class="su-button" data-do="finish">Finish</button>
+						<button class="su-button cn-btn cn-btn--sm" data-do="finish">Finish</button>
 						{%- else %}
-						<button class="su-button" data-do="open_website">Open Studio</button>
-						<a class="ac-link" href="{{ w.url | e }}" target="_blank" rel="noopener">View website</a>
+						<button class="su-button cn-btn cn-btn--sm" data-do="open_website">Open Studio</button>
+						<a class="cn-ghost cn-btn--sm" href="{{ w.url | e }}" target="_blank" rel="noopener">{{ icon("external", 16) }}<span>View website</span></a>
 						{%- endif %}
-						<button class="ac-link ac-danger" data-do="remove_website" data-confirm="Remove {{ w.client | e }} from your account? Its place on your plan is freed and Studio there becomes view-only. The published website stays online until Abenext takes it down.">Remove</button>
+						<button class="cn-textbtn is-danger" data-do="remove_website" data-confirm="Remove {{ w.client | e }} from your account? Its place on your plan is freed and Studio there becomes view-only. The published website stays online until Abenext takes it down.">Remove</button>
 					</div>
-					<p class="su-error" role="alert" hidden></p>
+					<p class="su-error cn-alert is-bad" role="alert" hidden></p>
 				</li>
 			{%- endfor %}
 			</ul>
@@ -84,22 +157,31 @@
 		</section>
 
 		{%- if s.state != "read_only" and s.status == "Active" %}
-		<section class="su-card" aria-labelledby="ac-new">
-			<h2 id="ac-new">New website</h2>
+		<section class="cn-card cn-new cn-rise" aria-labelledby="ac-new">
+			<div class="cn-new__intro">
+				<span class="cn-card__ic">{{ icon("plus", 22) }}</span>
+				<h2 id="ac-new" tabindex="-1">New website</h2>
+				<p class="cn-lead">A website for one of your clients. It's ready in a few seconds and opens in Studio, signed in.</p>
+				<ul class="cn-ticks">
+					<li>Works at its own address straight away</li>
+					<li>The client's domain can be added now or later</li>
+					{%- if s.storage_mb %}<li>{{ (s.storage_mb / 1024) | round(1) }} GB for its pictures and files</li>{% endif %}
+				</ul>
+			</div>
 			{%- if s.site_limit and s.sites_used >= s.site_limit %}
-			<p class="su-lead">Your plan's {{ s.site_limit }} websites are used. Remove one, or ask Abenext for a bigger plan.</p>
+			<p class="cn-alert">Your plan's {{ s.site_limit }} websites are used. Remove one, or ask Abenext for a bigger plan.</p>
 			{%- else %}
-			<form id="new" class="ac-form" novalidate>
+			<form id="new" class="cn-form" novalidate>
 				<label for="client">Client</label>
-				<input id="client" name="client" maxlength="60" required>
+				<input id="client" name="client" maxlength="60" placeholder="e.g. Crescent Textiles" required>
 				<label for="address">Website address</label>
-				<div class="su-address"><input id="address" name="address" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="address-note" required><span>.{{ s.base_domain | e }}</span></div>
-				<p class="su-note" id="address-note">The website works here straight away.</p>
-				<label for="domain">The client's own domain <span class="ac-optional">(optional)</span></label>
+				<div class="cn-address"><input id="address" name="address" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="address-note" required><span>.{{ s.base_domain | e }}</span></div>
+				<p class="cn-note" id="address-note">The website works here straight away.</p>
+				<label for="domain">The client's own domain <span class="cn-optional">(optional)</span></label>
 				<input id="domain" name="domain" maxlength="253" placeholder="example.com" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="domain-note">
-				<p class="su-note" id="domain-note">No domain? Leave it empty: the address above stays the website's address. A domain can be added later in Studio.</p>
-				<p class="su-error" role="alert" hidden></p>
-				<button class="su-button">Create website</button>
+				<p class="cn-note" id="domain-note">No domain? Leave it empty: the address above stays the website's address.</p>
+				<p class="su-error cn-alert is-bad" role="alert" hidden></p>
+				<button class="su-button cn-btn cn-btn--wide">Create website</button>
 			</form>
 			{%- endif %}
 		</section>
@@ -107,6 +189,7 @@
 		{%- endif %}
 	{%- endif %}
 	</main>
+	<footer class="cn-foot">Abenext Studio{% if privacy_url %} · <a href="{{ privacy_url | e }}" target="_blank" rel="noopener">Privacy</a>{% endif %}</footer>
 	{%- if not guest %}
 	<script>window.su = {{ {"csrf": csrf_token} | tojson }};</script>
 	<script src="/assets/abenext_studio/signup/account.js" defer></script>

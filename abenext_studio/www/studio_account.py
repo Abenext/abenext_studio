@@ -11,6 +11,9 @@ def get_context(context):
 	if not accounts.enabled():
 		raise frappe.PageDoesNotExistError
 	context.no_cache = 1
+	from abenext_studio.engine import signup
+
+	context.privacy_url = signup.settings().privacy_url
 	if frappe.session.user == "Guest":
 		# Software houses arrive here from their abenext.com portal: sign in, or open the account the first time.
 		context.guest, context.problem, context.state = True, None, None
