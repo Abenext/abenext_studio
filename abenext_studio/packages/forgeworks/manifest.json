@@ -1,0 +1,93 @@
+{
+ "format": "abenext-studio-template",
+ "format_version": 1,
+ "id": "forgeworks",
+ "name": "Forgeworks",
+ "version": "1.0.0",
+ "summary": "A solid website for builders and contractors: projects with pictures, services in a clear table, how a job runs from survey to handover, and project enquiries.",
+ "author": {
+  "name": "Abenext",
+  "url": "https://abenext.com"
+ },
+ "licence": {
+  "type": "commercial",
+  "tier": "premium",
+  "file": "LICENCE.md"
+ },
+ "categories": [
+  "construction",
+  "contractor"
+ ],
+ "motion_level": "low",
+ "status": "production",
+ "engine": ">=1.0.0 <2.0.0",
+ "requires": {
+  "components": {
+   "site.header": "^1.0.0",
+   "hero.blueprint": "^1.0.0",
+   "content.value-strip": "^1.0.0",
+   "collection.cards": "^1.2.0",
+   "content.capabilities": "^1.1.0",
+   "content.picture-rows": "^1.0.0",
+   "cta.band": "^1.1.0",
+   "nav.footer-columns": "^1.1.0",
+   "hero.page": "^1.0.0",
+   "collection.detail": "^1.1.0",
+   "content.split-list": "^1.0.0",
+   "timeline.progress": "^1.2.0",
+   "content.faq": "^1.0.0",
+   "form.enquiry": "^1.3.0"
+  },
+  "presets": {
+   "reveal": "^1.0.0"
+  },
+  "content_types": [
+   "studio.service"
+  ]
+ },
+ "pages": [
+  "home",
+  "projects",
+  "projects-detail",
+  "services",
+  "contact"
+ ],
+ "sample": {
+  "short_name": "Ridgeback Building",
+  "description": "Ridgeback Building plans, builds and renovates for homes, schools and companies. This is sample content: replace it with your own."
+ },
+ "parts": [
+  {
+   "key": "values",
+   "label": "Short promises",
+   "description": "Three short points in a row",
+   "sections": [
+    "home:values"
+   ]
+  },
+  {
+   "key": "table",
+   "label": "Comparison table",
+   "description": "A table that compares what you offer",
+   "sections": [
+    "home:table"
+   ]
+  },
+  {
+   "key": "rows",
+   "label": "Pictures with text",
+   "description": "Large pictures with a few words beside each",
+   "sections": [
+    "home:rows"
+   ]
+  },
+  {
+   "key": "second-page",
+   "label": "Services page",
+   "description": "The page “Services”",
+   "pages": [
+    "services"
+   ]
+  }
+ ]
+}

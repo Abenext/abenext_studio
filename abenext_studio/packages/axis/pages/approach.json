@@ -1,0 +1,176 @@
+{
+ "key": "approach",
+ "title": "Approach",
+ "route": "/approach",
+ "status": "Included",
+ "seo_description": "Approach of the sample business Studio Norrby.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Studio Norrby",
+    "cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Approach"
+     }
+    ],
+    "heading": "Approach",
+    "lead": "Four phases, and a clear decision at the end of each.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:sketch.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "vertical",
+   "anchor": "steps",
+   "props": {
+    "heading": "How a project grows",
+    "steps": [
+     {
+      "icon": "compass",
+      "title": "Brief",
+      "text": "We visit the site and write down what the building has to do."
+     },
+     {
+      "icon": "lightbulb",
+      "title": "Concept",
+      "text": "Two or three directions, in sketches and a model."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Design",
+      "text": "Plans, materials and costs become precise."
+     },
+     {
+      "icon": "hammer",
+      "title": "Construction",
+      "text": "We stay until the last detail is built as drawn."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "What guides us",
+    "items": [
+     {
+      "icon": "sun",
+      "title": "Daylight first",
+      "text": "It's free, and it changes every hour."
+     },
+     {
+      "icon": "leaf",
+      "title": "Build for long use",
+      "text": "Repairable details and materials that age well."
+     },
+     {
+      "icon": "users",
+      "title": "Design with the people who'll stay",
+      "text": "They know things we can't."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Working with an architect",
+    "questions": [
+     {
+      "question": "When should we call?",
+      "answer": "Before you buy the site, if you can."
+     },
+     {
+      "question": "Can you work to a fixed budget?",
+      "answer": "Yes. We design to it from the first sketch and check it after each phase."
+     },
+     {
+      "question": "Do you also build?",
+      "answer": "No. We help you choose a builder and check their work."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Bring us a site, a sketch or a problem.",
+    "text": "The first conversation is about how you want to live or work there.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Studio Norrby designs homes, public buildings and workplaces. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

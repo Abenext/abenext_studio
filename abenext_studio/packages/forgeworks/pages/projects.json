@@ -1,0 +1,107 @@
+{
+ "key": "projects",
+ "title": "Projects",
+ "route": "/projects",
+ "status": "Included",
+ "seo_description": "Projects of the sample business Ridgeback Building.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ridgeback Building",
+    "cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Projects"
+     }
+    ],
+    "heading": "Projects",
+    "lead": "New buildings and renovations, large and small.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:site.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "See the project"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Have drawings, or just an idea?",
+    "text": "Either is a good start. Tell us where the site is and what you want to stand there.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ridgeback Building plans, builds and renovates for homes, schools and companies. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

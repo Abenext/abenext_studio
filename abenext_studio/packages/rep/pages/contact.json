@@ -1,0 +1,79 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Ironvale Gym.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Ironvale Gym",
+    "cta": {
+     "label": "Book a trial session",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Book a trial session",
+    "lead": "Choose what you'd like to try. We'll reply with a time.",
+    "interests": [
+     {
+      "label": "Strength basics"
+     },
+     {
+      "label": "Conditioning"
+     },
+     {
+      "label": "Mobility"
+     },
+     {
+      "label": "Personal coaching"
+     },
+     {
+      "label": "Membership question"
+     }
+    ],
+    "button_label": "Book a trial session",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Trial session",
+    "questions": [
+     {
+      "label": "Preferred day",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "How much have you trained before?",
+      "kind": "choice",
+      "required": false,
+      "choices": "Never\nA little\nRegularly"
+     }
+    ],
+    "message_label": "Anything your coach should know?"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ironvale Gym is a place to train, whatever your starting point. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

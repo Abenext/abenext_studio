@@ -6,6 +6,7 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ### Added (industry templates)
 - Batch 1 of 10: Verdict (law firms), Dentara (dental clinics), Ledger (accountants), Nocturne (restaurants) and Crumb (cafés and bakeries), with 25 original pictures (R110).
+- Batch 2 of 10: Haven (estate agents), Forgeworks (builders), Axis (architects), Stillroom (interior designers) and Rep (gyms).
 - Centred heroes and centred call-to-action bands keep their small heading in the middle.
 
 ### Added (one login)
