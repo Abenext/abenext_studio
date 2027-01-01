@@ -1,0 +1,372 @@
+{
+  "id": "grocery-supermarket",
+  "name": "Basket",
+  "summary": "A retail website for market businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "retail"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#38703F",
+      "brand-on": "#FFFFFF",
+      "action": "#38703F",
+      "action-hover": "#316337",
+      "action-active": "#2C5731",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DCDEDD",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616466",
+      "ink-subtle": "#616466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#38703F",
+      "link-hover": "#316337",
+      "surface": "#F8FAF8",
+      "surface-alt": "#F4F7F4",
+      "surface-tint": "#E5ECE6",
+      "surface-dark": "#182120",
+      "surface-dark-elevated": "#2B3432",
+      "border": "#D5D8D7",
+      "border-strong": "#ACAFAF",
+      "border-interactive": "#6E7072",
+      "border-dark": "#777777",
+      "focus-ring": "#38703F",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Nunito Sans",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore grocery categories for your household.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Market",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ],
+            "button": "Ask about availability"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "plain",
+          "content": {
+            "eyebrow": "MARKET",
+            "heading": "Everyday essentials, together.",
+            "lead": "Explore grocery categories for your household.",
+            "buttons": [
+              "Ask about availability",
+              "Explore products"
+            ],
+            "picture": "Fresh produce in a market display",
+            "alt": "Fresh produce in a market display"
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Products",
+            "items": [
+              {
+                "title": "Fresh produce",
+                "text": "Discuss fresh produce options and find out what suits your requirements."
+              },
+              {
+                "title": "Pantry",
+                "text": "Discuss pantry options and find out what suits your requirements."
+              },
+              {
+                "title": "Household supplies",
+                "text": "Discuss household supplies options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore products with us.",
+            "lead": "Explore grocery categories for your household. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your market requirements.",
+            "buttons": [
+              "Ask about availability"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Market",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "title": "Products",
+      "route": "/products",
+      "seo_description": "Explore products at Sample Market.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Market",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ],
+            "button": "Ask about availability"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Products",
+            "lead": "Explore grocery categories for your household."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Products",
+            "items": [
+              {
+                "title": "Fresh produce",
+                "text": "Discuss fresh produce options and find out what suits your requirements."
+              },
+              {
+                "title": "Pantry",
+                "text": "Discuss pantry options and find out what suits your requirements."
+              },
+              {
+                "title": "Household supplies",
+                "text": "Discuss household supplies options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your market requirements.",
+            "buttons": [
+              "Ask about availability"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Market",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "departments",
+      "title": "Departments",
+      "route": "/departments",
+      "seo_description": "Learn more about Sample Market.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Market",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ],
+            "button": "Ask about availability"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Departments",
+            "lead": "Discover the approach at Sample Market."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore products with us.",
+            "lead": "Explore grocery categories for your household. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review products and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Market",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Market.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Market",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ],
+            "button": "Ask about availability"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Market",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Departments",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "accounting-tax",
+  "name": "Ledger",
+  "summary": "A finance website for ledger advisory businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "finance"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#263E80",
+      "brand-on": "#FFFFFF",
+      "action": "#263E80",
+      "action-hover": "#213771",
+      "action-active": "#1E3064",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDCE0",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#263E80",
+      "link-hover": "#213771",
+      "surface": "#F7F8FB",
+      "surface-alt": "#F3F4F9",
+      "surface-tint": "#E2E5EF",
+      "surface-dark": "#161C26",
+      "surface-dark-elevated": "#292D3A",
+      "border": "#D5D6D9",
+      "border-strong": "#ACAEB1",
+      "border-interactive": "#6E6F73",
+      "border-dark": "#777777",
+      "focus-ring": "#263E80",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Space Grotesk",
+        "body": "Source Sans 3"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Accounting and tax support designed around your business.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ],
+            "button": "Discuss your business"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "framed",
+          "content": {
+            "eyebrow": "LEDGER ADVISORY",
+            "heading": "Better organised finances. Better decisions.",
+            "lead": "Accounting and tax support designed around your business.",
+            "buttons": [
+              "Discuss your business",
+              "Explore services"
+            ],
+            "picture": "An accounting workspace with financial reports",
+            "alt": "An accounting workspace with financial reports"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Accounting and tax support designed around your business. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "features.service-grid",
+          "variant": "highlight-left",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Bookkeeping",
+                "text": "Discuss bookkeeping options and find out what suits your requirements."
+              },
+              {
+                "title": "Tax preparation",
+                "text": "Discuss tax preparation options and find out what suits your requirements."
+              },
+              {
+                "title": "Business advisory",
+                "text": "Discuss business advisory options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your ledger advisory requirements.",
+            "buttons": [
+              "Discuss your business"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Ledger Advisory.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ],
+            "button": "Discuss your business"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Accounting and tax support designed around your business."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Bookkeeping",
+                "text": "Discuss bookkeeping options and find out what suits your requirements."
+              },
+              {
+                "title": "Tax preparation",
+                "text": "Discuss tax preparation options and find out what suits your requirements."
+              },
+              {
+                "title": "Business advisory",
+                "text": "Discuss business advisory options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your ledger advisory requirements.",
+            "buttons": [
+              "Discuss your business"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "industries",
+      "title": "Industries",
+      "route": "/industries",
+      "seo_description": "Learn more about Sample Ledger Advisory.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ],
+            "button": "Discuss your business"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Industries",
+            "lead": "Discover the approach at Sample Ledger Advisory."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Accounting and tax support designed around your business. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Ledger Advisory.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ],
+            "button": "Discuss your business"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Ledger Advisory",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Industries",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

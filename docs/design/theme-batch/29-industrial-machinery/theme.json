@@ -1,0 +1,372 @@
+{
+  "id": "industrial-machinery",
+  "name": "Torque",
+  "summary": "A industrial website for machinery businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "industrial"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#344B60",
+      "brand-on": "#FFFFFF",
+      "action": "#344B60",
+      "action-hover": "#2E4254",
+      "action-active": "#293B4B",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DCDDDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#344B60",
+      "link-hover": "#2E4254",
+      "surface": "#F8F9F9",
+      "surface-alt": "#F4F6F6",
+      "surface-tint": "#E4E8EA",
+      "surface-dark": "#171D23",
+      "surface-dark-elevated": "#2A2F36",
+      "border": "#D5D7D8",
+      "border-strong": "#ACAEB0",
+      "border-interactive": "#6E7072",
+      "border-dark": "#777777",
+      "focus-ring": "#344B60",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "IBM Plex Mono",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore industrial equipment and application requirements.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ],
+            "button": "Request technical information"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "below",
+          "content": {
+            "eyebrow": "MACHINERY",
+            "heading": "Equipment for the work ahead.",
+            "lead": "Explore industrial equipment and application requirements.",
+            "buttons": [
+              "Request technical information",
+              "Explore equipment"
+            ],
+            "picture": "Industrial machinery on a factory floor",
+            "alt": "Industrial machinery on a factory floor"
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "grid",
+          "content": {
+            "heading": "Equipment",
+            "items": [
+              {
+                "title": "Processing equipment",
+                "text": "Discuss processing equipment options and find out what suits your requirements."
+              },
+              {
+                "title": "Components",
+                "text": "Discuss components options and find out what suits your requirements."
+              },
+              {
+                "title": "Technical support",
+                "text": "Discuss technical support options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore equipment with us.",
+            "lead": "Explore industrial equipment and application requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your machinery requirements.",
+            "buttons": [
+              "Request technical information"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "text": "Explore equipment and contact our team.",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "equipment",
+      "title": "Equipment",
+      "route": "/equipment",
+      "seo_description": "Explore equipment at Sample Machinery.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ],
+            "button": "Request technical information"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Equipment",
+            "lead": "Explore industrial equipment and application requirements."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Equipment",
+            "items": [
+              {
+                "title": "Processing equipment",
+                "text": "Discuss processing equipment options and find out what suits your requirements."
+              },
+              {
+                "title": "Components",
+                "text": "Discuss components options and find out what suits your requirements."
+              },
+              {
+                "title": "Technical support",
+                "text": "Discuss technical support options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your machinery requirements.",
+            "buttons": [
+              "Request technical information"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "text": "Explore equipment and contact our team.",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "capabilities",
+      "title": "Capabilities",
+      "route": "/capabilities",
+      "seo_description": "Learn more about Sample Machinery.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ],
+            "button": "Request technical information"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Capabilities",
+            "lead": "Discover the approach at Sample Machinery."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore equipment with us.",
+            "lead": "Explore industrial equipment and application requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review equipment and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "text": "Explore equipment and contact our team.",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Machinery.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ],
+            "button": "Request technical information"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Machinery",
+            "text": "Explore equipment and contact our team.",
+            "menu": [
+              "Equipment",
+              "Capabilities",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "id": "mosque-community",
+  "name": "Salaam",
+  "summary": "A community website for community centre businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "community"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#23604C",
+      "brand-on": "#FFFFFF",
+      "action": "#23604C",
+      "action-hover": "#1F5443",
+      "action-active": "#1B4B3B",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDDDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#23604C",
+      "link-hover": "#1F5443",
+      "surface": "#F7F9F9",
+      "surface-alt": "#F3F6F6",
+      "surface-tint": "#E2EAE8",
+      "surface-dark": "#161F21",
+      "surface-dark-elevated": "#283234",
+      "border": "#D5D7D8",
+      "border-strong": "#ACAEB0",
+      "border-interactive": "#6E7072",
+      "border-dark": "#777777",
+      "focus-ring": "#23604C",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "2xl": 48
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Noto Kufi Arabic",
+        "body": "Tajawal"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Discover learning, worship and community activities.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ],
+            "button": "Contact the centre"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "image-left",
+          "content": {
+            "eyebrow": "COMMUNITY CENTRE",
+            "heading": "A welcoming space for community.",
+            "lead": "Discover learning, worship and community activities.",
+            "buttons": [
+              "Contact the centre",
+              "Explore activities"
+            ],
+            "picture": "A peaceful mosque courtyard with geometric details",
+            "alt": "A peaceful mosque courtyard with geometric details"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore activities with us.",
+            "lead": "Discover learning, worship and community activities. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cards.icon-grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Activities",
+            "items": [
+              {
+                "title": "Worship",
+                "text": "Discuss worship options and find out what suits your requirements.",
+                "icon": "shield-check"
+              },
+              {
+                "title": "Learning",
+                "text": "Discuss learning options and find out what suits your requirements.",
+                "icon": "sparkles"
+              },
+              {
+                "title": "Community gatherings",
+                "text": "Discuss community gatherings options and find out what suits your requirements.",
+                "icon": "heart"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your community centre requirements.",
+            "buttons": [
+              "Contact the centre"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "activities",
+      "title": "Activities",
+      "route": "/activities",
+      "seo_description": "Explore activities at Sample Community Centre.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ],
+            "button": "Contact the centre"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Activities",
+            "lead": "Discover learning, worship and community activities."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Activities",
+            "items": [
+              {
+                "title": "Worship",
+                "text": "Discuss worship options and find out what suits your requirements."
+              },
+              {
+                "title": "Learning",
+                "text": "Discuss learning options and find out what suits your requirements."
+              },
+              {
+                "title": "Community gatherings",
+                "text": "Discuss community gatherings options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your community centre requirements.",
+            "buttons": [
+              "Contact the centre"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "community",
+      "title": "Community",
+      "route": "/community",
+      "seo_description": "Learn more about Sample Community Centre.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ],
+            "button": "Contact the centre"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Community",
+            "lead": "Discover the approach at Sample Community Centre."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore activities with us.",
+            "lead": "Discover learning, worship and community activities. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review activities and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Community Centre.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ],
+            "button": "Contact the centre"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Community Centre",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Community",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

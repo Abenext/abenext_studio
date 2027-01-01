@@ -1,0 +1,389 @@
+{
+  "id": "software-company",
+  "name": "Nimble",
+  "summary": "A saas website for software businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "saas"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#483BC4",
+      "brand-on": "#FFFFFF",
+      "action": "#483BC4",
+      "action-hover": "#3F34AC",
+      "action-active": "#382E99",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DDDCE1",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616468",
+      "ink-subtle": "#616468",
+      "ink-inverse": "#FFFFFF",
+      "link": "#483BC4",
+      "link-hover": "#3F34AC",
+      "surface": "#F9F8FD",
+      "surface-alt": "#F5F4FC",
+      "surface-tint": "#E7E5F7",
+      "surface-dark": "#191C2D",
+      "surface-dark-elevated": "#2D2D43",
+      "border": "#D6D6DB",
+      "border-strong": "#ADAEB2",
+      "border-interactive": "#6F6F74",
+      "border-dark": "#777777",
+      "focus-ring": "#483BC4",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Sora",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Software designed to simplify everyday business tasks.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Software",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ],
+            "button": "Request a demo"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "side",
+          "content": {
+            "eyebrow": "SOFTWARE",
+            "heading": "Work flows better together.",
+            "lead": "Software designed to simplify everyday business tasks.",
+            "buttons": [
+              "Request a demo",
+              "Explore product"
+            ],
+            "picture": "A product interface with project cards",
+            "alt": "A product interface with project cards"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Workflows"
+              },
+              {
+                "title": "Collaboration"
+              },
+              {
+                "title": "Reporting"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards.list",
+          "variant": "rows",
+          "content": {
+            "heading": "Product",
+            "items": [
+              {
+                "title": "Workflows",
+                "text": "Discuss workflows options and find out what suits your requirements."
+              },
+              {
+                "title": "Collaboration",
+                "text": "Discuss collaboration options and find out what suits your requirements."
+              },
+              {
+                "title": "Reporting",
+                "text": "Discuss reporting options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore product with us.",
+            "lead": "Software designed to simplify everyday business tasks. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your software requirements.",
+            "buttons": [
+              "Request a demo"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Software",
+            "text": "Explore product and contact our team.",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "product",
+      "title": "Product",
+      "route": "/product",
+      "seo_description": "Explore product at Sample Software.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Software",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ],
+            "button": "Request a demo"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Product",
+            "lead": "Software designed to simplify everyday business tasks."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Product",
+            "items": [
+              {
+                "title": "Workflows",
+                "text": "Discuss workflows options and find out what suits your requirements."
+              },
+              {
+                "title": "Collaboration",
+                "text": "Discuss collaboration options and find out what suits your requirements."
+              },
+              {
+                "title": "Reporting",
+                "text": "Discuss reporting options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your software requirements.",
+            "buttons": [
+              "Request a demo"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Software",
+            "text": "Explore product and contact our team.",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "solutions",
+      "title": "Solutions",
+      "route": "/solutions",
+      "seo_description": "Learn more about Sample Software.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Software",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ],
+            "button": "Request a demo"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Solutions",
+            "lead": "Discover the approach at Sample Software."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore product with us.",
+            "lead": "Software designed to simplify everyday business tasks. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review product and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Software",
+            "text": "Explore product and contact our team.",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Software.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Software",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ],
+            "button": "Request a demo"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Software",
+            "text": "Explore product and contact our team.",
+            "menu": [
+              "Product",
+              "Solutions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "id": "fitness-gym",
+  "name": "Rep",
+  "summary": "A fitness website for fitness businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "fitness"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#C9ED5A",
+      "brand-on": "#000000",
+      "action": "#C9ED5A",
+      "action-hover": "#CFEF6E",
+      "action-active": "#D5F17E",
+      "action-on": "#000000",
+      "action-disabled": "#3F403A",
+      "action-disabled-on": "#FFFFFF",
+      "ink": "#FFFFFF",
+      "ink-muted": "#BDBDBB",
+      "ink-subtle": "#BDBDBB",
+      "ink-inverse": "#FFFFFF",
+      "link": "#C9ED5A",
+      "link-hover": "#CFEF6E",
+      "surface": "#22241D",
+      "surface-alt": "#2F3422",
+      "surface-tint": "#404828",
+      "surface-dark": "#262D22",
+      "surface-dark-elevated": "#3E4435",
+      "border": "#454741",
+      "border-strong": "#6F716C",
+      "border-interactive": "#9C9C99",
+      "border-dark": "#777777",
+      "focus-ring": "#C9ED5A",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 6,
+        "md": 12,
+        "lg": 24,
+        "xl": 48,
+        "2xl": 96
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Sora",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Build strength and confidence at your own pace.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ],
+            "button": "Enquire about membership"
+          }
+        },
+        {
+          "component": "hero.product-stage",
+          "variant": "stage-right",
+          "content": {
+            "eyebrow": "FITNESS",
+            "heading": "Make movement your habit.",
+            "lead": "Build strength and confidence at your own pace.",
+            "buttons": [
+              "Enquire about membership",
+              "Explore training"
+            ],
+            "picture": "A gym with training equipment",
+            "alt": "A gym with training equipment"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Strength training"
+              },
+              {
+                "title": "Group sessions"
+              },
+              {
+                "title": "Personal coaching"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.service-grid",
+          "variant": "highlight-top",
+          "content": {
+            "heading": "Training",
+            "items": [
+              {
+                "title": "Strength training",
+                "text": "Discuss strength training options and find out what suits your requirements."
+              },
+              {
+                "title": "Group sessions",
+                "text": "Discuss group sessions options and find out what suits your requirements."
+              },
+              {
+                "title": "Personal coaching",
+                "text": "Discuss personal coaching options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore training with us.",
+            "lead": "Build strength and confidence at your own pace. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your fitness requirements.",
+            "buttons": [
+              "Enquire about membership"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "text": "Explore training and contact our team.",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "training",
+      "title": "Training",
+      "route": "/training",
+      "seo_description": "Explore training at Sample Fitness.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ],
+            "button": "Enquire about membership"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Training",
+            "lead": "Build strength and confidence at your own pace."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Training",
+            "items": [
+              {
+                "title": "Strength training",
+                "text": "Discuss strength training options and find out what suits your requirements."
+              },
+              {
+                "title": "Group sessions",
+                "text": "Discuss group sessions options and find out what suits your requirements."
+              },
+              {
+                "title": "Personal coaching",
+                "text": "Discuss personal coaching options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your fitness requirements.",
+            "buttons": [
+              "Enquire about membership"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "text": "Explore training and contact our team.",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "membership",
+      "title": "Membership",
+      "route": "/membership",
+      "seo_description": "Learn more about Sample Fitness.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ],
+            "button": "Enquire about membership"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Membership",
+            "lead": "Discover the approach at Sample Fitness."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore training with us.",
+            "lead": "Build strength and confidence at your own pace. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review training and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "text": "Explore training and contact our team.",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Fitness.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ],
+            "button": "Enquire about membership"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fitness",
+            "text": "Explore training and contact our team.",
+            "menu": [
+              "Training",
+              "Membership",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

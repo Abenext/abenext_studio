@@ -1,0 +1,375 @@
+{
+  "id": "pharmacy",
+  "name": "Remedy",
+  "summary": "A healthcare website for pharmacy businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "healthcare"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#176C55",
+      "brand-on": "#FFFFFF",
+      "action": "#176C55",
+      "action-hover": "#145F4B",
+      "action-active": "#125442",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDEDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#176C55",
+      "link-hover": "#145F4B",
+      "surface": "#F7FAF9",
+      "surface-alt": "#F3F7F6",
+      "surface-tint": "#E1ECE9",
+      "surface-dark": "#142022",
+      "surface-dark-elevated": "#273335",
+      "border": "#D5D8D8",
+      "border-strong": "#ACAFB0",
+      "border-interactive": "#6E7072",
+      "border-dark": "#777777",
+      "focus-ring": "#176C55",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "2xl": 48
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Nunito Sans",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore pharmacy services and product availability.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ],
+            "button": "Contact the pharmacy"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "image-left",
+          "content": {
+            "eyebrow": "PHARMACY",
+            "heading": "Everyday health essentials.",
+            "lead": "Explore pharmacy services and product availability.",
+            "buttons": [
+              "Contact the pharmacy",
+              "Explore products"
+            ],
+            "picture": "A well-organised pharmacy shelving area",
+            "alt": "A well-organised pharmacy shelving area"
+          }
+        },
+        {
+          "component": "cards.icon-grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Products",
+            "items": [
+              {
+                "title": "Health essentials",
+                "text": "Discuss health essentials options and find out what suits your requirements.",
+                "icon": "shield-check"
+              },
+              {
+                "title": "Prescription enquiries",
+                "text": "Discuss prescription enquiries options and find out what suits your requirements.",
+                "icon": "sparkles"
+              },
+              {
+                "title": "Personal care",
+                "text": "Discuss personal care options and find out what suits your requirements.",
+                "icon": "heart"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore products with us.",
+            "lead": "Explore pharmacy services and product availability. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your pharmacy requirements.",
+            "buttons": [
+              "Contact the pharmacy"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "title": "Products",
+      "route": "/products",
+      "seo_description": "Explore products at Sample Pharmacy.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ],
+            "button": "Contact the pharmacy"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Products",
+            "lead": "Explore pharmacy services and product availability."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Products",
+            "items": [
+              {
+                "title": "Health essentials",
+                "text": "Discuss health essentials options and find out what suits your requirements."
+              },
+              {
+                "title": "Prescription enquiries",
+                "text": "Discuss prescription enquiries options and find out what suits your requirements."
+              },
+              {
+                "title": "Personal care",
+                "text": "Discuss personal care options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your pharmacy requirements.",
+            "buttons": [
+              "Contact the pharmacy"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Learn more about Sample Pharmacy.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ],
+            "button": "Contact the pharmacy"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Discover the approach at Sample Pharmacy."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore products with us.",
+            "lead": "Explore pharmacy services and product availability. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review products and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Pharmacy.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ],
+            "button": "Contact the pharmacy"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Pharmacy",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Services",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

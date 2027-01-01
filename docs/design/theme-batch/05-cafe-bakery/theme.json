@@ -1,0 +1,378 @@
+{
+  "id": "cafe-bakery",
+  "name": "Crumb",
+  "summary": "A food website for crumb bakery businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "food"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#87412E",
+      "brand-on": "#FFFFFF",
+      "action": "#87412E",
+      "action-hover": "#773928",
+      "action-active": "#693324",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDCDD",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626466",
+      "ink-subtle": "#626466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#87412E",
+      "link-hover": "#773928",
+      "surface": "#FBF8F8",
+      "surface-alt": "#F9F4F4",
+      "surface-tint": "#EFE6E4",
+      "surface-dark": "#201C1E",
+      "surface-dark-elevated": "#352E30",
+      "border": "#D8D6D7",
+      "border-strong": "#AEAEAF",
+      "border-interactive": "#6F6F72",
+      "border-dark": "#777777",
+      "focus-ring": "#87412E",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 6,
+        "md": 12,
+        "lg": 24,
+        "xl": 48,
+        "2xl": 96
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Fraunces",
+        "body": "Nunito Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Fresh bread, buttery pastries and comforting coffee.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ],
+            "button": "Discuss a special order"
+          }
+        },
+        {
+          "component": "hero.product-stage",
+          "variant": "stage-below",
+          "content": {
+            "eyebrow": "CRUMB BAKERY",
+            "heading": "Good mornings begin here.",
+            "lead": "Fresh bread, buttery pastries and comforting coffee.",
+            "buttons": [
+              "Discuss a special order",
+              "Explore our menu"
+            ],
+            "picture": "Croissants and coffee on a cream tabletop",
+            "alt": "Croissants and coffee on a cream tabletop"
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Our Menu",
+            "items": [
+              {
+                "title": "Artisan bread",
+                "text": "Discuss artisan bread options and find out what suits your requirements.",
+                "picture": "Sample visual of artisan bread",
+                "alt": "Sample visual of artisan bread"
+              },
+              {
+                "title": "Flaky pastries",
+                "text": "Discuss flaky pastries options and find out what suits your requirements.",
+                "picture": "Sample visual of flaky pastries",
+                "alt": "Sample visual of flaky pastries"
+              },
+              {
+                "title": "Coffee and drinks",
+                "text": "Discuss coffee and drinks options and find out what suits your requirements.",
+                "picture": "Sample visual of coffee and drinks",
+                "alt": "Sample visual of coffee and drinks"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore our menu with us.",
+            "lead": "Fresh bread, buttery pastries and comforting coffee. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your crumb bakery requirements.",
+            "buttons": [
+              "Discuss a special order"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "text": "Explore our menu and contact our team.",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "our-menu",
+      "title": "Our Menu",
+      "route": "/our-menu",
+      "seo_description": "Explore our menu at Sample Crumb Bakery.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ],
+            "button": "Discuss a special order"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Our Menu",
+            "lead": "Fresh bread, buttery pastries and comforting coffee."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Our Menu",
+            "items": [
+              {
+                "title": "Artisan bread",
+                "text": "Discuss artisan bread options and find out what suits your requirements."
+              },
+              {
+                "title": "Flaky pastries",
+                "text": "Discuss flaky pastries options and find out what suits your requirements."
+              },
+              {
+                "title": "Coffee and drinks",
+                "text": "Discuss coffee and drinks options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your crumb bakery requirements.",
+            "buttons": [
+              "Discuss a special order"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "text": "Explore our menu and contact our team.",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "our-story",
+      "title": "Our Story",
+      "route": "/our-story",
+      "seo_description": "Learn more about Sample Crumb Bakery.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ],
+            "button": "Discuss a special order"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Our Story",
+            "lead": "Discover the approach at Sample Crumb Bakery."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore our menu with us.",
+            "lead": "Fresh bread, buttery pastries and comforting coffee. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review our menu and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "text": "Explore our menu and contact our team.",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Crumb Bakery.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ],
+            "button": "Discuss a special order"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Crumb Bakery",
+            "text": "Explore our menu and contact our team.",
+            "menu": [
+              "Our Menu",
+              "Our Story",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

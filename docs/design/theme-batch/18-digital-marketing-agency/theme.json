@@ -1,0 +1,372 @@
+{
+  "id": "digital-marketing-agency",
+  "name": "Signal",
+  "summary": "A marketing website for marketing studio businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "marketing"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#A52A64",
+      "brand-on": "#FFFFFF",
+      "action": "#A52A64",
+      "action-hover": "#912558",
+      "action-active": "#81214E",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDCDF",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626467",
+      "ink-subtle": "#626467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#A52A64",
+      "link-hover": "#912558",
+      "surface": "#FCF8FA",
+      "surface-alt": "#FAF4F7",
+      "surface-tint": "#F3E3EB",
+      "surface-dark": "#231A23",
+      "surface-dark-elevated": "#392B37",
+      "border": "#D9D6D8",
+      "border-strong": "#AFAEB1",
+      "border-interactive": "#6F6F73",
+      "border-dark": "#777777",
+      "focus-ring": "#A52A64",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Outfit",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Creative and digital marketing for meaningful communication.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ],
+            "button": "Start a conversation"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "plain",
+          "content": {
+            "eyebrow": "MARKETING STUDIO",
+            "heading": "Make your message matter.",
+            "lead": "Creative and digital marketing for meaningful communication.",
+            "buttons": [
+              "Start a conversation",
+              "Explore services"
+            ],
+            "picture": "A creative campaign planning board",
+            "alt": "A creative campaign planning board"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Creative and digital marketing for meaningful communication. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Strategy",
+                "text": "Discuss strategy options and find out what suits your requirements."
+              },
+              {
+                "title": "Content",
+                "text": "Discuss content options and find out what suits your requirements."
+              },
+              {
+                "title": "Campaigns",
+                "text": "Discuss campaigns options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your marketing studio requirements.",
+            "buttons": [
+              "Start a conversation"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Marketing Studio.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ],
+            "button": "Start a conversation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Creative and digital marketing for meaningful communication."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Strategy",
+                "text": "Discuss strategy options and find out what suits your requirements."
+              },
+              {
+                "title": "Content",
+                "text": "Discuss content options and find out what suits your requirements."
+              },
+              {
+                "title": "Campaigns",
+                "text": "Discuss campaigns options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your marketing studio requirements.",
+            "buttons": [
+              "Start a conversation"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title": "Work",
+      "route": "/work",
+      "seo_description": "Learn more about Sample Marketing Studio.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ],
+            "button": "Start a conversation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Work",
+            "lead": "Discover the approach at Sample Marketing Studio."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Creative and digital marketing for meaningful communication. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Marketing Studio.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ],
+            "button": "Start a conversation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Marketing Studio",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Work",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

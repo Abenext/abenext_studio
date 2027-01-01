@@ -1,0 +1,372 @@
+{
+  "id": "car-dealership",
+  "name": "Motorline",
+  "summary": "A automotive website for motors businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "automotive"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#E85B48",
+      "brand-on": "#000000",
+      "action": "#E85B48",
+      "action-hover": "#EB6F5E",
+      "action-active": "#ED7F70",
+      "action-on": "#000000",
+      "action-disabled": "#E1DDDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#636467",
+      "ink-subtle": "#636467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#BA493A",
+      "link-hover": "#B05347",
+      "surface": "#FEF9F9",
+      "surface-alt": "#FEF6F5",
+      "surface-tint": "#FCE9E7",
+      "surface-dark": "#291F20",
+      "surface-dark-elevated": "#423133",
+      "border": "#DAD7D8",
+      "border-strong": "#B0AEB0",
+      "border-interactive": "#707072",
+      "border-dark": "#777777",
+      "focus-ring": "#BA493A",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Sora",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore vehicles suited to your needs.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Motors",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Enquire about a vehicle"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "framed",
+          "content": {
+            "eyebrow": "MOTORS",
+            "heading": "Find a car for your journey.",
+            "lead": "Explore vehicles suited to your needs.",
+            "buttons": [
+              "Enquire about a vehicle",
+              "Explore vehicles"
+            ],
+            "picture": "A modern car in a clean showroom",
+            "alt": "A modern car in a clean showroom"
+          }
+        },
+        {
+          "component": "features.service-grid",
+          "variant": "highlight-left",
+          "content": {
+            "heading": "Vehicles",
+            "items": [
+              {
+                "title": "City cars",
+                "text": "Discuss city cars options and find out what suits your requirements."
+              },
+              {
+                "title": "Family vehicles",
+                "text": "Discuss family vehicles options and find out what suits your requirements."
+              },
+              {
+                "title": "Vehicle enquiries",
+                "text": "Discuss vehicle enquiries options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore vehicles with us.",
+            "lead": "Explore vehicles suited to your needs. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your motors requirements.",
+            "buttons": [
+              "Enquire about a vehicle"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Motors",
+            "text": "Explore vehicles and contact our team.",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "vehicles",
+      "title": "Vehicles",
+      "route": "/vehicles",
+      "seo_description": "Explore vehicles at Sample Motors.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Motors",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Enquire about a vehicle"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Vehicles",
+            "lead": "Explore vehicles suited to your needs."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Vehicles",
+            "items": [
+              {
+                "title": "City cars",
+                "text": "Discuss city cars options and find out what suits your requirements."
+              },
+              {
+                "title": "Family vehicles",
+                "text": "Discuss family vehicles options and find out what suits your requirements."
+              },
+              {
+                "title": "Vehicle enquiries",
+                "text": "Discuss vehicle enquiries options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your motors requirements.",
+            "buttons": [
+              "Enquire about a vehicle"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Motors",
+            "text": "Explore vehicles and contact our team.",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "buying-guide",
+      "title": "Buying Guide",
+      "route": "/buying-guide",
+      "seo_description": "Learn more about Sample Motors.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Motors",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Enquire about a vehicle"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Buying Guide",
+            "lead": "Discover the approach at Sample Motors."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore vehicles with us.",
+            "lead": "Explore vehicles suited to your needs. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review vehicles and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Motors",
+            "text": "Explore vehicles and contact our team.",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Motors.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Motors",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Enquire about a vehicle"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Motors",
+            "text": "Explore vehicles and contact our team.",
+            "menu": [
+              "Vehicles",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

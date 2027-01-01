@@ -1,0 +1,372 @@
+{
+  "id": "personal-portfolio",
+  "name": "Outline",
+  "summary": "A portfolio website for creative portfolio businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "portfolio"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#BDEB79",
+      "brand-on": "#000000",
+      "action": "#BDEB79",
+      "action-hover": "#C5ED89",
+      "action-active": "#CCEF96",
+      "action-on": "#000000",
+      "action-disabled": "#3E403C",
+      "action-disabled-on": "#FFFFFF",
+      "ink": "#FFFFFF",
+      "ink-muted": "#BCBDBC",
+      "ink-subtle": "#BCBDBC",
+      "ink-inverse": "#FFFFFF",
+      "link": "#BDEB79",
+      "link-hover": "#C5ED89",
+      "surface": "#21241F",
+      "surface-alt": "#2D3426",
+      "surface-tint": "#3D482F",
+      "surface-dark": "#252D25",
+      "surface-dark-elevated": "#3C4439",
+      "border": "#454743",
+      "border-strong": "#6F716D",
+      "border-interactive": "#9B9C9A",
+      "border-dark": "#777777",
+      "focus-ring": "#BDEB79",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 6,
+        "md": 12,
+        "lg": 24,
+        "xl": 48,
+        "2xl": 96
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Space Grotesk",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "A portfolio for selected creative work and services.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ],
+            "button": "Start a project"
+          }
+        },
+        {
+          "component": "hero.product-stage",
+          "variant": "stage-right",
+          "content": {
+            "eyebrow": "CREATIVE PORTFOLIO",
+            "heading": "Ideas made visible.",
+            "lead": "A portfolio for selected creative work and services.",
+            "buttons": [
+              "Start a project",
+              "Explore work"
+            ],
+            "picture": "A minimalist arrangement of creative project mockups",
+            "alt": "A minimalist arrangement of creative project mockups"
+          }
+        },
+        {
+          "component": "features.service-grid",
+          "variant": "highlight-top",
+          "content": {
+            "heading": "Work",
+            "items": [
+              {
+                "title": "Selected projects",
+                "text": "Discuss selected projects options and find out what suits your requirements."
+              },
+              {
+                "title": "Creative services",
+                "text": "Discuss creative services options and find out what suits your requirements."
+              },
+              {
+                "title": "Collaboration",
+                "text": "Discuss collaboration options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore work with us.",
+            "lead": "A portfolio for selected creative work and services. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your creative portfolio requirements.",
+            "buttons": [
+              "Start a project"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "text": "Explore work and contact our team.",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title": "Work",
+      "route": "/work",
+      "seo_description": "Explore work at Sample Creative Portfolio.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ],
+            "button": "Start a project"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Work",
+            "lead": "A portfolio for selected creative work and services."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Work",
+            "items": [
+              {
+                "title": "Selected projects",
+                "text": "Discuss selected projects options and find out what suits your requirements."
+              },
+              {
+                "title": "Creative services",
+                "text": "Discuss creative services options and find out what suits your requirements."
+              },
+              {
+                "title": "Collaboration",
+                "text": "Discuss collaboration options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your creative portfolio requirements.",
+            "buttons": [
+              "Start a project"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "text": "Explore work and contact our team.",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "title": "About",
+      "route": "/about",
+      "seo_description": "Learn more about Sample Creative Portfolio.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ],
+            "button": "Start a project"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "About",
+            "lead": "Discover the approach at Sample Creative Portfolio."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore work with us.",
+            "lead": "A portfolio for selected creative work and services. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review work and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "text": "Explore work and contact our team.",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Creative Portfolio.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ],
+            "button": "Start a project"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Creative Portfolio",
+            "text": "Explore work and contact our team.",
+            "menu": [
+              "Work",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

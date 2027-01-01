@@ -1,0 +1,372 @@
+{
+  "id": "textile-manufacturer",
+  "name": "Weft",
+  "summary": "A manufacturing website for textiles businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "manufacturing"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#795348",
+      "brand-on": "#FFFFFF",
+      "action": "#795348",
+      "action-hover": "#6A493F",
+      "action-active": "#5E4138",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DEDDDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#795348",
+      "link-hover": "#6A493F",
+      "surface": "#FAF9F9",
+      "surface-alt": "#F7F6F5",
+      "surface-tint": "#EDE8E7",
+      "surface-dark": "#1E1E20",
+      "surface-dark-elevated": "#333033",
+      "border": "#D7D7D8",
+      "border-strong": "#AEAEB0",
+      "border-interactive": "#6F7072",
+      "border-dark": "#777777",
+      "focus-ring": "#795348",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Source Serif 4",
+        "body": "Work Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore textile and garment manufacturing capabilities.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ],
+            "button": "Request a production enquiry"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "side",
+          "content": {
+            "eyebrow": "TEXTILES",
+            "heading": "Made to meet your brief.",
+            "lead": "Explore textile and garment manufacturing capabilities.",
+            "buttons": [
+              "Request a production enquiry",
+              "Explore capabilities"
+            ],
+            "picture": "Textile rolls in a manufacturing facility",
+            "alt": "Textile rolls in a manufacturing facility"
+          }
+        },
+        {
+          "component": "cards.list",
+          "variant": "rows",
+          "content": {
+            "heading": "Capabilities",
+            "items": [
+              {
+                "title": "Fabric sourcing",
+                "text": "Discuss fabric sourcing options and find out what suits your requirements."
+              },
+              {
+                "title": "Garment production",
+                "text": "Discuss garment production options and find out what suits your requirements."
+              },
+              {
+                "title": "Finishing",
+                "text": "Discuss finishing options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore capabilities with us.",
+            "lead": "Explore textile and garment manufacturing capabilities. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your textiles requirements.",
+            "buttons": [
+              "Request a production enquiry"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "text": "Explore capabilities and contact our team.",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "capabilities",
+      "title": "Capabilities",
+      "route": "/capabilities",
+      "seo_description": "Explore capabilities at Sample Textiles.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ],
+            "button": "Request a production enquiry"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Capabilities",
+            "lead": "Explore textile and garment manufacturing capabilities."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Capabilities",
+            "items": [
+              {
+                "title": "Fabric sourcing",
+                "text": "Discuss fabric sourcing options and find out what suits your requirements."
+              },
+              {
+                "title": "Garment production",
+                "text": "Discuss garment production options and find out what suits your requirements."
+              },
+              {
+                "title": "Finishing",
+                "text": "Discuss finishing options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your textiles requirements.",
+            "buttons": [
+              "Request a production enquiry"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "text": "Explore capabilities and contact our team.",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "materials",
+      "title": "Materials",
+      "route": "/materials",
+      "seo_description": "Learn more about Sample Textiles.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ],
+            "button": "Request a production enquiry"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Materials",
+            "lead": "Discover the approach at Sample Textiles."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore capabilities with us.",
+            "lead": "Explore textile and garment manufacturing capabilities. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review capabilities and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "text": "Explore capabilities and contact our team.",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Textiles.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ],
+            "button": "Request a production enquiry"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Textiles",
+            "text": "Explore capabilities and contact our team.",
+            "menu": [
+              "Capabilities",
+              "Materials",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

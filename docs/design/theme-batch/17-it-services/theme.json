@@ -1,0 +1,372 @@
+{
+  "id": "it-services",
+  "name": "Uptime",
+  "summary": "A technology website for it support businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "technology"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#50D5E0",
+      "brand-on": "#000000",
+      "action": "#50D5E0",
+      "action-hover": "#65DAE4",
+      "action-active": "#77DEE7",
+      "action-on": "#000000",
+      "action-disabled": "#383F41",
+      "action-disabled-on": "#FFFFFF",
+      "ink": "#FFFFFF",
+      "ink-muted": "#BABDBE",
+      "ink-subtle": "#BABDBE",
+      "ink-inverse": "#FFFFFF",
+      "link": "#50D5E0",
+      "link-hover": "#65DAE4",
+      "surface": "#1A2225",
+      "surface-alt": "#1E3034",
+      "surface-tint": "#244247",
+      "surface-dark": "#1A2B30",
+      "surface-dark-elevated": "#2E4147",
+      "border": "#3F4548",
+      "border-strong": "#6A6F71",
+      "border-interactive": "#989C9D",
+      "border-dark": "#777777",
+      "focus-ring": "#50D5E0",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "2xl": 48
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Space Grotesk",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Practical IT support for teams and systems.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ],
+            "button": "Discuss IT support"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "centered",
+          "content": {
+            "eyebrow": "IT SUPPORT",
+            "heading": "Technology that stays connected.",
+            "lead": "Practical IT support for teams and systems.",
+            "buttons": [
+              "Discuss IT support",
+              "Explore services"
+            ],
+            "picture": "A server rack in a tidy equipment room",
+            "alt": "A server rack in a tidy equipment room"
+          }
+        },
+        {
+          "component": "content.capabilities",
+          "variant": "cards",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Managed support",
+                "text": "Discuss managed support options and find out what suits your requirements."
+              },
+              {
+                "title": "Networks",
+                "text": "Discuss networks options and find out what suits your requirements."
+              },
+              {
+                "title": "Security",
+                "text": "Discuss security options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Practical IT support for teams and systems. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your it support requirements.",
+            "buttons": [
+              "Discuss IT support"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample IT Support.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ],
+            "button": "Discuss IT support"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Practical IT support for teams and systems."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Managed support",
+                "text": "Discuss managed support options and find out what suits your requirements."
+              },
+              {
+                "title": "Networks",
+                "text": "Discuss networks options and find out what suits your requirements."
+              },
+              {
+                "title": "Security",
+                "text": "Discuss security options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your it support requirements.",
+            "buttons": [
+              "Discuss IT support"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "support",
+      "title": "Support",
+      "route": "/support",
+      "seo_description": "Learn more about Sample IT Support.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ],
+            "button": "Discuss IT support"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Support",
+            "lead": "Discover the approach at Sample IT Support."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Practical IT support for teams and systems. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample IT Support.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ],
+            "button": "Discuss IT support"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample IT Support",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Support",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

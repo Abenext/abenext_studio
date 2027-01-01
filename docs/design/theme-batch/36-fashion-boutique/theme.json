@@ -1,0 +1,372 @@
+{
+  "id": "fashion-boutique",
+  "name": "Thread",
+  "summary": "A retail website for fashion boutique businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "retail"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#963E50",
+      "brand-on": "#FFFFFF",
+      "action": "#963E50",
+      "action-hover": "#843746",
+      "action-active": "#75303E",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDCDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626467",
+      "ink-subtle": "#626467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#963E50",
+      "link-hover": "#843746",
+      "surface": "#FBF8F9",
+      "surface-alt": "#F9F4F6",
+      "surface-tint": "#F1E5E8",
+      "surface-dark": "#211C21",
+      "surface-dark-elevated": "#372D34",
+      "border": "#D8D6D8",
+      "border-strong": "#AEAEB0",
+      "border-interactive": "#6F6F72",
+      "border-dark": "#777777",
+      "focus-ring": "#963E50",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Playfair Display",
+        "body": "Manrope"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Discover a considered collection of everyday style.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ],
+            "button": "Ask about a piece"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "side",
+          "content": {
+            "eyebrow": "FASHION BOUTIQUE",
+            "heading": "Dress for your own story.",
+            "lead": "Discover a considered collection of everyday style.",
+            "buttons": [
+              "Ask about a piece",
+              "Explore collections"
+            ],
+            "picture": "A curated rack of neutral garments",
+            "alt": "A curated rack of neutral garments"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore collections with us.",
+            "lead": "Discover a considered collection of everyday style. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cards.list",
+          "variant": "rows",
+          "content": {
+            "heading": "Collections",
+            "items": [
+              {
+                "title": "Essentials",
+                "text": "Discuss essentials options and find out what suits your requirements."
+              },
+              {
+                "title": "Occasionwear",
+                "text": "Discuss occasionwear options and find out what suits your requirements."
+              },
+              {
+                "title": "Accessories",
+                "text": "Discuss accessories options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your fashion boutique requirements.",
+            "buttons": [
+              "Ask about a piece"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "text": "Explore collections and contact our team.",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "collections",
+      "title": "Collections",
+      "route": "/collections",
+      "seo_description": "Explore collections at Sample Fashion Boutique.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ],
+            "button": "Ask about a piece"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Collections",
+            "lead": "Discover a considered collection of everyday style."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Collections",
+            "items": [
+              {
+                "title": "Essentials",
+                "text": "Discuss essentials options and find out what suits your requirements."
+              },
+              {
+                "title": "Occasionwear",
+                "text": "Discuss occasionwear options and find out what suits your requirements."
+              },
+              {
+                "title": "Accessories",
+                "text": "Discuss accessories options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your fashion boutique requirements.",
+            "buttons": [
+              "Ask about a piece"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "text": "Explore collections and contact our team.",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "style-guide",
+      "title": "Style Guide",
+      "route": "/style-guide",
+      "seo_description": "Learn more about Sample Fashion Boutique.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ],
+            "button": "Ask about a piece"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Style Guide",
+            "lead": "Discover the approach at Sample Fashion Boutique."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore collections with us.",
+            "lead": "Discover a considered collection of everyday style. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review collections and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "text": "Explore collections and contact our team.",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Fashion Boutique.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ],
+            "button": "Ask about a piece"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Fashion Boutique",
+            "text": "Explore collections and contact our team.",
+            "menu": [
+              "Collections",
+              "Style Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

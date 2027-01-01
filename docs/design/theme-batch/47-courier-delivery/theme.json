@@ -1,0 +1,372 @@
+{
+  "id": "courier-delivery",
+  "name": "Dash",
+  "summary": "A logistics website for courier service businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "logistics"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#A83A18",
+      "brand-on": "#FFFFFF",
+      "action": "#A83A18",
+      "action-hover": "#943315",
+      "action-active": "#832D13",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDCDC",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626466",
+      "ink-subtle": "#626466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#A83A18",
+      "link-hover": "#943315",
+      "surface": "#FCF8F7",
+      "surface-alt": "#FAF4F3",
+      "surface-tint": "#F4E5E1",
+      "surface-dark": "#231B1C",
+      "surface-dark-elevated": "#3A2D2D",
+      "border": "#D9D6D6",
+      "border-strong": "#AFAEAF",
+      "border-interactive": "#6F6F71",
+      "border-dark": "#777777",
+      "focus-ring": "#A83A18",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "2xl": 48
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Rubik",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Discuss local delivery and parcel requirements.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ],
+            "button": "Request delivery"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "centered",
+          "content": {
+            "eyebrow": "COURIER SERVICE",
+            "heading": "From here to there.",
+            "lead": "Discuss local delivery and parcel requirements.",
+            "buttons": [
+              "Request delivery",
+              "Explore services"
+            ],
+            "picture": "A courier van beside neatly packed parcels",
+            "alt": "A courier van beside neatly packed parcels"
+          }
+        },
+        {
+          "component": "content.capabilities",
+          "variant": "cards",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Local delivery",
+                "text": "Discuss local delivery options and find out what suits your requirements."
+              },
+              {
+                "title": "Business parcels",
+                "text": "Discuss business parcels options and find out what suits your requirements."
+              },
+              {
+                "title": "Delivery enquiries",
+                "text": "Discuss delivery enquiries options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Discuss local delivery and parcel requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your courier service requirements.",
+            "buttons": [
+              "Request delivery"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Courier Service.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ],
+            "button": "Request delivery"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Discuss local delivery and parcel requirements."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Local delivery",
+                "text": "Discuss local delivery options and find out what suits your requirements."
+              },
+              {
+                "title": "Business parcels",
+                "text": "Discuss business parcels options and find out what suits your requirements."
+              },
+              {
+                "title": "Delivery enquiries",
+                "text": "Discuss delivery enquiries options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your courier service requirements.",
+            "buttons": [
+              "Request delivery"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "delivery-guide",
+      "title": "Delivery Guide",
+      "route": "/delivery-guide",
+      "seo_description": "Learn more about Sample Courier Service.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ],
+            "button": "Request delivery"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Delivery Guide",
+            "lead": "Discover the approach at Sample Courier Service."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Discuss local delivery and parcel requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Courier Service.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ],
+            "button": "Request delivery"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Courier Service",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Delivery Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

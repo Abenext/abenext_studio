@@ -1,0 +1,389 @@
+{
+  "id": "barber-shop",
+  "name": "Clip",
+  "summary": "A grooming website for barber shop businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "grooming"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#E8AD66",
+      "brand-on": "#000000",
+      "action": "#E8AD66",
+      "action-hover": "#EBB778",
+      "action-active": "#EDBF88",
+      "action-on": "#000000",
+      "action-disabled": "#403D3B",
+      "action-disabled-on": "#FFFFFF",
+      "ink": "#FFFFFF",
+      "ink-muted": "#BDBCBC",
+      "ink-subtle": "#BDBCBC",
+      "ink-inverse": "#FFFFFF",
+      "link": "#E8AD66",
+      "link-hover": "#EBB778",
+      "surface": "#24201E",
+      "surface-alt": "#342B24",
+      "surface-tint": "#47392B",
+      "surface-dark": "#292723",
+      "surface-dark-elevated": "#423C37",
+      "border": "#474442",
+      "border-strong": "#716E6D",
+      "border-interactive": "#9C9B9A",
+      "border-dark": "#777777",
+      "focus-ring": "#E8AD66",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Space Grotesk",
+        "body": "Work Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Classic and contemporary grooming with attention to detail.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ],
+            "button": "Book a visit"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "framed",
+          "content": {
+            "eyebrow": "BARBER SHOP",
+            "heading": "A cut above the ordinary.",
+            "lead": "Classic and contemporary grooming with attention to detail.",
+            "buttons": [
+              "Book a visit",
+              "Explore services"
+            ],
+            "picture": "A classic barber chair and mirror",
+            "alt": "A classic barber chair and mirror"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Haircuts"
+              },
+              {
+                "title": "Beard care"
+              },
+              {
+                "title": "Styling"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.service-grid",
+          "variant": "highlight-left",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Haircuts",
+                "text": "Discuss haircuts options and find out what suits your requirements."
+              },
+              {
+                "title": "Beard care",
+                "text": "Discuss beard care options and find out what suits your requirements."
+              },
+              {
+                "title": "Styling",
+                "text": "Discuss styling options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Classic and contemporary grooming with attention to detail. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your barber shop requirements.",
+            "buttons": [
+              "Book a visit"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Barber Shop.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ],
+            "button": "Book a visit"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Classic and contemporary grooming with attention to detail."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Haircuts",
+                "text": "Discuss haircuts options and find out what suits your requirements."
+              },
+              {
+                "title": "Beard care",
+                "text": "Discuss beard care options and find out what suits your requirements."
+              },
+              {
+                "title": "Styling",
+                "text": "Discuss styling options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your barber shop requirements.",
+            "buttons": [
+              "Book a visit"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "our-shop",
+      "title": "Our Shop",
+      "route": "/our-shop",
+      "seo_description": "Learn more about Sample Barber Shop.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ],
+            "button": "Book a visit"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Our Shop",
+            "lead": "Discover the approach at Sample Barber Shop."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Classic and contemporary grooming with attention to detail. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Barber Shop.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ],
+            "button": "Book a visit"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Barber Shop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Our Shop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

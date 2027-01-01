@@ -1,0 +1,375 @@
+{
+  "id": "dental-clinic",
+  "name": "Dentara",
+  "summary": "A healthcare website for dental care businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "healthcare"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#075E6B",
+      "brand-on": "#FFFFFF",
+      "action": "#075E6B",
+      "action-hover": "#06535E",
+      "action-active": "#054953",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DADDDF",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#606467",
+      "ink-subtle": "#606467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#075E6B",
+      "link-hover": "#06535E",
+      "surface": "#F6F9FA",
+      "surface-alt": "#F1F6F7",
+      "surface-tint": "#DEEAEC",
+      "surface-dark": "#131F24",
+      "surface-dark-elevated": "#253238",
+      "border": "#D4D7D8",
+      "border-strong": "#ABAEB1",
+      "border-interactive": "#6D7073",
+      "border-dark": "#777777",
+      "focus-ring": "#075E6B",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "2xl": 48
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Plus Jakarta Sans",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Personalised dental care with your comfort in mind.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ],
+            "button": "Request appointment"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "image-left",
+          "content": {
+            "eyebrow": "DENTAL CARE",
+            "heading": "More reasons to smile.",
+            "lead": "Personalised dental care with your comfort in mind.",
+            "buttons": [
+              "Request appointment",
+              "Explore treatments"
+            ],
+            "picture": "A bright dental consultation room",
+            "alt": "A bright dental consultation room"
+          }
+        },
+        {
+          "component": "cards.icon-grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Treatments",
+            "items": [
+              {
+                "title": "Preventive care",
+                "text": "Discuss preventive care options and find out what suits your requirements.",
+                "icon": "shield-check"
+              },
+              {
+                "title": "Cosmetic dentistry",
+                "text": "Discuss cosmetic dentistry options and find out what suits your requirements.",
+                "icon": "sparkles"
+              },
+              {
+                "title": "Restorative care",
+                "text": "Discuss restorative care options and find out what suits your requirements.",
+                "icon": "heart"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore treatments with us.",
+            "lead": "Personalised dental care with your comfort in mind. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your dental care requirements.",
+            "buttons": [
+              "Request appointment"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "text": "Explore treatments and contact our team.",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "treatments",
+      "title": "Treatments",
+      "route": "/treatments",
+      "seo_description": "Explore treatments at Sample Dental Care.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ],
+            "button": "Request appointment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Treatments",
+            "lead": "Personalised dental care with your comfort in mind."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Treatments",
+            "items": [
+              {
+                "title": "Preventive care",
+                "text": "Discuss preventive care options and find out what suits your requirements."
+              },
+              {
+                "title": "Cosmetic dentistry",
+                "text": "Discuss cosmetic dentistry options and find out what suits your requirements."
+              },
+              {
+                "title": "Restorative care",
+                "text": "Discuss restorative care options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your dental care requirements.",
+            "buttons": [
+              "Request appointment"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "text": "Explore treatments and contact our team.",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "title": "About",
+      "route": "/about",
+      "seo_description": "Learn more about Sample Dental Care.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ],
+            "button": "Request appointment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "About",
+            "lead": "Discover the approach at Sample Dental Care."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore treatments with us.",
+            "lead": "Personalised dental care with your comfort in mind. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review treatments and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "text": "Explore treatments and contact our team.",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Dental Care.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ],
+            "button": "Request appointment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Dental Care",
+            "text": "Explore treatments and contact our team.",
+            "menu": [
+              "Treatments",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "id": "fine-dining-restaurant",
+  "name": "Nocturne",
+  "summary": "A hospitality website for nocturne restaurant businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "hospitality"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#E7BD86",
+      "brand-on": "#000000",
+      "action": "#E7BD86",
+      "action-hover": "#EAC595",
+      "action-active": "#ECCCA1",
+      "action-on": "#000000",
+      "action-disabled": "#403E3D",
+      "action-disabled-on": "#FFFFFF",
+      "ink": "#FFFFFF",
+      "ink-muted": "#BDBCBC",
+      "ink-subtle": "#BDBCBC",
+      "ink-inverse": "#FFFFFF",
+      "link": "#E7BD86",
+      "link-hover": "#EAC595",
+      "surface": "#232120",
+      "surface-alt": "#332D28",
+      "surface-tint": "#463D32",
+      "surface-dark": "#292927",
+      "surface-dark-elevated": "#423E3B",
+      "border": "#464544",
+      "border-strong": "#706F6E",
+      "border-interactive": "#9C9B9B",
+      "border-dark": "#777777",
+      "focus-ring": "#E7BD86",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Lora",
+        "body": "Manrope"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Seasonal ingredients and thoughtfully prepared meals.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ],
+            "button": "Reserve a table"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "framed",
+          "content": {
+            "eyebrow": "NOCTURNE RESTAURANT",
+            "heading": "An evening to remember.",
+            "lead": "Seasonal ingredients and thoughtfully prepared meals.",
+            "buttons": [
+              "Reserve a table",
+              "Explore menu"
+            ],
+            "picture": "A carefully plated fine dining dish",
+            "alt": "A carefully plated fine dining dish"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Seasonal starters"
+              },
+              {
+                "title": "Main courses"
+              },
+              {
+                "title": "Desserts"
+              }
+            ]
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Menu",
+            "items": [
+              {
+                "title": "Seasonal starters",
+                "text": "Discuss seasonal starters options and find out what suits your requirements.",
+                "picture": "Sample visual of seasonal starters",
+                "alt": "Sample visual of seasonal starters"
+              },
+              {
+                "title": "Main courses",
+                "text": "Discuss main courses options and find out what suits your requirements.",
+                "picture": "Sample visual of main courses",
+                "alt": "Sample visual of main courses"
+              },
+              {
+                "title": "Desserts",
+                "text": "Discuss desserts options and find out what suits your requirements.",
+                "picture": "Sample visual of desserts",
+                "alt": "Sample visual of desserts"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore menu with us.",
+            "lead": "Seasonal ingredients and thoughtfully prepared meals. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your nocturne restaurant requirements.",
+            "buttons": [
+              "Reserve a table"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "text": "Explore menu and contact our team.",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "menu",
+      "title": "Menu",
+      "route": "/menu",
+      "seo_description": "Explore menu at Sample Nocturne Restaurant.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ],
+            "button": "Reserve a table"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Menu",
+            "lead": "Seasonal ingredients and thoughtfully prepared meals."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Menu",
+            "items": [
+              {
+                "title": "Seasonal starters",
+                "text": "Discuss seasonal starters options and find out what suits your requirements."
+              },
+              {
+                "title": "Main courses",
+                "text": "Discuss main courses options and find out what suits your requirements."
+              },
+              {
+                "title": "Desserts",
+                "text": "Discuss desserts options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your nocturne restaurant requirements.",
+            "buttons": [
+              "Reserve a table"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "text": "Explore menu and contact our team.",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "experience",
+      "title": "Experience",
+      "route": "/experience",
+      "seo_description": "Learn more about Sample Nocturne Restaurant.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ],
+            "button": "Reserve a table"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Experience",
+            "lead": "Discover the approach at Sample Nocturne Restaurant."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore menu with us.",
+            "lead": "Seasonal ingredients and thoughtfully prepared meals. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review menu and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "text": "Explore menu and contact our team.",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Nocturne Restaurant.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ],
+            "button": "Reserve a table"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Nocturne Restaurant",
+            "text": "Explore menu and contact our team.",
+            "menu": [
+              "Menu",
+              "Experience",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "id": "plumbing-electrical",
+  "name": "Fixpoint",
+  "summary": "A home-services website for property services businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "home-services"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#AB431B",
+      "brand-on": "#FFFFFF",
+      "action": "#AB431B",
+      "action-hover": "#963B18",
+      "action-active": "#853415",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDCDC",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626466",
+      "ink-subtle": "#626466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#AB431B",
+      "link-hover": "#963B18",
+      "surface": "#FCF8F7",
+      "surface-alt": "#FAF4F3",
+      "surface-tint": "#F4E6E1",
+      "surface-dark": "#231C1C",
+      "surface-dark-elevated": "#3A2E2D",
+      "border": "#D9D6D6",
+      "border-strong": "#AFAEAF",
+      "border-interactive": "#6F6F71",
+      "border-dark": "#777777",
+      "focus-ring": "#AB431B",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 6,
+        "md": 12,
+        "lg": 24,
+        "xl": 48,
+        "2xl": 96
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Rubik",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Discuss plumbing and electrical maintenance requirements.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ],
+            "button": "Request service"
+          }
+        },
+        {
+          "component": "hero.product-stage",
+          "variant": "stage-below",
+          "content": {
+            "eyebrow": "PROPERTY SERVICES",
+            "heading": "Practical fixes for your property.",
+            "lead": "Discuss plumbing and electrical maintenance requirements.",
+            "buttons": [
+              "Request service",
+              "Explore services"
+            ],
+            "picture": "A tidy workbench with trade tools",
+            "alt": "A tidy workbench with trade tools"
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Plumbing",
+                "text": "Discuss plumbing options and find out what suits your requirements.",
+                "picture": "Sample visual of plumbing",
+                "alt": "Sample visual of plumbing"
+              },
+              {
+                "title": "Electrical",
+                "text": "Discuss electrical options and find out what suits your requirements.",
+                "picture": "Sample visual of electrical",
+                "alt": "Sample visual of electrical"
+              },
+              {
+                "title": "Maintenance",
+                "text": "Discuss maintenance options and find out what suits your requirements.",
+                "picture": "Sample visual of maintenance",
+                "alt": "Sample visual of maintenance"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Discuss plumbing and electrical maintenance requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your property services requirements.",
+            "buttons": [
+              "Request service"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Property Services.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ],
+            "button": "Request service"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Discuss plumbing and electrical maintenance requirements."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Plumbing",
+                "text": "Discuss plumbing options and find out what suits your requirements."
+              },
+              {
+                "title": "Electrical",
+                "text": "Discuss electrical options and find out what suits your requirements."
+              },
+              {
+                "title": "Maintenance",
+                "text": "Discuss maintenance options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your property services requirements.",
+            "buttons": [
+              "Request service"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "service-guide",
+      "title": "Service Guide",
+      "route": "/service-guide",
+      "seo_description": "Learn more about Sample Property Services.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ],
+            "button": "Request service"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Service Guide",
+            "lead": "Discover the approach at Sample Property Services."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Discuss plumbing and electrical maintenance requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Property Services.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ],
+            "button": "Request service"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Property Services",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Service Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "architecture-studio",
+  "name": "Axis",
+  "summary": "A architecture website for architecture businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "architecture"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#292D36",
+      "brand-on": "#FFFFFF",
+      "action": "#292D36",
+      "action-hover": "#242830",
+      "action-active": "#20232A",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DCDCDD",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616466",
+      "ink-subtle": "#616466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#292D36",
+      "link-hover": "#242830",
+      "surface": "#F8F8F8",
+      "surface-alt": "#F4F4F4",
+      "surface-tint": "#E3E4E5",
+      "surface-dark": "#161A1F",
+      "surface-dark-elevated": "#292B31",
+      "border": "#D5D6D7",
+      "border-strong": "#ACAEAF",
+      "border-interactive": "#6E6F72",
+      "border-dark": "#777777",
+      "focus-ring": "#292D36",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Outfit",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Architecture that considers light, context and everyday life.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Discuss a project"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "plain",
+          "content": {
+            "eyebrow": "ARCHITECTURE",
+            "heading": "Space shaped by intent.",
+            "lead": "Architecture that considers light, context and everyday life.",
+            "buttons": [
+              "Discuss a project",
+              "Explore projects"
+            ],
+            "picture": "A minimal concrete architectural model",
+            "alt": "A minimal concrete architectural model"
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Projects",
+            "items": [
+              {
+                "title": "Residential design",
+                "text": "Discuss residential design options and find out what suits your requirements."
+              },
+              {
+                "title": "Commercial design",
+                "text": "Discuss commercial design options and find out what suits your requirements."
+              },
+              {
+                "title": "Concept development",
+                "text": "Discuss concept development options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore projects with us.",
+            "lead": "Architecture that considers light, context and everyday life. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your architecture requirements.",
+            "buttons": [
+              "Discuss a project"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "text": "Explore projects and contact our team.",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "title": "Projects",
+      "route": "/projects",
+      "seo_description": "Explore projects at Sample Architecture.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Discuss a project"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Projects",
+            "lead": "Architecture that considers light, context and everyday life."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Projects",
+            "items": [
+              {
+                "title": "Residential design",
+                "text": "Discuss residential design options and find out what suits your requirements."
+              },
+              {
+                "title": "Commercial design",
+                "text": "Discuss commercial design options and find out what suits your requirements."
+              },
+              {
+                "title": "Concept development",
+                "text": "Discuss concept development options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your architecture requirements.",
+            "buttons": [
+              "Discuss a project"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "text": "Explore projects and contact our team.",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "approach",
+      "title": "Approach",
+      "route": "/approach",
+      "seo_description": "Learn more about Sample Architecture.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Discuss a project"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Approach",
+            "lead": "Discover the approach at Sample Architecture."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore projects with us.",
+            "lead": "Architecture that considers light, context and everyday life. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review projects and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "text": "Explore projects and contact our team.",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Architecture.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Discuss a project"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Architecture",
+            "text": "Explore projects and contact our team.",
+            "menu": [
+              "Projects",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

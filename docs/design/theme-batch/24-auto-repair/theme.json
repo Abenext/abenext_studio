@@ -1,0 +1,378 @@
+{
+  "id": "auto-repair",
+  "name": "Pitlane",
+  "summary": "A automotive website for auto workshop businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "automotive"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#994B16",
+      "brand-on": "#FFFFFF",
+      "action": "#994B16",
+      "action-hover": "#874213",
+      "action-active": "#773B11",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDDDC",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626466",
+      "ink-subtle": "#626466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#994B16",
+      "link-hover": "#874213",
+      "surface": "#FBF9F7",
+      "surface-alt": "#F9F6F3",
+      "surface-tint": "#F1E8E1",
+      "surface-dark": "#211D1B",
+      "surface-dark-elevated": "#382F2D",
+      "border": "#D8D7D6",
+      "border-strong": "#AEAEAF",
+      "border-interactive": "#6F7071",
+      "border-dark": "#777777",
+      "focus-ring": "#994B16",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Rubik",
+        "body": "Work Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Vehicle maintenance and repair enquiries made straightforward.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ],
+            "button": "Request workshop visit"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "framed",
+          "content": {
+            "eyebrow": "AUTO WORKSHOP",
+            "heading": "Keep your car ready for the road.",
+            "lead": "Vehicle maintenance and repair enquiries made straightforward.",
+            "buttons": [
+              "Request workshop visit",
+              "Explore services"
+            ],
+            "picture": "A tidy auto workshop with a vehicle lift",
+            "alt": "A tidy auto workshop with a vehicle lift"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Vehicle maintenance and repair enquiries made straightforward. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Maintenance",
+                "text": "Discuss maintenance options and find out what suits your requirements.",
+                "picture": "Sample visual of maintenance",
+                "alt": "Sample visual of maintenance"
+              },
+              {
+                "title": "Diagnostics",
+                "text": "Discuss diagnostics options and find out what suits your requirements.",
+                "picture": "Sample visual of diagnostics",
+                "alt": "Sample visual of diagnostics"
+              },
+              {
+                "title": "Repairs",
+                "text": "Discuss repairs options and find out what suits your requirements.",
+                "picture": "Sample visual of repairs",
+                "alt": "Sample visual of repairs"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your auto workshop requirements.",
+            "buttons": [
+              "Request workshop visit"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Auto Workshop.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ],
+            "button": "Request workshop visit"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Vehicle maintenance and repair enquiries made straightforward."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Maintenance",
+                "text": "Discuss maintenance options and find out what suits your requirements."
+              },
+              {
+                "title": "Diagnostics",
+                "text": "Discuss diagnostics options and find out what suits your requirements."
+              },
+              {
+                "title": "Repairs",
+                "text": "Discuss repairs options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your auto workshop requirements.",
+            "buttons": [
+              "Request workshop visit"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "workshop",
+      "title": "Workshop",
+      "route": "/workshop",
+      "seo_description": "Learn more about Sample Auto Workshop.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ],
+            "button": "Request workshop visit"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Workshop",
+            "lead": "Discover the approach at Sample Auto Workshop."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Vehicle maintenance and repair enquiries made straightforward. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Auto Workshop.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ],
+            "button": "Request workshop visit"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Auto Workshop",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Workshop",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

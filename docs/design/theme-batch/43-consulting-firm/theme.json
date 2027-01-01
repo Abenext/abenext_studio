@@ -1,0 +1,389 @@
+{
+  "id": "consulting-firm",
+  "name": "Perspective",
+  "summary": "A professional-services website for consulting businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "professional-services"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#3F526A",
+      "brand-on": "#FFFFFF",
+      "action": "#3F526A",
+      "action-hover": "#37485D",
+      "action-active": "#314053",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DCDDDF",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#3F526A",
+      "link-hover": "#37485D",
+      "surface": "#F8F9FA",
+      "surface-alt": "#F4F6F7",
+      "surface-tint": "#E6E8EC",
+      "surface-dark": "#181E24",
+      "surface-dark-elevated": "#2C3038",
+      "border": "#D5D7D8",
+      "border-strong": "#ACAEB1",
+      "border-interactive": "#6E7073",
+      "border-dark": "#777777",
+      "focus-ring": "#3F526A",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Source Serif 4",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Practical consulting for business decisions and change.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "framed",
+          "content": {
+            "eyebrow": "CONSULTING",
+            "heading": "See the next step clearly.",
+            "lead": "Practical consulting for business decisions and change.",
+            "buttons": [
+              "Book a consultation",
+              "Explore services"
+            ],
+            "picture": "A strategy workshop with notes on a board",
+            "alt": "A strategy workshop with notes on a board"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Strategy"
+              },
+              {
+                "title": "Operations"
+              },
+              {
+                "title": "Transformation"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.service-grid",
+          "variant": "highlight-left",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Strategy",
+                "text": "Discuss strategy options and find out what suits your requirements."
+              },
+              {
+                "title": "Operations",
+                "text": "Discuss operations options and find out what suits your requirements."
+              },
+              {
+                "title": "Transformation",
+                "text": "Discuss transformation options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Practical consulting for business decisions and change. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your consulting requirements.",
+            "buttons": [
+              "Book a consultation"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Consulting.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Practical consulting for business decisions and change."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Strategy",
+                "text": "Discuss strategy options and find out what suits your requirements."
+              },
+              {
+                "title": "Operations",
+                "text": "Discuss operations options and find out what suits your requirements."
+              },
+              {
+                "title": "Transformation",
+                "text": "Discuss transformation options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your consulting requirements.",
+            "buttons": [
+              "Book a consultation"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "approach",
+      "title": "Approach",
+      "route": "/approach",
+      "seo_description": "Learn more about Sample Consulting.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Approach",
+            "lead": "Discover the approach at Sample Consulting."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Practical consulting for business decisions and change. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Consulting.",
+      "sections": [
+        {
+          "component": "nav.header-mega",
+          "variant": "right",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Consulting",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Approach",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "solar-installer",
+  "name": "Daylight",
+  "summary": "A energy website for solar solutions businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "energy"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#236B43",
+      "brand-on": "#FFFFFF",
+      "action": "#236B43",
+      "action-hover": "#1F5E3B",
+      "action-active": "#1B5334",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDEDD",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616466",
+      "ink-subtle": "#616466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#236B43",
+      "link-hover": "#1F5E3B",
+      "surface": "#F7FAF8",
+      "surface-alt": "#F3F7F4",
+      "surface-tint": "#E2ECE6",
+      "surface-dark": "#162020",
+      "surface-dark-elevated": "#283332",
+      "border": "#D5D8D7",
+      "border-strong": "#ACAFAF",
+      "border-interactive": "#6E7072",
+      "border-dark": "#777777",
+      "focus-ring": "#236B43",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 6,
+        "md": 12,
+        "lg": 24,
+        "xl": 48,
+        "2xl": 96
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Outfit",
+        "body": "Manrope"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore solar installation options for your property.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a site assessment"
+          }
+        },
+        {
+          "component": "hero.product-stage",
+          "variant": "stage-right",
+          "content": {
+            "eyebrow": "SOLAR SOLUTIONS",
+            "heading": "Make more of daylight.",
+            "lead": "Explore solar installation options for your property.",
+            "buttons": [
+              "Request a site assessment",
+              "Explore solutions"
+            ],
+            "picture": "Solar panels on a building rooftop",
+            "alt": "Solar panels on a building rooftop"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore solutions with us.",
+            "lead": "Explore solar installation options for your property. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "features.service-grid",
+          "variant": "highlight-top",
+          "content": {
+            "heading": "Solutions",
+            "items": [
+              {
+                "title": "Residential solar",
+                "text": "Discuss residential solar options and find out what suits your requirements."
+              },
+              {
+                "title": "Commercial solar",
+                "text": "Discuss commercial solar options and find out what suits your requirements."
+              },
+              {
+                "title": "Site assessment",
+                "text": "Discuss site assessment options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your solar solutions requirements.",
+            "buttons": [
+              "Request a site assessment"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "text": "Explore solutions and contact our team.",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "solutions",
+      "title": "Solutions",
+      "route": "/solutions",
+      "seo_description": "Explore solutions at Sample Solar Solutions.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a site assessment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Solutions",
+            "lead": "Explore solar installation options for your property."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Solutions",
+            "items": [
+              {
+                "title": "Residential solar",
+                "text": "Discuss residential solar options and find out what suits your requirements."
+              },
+              {
+                "title": "Commercial solar",
+                "text": "Discuss commercial solar options and find out what suits your requirements."
+              },
+              {
+                "title": "Site assessment",
+                "text": "Discuss site assessment options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your solar solutions requirements.",
+            "buttons": [
+              "Request a site assessment"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "text": "Explore solutions and contact our team.",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "process",
+      "title": "Process",
+      "route": "/process",
+      "seo_description": "Learn more about Sample Solar Solutions.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a site assessment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Process",
+            "lead": "Discover the approach at Sample Solar Solutions."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore solutions with us.",
+            "lead": "Explore solar installation options for your property. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review solutions and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "text": "Explore solutions and contact our team.",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Solar Solutions.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a site assessment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Solar Solutions",
+            "text": "Explore solutions and contact our team.",
+            "menu": [
+              "Solutions",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

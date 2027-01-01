@@ -1,0 +1,372 @@
+{
+  "id": "kids-daycare",
+  "name": "Sprout",
+  "summary": "A education website for daycare businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "education"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#8050A2",
+      "brand-on": "#FFFFFF",
+      "action": "#8050A2",
+      "action-hover": "#71468F",
+      "action-active": "#643E7E",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDDE0",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626468",
+      "ink-subtle": "#626468",
+      "ink-inverse": "#FFFFFF",
+      "link": "#8050A2",
+      "link-hover": "#71468F",
+      "surface": "#FBF9FC",
+      "surface-alt": "#F9F6FA",
+      "surface-tint": "#EFE8F3",
+      "surface-dark": "#1F1E29",
+      "surface-dark-elevated": "#34303F",
+      "border": "#D8D7DA",
+      "border-strong": "#AEAEB2",
+      "border-interactive": "#6F7073",
+      "border-dark": "#777777",
+      "focus-ring": "#8050A2",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Nunito Sans",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "A caring environment for play and early learning.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ],
+            "button": "Enquire about enrolment"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "plain",
+          "content": {
+            "eyebrow": "DAYCARE",
+            "heading": "Little discoveries every day.",
+            "lead": "A caring environment for play and early learning.",
+            "buttons": [
+              "Enquire about enrolment",
+              "Explore activities"
+            ],
+            "picture": "A colourful playroom with books and wooden toys",
+            "alt": "A colourful playroom with books and wooden toys"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore activities with us.",
+            "lead": "A caring environment for play and early learning. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Activities",
+            "items": [
+              {
+                "title": "Play",
+                "text": "Discuss play options and find out what suits your requirements."
+              },
+              {
+                "title": "Learning",
+                "text": "Discuss learning options and find out what suits your requirements."
+              },
+              {
+                "title": "Daily routine",
+                "text": "Discuss daily routine options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your daycare requirements.",
+            "buttons": [
+              "Enquire about enrolment"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "activities",
+      "title": "Activities",
+      "route": "/activities",
+      "seo_description": "Explore activities at Sample Daycare.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ],
+            "button": "Enquire about enrolment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Activities",
+            "lead": "A caring environment for play and early learning."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Activities",
+            "items": [
+              {
+                "title": "Play",
+                "text": "Discuss play options and find out what suits your requirements."
+              },
+              {
+                "title": "Learning",
+                "text": "Discuss learning options and find out what suits your requirements."
+              },
+              {
+                "title": "Daily routine",
+                "text": "Discuss daily routine options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your daycare requirements.",
+            "buttons": [
+              "Enquire about enrolment"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "parent-guide",
+      "title": "Parent Guide",
+      "route": "/parent-guide",
+      "seo_description": "Learn more about Sample Daycare.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ],
+            "button": "Enquire about enrolment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Parent Guide",
+            "lead": "Discover the approach at Sample Daycare."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore activities with us.",
+            "lead": "A caring environment for play and early learning. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review activities and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Daycare.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ],
+            "button": "Enquire about enrolment"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Daycare",
+            "text": "Explore activities and contact our team.",
+            "menu": [
+              "Activities",
+              "Parent Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

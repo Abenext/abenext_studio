@@ -1,0 +1,372 @@
+{
+  "id": "real-estate-agency",
+  "name": "Haven",
+  "summary": "A real-estate website for property agency businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "real-estate"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#31584E",
+      "brand-on": "#FFFFFF",
+      "action": "#31584E",
+      "action-hover": "#2B4D45",
+      "action-active": "#26453D",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DCDDDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#31584E",
+      "link-hover": "#2B4D45",
+      "surface": "#F8F9F9",
+      "surface-alt": "#F4F6F6",
+      "surface-tint": "#E4E9E8",
+      "surface-dark": "#171E21",
+      "surface-dark-elevated": "#2A3134",
+      "border": "#D5D7D8",
+      "border-strong": "#ACAEB0",
+      "border-interactive": "#6E7072",
+      "border-dark": "#777777",
+      "focus-ring": "#31584E",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "DM Sans",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore spaces that suit the way you want to live and work.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Discuss a property"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "side",
+          "content": {
+            "eyebrow": "PROPERTY AGENCY",
+            "heading": "Find your next address.",
+            "lead": "Explore spaces that suit the way you want to live and work.",
+            "buttons": [
+              "Discuss a property",
+              "Explore properties"
+            ],
+            "picture": "A contemporary home with a garden",
+            "alt": "A contemporary home with a garden"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore properties with us.",
+            "lead": "Explore spaces that suit the way you want to live and work. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cards.list",
+          "variant": "rows",
+          "content": {
+            "heading": "Properties",
+            "items": [
+              {
+                "title": "Residential properties",
+                "text": "Discuss residential properties options and find out what suits your requirements."
+              },
+              {
+                "title": "Commercial properties",
+                "text": "Discuss commercial properties options and find out what suits your requirements."
+              },
+              {
+                "title": "Property advice",
+                "text": "Discuss property advice options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your property agency requirements.",
+            "buttons": [
+              "Discuss a property"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "text": "Explore properties and contact our team.",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "properties",
+      "title": "Properties",
+      "route": "/properties",
+      "seo_description": "Explore properties at Sample Property Agency.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Discuss a property"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Properties",
+            "lead": "Explore spaces that suit the way you want to live and work."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Properties",
+            "items": [
+              {
+                "title": "Residential properties",
+                "text": "Discuss residential properties options and find out what suits your requirements."
+              },
+              {
+                "title": "Commercial properties",
+                "text": "Discuss commercial properties options and find out what suits your requirements."
+              },
+              {
+                "title": "Property advice",
+                "text": "Discuss property advice options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your property agency requirements.",
+            "buttons": [
+              "Discuss a property"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "text": "Explore properties and contact our team.",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "buying-guide",
+      "title": "Buying Guide",
+      "route": "/buying-guide",
+      "seo_description": "Learn more about Sample Property Agency.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Discuss a property"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Buying Guide",
+            "lead": "Discover the approach at Sample Property Agency."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore properties with us.",
+            "lead": "Explore spaces that suit the way you want to live and work. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review properties and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "text": "Explore properties and contact our team.",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Property Agency.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ],
+            "button": "Discuss a property"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Property Agency",
+            "text": "Explore properties and contact our team.",
+            "menu": [
+              "Properties",
+              "Buying Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

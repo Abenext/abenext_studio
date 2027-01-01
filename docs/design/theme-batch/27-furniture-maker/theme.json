@@ -1,0 +1,372 @@
+{
+  "id": "furniture-maker",
+  "name": "Grain",
+  "summary": "A furniture website for furniture businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "furniture"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#5E6640",
+      "brand-on": "#FFFFFF",
+      "action": "#5E6640",
+      "action-hover": "#535A38",
+      "action-active": "#495032",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DDDEDD",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616466",
+      "ink-subtle": "#616466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#5E6640",
+      "link-hover": "#535A38",
+      "surface": "#F9FAF8",
+      "surface-alt": "#F6F7F4",
+      "surface-tint": "#EAEBE6",
+      "surface-dark": "#1B2020",
+      "surface-dark-elevated": "#303332",
+      "border": "#D6D8D7",
+      "border-strong": "#ADAFAF",
+      "border-interactive": "#6F7072",
+      "border-dark": "#777777",
+      "focus-ring": "#5E6640",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "2xl": 48
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Fraunces",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Furniture and materials for considered interiors.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ],
+            "button": "Discuss a piece"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "centered",
+          "content": {
+            "eyebrow": "FURNITURE",
+            "heading": "Crafted for everyday living.",
+            "lead": "Furniture and materials for considered interiors.",
+            "buttons": [
+              "Discuss a piece",
+              "Explore collection"
+            ],
+            "picture": "A handcrafted timber chair in a workshop",
+            "alt": "A handcrafted timber chair in a workshop"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore collection with us.",
+            "lead": "Furniture and materials for considered interiors. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "content.capabilities",
+          "variant": "cards",
+          "content": {
+            "heading": "Collection",
+            "items": [
+              {
+                "title": "Living spaces",
+                "text": "Discuss living spaces options and find out what suits your requirements."
+              },
+              {
+                "title": "Storage",
+                "text": "Discuss storage options and find out what suits your requirements."
+              },
+              {
+                "title": "Custom furniture",
+                "text": "Discuss custom furniture options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your furniture requirements.",
+            "buttons": [
+              "Discuss a piece"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "text": "Explore collection and contact our team.",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "collection",
+      "title": "Collection",
+      "route": "/collection",
+      "seo_description": "Explore collection at Sample Furniture.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ],
+            "button": "Discuss a piece"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Collection",
+            "lead": "Furniture and materials for considered interiors."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Collection",
+            "items": [
+              {
+                "title": "Living spaces",
+                "text": "Discuss living spaces options and find out what suits your requirements."
+              },
+              {
+                "title": "Storage",
+                "text": "Discuss storage options and find out what suits your requirements."
+              },
+              {
+                "title": "Custom furniture",
+                "text": "Discuss custom furniture options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your furniture requirements.",
+            "buttons": [
+              "Discuss a piece"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "text": "Explore collection and contact our team.",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "craft",
+      "title": "Craft",
+      "route": "/craft",
+      "seo_description": "Learn more about Sample Furniture.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ],
+            "button": "Discuss a piece"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Craft",
+            "lead": "Discover the approach at Sample Furniture."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore collection with us.",
+            "lead": "Furniture and materials for considered interiors. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review collection and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "text": "Explore collection and contact our team.",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Furniture.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ],
+            "button": "Discuss a piece"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Furniture",
+            "text": "Explore collection and contact our team.",
+            "menu": [
+              "Collection",
+              "Craft",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

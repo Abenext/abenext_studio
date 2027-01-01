@@ -1,0 +1,389 @@
+{
+  "id": "construction-company",
+  "name": "Forgeworks",
+  "summary": "A construction website for construction businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "construction"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#A34716",
+      "brand-on": "#FFFFFF",
+      "action": "#A34716",
+      "action-hover": "#8F3E13",
+      "action-active": "#7F3711",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDDDC",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626466",
+      "ink-subtle": "#626466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#A34716",
+      "link-hover": "#8F3E13",
+      "surface": "#FCF9F7",
+      "surface-alt": "#FAF5F3",
+      "surface-tint": "#F3E7E1",
+      "surface-dark": "#221D1B",
+      "surface-dark-elevated": "#392F2D",
+      "border": "#D9D7D6",
+      "border-strong": "#AFAEAF",
+      "border-interactive": "#6F7071",
+      "border-dark": "#777777",
+      "focus-ring": "#A34716",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32,
+        "2xl": 48
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Montserrat",
+        "body": "Work Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Planning and building services for considered spaces.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Construction",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ],
+            "button": "Request a project enquiry"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "centered",
+          "content": {
+            "eyebrow": "CONSTRUCTION",
+            "heading": "Built with purpose.",
+            "lead": "Planning and building services for considered spaces.",
+            "buttons": [
+              "Request a project enquiry",
+              "Explore services"
+            ],
+            "picture": "A construction site with a building frame",
+            "alt": "A construction site with a building frame"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Building works"
+              },
+              {
+                "title": "Renovations"
+              },
+              {
+                "title": "Site coordination"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.capabilities",
+          "variant": "cards",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Building works",
+                "text": "Discuss building works options and find out what suits your requirements."
+              },
+              {
+                "title": "Renovations",
+                "text": "Discuss renovations options and find out what suits your requirements."
+              },
+              {
+                "title": "Site coordination",
+                "text": "Discuss site coordination options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Planning and building services for considered spaces. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your construction requirements.",
+            "buttons": [
+              "Request a project enquiry"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Construction",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Construction.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Construction",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ],
+            "button": "Request a project enquiry"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Planning and building services for considered spaces."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Building works",
+                "text": "Discuss building works options and find out what suits your requirements."
+              },
+              {
+                "title": "Renovations",
+                "text": "Discuss renovations options and find out what suits your requirements."
+              },
+              {
+                "title": "Site coordination",
+                "text": "Discuss site coordination options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your construction requirements.",
+            "buttons": [
+              "Request a project enquiry"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Construction",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "title": "Projects",
+      "route": "/projects",
+      "seo_description": "Learn more about Sample Construction.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Construction",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ],
+            "button": "Request a project enquiry"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Projects",
+            "lead": "Discover the approach at Sample Construction."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Planning and building services for considered spaces. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Construction",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Construction.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample Construction",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ],
+            "button": "Request a project enquiry"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Construction",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Projects",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

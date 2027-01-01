@@ -1,0 +1,372 @@
+{
+  "id": "travel-tour-agency",
+  "name": "Roam",
+  "summary": "A travel website for travel agency businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "travel"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#186E76",
+      "brand-on": "#FFFFFF",
+      "action": "#186E76",
+      "action-hover": "#156168",
+      "action-active": "#13565C",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDEDF",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#186E76",
+      "link-hover": "#156168",
+      "surface": "#F7FAFA",
+      "surface-alt": "#F3F7F7",
+      "surface-tint": "#E1ECED",
+      "surface-dark": "#142125",
+      "surface-dark-elevated": "#273439",
+      "border": "#D5D8D8",
+      "border-strong": "#ACAFB1",
+      "border-interactive": "#6E7073",
+      "border-dark": "#777777",
+      "focus-ring": "#186E76",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Montserrat",
+        "body": "DM Sans"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Explore travel ideas around your interests.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ],
+            "button": "Plan a trip"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "image-right",
+          "content": {
+            "eyebrow": "TRAVEL AGENCY",
+            "heading": "Find a different horizon.",
+            "lead": "Explore travel ideas around your interests.",
+            "buttons": [
+              "Plan a trip",
+              "Explore destinations"
+            ],
+            "picture": "A scenic mountain road and distant lake",
+            "alt": "A scenic mountain road and distant lake"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore destinations with us.",
+            "lead": "Explore travel ideas around your interests. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "minimal",
+          "content": {
+            "heading": "Destinations",
+            "items": [
+              {
+                "title": "City escapes",
+                "text": "Discuss city escapes options and find out what suits your requirements."
+              },
+              {
+                "title": "Nature trips",
+                "text": "Discuss nature trips options and find out what suits your requirements."
+              },
+              {
+                "title": "Custom travel",
+                "text": "Discuss custom travel options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your travel agency requirements.",
+            "buttons": [
+              "Plan a trip"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "text": "Explore destinations and contact our team.",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "destinations",
+      "title": "Destinations",
+      "route": "/destinations",
+      "seo_description": "Explore destinations at Sample Travel Agency.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ],
+            "button": "Plan a trip"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Destinations",
+            "lead": "Explore travel ideas around your interests."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Destinations",
+            "items": [
+              {
+                "title": "City escapes",
+                "text": "Discuss city escapes options and find out what suits your requirements."
+              },
+              {
+                "title": "Nature trips",
+                "text": "Discuss nature trips options and find out what suits your requirements."
+              },
+              {
+                "title": "Custom travel",
+                "text": "Discuss custom travel options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your travel agency requirements.",
+            "buttons": [
+              "Plan a trip"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "text": "Explore destinations and contact our team.",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "travel-guide",
+      "title": "Travel Guide",
+      "route": "/travel-guide",
+      "seo_description": "Learn more about Sample Travel Agency.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ],
+            "button": "Plan a trip"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Travel Guide",
+            "lead": "Discover the approach at Sample Travel Agency."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore destinations with us.",
+            "lead": "Explore travel ideas around your interests. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review destinations and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "text": "Explore destinations and contact our team.",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Travel Agency.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ],
+            "button": "Plan a trip"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Travel Agency",
+            "text": "Explore destinations and contact our team.",
+            "menu": [
+              "Destinations",
+              "Travel Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

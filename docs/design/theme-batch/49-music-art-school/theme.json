@@ -1,0 +1,389 @@
+{
+  "id": "music-art-school",
+  "name": "Tempo",
+  "summary": "A education website for arts school businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "education"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#A13F69",
+      "brand-on": "#FFFFFF",
+      "action": "#A13F69",
+      "action-hover": "#8E375C",
+      "action-active": "#7E3152",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDCDF",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626467",
+      "ink-subtle": "#626467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#A13F69",
+      "link-hover": "#8E375C",
+      "surface": "#FCF8FA",
+      "surface-alt": "#FAF4F7",
+      "surface-tint": "#F3E6EC",
+      "surface-dark": "#221C24",
+      "surface-dark-elevated": "#392E37",
+      "border": "#D9D6D8",
+      "border-strong": "#AFAEB1",
+      "border-interactive": "#6F6F73",
+      "border-dark": "#777777",
+      "focus-ring": "#A13F69",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Fraunces",
+        "body": "Outfit"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Music and art lessons for curious learners.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about lessons"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "below",
+          "content": {
+            "eyebrow": "ARTS SCHOOL",
+            "heading": "Make room for creativity.",
+            "lead": "Music and art lessons for curious learners.",
+            "buttons": [
+              "Ask about lessons",
+              "Explore classes"
+            ],
+            "picture": "An art studio with instruments and drawing supplies",
+            "alt": "An art studio with instruments and drawing supplies"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Music"
+              },
+              {
+                "title": "Visual art"
+              },
+              {
+                "title": "Creative workshops"
+              }
+            ]
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "grid",
+          "content": {
+            "heading": "Classes",
+            "items": [
+              {
+                "title": "Music",
+                "text": "Discuss music options and find out what suits your requirements."
+              },
+              {
+                "title": "Visual art",
+                "text": "Discuss visual art options and find out what suits your requirements."
+              },
+              {
+                "title": "Creative workshops",
+                "text": "Discuss creative workshops options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore classes with us.",
+            "lead": "Music and art lessons for curious learners. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your arts school requirements.",
+            "buttons": [
+              "Ask about lessons"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "text": "Explore classes and contact our team.",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "classes",
+      "title": "Classes",
+      "route": "/classes",
+      "seo_description": "Explore classes at Sample Arts School.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about lessons"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Classes",
+            "lead": "Music and art lessons for curious learners."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Classes",
+            "items": [
+              {
+                "title": "Music",
+                "text": "Discuss music options and find out what suits your requirements."
+              },
+              {
+                "title": "Visual art",
+                "text": "Discuss visual art options and find out what suits your requirements."
+              },
+              {
+                "title": "Creative workshops",
+                "text": "Discuss creative workshops options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your arts school requirements.",
+            "buttons": [
+              "Ask about lessons"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "text": "Explore classes and contact our team.",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "learning-guide",
+      "title": "Learning Guide",
+      "route": "/learning-guide",
+      "seo_description": "Learn more about Sample Arts School.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about lessons"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Learning Guide",
+            "lead": "Discover the approach at Sample Arts School."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore classes with us.",
+            "lead": "Music and art lessons for curious learners. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review classes and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "text": "Explore classes and contact our team.",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Arts School.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about lessons"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Arts School",
+            "text": "Explore classes and contact our team.",
+            "menu": [
+              "Classes",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

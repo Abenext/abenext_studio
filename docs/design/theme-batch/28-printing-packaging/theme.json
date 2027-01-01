@@ -1,0 +1,389 @@
+{
+  "id": "printing-packaging",
+  "name": "Imprint",
+  "summary": "A manufacturing website for print and packaging businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "manufacturing"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#A22C47",
+      "brand-on": "#FFFFFF",
+      "action": "#A22C47",
+      "action-hover": "#8F273E",
+      "action-active": "#7E2237",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DFDCDE",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#626467",
+      "ink-subtle": "#626467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#A22C47",
+      "link-hover": "#8F273E",
+      "surface": "#FCF8F9",
+      "surface-alt": "#FAF4F5",
+      "surface-tint": "#F3E4E7",
+      "surface-dark": "#221A20",
+      "surface-dark-elevated": "#392B33",
+      "border": "#D9D6D8",
+      "border-strong": "#AFAEB0",
+      "border-interactive": "#6F6F72",
+      "border-dark": "#777777",
+      "focus-ring": "#A22C47",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 4,
+        "md": 8,
+        "lg": 12,
+        "xl": 16,
+        "2xl": 20
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Space Grotesk",
+        "body": "Source Sans 3"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Print and packaging shaped around your requirements.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a quote"
+          }
+        },
+        {
+          "component": "hero.blueprint",
+          "variant": "plain",
+          "content": {
+            "eyebrow": "PRINT AND PACKAGING",
+            "heading": "Give your ideas a physical form.",
+            "lead": "Print and packaging shaped around your requirements.",
+            "buttons": [
+              "Request a quote",
+              "Explore products"
+            ],
+            "picture": "A stack of printed boxes and paper samples",
+            "alt": "A stack of printed boxes and paper samples"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Commercial print"
+              },
+              {
+                "title": "Packaging"
+              },
+              {
+                "title": "Labels"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Products",
+            "items": [
+              {
+                "title": "Commercial print",
+                "text": "Discuss commercial print options and find out what suits your requirements."
+              },
+              {
+                "title": "Packaging",
+                "text": "Discuss packaging options and find out what suits your requirements."
+              },
+              {
+                "title": "Labels",
+                "text": "Discuss labels options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore products with us.",
+            "lead": "Print and packaging shaped around your requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your print and packaging requirements.",
+            "buttons": [
+              "Request a quote"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "title": "Products",
+      "route": "/products",
+      "seo_description": "Explore products at Sample Print and Packaging.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a quote"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Products",
+            "lead": "Print and packaging shaped around your requirements."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Products",
+            "items": [
+              {
+                "title": "Commercial print",
+                "text": "Discuss commercial print options and find out what suits your requirements."
+              },
+              {
+                "title": "Packaging",
+                "text": "Discuss packaging options and find out what suits your requirements."
+              },
+              {
+                "title": "Labels",
+                "text": "Discuss labels options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your print and packaging requirements.",
+            "buttons": [
+              "Request a quote"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "process",
+      "title": "Process",
+      "route": "/process",
+      "seo_description": "Learn more about Sample Print and Packaging.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a quote"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Process",
+            "lead": "Discover the approach at Sample Print and Packaging."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore products with us.",
+            "lead": "Print and packaging shaped around your requirements. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review products and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Print and Packaging.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ],
+            "button": "Request a quote"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample Print and Packaging",
+            "text": "Explore products and contact our team.",
+            "menu": [
+              "Products",
+              "Process",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

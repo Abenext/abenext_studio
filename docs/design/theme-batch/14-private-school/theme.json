@@ -1,0 +1,378 @@
+{
+  "id": "private-school",
+  "name": "Cedar",
+  "summary": "A education website for school businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "education"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#275A85",
+      "brand-on": "#FFFFFF",
+      "action": "#275A85",
+      "action-hover": "#224F75",
+      "action-active": "#1E4668",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDDE0",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#275A85",
+      "link-hover": "#224F75",
+      "surface": "#F7F9FB",
+      "surface-alt": "#F3F6F9",
+      "surface-tint": "#E2E9EF",
+      "surface-dark": "#161F27",
+      "surface-dark-elevated": "#29313B",
+      "border": "#D5D7D9",
+      "border-strong": "#ACAEB1",
+      "border-interactive": "#6E7073",
+      "border-dark": "#777777",
+      "focus-ring": "#275A85",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Nunito Sans",
+        "body": "Source Sans 3"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "A welcoming environment for curious young minds.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample School",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ],
+            "button": "Enquire about admission"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "framed",
+          "content": {
+            "eyebrow": "SCHOOL",
+            "heading": "A place to grow and learn.",
+            "lead": "A welcoming environment for curious young minds.",
+            "buttons": [
+              "Enquire about admission",
+              "Explore learning"
+            ],
+            "picture": "A bright classroom with books",
+            "alt": "A bright classroom with books"
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Learning",
+            "items": [
+              {
+                "title": "Early years",
+                "text": "Discuss early years options and find out what suits your requirements.",
+                "picture": "Sample visual of early years",
+                "alt": "Sample visual of early years"
+              },
+              {
+                "title": "Primary learning",
+                "text": "Discuss primary learning options and find out what suits your requirements.",
+                "picture": "Sample visual of primary learning",
+                "alt": "Sample visual of primary learning"
+              },
+              {
+                "title": "Activities",
+                "text": "Discuss activities options and find out what suits your requirements.",
+                "picture": "Sample visual of activities",
+                "alt": "Sample visual of activities"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore learning with us.",
+            "lead": "A welcoming environment for curious young minds. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your school requirements.",
+            "buttons": [
+              "Enquire about admission"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample School",
+            "text": "Explore learning and contact our team.",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "learning",
+      "title": "Learning",
+      "route": "/learning",
+      "seo_description": "Explore learning at Sample School.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample School",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ],
+            "button": "Enquire about admission"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Learning",
+            "lead": "A welcoming environment for curious young minds."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Learning",
+            "items": [
+              {
+                "title": "Early years",
+                "text": "Discuss early years options and find out what suits your requirements."
+              },
+              {
+                "title": "Primary learning",
+                "text": "Discuss primary learning options and find out what suits your requirements."
+              },
+              {
+                "title": "Activities",
+                "text": "Discuss activities options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "centered",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your school requirements.",
+            "buttons": [
+              "Enquire about admission"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample School",
+            "text": "Explore learning and contact our team.",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "admissions",
+      "title": "Admissions",
+      "route": "/admissions",
+      "seo_description": "Learn more about Sample School.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample School",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ],
+            "button": "Enquire about admission"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Admissions",
+            "lead": "Discover the approach at Sample School."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "Explore learning with us.",
+            "lead": "A welcoming environment for curious young minds. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review learning and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample School",
+            "text": "Explore learning and contact our team.",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample School.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "centered",
+          "content": {
+            "brand_text": "Sample School",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ],
+            "button": "Enquire about admission"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "centered",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "columns",
+          "content": {
+            "brand_text": "Sample School",
+            "text": "Explore learning and contact our team.",
+            "menu": [
+              "Learning",
+              "Admissions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

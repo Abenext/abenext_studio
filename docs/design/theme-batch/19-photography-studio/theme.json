@@ -1,0 +1,389 @@
+{
+  "id": "photography-studio",
+  "name": "Exposure",
+  "summary": "A creative website for photography businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "creative"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#383839",
+      "brand-on": "#FFFFFF",
+      "action": "#383839",
+      "action-hover": "#313132",
+      "action-active": "#2C2C2C",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#373739",
+      "action-disabled-on": "#FFFFFF",
+      "ink": "#FFFFFF",
+      "ink-muted": "#BABABB",
+      "ink-subtle": "#BABABB",
+      "ink-inverse": "#FFFFFF",
+      "link": "#888888",
+      "link-hover": "#838384",
+      "surface": "#19191B",
+      "surface-alt": "#1B1B1D",
+      "surface-tint": "#1F1F20",
+      "surface-dark": "#181B1F",
+      "surface-dark-elevated": "#2B2D31",
+      "border": "#3E3E3F",
+      "border-strong": "#6A6A6B",
+      "border-interactive": "#989898",
+      "border-dark": "#777777",
+      "focus-ring": "#888888",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Lora",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Photography for people, products and meaningful occasions.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Photography",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ],
+            "button": "Enquire about a shoot"
+          }
+        },
+        {
+          "component": "hero.collage",
+          "variant": "below",
+          "content": {
+            "eyebrow": "PHOTOGRAPHY",
+            "heading": "Moments, thoughtfully framed.",
+            "lead": "Photography for people, products and meaningful occasions.",
+            "buttons": [
+              "Enquire about a shoot",
+              "Explore portfolio"
+            ],
+            "picture": "A portrait session in natural studio light",
+            "alt": "A portrait session in natural studio light"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Portraits"
+              },
+              {
+                "title": "Product photography"
+              },
+              {
+                "title": "Events"
+              }
+            ]
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "grid",
+          "content": {
+            "heading": "Portfolio",
+            "items": [
+              {
+                "title": "Portraits",
+                "text": "Discuss portraits options and find out what suits your requirements."
+              },
+              {
+                "title": "Product photography",
+                "text": "Discuss product photography options and find out what suits your requirements."
+              },
+              {
+                "title": "Events",
+                "text": "Discuss events options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore portfolio with us.",
+            "lead": "Photography for people, products and meaningful occasions. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your photography requirements.",
+            "buttons": [
+              "Enquire about a shoot"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Photography",
+            "text": "Explore portfolio and contact our team.",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "portfolio",
+      "title": "Portfolio",
+      "route": "/portfolio",
+      "seo_description": "Explore portfolio at Sample Photography.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Photography",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ],
+            "button": "Enquire about a shoot"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Portfolio",
+            "lead": "Photography for people, products and meaningful occasions."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Portfolio",
+            "items": [
+              {
+                "title": "Portraits",
+                "text": "Discuss portraits options and find out what suits your requirements."
+              },
+              {
+                "title": "Product photography",
+                "text": "Discuss product photography options and find out what suits your requirements."
+              },
+              {
+                "title": "Events",
+                "text": "Discuss events options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your photography requirements.",
+            "buttons": [
+              "Enquire about a shoot"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Photography",
+            "text": "Explore portfolio and contact our team.",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "sessions",
+      "title": "Sessions",
+      "route": "/sessions",
+      "seo_description": "Learn more about Sample Photography.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Photography",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ],
+            "button": "Enquire about a shoot"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Sessions",
+            "lead": "Discover the approach at Sample Photography."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore portfolio with us.",
+            "lead": "Photography for people, products and meaningful occasions. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review portfolio and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Photography",
+            "text": "Explore portfolio and contact our team.",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Photography.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Photography",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ],
+            "button": "Enquire about a shoot"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Photography",
+            "text": "Explore portfolio and contact our team.",
+            "menu": [
+              "Portfolio",
+              "Sessions",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

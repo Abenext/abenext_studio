@@ -1,0 +1,378 @@
+{
+  "id": "online-course-academy",
+  "name": "Skillpath",
+  "summary": "A education website for learning academy businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "education"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#6242A5",
+      "brand-on": "#FFFFFF",
+      "action": "#6242A5",
+      "action-hover": "#563A91",
+      "action-active": "#4C3381",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DEDCE0",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616468",
+      "ink-subtle": "#616468",
+      "ink-inverse": "#FFFFFF",
+      "link": "#6242A5",
+      "link-hover": "#563A91",
+      "surface": "#FAF8FC",
+      "surface-alt": "#F7F4FA",
+      "surface-tint": "#EBE6F3",
+      "surface-dark": "#1C1C2A",
+      "surface-dark-elevated": "#302E3F",
+      "border": "#D7D6DA",
+      "border-strong": "#AEAEB2",
+      "border-interactive": "#6F6F73",
+      "border-dark": "#777777",
+      "focus-ring": "#6242A5",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 6,
+        "md": 12,
+        "lg": 24,
+        "xl": 48,
+        "2xl": 96
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Plus Jakarta Sans",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Develop practical skills through guided learning.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about a course"
+          }
+        },
+        {
+          "component": "hero.product-stage",
+          "variant": "stage-below",
+          "content": {
+            "eyebrow": "LEARNING ACADEMY",
+            "heading": "Learn at your own pace.",
+            "lead": "Develop practical skills through guided learning.",
+            "buttons": [
+              "Ask about a course",
+              "Explore courses"
+            ],
+            "picture": "A desk with a notebook and laptop",
+            "alt": "A desk with a notebook and laptop"
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore courses with us.",
+            "lead": "Develop practical skills through guided learning. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Courses",
+            "items": [
+              {
+                "title": "Foundations",
+                "text": "Discuss foundations options and find out what suits your requirements.",
+                "picture": "Sample visual of foundations",
+                "alt": "Sample visual of foundations"
+              },
+              {
+                "title": "Practice exercises",
+                "text": "Discuss practice exercises options and find out what suits your requirements.",
+                "picture": "Sample visual of practice exercises",
+                "alt": "Sample visual of practice exercises"
+              },
+              {
+                "title": "Learning paths",
+                "text": "Discuss learning paths options and find out what suits your requirements.",
+                "picture": "Sample visual of learning paths",
+                "alt": "Sample visual of learning paths"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your learning academy requirements.",
+            "buttons": [
+              "Ask about a course"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "text": "Explore courses and contact our team.",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "courses",
+      "title": "Courses",
+      "route": "/courses",
+      "seo_description": "Explore courses at Sample Learning Academy.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about a course"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Courses",
+            "lead": "Develop practical skills through guided learning."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Courses",
+            "items": [
+              {
+                "title": "Foundations",
+                "text": "Discuss foundations options and find out what suits your requirements."
+              },
+              {
+                "title": "Practice exercises",
+                "text": "Discuss practice exercises options and find out what suits your requirements."
+              },
+              {
+                "title": "Learning paths",
+                "text": "Discuss learning paths options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your learning academy requirements.",
+            "buttons": [
+              "Ask about a course"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "text": "Explore courses and contact our team.",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "learning-guide",
+      "title": "Learning Guide",
+      "route": "/learning-guide",
+      "seo_description": "Learn more about Sample Learning Academy.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about a course"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Learning Guide",
+            "lead": "Discover the approach at Sample Learning Academy."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore courses with us.",
+            "lead": "Develop practical skills through guided learning. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review courses and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "text": "Explore courses and contact our team.",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Learning Academy.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ],
+            "button": "Ask about a course"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Learning Academy",
+            "text": "Explore courses and contact our team.",
+            "menu": [
+              "Courses",
+              "Learning Guide",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "id": "law-firm",
+  "name": "Verdict",
+  "summary": "A legal website for legal chambers businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "legal"
+  ],
+  "motion_level": "subtle",
+  "theme": {
+    "colors": {
+      "brand": "#183B32",
+      "brand-on": "#FFFFFF",
+      "action": "#183B32",
+      "action-hover": "#15342C",
+      "action-active": "#132E27",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDCDD",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616466",
+      "ink-subtle": "#616466",
+      "ink-inverse": "#FFFFFF",
+      "link": "#183B32",
+      "link-hover": "#15342C",
+      "surface": "#F7F8F8",
+      "surface-alt": "#F3F4F4",
+      "surface-tint": "#E1E5E4",
+      "surface-dark": "#141C1E",
+      "surface-dark-elevated": "#272D30",
+      "border": "#D5D6D7",
+      "border-strong": "#ACAEAF",
+      "border-interactive": "#6E6F72",
+      "border-dark": "#777777",
+      "focus-ring": "#183B32",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 0,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Playfair Display",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Considered legal guidance for business and personal decisions.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.split",
+          "variant": "image-right",
+          "content": {
+            "eyebrow": "LEGAL CHAMBERS",
+            "heading": "Clarity in complex matters.",
+            "lead": "Considered legal guidance for business and personal decisions.",
+            "buttons": [
+              "Book a consultation",
+              "Explore practice areas"
+            ],
+            "picture": "A legal office with timber bookshelves",
+            "alt": "A legal office with timber bookshelves"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Corporate law"
+              },
+              {
+                "title": "Dispute resolution"
+              },
+              {
+                "title": "Property law"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "minimal",
+          "content": {
+            "heading": "Practice Areas",
+            "items": [
+              {
+                "title": "Corporate law",
+                "text": "Discuss corporate law options and find out what suits your requirements."
+              },
+              {
+                "title": "Dispute resolution",
+                "text": "Discuss dispute resolution options and find out what suits your requirements."
+              },
+              {
+                "title": "Property law",
+                "text": "Discuss property law options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore practice areas with us.",
+            "lead": "Considered legal guidance for business and personal decisions. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your legal chambers requirements.",
+            "buttons": [
+              "Book a consultation"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "text": "Explore practice areas and contact our team.",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "practice-areas",
+      "title": "Practice Areas",
+      "route": "/practice-areas",
+      "seo_description": "Explore practice areas at Sample Legal Chambers.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Practice Areas",
+            "lead": "Considered legal guidance for business and personal decisions."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Practice Areas",
+            "items": [
+              {
+                "title": "Corporate law",
+                "text": "Discuss corporate law options and find out what suits your requirements."
+              },
+              {
+                "title": "Dispute resolution",
+                "text": "Discuss dispute resolution options and find out what suits your requirements."
+              },
+              {
+                "title": "Property law",
+                "text": "Discuss property law options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your legal chambers requirements.",
+            "buttons": [
+              "Book a consultation"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "text": "Explore practice areas and contact our team.",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "title": "About",
+      "route": "/about",
+      "seo_description": "Learn more about Sample Legal Chambers.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "About",
+            "lead": "Discover the approach at Sample Legal Chambers."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore practice areas with us.",
+            "lead": "Considered legal guidance for business and personal decisions. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review practice areas and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "text": "Explore practice areas and contact our team.",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Legal Chambers.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ],
+            "button": "Book a consultation"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Legal Chambers",
+            "text": "Explore practice areas and contact our team.",
+            "menu": [
+              "Practice Areas",
+              "About",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

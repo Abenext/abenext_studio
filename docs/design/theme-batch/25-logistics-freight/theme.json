@@ -1,0 +1,395 @@
+{
+  "id": "logistics-freight",
+  "name": "Route",
+  "summary": "A logistics website for freight businesses to present their offerings and collect enquiries.",
+  "categories": [
+    "logistics"
+  ],
+  "motion_level": "rich",
+  "theme": {
+    "colors": {
+      "brand": "#245D87",
+      "brand-on": "#FFFFFF",
+      "action": "#245D87",
+      "action-hover": "#205277",
+      "action-active": "#1C4969",
+      "action-on": "#FFFFFF",
+      "action-disabled": "#DBDDE0",
+      "action-disabled-on": "#202428",
+      "ink": "#202428",
+      "ink-muted": "#616467",
+      "ink-subtle": "#616467",
+      "ink-inverse": "#FFFFFF",
+      "link": "#245D87",
+      "link-hover": "#205277",
+      "surface": "#F7F9FB",
+      "surface-alt": "#F3F6F9",
+      "surface-tint": "#E2E9EF",
+      "surface-dark": "#161F27",
+      "surface-dark-elevated": "#28323B",
+      "border": "#D5D7D9",
+      "border-strong": "#ACAEB1",
+      "border-interactive": "#6E7073",
+      "border-dark": "#777777",
+      "focus-ring": "#245D87",
+      "focus-ring-on-dark": "#FFFFFF"
+    },
+    "shape": {
+      "radius": {
+        "sm": 6,
+        "md": 12,
+        "lg": 24,
+        "xl": 48,
+        "2xl": 96
+      }
+    },
+    "type": {
+      "families": {
+        "heading": "Manrope",
+        "body": "Inter"
+      },
+      "scale": {
+        "display": [
+          42,
+          76
+        ],
+        "h1": [
+          36,
+          58
+        ],
+        "h2": [
+          28,
+          46
+        ],
+        "h3": [
+          21,
+          27
+        ],
+        "h4": [
+          18,
+          22
+        ],
+        "body": [
+          16,
+          17
+        ]
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "route": "/",
+      "seo_description": "Coordinate freight and transport with a clear plan.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Freight",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ],
+            "button": "Request a freight quote"
+          }
+        },
+        {
+          "component": "hero.product-stage",
+          "variant": "stage-below",
+          "content": {
+            "eyebrow": "FREIGHT",
+            "heading": "Keep goods moving.",
+            "lead": "Coordinate freight and transport with a clear plan.",
+            "buttons": [
+              "Request a freight quote",
+              "Explore services"
+            ],
+            "picture": "A freight terminal with cargo containers",
+            "alt": "A freight terminal with cargo containers"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Road freight"
+              },
+              {
+                "title": "Warehousing"
+              },
+              {
+                "title": "Coordination"
+              }
+            ]
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Road freight",
+                "text": "Discuss road freight options and find out what suits your requirements.",
+                "picture": "Sample visual of road freight",
+                "alt": "Sample visual of road freight"
+              },
+              {
+                "title": "Warehousing",
+                "text": "Discuss warehousing options and find out what suits your requirements.",
+                "picture": "Sample visual of warehousing",
+                "alt": "Sample visual of warehousing"
+              },
+              {
+                "title": "Coordination",
+                "text": "Discuss coordination options and find out what suits your requirements.",
+                "picture": "Sample visual of coordination",
+                "alt": "Sample visual of coordination"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Coordinate freight and transport with a clear plan. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your freight requirements.",
+            "buttons": [
+              "Request a freight quote"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Freight",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "route": "/services",
+      "seo_description": "Explore services at Sample Freight.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Freight",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ],
+            "button": "Request a freight quote"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Services",
+            "lead": "Coordinate freight and transport with a clear plan."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "rows",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Road freight",
+                "text": "Discuss road freight options and find out what suits your requirements."
+              },
+              {
+                "title": "Warehousing",
+                "text": "Discuss warehousing options and find out what suits your requirements."
+              },
+              {
+                "title": "Coordination",
+                "text": "Discuss coordination options and find out what suits your requirements."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Start with a conversation.",
+            "lead": "Tell us about your freight requirements.",
+            "buttons": [
+              "Request a freight quote"
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Freight",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "network",
+      "title": "Network",
+      "route": "/network",
+      "seo_description": "Learn more about Sample Freight.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Freight",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ],
+            "button": "Request a freight quote"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Network",
+            "lead": "Discover the approach at Sample Freight."
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore services with us.",
+            "lead": "Coordinate freight and transport with a clear plan. Tell us what you are looking for so we can discuss suitable options."
+          }
+        },
+        {
+          "component": "timeline.progress",
+          "variant": "vertical",
+          "content": {
+            "heading": "Getting started",
+            "items": [
+              {
+                "title": "Explore",
+                "text": "Review services and identify your needs."
+              },
+              {
+                "title": "Discuss",
+                "text": "Tell us what you are looking for."
+              },
+              {
+                "title": "Plan",
+                "text": "Agree on a suitable next step."
+              }
+            ]
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Freight",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "route": "/contact",
+      "seo_description": "Send an enquiry to Sample Freight.",
+      "sections": [
+        {
+          "component": "site.header",
+          "variant": "split",
+          "content": {
+            "brand_text": "Sample Freight",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ],
+            "button": "Request a freight quote"
+          }
+        },
+        {
+          "component": "hero.page",
+          "variant": "plain",
+          "content": {
+            "heading": "Contact us",
+            "lead": "Share your requirements using the enquiry form."
+          }
+        },
+        {
+          "component": "form.enquiry",
+          "variant": "split",
+          "content": {
+            "heading": "Send an enquiry",
+            "lead": "Please do not include sensitive personal information.",
+            "fields": [
+              "Full name",
+              "Email",
+              "Enquiry type",
+              "Message"
+            ],
+            "button": "Submit enquiry"
+          }
+        },
+        {
+          "component": "site.footer",
+          "variant": "simple",
+          "content": {
+            "brand_text": "Sample Freight",
+            "text": "Explore services and contact our team.",
+            "menu": [
+              "Services",
+              "Network",
+              "Contact"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
