@@ -60,10 +60,13 @@ def plan() -> dict:
 		found = commands._in(request["site"], own_domain.names, request["domain"])
 		if found and found[0]["state"] == "ok":
 			ready.append({"domain": request["domain"], "site": request["site"], "names": [n["name"] for n in found if n["state"] == "ok"]})
+	from abenext_studio.engine import lapse
+
 	return {
 		"spares_needed": max(0, want - len(signup.spares())),
 		"domains": ready,
 		"update": bool(s.get("update_requested_on")),
+		"delete": lapse.due(),
 	}
 
 
@@ -165,6 +168,23 @@ def _forget_before(site: str):
 
 
 # ---------------------------------------------------------------- spare sites
+
+
+def drop_site(site: str) -> dict:
+	"""Delete a website whose time is up (R107). The database root password comes through a pipe."""
+	_require()
+	from abenext_studio.engine import lapse
+
+	try:
+		done = lapse.drop(site)
+	except Exception as e:
+		frappe.db.rollback()
+		log("delete website", site, False, str(e)[:400])
+		frappe.db.commit()  # nosemgrep: keep the log line
+		return {"ok": False, "problem": str(e)[:400]}
+	if not done.get("ok"):
+		log("delete website", site, False, done.get("problem"))
+	return done
 
 
 def spares_made(made: int, problem: str | None = None) -> dict:

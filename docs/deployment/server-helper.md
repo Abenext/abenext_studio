@@ -112,6 +112,7 @@ Spare sites appear as `spare-…` folders within a few minutes. **Spare sites to
 | Fewer spare sites than the setting | Makes new ones, up to 5 a run |
 | A website's own domain points here (DNS checked again) | Adds it to the site, gets the certificate, makes it the website's address, reloads nginx |
 | You press **Update all websites** | Installs `studio_ref`, builds once, updates every site (spares too), then reloads the web workers one by one |
+| An unpaid account's websites reach their date, or a removed website its 30 days (R107; checked again on the desk) | Drops the database and its user (root password through a pipe), removes the site folder and its certificates, reloads nginx. At most 5 a run |
 | A certificate is due | certbot's own timer renews it; the reload is part of the certificate |
 
 ## Turning it off

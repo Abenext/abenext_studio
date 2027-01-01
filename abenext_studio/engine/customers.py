@@ -222,7 +222,17 @@ def overview() -> dict:
 		"prepare": f"bench --site {frappe.local.site} execute abenext_studio.signup.prepare --kwargs \"{{'count': 5}}\"",
 		"closed": signup.problems(),
 		"helper": _helper(),
+		**_unpaid(),
 	}
+
+
+def _unpaid() -> dict:
+	"""Accounts that stopped paying (R107), when accounts are switched on."""
+	from abenext_studio.engine import accounts, lapse
+
+	if not accounts.enabled():
+		return {"unpaid": [], "keep_days": None}
+	return {"unpaid": lapse.overview(), "keep_days": lapse.keep_days()}
 
 
 def _helper() -> dict | None:

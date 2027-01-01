@@ -101,6 +101,37 @@ def _request_route() -> str | None:
 	return path
 
 
+PAUSED = (
+	"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+	"<meta name=robots content=noindex><title>This website is paused</title></head><body style='font-family:system-ui,sans-serif;"
+	"display:grid;place-items:center;min-height:90vh;margin:0;color:#1f2937'><main style='text-align:center;padding:24px'>"
+	"<h1 style='font-size:28px'>This website is paused</h1><p>It isn't available at the moment.</p></main></body></html>"
+)
+# Signing in and Studio itself stay reachable on a paused website (R107).
+PAUSED_OPEN = ("login", "update-password", "logout")
+
+
+class StudioPausedRenderer:
+	"""Every public page of a website whose account stopped paying (R107): `studio_paused` in its site_config.json,
+	written by the sign-up desk (engine/lapse.py)."""
+
+	def __init__(self, path=None, http_status_code=None):
+		self.path = path
+		self.http_status_code = http_status_code
+
+	def can_render(self) -> bool:
+		if not frappe.conf.get("studio_paused"):
+			return False
+		route = _request_route()
+		if not route:
+			return False
+		first = route.split("/")[1]
+		return first not in NEVER_SERVED and first not in PAUSED_OPEN
+
+	def render(self) -> Response:
+		return Response(PAUSED, status=503, content_type="text/html; charset=utf-8", headers={"Cache-Control": "no-store", "Retry-After": "86400"})
+
+
 class StudioPublicRenderer:
 	def __init__(self, path=None, http_status_code=None):
 		self.path = path

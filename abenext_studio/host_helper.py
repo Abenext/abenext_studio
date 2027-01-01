@@ -123,13 +123,36 @@ def connect(conf: dict, item: dict):
 		nginx(conf)
 
 
-def spares(conf: dict, count: int):
+def db_password(conf: dict) -> str:
 	path = conf.get("password_file") or "/etc/abenext-studio/db-root-password"
 	info = os.stat(path)
 	if info.st_uid != 0 or info.st_mode & 0o077:
 		raise Stop(f"{path} must belong to root and be readable by root only (chmod 600).")
 	with open(path, encoding="utf-8") as f:
-		password = f.readline().rstrip("\n")
+		return f.readline().rstrip("\n")
+
+
+def delete(conf: dict, items: list):
+	"""Websites of accounts that stopped paying, or removed from a console, whose kept days are over (R107)."""
+	password, changed = db_password(conf), False
+	for item in items[:5]:
+		site = str(item.get("site", ""))
+		if not NAME.match(site) or site == conf["desk"] or site.startswith("spare-"):
+			say(f"Refused to delete {site!r}.")
+			continue
+		done = desk(conf, "drop_site", stdin=password + "\n", site=site)
+		if not done.get("ok"):
+			continue
+		changed = True
+		for cert in done.get("certs") or []:
+			if NAME.match(str(cert)):
+				root("certbot", "delete", "--non-interactive", "--cert-name", str(cert))
+	if changed:
+		nginx(conf)
+
+
+def spares(conf: dict, count: int):
+	password = db_password(conf)
 	count = max(1, min(int(count), 5))
 	done = as_user(conf, f"bench --site {shlex.quote(conf['desk'])} execute abenext_studio.signup.prepare --kwargs {shlex.quote(repr({'count': count}))}", stdin=password + "\n")
 	result = {}
@@ -177,6 +200,11 @@ def run():
 	for item in plan.get("domains") or []:
 		try:
 			connect(conf, item)
+		except Stop as e:
+			say(str(e))
+	if plan.get("delete"):
+		try:
+			delete(conf, plan["delete"])
 		except Stop as e:
 			say(str(e))
 	if int(plan.get("spares_needed") or 0) > 0:

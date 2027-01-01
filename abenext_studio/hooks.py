@@ -31,6 +31,7 @@ add_to_apps_screen = [
 # Clients see the draft through a private link (/studio-review/...); see engine/review.py.
 # The published website (live publication's routes only) is served by StudioPublicRenderer.
 page_renderer = [
+	"abenext_studio.engine.public_runtime.StudioPausedRenderer",
 	"abenext_studio.engine.runtime.StudioPreviewRenderer",
 	"abenext_studio.engine.review.StudioReviewRenderer",
 	"abenext_studio.engine.public_runtime.StudioPublicRenderer",
@@ -39,7 +40,7 @@ page_renderer = [
 # Daily clean-up of old publications and unreferenced public files (keeps live, pinned, recent).
 # Hourly: renews the licence's signed entitlement when it's due (every six hours).
 scheduler_events = {
-	"daily": ["abenext_studio.engine.retention.daily", "abenext_studio.engine.signup.purge", "abenext_studio.engine.customers.daily", "abenext_studio.engine.ai.purge", "abenext_studio.engine.accounts.daily", "abenext_studio.engine.helper.purge"],
+	"daily": ["abenext_studio.engine.retention.daily", "abenext_studio.engine.signup.purge", "abenext_studio.engine.customers.daily", "abenext_studio.engine.ai.purge", "abenext_studio.engine.accounts.daily", "abenext_studio.engine.lapse.daily", "abenext_studio.engine.helper.purge"],
 	"hourly": ["abenext_studio.licensing.licence.scheduled_refresh", "abenext_studio.engine.own_domain.watch"],
 }
 

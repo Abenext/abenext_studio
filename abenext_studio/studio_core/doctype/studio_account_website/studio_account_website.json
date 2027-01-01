@@ -15,6 +15,8 @@
   "domain",
   "made_on",
   "removed_on",
+  "delete_on",
+  "deleted_on",
   "last_error"
  ],
  "fields": [
@@ -56,7 +58,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Creating\nReady\nRemoved",
+   "options": "Creating\nReady\nRemoved\nDeleted",
    "default": "Creating",
    "in_list_view": 1,
    "read_only": 1
@@ -80,6 +82,18 @@
    "read_only": 1
   },
   {
+   "fieldname": "delete_on",
+   "fieldtype": "Date",
+   "label": "Deleted on (planned)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deleted_on",
+   "fieldtype": "Datetime",
+   "label": "Deleted",
+   "read_only": 1
+  },
+  {
    "fieldname": "last_error",
    "fieldtype": "Small Text",
    "label": "Last problem",
@@ -88,7 +102,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-30 22:03:42.569081",
+ "modified": "2027-01-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Account Website",
