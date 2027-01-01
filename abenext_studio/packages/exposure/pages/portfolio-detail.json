@@ -1,0 +1,77 @@
+{
+ "key": "portfolio-detail",
+ "title": "Series",
+ "route": "/portfolio/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.service",
+ "seo_description": "Series of the sample business Ida Lindqvale Photography.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Ida Lindqvale Photography",
+    "cta": {
+     "label": "Ask about a shoot",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.detail",
+   "variant": "split",
+   "props": {
+    "back_label": "All portfolio",
+    "back": {
+     "type": "page",
+     "page": "@portfolio"
+    },
+    "show_facts": false
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Tell me what you'd like to remember.",
+    "text": "I'll suggest a place, a time of day and how long we'll need.",
+    "primary_cta": {
+     "label": "Ask about a shoot",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Portfolio",
+     "target": {
+      "type": "page",
+      "page": "@portfolio"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Ida Lindqvale Photography photographs people, products and celebrations. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "title": "A library that wanted noise",
+  "slug": "a-library-that-wanted-noise",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Posters that asked people to talk.",
+   "body": "<p><strong>The problem:</strong> everyone under thirty thought it was closed.</p><p><strong>The idea:</strong> “Quiet since forever. Sorry about that.” The reading room got a loud hour each day, and the posters told people when.</p>",
+   "image": "media:planning.webp",
+   "icon": "book-open"
+  }
+ },
+ {
+  "title": "Hitting one target, not nine",
+  "slug": "hitting-one-target-not-nine",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "A tool maker that stopped talking to everybody.",
+   "body": "<p><strong>The problem:</strong> nine audiences, one brochure.</p><p><strong>The idea:</strong> choose the repair workshops, speak their language and leave the rest for later.</p>",
+   "image": "media:strategy.webp",
+   "icon": "target"
+  }
+ },
+ {
+  "title": "Letters from a farm shop",
+  "slug": "letters-from-a-farm-shop",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "A newsletter about mud, weather and potatoes.",
+   "body": "<p><strong>The problem:</strong> no budget and a good story.</p><p><strong>The idea:</strong> one honest letter a week, written by the person who was there.</p>",
+   "image": "media:content.webp",
+   "icon": "mail"
+  }
+ },
+ {
+  "title": "One billboard, one week",
+  "slug": "one-billboard-one-week",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "The smallest big campaign we've made.",
+   "body": "<p><strong>The problem:</strong> a launch with money for one wall.</p><p><strong>The idea:</strong> make the wall the event. It changed every morning, so people came back to look.</p>",
+   "image": "media:campaigns.webp",
+   "icon": "star"
+  }
+ }
+]

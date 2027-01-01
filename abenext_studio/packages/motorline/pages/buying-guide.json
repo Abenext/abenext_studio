@@ -1,0 +1,145 @@
+{
+ "key": "buying-guide",
+ "title": "Buying guide",
+ "route": "/buying-guide",
+ "status": "Included",
+ "seo_description": "Buying guide of the sample business Kestrel Motors.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Kestrel Motors",
+    "cta": {
+     "label": "Ask for a test drive",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Buying guide"
+     }
+    ],
+    "heading": "Buying guide",
+    "lead": "What to check, in the order that saves time.",
+    "image": {
+     "asset": "media:keys.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "When you come to look",
+    "steps": [
+     {
+      "icon": "file-text",
+      "title": "Papers first",
+      "text": "Registration, service book, number of owners."
+     },
+     {
+      "icon": "search",
+      "title": "Walk around",
+      "text": "In daylight. Look along the doors, not at them."
+     },
+     {
+      "icon": "activity",
+      "title": "Listen",
+      "text": "Cold start, radio off."
+     },
+     {
+      "icon": "play",
+      "title": "Drive",
+      "text": "Town, hill, fast road, parking space."
+     }
+    ],
+    "checklist_heading": "Bring",
+    "checklist": [
+     "Your driving licence",
+     "The child seat you use",
+     "A list of questions",
+     "Someone who isn't in love with it"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "New, used or electric?",
+    "questions": [
+     {
+      "question": "When does electric make sense?",
+      "answer": "If you can charge at home or work, and your daily drives are regular. We'll go through your week with you."
+     },
+     {
+      "question": "How old is too old?",
+      "answer": "Care matters more than age. Look at the history before the number."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Drive it before you decide.",
+    "text": "Take the road you drive every day. It tells you more than any brochure.",
+    "primary_cta": {
+     "label": "Ask for a test drive",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Cars",
+     "target": {
+      "type": "page",
+      "page": "@cars"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Kestrel Motors sells new and used cars, and takes time over the handover. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "title": "The lake road",
+  "slug": "the-lake-road",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Eight slow days between mountains and water.",
+   "body": "<p>You drive yourself, we plan the stops: small guesthouses, two boat trips and one day with nothing in it.</p>",
+   "image": "media:lake-road.webp",
+   "category": "Nature",
+   "options": [
+    {
+     "label": "Style",
+     "value": "Self-drive"
+    },
+    {
+     "label": "Season",
+     "value": "Late spring to autumn"
+    },
+    {
+     "label": "Group",
+     "value": "Private"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Old towns by train",
+  "slug": "old-towns-by-train",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Three cities, no airport.",
+   "body": "<p>Walks with people who live there, a cooking evening and a bell tower at sunset.</p>",
+   "image": "media:old-town.webp",
+   "category": "City",
+   "options": [
+    {
+     "label": "Style",
+     "value": "Small group"
+    },
+    {
+     "label": "Season",
+     "value": "Spring and autumn"
+    },
+    {
+     "label": "Pace",
+     "value": "Easy"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Coast of small harbours",
+  "slug": "coast-of-small-harbours",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Swim before breakfast, sail after lunch.",
+   "body": "<p>A house by the beach and a boat for two days. The rest is up to the tide.</p>",
+   "image": "media:coast.webp",
+   "category": "Coast",
+   "options": [
+    {
+     "label": "Style",
+     "value": "One base"
+    },
+    {
+     "label": "Season",
+     "value": "Summer"
+    },
+    {
+     "label": "Group",
+     "value": "Friends and families"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Four nights in the forest",
+  "slug": "four-nights-in-the-forest",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Tents, fire and very dark skies.",
+   "body": "<p>A guide, good boots and no signal. We bring the tents.</p>",
+   "image": "media:forest.webp",
+   "category": "Nature",
+   "options": [
+    {
+     "label": "Style",
+     "value": "Guided walk"
+    },
+    {
+     "label": "Season",
+     "value": "Summer"
+    },
+    {
+     "label": "Pace",
+     "value": "Active"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ }
+]

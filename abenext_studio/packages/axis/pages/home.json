@@ -1,0 +1,197 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Studio Norrby designs homes, public buildings and workplaces.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Studio Norrby",
+    "cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Architecture studio",
+    "heading": "Space shaped by intent.",
+    "lead": "Buildings that take light, weather and daily life seriously.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    },
+    "image": {
+     "asset": "media:model.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 4,
+    "heading": "Selected work",
+    "lead": "Sample projects from the studio.",
+    "link_label": "View project",
+    "more": {
+     "label": "See all projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>A good plan is mostly decisions about what to leave out. We ask where you drink your first coffee, which door the children use and what you'd miss if it were gone.</p><p>Then we draw. By hand first, in model next, and on screen when the idea can stand on its own.</p>",
+    "heading": "We draw less than you'd think, and listen longer.",
+    "eyebrow": "Approach"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-right",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Courtyard house",
+    "heading": "How a model answers questions",
+    "image": {
+     "asset": "media:courtyard.webp"
+    },
+    "points": [
+     {
+      "title": "A roof that reaches out",
+      "text": "Shade at noon, sun in winter.",
+      "x": 50,
+      "y": 16
+     },
+     {
+      "title": "Rooms that face the court",
+      "text": "Each has daylight from two sides.",
+      "x": 22,
+      "y": 52
+     },
+     {
+      "title": "One tree in the middle",
+      "text": "It was there first.",
+      "x": 50,
+      "y": 42
+     },
+     {
+      "title": "A place to sit",
+      "text": "Every building needs one.",
+      "x": 18,
+      "y": 86
+     }
+    ]
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "minimal",
+   "anchor": "features",
+   "props": {
+    "heading": "What the studio does",
+    "items": [
+     {
+      "icon": "house",
+      "title": "Homes",
+      "text": "New houses, conversions and additions."
+     },
+     {
+      "icon": "building",
+      "title": "Workplaces and public buildings",
+      "text": "From a reading room to a town hall."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Early studies",
+      "text": "Sketches and models that test what a site can carry."
+     }
+    ]
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Bring us a site, a sketch or a problem.",
+    "text": "The first conversation is about how you want to live or work there.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Studio Norrby designs homes, public buildings and workplaces. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

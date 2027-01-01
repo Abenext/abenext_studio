@@ -1,0 +1,77 @@
+{
+ "key": "product-detail",
+ "title": "Feature",
+ "route": "/product/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.service",
+ "seo_description": "Feature of the sample business Tidewell.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Tidewell",
+    "cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.detail",
+   "variant": "split",
+   "props": {
+    "back_label": "All product",
+    "back": {
+     "type": "page",
+     "page": "@product"
+    },
+    "show_facts": false
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "See it with your own work in it.",
+    "text": "Bring one messy project to the demo. We'll set it up together.",
+    "primary_cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Product",
+     "target": {
+      "type": "page",
+      "page": "@product"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tidewell is an app that keeps small teams' work in one place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

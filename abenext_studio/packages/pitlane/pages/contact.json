@@ -1,0 +1,84 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Dockside Garage.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Dockside Garage",
+    "cta": {
+     "label": "Book a workshop visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Book a workshop visit",
+    "lead": "Tell us about the car and what you've noticed.",
+    "interests": [
+     {
+      "label": "Service"
+     },
+     {
+      "label": "Repair"
+     },
+     {
+      "label": "Diagnostics"
+     },
+     {
+      "label": "Tyres"
+     },
+     {
+      "label": "Check before a long trip"
+     }
+    ],
+    "button_label": "Book a workshop visit",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Workshop",
+    "questions": [
+     {
+      "label": "Make and model",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Year",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Preferred day",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "message_label": "What does it do, and when?",
+    "success_text": "Thank you. We'll call to confirm the day."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Dockside Garage services and repairs cars of every make. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

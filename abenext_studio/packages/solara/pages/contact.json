@@ -1,0 +1,82 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Villa Almaris.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Villa Almaris",
+    "cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask about your stay",
+    "lead": "Dates, guests and wishes. We'll reply with a room and a price. Nothing is booked until you say yes.",
+    "interests": [
+     {
+      "label": "A room"
+     },
+     {
+      "label": "A celebration"
+     },
+     {
+      "label": "The whole house"
+     },
+     {
+      "label": "A question"
+     }
+    ],
+    "button_label": "Ask about your stay",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Stay",
+    "questions": [
+     {
+      "label": "Arrival",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Departure",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Guests",
+      "kind": "number",
+      "required": false
+     }
+    ],
+    "message_label": "Anything that would make it easier?",
+    "success_text": "Thank you. We'll write back with free rooms. Your stay is booked once we've confirmed it."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Villa Almaris is a small hotel between the garden and the sea. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

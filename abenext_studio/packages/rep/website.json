@@ -1,0 +1,14 @@
+{
+ "website_name": "Ironvale Gym",
+ "company_name": "Ironvale Gym",
+ "tagline": "Move with intention",
+ "contact_email": "hello@ironvale.example",
+ "contact_phone": "+1 555 0125",
+ "address": "Hall 7, Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/ironvale/instagram"
+  }
+ ]
+}

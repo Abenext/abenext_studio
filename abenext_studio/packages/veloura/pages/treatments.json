@@ -1,0 +1,152 @@
+{
+ "key": "treatments",
+ "title": "Treatments",
+ "route": "/treatments",
+ "status": "Included",
+ "seo_description": "Treatments of the sample business Maison Rosewell.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Maison Rosewell",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Treatments"
+     }
+    ],
+    "heading": "Treatments",
+    "lead": "Choose one, or let us suggest two that go well together.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:towels.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "The menu",
+    "name_label": "Treatment",
+    "column_1": "Includes",
+    "column_2": "Time",
+    "column_3": "Price",
+    "rows": [
+     {
+      "icon": "scissors",
+      "name": "Cut and finish",
+      "text": "For every length.",
+      "value_1": "Consultation, wash, cut, blow-dry",
+      "value_2": "Add your time",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "sparkles",
+      "name": "Facial",
+      "text": "Chosen for your skin.",
+      "value_1": "Cleanse, mask, massage",
+      "value_2": "Add your time",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "heart",
+      "name": "Back and shoulders",
+      "text": "For people with desks.",
+      "value_1": "Warm oil, warm towels",
+      "value_2": "Add your time",
+      "value_3": "Add your price"
+     }
+    ],
+    "note": "Sample menu. Add your own treatments and prices."
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "When did you last sit still?",
+    "text": "Pick an afternoon. We'll put the kettle on.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Treatments",
+     "target": {
+      "type": "page",
+      "page": "@treatments"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Maison Rosewell looks after hair, skin and tired shoulders. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

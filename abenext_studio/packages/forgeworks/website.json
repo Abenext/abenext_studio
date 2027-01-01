@@ -1,0 +1,14 @@
+{
+ "website_name": "Ridgeback Building",
+ "company_name": "Ridgeback Building",
+ "tagline": "Built with purpose",
+ "contact_email": "hello@ridgeback.example",
+ "contact_phone": "+1 555 0122",
+ "address": "Yard 4, Example Road, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/ridgeback/linkedin"
+  }
+ ]
+}

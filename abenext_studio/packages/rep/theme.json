@@ -1,0 +1,79 @@
+{
+ "theme_name": "Rep",
+ "colors": {
+  "success": "#86dba6",
+  "success-tint": "#17362a",
+  "warning": "#f2cb7f",
+  "warning-tint": "#3b2d12",
+  "error": "#ffa79e",
+  "error-tint": "#431d1b",
+  "info": "#a3c8f5",
+  "info-tint": "#1b2f47",
+  "brand": "#c9ed5a",
+  "brand-on": "#000000",
+  "action": "#c9ed5a",
+  "action-hover": "#cfef6e",
+  "action-active": "#d5f17e",
+  "action-on": "#000000",
+  "action-disabled": "#3b3c37",
+  "action-disabled-on": "#fff9ef",
+  "ink": "#fff9ef",
+  "ink-muted": "#c8c4bb",
+  "ink-subtle": "#c8c4bb",
+  "ink-inverse": "#ffffff",
+  "link": "#c9ed5a",
+  "link-hover": "#cfef6e",
+  "surface": "#181b17",
+  "surface-alt": "#1d211a",
+  "surface-tint": "#21261e",
+  "surface-dark": "#2d3829",
+  "surface-dark-elevated": "#424c3e",
+  "border": "#42433e",
+  "border-strong": "#706f69",
+  "border-interactive": "#858580",
+  "border-dark": "#777e74",
+  "focus-ring": "#c9ed5a",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    44,
+    82
+   ],
+   "h1": [
+    38,
+    60
+   ],
+   "h2": [
+    30,
+    46
+   ],
+   "h3": [
+    22,
+    28
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

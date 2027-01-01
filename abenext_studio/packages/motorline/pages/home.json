@@ -1,0 +1,214 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Kestrel Motors sells new and used cars, and takes time over the handover.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Kestrel Motors",
+    "cta": {
+     "label": "Ask for a test drive",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "New and used cars",
+    "heading": "Find a car",
+    "lead": "A tidy selection, clear papers and nobody following you around the showroom.",
+    "primary_cta": {
+     "label": "Ask for a test drive",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Cars",
+     "target": {
+      "type": "page",
+      "page": "@cars"
+     }
+    },
+    "accent": "for your journey.",
+    "points": [
+     "Test drives by appointment",
+     "Papers ready to read"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:showroom.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "default",
+    "tilt": false
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 6,
+    "heading": "In the showroom",
+    "eyebrow": "Cars",
+    "lead": "Sample cars. Show your own stock here.",
+    "link_label": "View car",
+    "show_filter": true,
+    "all_label": "All cars",
+    "more": {
+     "label": "See all cars",
+     "target": {
+      "type": "page",
+      "page": "@cars"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Four calm steps",
+    "steps": [
+     {
+      "icon": "search",
+      "title": "Look",
+      "text": "Here or online, as long as you like."
+     },
+     {
+      "icon": "play",
+      "title": "Drive",
+      "text": "Your route, not ours."
+     },
+     {
+      "icon": "file-text",
+      "title": "Read",
+      "text": "The history, the offer and the guarantee, before you sign."
+     },
+     {
+      "icon": "handshake",
+      "title": "Collect",
+      "text": "We explain the buttons and fill the tank."
+     }
+    ],
+    "eyebrow": "How it works"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "clipboard-check",
+      "title": "Checked before sale",
+      "text": "You get the list, including what we found."
+     },
+     {
+      "icon": "refresh-cw",
+      "title": "Your old car",
+      "text": "Bring it along and we'll make an offer."
+     },
+     {
+      "icon": "settings",
+      "title": "Service here",
+      "text": "The same people look after it afterwards."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "People ask us",
+    "questions": [
+     {
+      "question": "Can you hold a car for me?",
+      "answer": "For a short time after a test drive, yes. Ask for the terms."
+     },
+     {
+      "question": "Do you arrange finance?",
+      "answer": "We can put you in touch with a lender. Compare the offer with your bank's."
+     },
+     {
+      "question": "May my own mechanic look at it?",
+      "answer": "Please do. We'll make room in the workshop."
+     }
+    ],
+    "eyebrow": "Questions"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Drive it before you decide.",
+    "text": "Take the road you drive every day. It tells you more than any brochure.",
+    "primary_cta": {
+     "label": "Ask for a test drive",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Cars",
+     "target": {
+      "type": "page",
+      "page": "@cars"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Kestrel Motors sells new and used cars, and takes time over the handover. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

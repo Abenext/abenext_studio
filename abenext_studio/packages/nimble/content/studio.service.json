@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Workflows",
+  "slug": "workflows",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Turn “how we do it” into steps that run themselves.",
+   "body": "<p>Describe a routine once. Tidewell creates the tasks, tells the right people and reminds them kindly.</p><ul><li>Templates for recurring work</li><li>Due dates that move together</li><li>Approvals with one click</li></ul>",
+   "image": "media:workflows.webp",
+   "icon": "workflow"
+  }
+ },
+ {
+  "title": "Collaboration",
+  "slug": "collaboration",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Talk next to the work, not about it in another app.",
+   "body": "<p>Comments, files and decisions stay with the task, so the next person finds the whole story.</p>",
+   "image": "media:collaboration.webp",
+   "icon": "users"
+  }
+ },
+ {
+  "title": "Reporting",
+  "slug": "reporting",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Know how things stand without asking anyone.",
+   "body": "<p>Workload, progress and overdue tasks in charts that update as people work.</p>",
+   "image": "media:reporting.webp",
+   "icon": "chart-line"
+  }
+ },
+ {
+  "title": "On your phone",
+  "slug": "on-your-phone",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "The day's list in your pocket.",
+   "body": "<p>See what's next, add a photo, close a task. It works in the browser.</p>",
+   "image": "media:phone-app.webp",
+   "icon": "smartphone"
+  }
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Service and maintenance",
+  "slug": "service-and-maintenance",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "The regular visit that prevents the expensive one.",
+   "body": "<p>We follow your maker's plan and add a good look around.</p><ul><li>Oil and filters</li><li>Brakes, lights and fluids</li><li>A written list for next time</li></ul>",
+   "image": "media:maintenance.webp",
+   "icon": "settings"
+  }
+ },
+ {
+  "title": "Diagnostics",
+  "slug": "diagnostics",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Warning lights, odd noises and things that only happen on Mondays.",
+   "body": "<p>We read the fault memory, measure and drive. Then we tell you what we know and what we only suspect.</p>",
+   "image": "media:diagnostics.webp",
+   "icon": "activity"
+  }
+ },
+ {
+  "title": "Repairs",
+  "slug": "repairs",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Brakes, clutch, suspension, exhaust, electrics.",
+   "body": "<p>You see the worn part and the price before we start.</p>",
+   "image": "media:repairs.webp",
+   "icon": "hammer"
+  }
+ },
+ {
+  "title": "Tyres and wheels",
+  "slug": "tyres-and-wheels",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Changed, balanced and stored until next season.",
+   "body": "<p>We check depth and age, and tell you which pair should go in front.</p>",
+   "image": "media:lift.webp",
+   "icon": "circle-check"
+  }
+ }
+]

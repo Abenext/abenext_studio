@@ -1,0 +1,214 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Brightstep Academy teaches practical skills online, in short lessons.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Brightstep Academy",
+    "cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Online academy",
+    "heading": "Learn at your own pace.",
+    "lead": "Short lessons, real exercises and someone who answers when you're stuck.",
+    "primary_cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Courses",
+     "target": {
+      "type": "page",
+      "page": "@courses"
+     }
+    },
+    "image": {
+     "asset": "media:course.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 6,
+    "heading": "Pick a first step",
+    "eyebrow": "Courses",
+    "link_label": "View course",
+    "show_filter": true,
+    "all_label": "All levels",
+    "more": {
+     "label": "See all courses",
+     "target": {
+      "type": "page",
+      "page": "@courses"
+     }
+    }
+   },
+   "style": {
+    "columns": "4",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-right",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Learning path",
+    "heading": "How a course is built",
+    "image": {
+     "asset": "media:path.webp"
+    },
+    "points": [
+     {
+      "title": "Foundations",
+      "text": "Words, tools and one small success.",
+      "x": 21,
+      "y": 76
+     },
+     {
+      "title": "Practice",
+      "text": "Exercises with feedback.",
+      "x": 36,
+      "y": 53
+     },
+     {
+      "title": "A detour",
+      "text": "You get stuck. That's in the plan.",
+      "x": 53,
+      "y": 67
+     },
+     {
+      "title": "Your project",
+      "text": "Something you can show.",
+      "x": 82,
+      "y": 27
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "grid",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Learning around a life",
+    "pairs": [
+     {
+      "problem": "No time for two-hour lectures",
+      "outcome": "Lessons fit into a coffee break."
+     },
+     {
+      "problem": "Videos you nod at and forget",
+      "outcome": "Every lesson ends with something to do."
+     },
+     {
+      "problem": "Stuck on a Sunday evening",
+      "outcome": "Ask in the course room. A teacher or classmate replies."
+     },
+     {
+      "problem": "A certificate nobody reads",
+      "outcome": "A finished project you can show."
+     }
+    ],
+    "eyebrow": "Why it works"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you begin",
+    "questions": [
+     {
+      "question": "What do I need?",
+      "answer": "A laptop or tablet, a quiet corner and a notebook."
+     },
+     {
+      "question": "Is there a deadline?",
+      "answer": "Only the one you choose. We help you plan a rhythm."
+     },
+     {
+      "question": "What if it isn't for me?",
+      "answer": "Ask about our terms before you enrol. We'll explain how stopping works."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Not sure where to start?",
+    "text": "Tell us what you can do today and what you'd like to do next. We'll suggest one course, not five.",
+    "primary_cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Courses",
+     "target": {
+      "type": "page",
+      "page": "@courses"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Brightstep Academy teaches practical skills online, in short lessons. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

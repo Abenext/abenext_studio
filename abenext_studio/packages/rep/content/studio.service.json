@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Strength basics",
+  "slug": "strength-basics",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Squat, press, pull. Learned slowly, kept for life.",
+   "body": "<p>Small groups and a coach who watches every set. You write down what you lift and see it grow.</p><ul><li>Technique before weight</li><li>A simple log book</li></ul>",
+   "image": "media:rack.webp",
+   "icon": "zap"
+  }
+ },
+ {
+  "title": "Kettlebell conditioning",
+  "slug": "kettlebell-conditioning",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Short rounds, honest effort, good music.",
+   "body": "<p>Swings, carries and rows in rounds you can scale to the day you've had.</p>",
+   "image": "media:kettlebells.webp",
+   "icon": "flame"
+  }
+ },
+ {
+  "title": "Mobility and mat work",
+  "slug": "mobility-and-mat-work",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Hips, shoulders and the back you sit on all day.",
+   "body": "<p>No jumping, no mirrors. Bring socks if you like.</p>",
+   "image": "media:mats.webp",
+   "icon": "heart"
+  }
+ },
+ {
+  "title": "Personal coaching",
+  "slug": "personal-coaching",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "One goal, one coach, a plan that fits your week.",
+   "body": "<p>We begin with a conversation and a few simple tests, then meet as often as helps.</p>",
+   "image": "media:dumbbells.webp",
+   "icon": "target"
+  }
+ }
+]

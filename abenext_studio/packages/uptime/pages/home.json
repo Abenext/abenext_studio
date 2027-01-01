@@ -1,0 +1,231 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Northgrid IT keeps the computers, networks and data of small companies working.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Northgrid IT",
+    "cta": {
+     "label": "Talk to an engineer",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Managed IT",
+    "heading": "Technology that stays connected.",
+    "lead": "We look after your computers, network and backups, and answer in words you can use.",
+    "primary_cta": {
+     "label": "Talk to an engineer",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:racks.webp"
+    },
+    "image_label": "Sample rack: all systems normal"
+   },
+   "style": {
+    "grid": true,
+    "surface": "default"
+   }
+  },
+  {
+   "key": "services",
+   "component": "features.service-grid",
+   "variant": "highlight-left",
+   "anchor": "services",
+   "props": {
+    "heading": "One team for everything with a plug",
+    "highlight": {
+     "icon": "server",
+     "badge": "Core service",
+     "title": "Managed support",
+     "text": "We watch your systems, update them at night and call you before you'd have called us.",
+     "points": [
+      "One number for every question",
+      "Updates outside working hours",
+      "A monthly report in plain words"
+     ],
+     "link": {
+      "label": "See all services",
+      "target": {
+       "type": "page",
+       "page": "@services"
+      }
+     },
+     "hub": "Your team",
+     "nodes": [
+      "Laptops",
+      "Email",
+      "Network",
+      "Files",
+      "Backups",
+      "Phones"
+     ]
+    },
+    "source": "collection",
+    "collection": "studio.service",
+    "limit": 4,
+    "offset": 1,
+    "link_label": "Read more",
+    "eyebrow": "Services"
+   },
+   "style": {
+    "columns": "2"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "How fast we move",
+    "name_label": "When",
+    "column_1": "What it means",
+    "column_2": "First answer",
+    "column_3": "What happens next",
+    "rows": [
+     {
+      "icon": "circle-alert",
+      "name": "Everything stands still",
+      "text": "The phone is quickest.",
+      "value_1": "Nobody can work",
+      "value_2": "Add your time",
+      "value_3": "An engineer stays on it until it runs"
+     },
+     {
+      "icon": "activity",
+      "name": "One part is down",
+      "text": "Write or call.",
+      "value_1": "A team is slowed",
+      "value_2": "Add your time",
+      "value_3": "A workaround first, then the repair"
+     },
+     {
+      "icon": "message-circle",
+      "name": "A question",
+      "text": "Or a wish.",
+      "value_1": "Nothing is broken",
+      "value_2": "Add your time",
+      "value_3": "Answered, or planned with you"
+     }
+    ],
+    "note": "Sample levels. Replace them with the terms in your contract.",
+    "eyebrow": "Support"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "stack",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Small changes, quiet weeks",
+    "pairs": [
+     {
+      "problem": "Passwords on sticky notes",
+      "outcome": "One vault and a second check at login."
+     },
+     {
+      "problem": "Nobody knows if the backup works",
+      "outcome": "We restore a file every month to find out."
+     },
+     {
+      "problem": "The person who set it up has left",
+      "outcome": "Everything is written down, and the notes are yours."
+     }
+    ],
+    "eyebrow": "What changes"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Companies often ask",
+    "questions": [
+     {
+      "question": "We already have an IT person.",
+      "answer": "Good. We take the night shift, the backups and the questions they'd like a second opinion on."
+     },
+     {
+      "question": "Do you work with our software?",
+      "answer": "We learn it with your supplier, and tell you if something is outside our field."
+     },
+     {
+      "question": "How do we leave, if we want to?",
+      "answer": "With a full handover: passwords, notes and a list of everything you own."
+     }
+    ],
+    "eyebrow": "Questions"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What annoys your team most?",
+    "text": "Start there. We'll look at it, explain it and tell you what it takes to fix it.",
+    "primary_cta": {
+     "label": "Talk to an engineer",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Northgrid IT keeps the computers, networks and data of small companies working. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

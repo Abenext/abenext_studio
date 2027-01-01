@@ -1,0 +1,50 @@
+[
+ {
+  "title": "House around a court",
+  "slug": "house-around-a-court",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Four rooms, one tree and a long roof.",
+   "body": "<p>The clients wanted privacy without a wall to the street. The house turns inward, and the garden became its largest room.</p>",
+   "image": "media:courtyard.webp",
+   "icon": "house"
+  }
+ },
+ {
+  "title": "Pavilion by the water",
+  "slug": "pavilion-by-the-water",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "A roof on slender columns, half open, half sheltered.",
+   "body": "<p>It hosts concerts in summer and stays open all winter. One side is glass, the other warm timber.</p>",
+   "image": "media:pavilion.webp",
+   "icon": "landmark"
+  }
+ },
+ {
+  "title": "Harbour tower",
+  "slug": "harbour-tower",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Fifteen floors, each turned a little to catch the sun.",
+   "body": "<p>A narrow plan gives every flat daylight from two sides. The ground floor belongs to the street.</p>",
+   "image": "media:tower.webp",
+   "icon": "building-2"
+  }
+ },
+ {
+  "title": "Civic model, study two",
+  "slug": "civic-model-study-two",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "A cluster of simple volumes for a library and a stage.",
+   "body": "<p>A study for a town that wasn't sure what it needed. The model made the conversation easier.</p>",
+   "image": "media:model.webp",
+   "icon": "pencil-ruler"
+  }
+ }
+]

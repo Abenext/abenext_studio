@@ -1,0 +1,75 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Brightstep Academy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Brightstep Academy",
+    "cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask about a course",
+    "lead": "Tell us your goal and how much time you have in a week.",
+    "interests": [
+     {
+      "label": "Which course suits me?"
+     },
+     {
+      "label": "Learning with a team"
+     },
+     {
+      "label": "Payment and terms"
+     },
+     {
+      "label": "Technical help"
+     }
+    ],
+    "button_label": "Ask about a course",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Questions",
+    "questions": [
+     {
+      "label": "How much experience do you have?",
+      "kind": "choice",
+      "required": false,
+      "choices": "None yet\nA little\nI use it at work"
+     },
+     {
+      "label": "Hours per week",
+      "kind": "number",
+      "required": false
+     }
+    ]
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Brightstep Academy teaches practical skills online, in short lessons. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

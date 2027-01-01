@@ -1,0 +1,146 @@
+{
+ "key": "support",
+ "title": "Support",
+ "route": "/support",
+ "status": "Included",
+ "seo_description": "Support of the sample business Northgrid IT.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Northgrid IT",
+    "cta": {
+     "label": "Talk to an engineer",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Support"
+     }
+    ],
+    "heading": "Support",
+    "lead": "What to do when something stops working.",
+    "primary_cta": {
+     "label": "Talk to an engineer",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:support-desk.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Before you call",
+    "steps": [
+     {
+      "icon": "refresh-cw",
+      "title": "Restart once",
+      "text": "Only once. If it's the same again, stop there."
+     },
+     {
+      "icon": "camera",
+      "title": "Take a picture",
+      "text": "Of the message on the screen."
+     },
+     {
+      "icon": "users",
+      "title": "Ask next door",
+      "text": "Is it only you, or everyone?"
+     },
+     {
+      "icon": "phone",
+      "title": "Call or write",
+      "text": "Say what you were doing when it happened."
+     }
+    ],
+    "eyebrow": "In this order"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Suspicious email?",
+    "questions": [
+     {
+      "question": "I clicked on a strange link.",
+      "answer": "Disconnect the computer from the network and call us at once. Nobody will be angry."
+     },
+     {
+      "question": "Someone asks for my password on the phone.",
+      "answer": "Hang up. We never ask for it, and neither does your bank."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What annoys your team most?",
+    "text": "Start there. We'll look at it, explain it and tell you what it takes to fix it.",
+    "primary_cta": {
+     "label": "Talk to an engineer",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Northgrid IT keeps the computers, networks and data of small companies working. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

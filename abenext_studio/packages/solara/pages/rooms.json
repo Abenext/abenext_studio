@@ -1,0 +1,134 @@
+{
+ "key": "rooms",
+ "title": "Rooms",
+ "route": "/rooms",
+ "status": "Included",
+ "seo_description": "Rooms of the sample business Villa Almaris.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Villa Almaris",
+    "cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Rooms"
+     }
+    ],
+    "heading": "Rooms",
+    "lead": "Each one faces something worth looking at."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "wide",
+   "props": {
+    "collection": "studio.product",
+    "limit": 12,
+    "link_label": "See the room",
+    "show_filter": false,
+    "all_label": "Everything"
+   },
+   "style": {
+    "columns": "2"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "At a glance",
+    "name_label": "Room",
+    "column_1": "Sleeps",
+    "column_2": "View",
+    "column_3": "Price",
+    "rows": [
+     {
+      "icon": "sun",
+      "name": "Sea room",
+      "text": "First floor.",
+      "value_1": "Two",
+      "value_2": "Water, all of it",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "leaf",
+      "name": "Garden room",
+      "text": "Ground floor.",
+      "value_1": "Two and a child",
+      "value_2": "Herbs and lemon trees",
+      "value_3": "Add your price"
+     }
+    ],
+    "note": "Sample rooms. Add your own rooms and prices."
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "The sea will still be here on Thursday.",
+    "text": "Tell us your dates and who's coming. We'll write back with what's free.",
+    "primary_cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Rooms",
+     "target": {
+      "type": "page",
+      "page": "@rooms"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Villa Almaris is a small hotel between the garden and the sea. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
