@@ -1,0 +1,14 @@
+{
+ "website_name": "Butterwick Bakes",
+ "company_name": "Butterwick Bakes",
+ "tagline": "Good mornings begin here",
+ "contact_email": "hello@butterwick.example",
+ "contact_phone": "+1 555 0165",
+ "address": "22 Example Lane, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/butterwick/instagram"
+  }
+ ]
+}

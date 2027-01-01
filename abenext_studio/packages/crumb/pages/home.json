@@ -1,0 +1,226 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample café and bakery website: fresh bread, pastries and orders to pick up.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Butterwick Bakes",
+    "cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Café and bakery",
+    "heading": "Good mornings",
+    "accent": "begin here.",
+    "lead": "Bread with a proper crust, pastries with too many layers and coffee that waits for no one.",
+    "primary_cta": {
+     "label": "See what we bake",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    },
+    "secondary_cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "points": [
+     "Baked today",
+     "Made by hand"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:croissant.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:coffee.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:sourdough.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "tilt": true,
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "words",
+   "component": "content.ticker",
+   "variant": "band",
+   "props": {
+    "words": [
+     "Warm bread",
+     "Flaky layers",
+     "Strong coffee",
+     "Cinnamon",
+     "Crumbs everywhere"
+    ],
+    "icon": "croissant"
+   }
+  },
+  {
+   "key": "bakes",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "bakes",
+   "props": {
+    "eyebrow": "On the counter",
+    "heading": "Come early for the good ones",
+    "collection": "studio.product",
+    "limit": 6,
+    "show_filter": true,
+    "all_label": "Everything",
+    "link_label": "Tell me more",
+    "more": {
+     "label": "Everything we bake",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    }
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "loaf",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "props": {
+    "eyebrow": "Up close",
+    "heading": "What a slow loaf looks like inside",
+    "image": {
+     "asset": "media:open-loaf.webp"
+    },
+    "points": [
+     {
+      "title": "A dark crust",
+      "text": "Baked a little longer than most, because that's where the flavour is.",
+      "x": 25,
+      "y": 50
+     },
+     {
+      "title": "Big, uneven holes",
+      "text": "The dough rests overnight, so the bubbles have time to grow.",
+      "x": 57,
+      "y": 42
+     },
+     {
+      "title": "A soft, open crumb",
+      "text": "Holds butter. Loses marmalade.",
+      "x": 44,
+      "y": 58
+     }
+    ],
+    "cta": {
+     "label": "See the breads",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    }
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "morning",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "morning",
+   "props": {
+    "eyebrow": "Our mornings",
+    "heading": "Busy before you are",
+    "steps": [
+     {
+      "icon": "moon",
+      "title": "Still dark",
+      "text": "We light the oven and shape the loaves that rested overnight."
+     },
+     {
+      "icon": "flame",
+      "title": "First bake",
+      "text": "Breads go in first, pastries follow."
+     },
+     {
+      "icon": "coffee",
+      "title": "Doors open",
+      "text": "The coffee machine is warm and the window is full."
+     },
+     {
+      "icon": "shopping-bag",
+      "title": "Gone by lunch",
+      "text": "What's left becomes breadcrumbs, or lunch for the bakers."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Save me a warm one.",
+    "text": "Order by the afternoon and pick it up the next morning. We'll write your name on the bag.",
+    "primary_cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See what we bake",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Butterwick Bakes bakes bread and pastries in small batches every morning. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

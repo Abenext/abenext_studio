@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Services",
+   "page": "@services"
+  },
+  {
+   "label": "The working year",
+   "page": "@home",
+   "anchor": "rhythm"
+  },
+  {
+   "label": "Industries",
+   "page": "@industries"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "What we do",
+   "children": [
+    {
+     "label": "Services",
+     "page": "@services"
+    },
+    {
+     "label": "The working year",
+     "page": "@home",
+     "anchor": "rhythm"
+    }
+   ]
+  },
+  {
+   "label": "Who we help",
+   "children": [
+    {
+     "label": "Industries",
+     "page": "@industries"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

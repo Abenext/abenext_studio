@@ -1,0 +1,242 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample dental clinic website: treatments, first visits and appointment requests.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Willowbrook Dental",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-left",
+   "props": {
+    "eyebrow": "Dental care for the whole family",
+    "heading": "More reasons to smile.",
+    "lead": "Gentle check-ups, clear explanations and treatment you agree to before it starts.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See treatments",
+     "target": {
+      "type": "page",
+      "page": "@treatments"
+     }
+    },
+    "image": {
+     "asset": "media:treatment-room.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "promises",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "message-circle",
+      "title": "Explained first",
+      "text": "You see what we see, and we talk before we treat."
+     },
+     {
+      "icon": "receipt-text",
+      "title": "Price before treatment",
+      "text": "You get it in writing and can take it home to think."
+     },
+     {
+      "icon": "heart",
+      "title": "Nervous? Tell us",
+      "text": "We'll go slowly and stop whenever you raise a hand."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "treatments",
+   "component": "features.service-grid",
+   "variant": "highlight-top",
+   "anchor": "treatments",
+   "props": {
+    "eyebrow": "Treatments",
+    "heading": "From a quick check to a brand-new smile",
+    "highlight": {
+     "icon": "sparkles",
+     "badge": "Start here",
+     "title": "Check-up and cleaning",
+     "text": "Most visits begin with this one. We look at teeth, gums and bite, clean what a brush can't reach and tell you if anything needs attention.",
+     "points": [
+      "Good for children and adults",
+      "No treatment without your yes",
+      "A plan only if you need one"
+     ],
+     "link": {
+      "label": "See all treatments",
+      "target": {
+       "type": "page",
+       "page": "@treatments"
+      }
+     }
+    },
+    "source": "collection",
+    "collection": "studio.service",
+    "limit": 3,
+    "offset": 1,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "first-visit",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "first-visit",
+   "props": {
+    "eyebrow": "New here?",
+    "heading": "Your first visit, step by step",
+    "steps": [
+     {
+      "icon": "clipboard-list",
+      "title": "A few questions",
+      "text": "Your health, your medicines and anything that worries you."
+     },
+     {
+      "icon": "search",
+      "title": "A careful look",
+      "text": "Teeth, gums and bite. X-rays only if they're needed."
+     },
+     {
+      "icon": "message-circle",
+      "title": "What we found",
+      "text": "On a screen, in plain words, with time for questions."
+     },
+     {
+      "icon": "calendar-check",
+      "title": "A plan, if you need one",
+      "text": "What's urgent, what can wait and what each step costs."
+     }
+    ],
+    "checklist_heading": "Good to bring",
+    "checklist": [
+     "A list of medicines you take",
+     "Recent X-rays, if you have any",
+     "Your insurance details",
+     "The name of your previous dentist"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "care",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "props": {
+    "heading": "Small things that make it easier",
+    "rows": [
+     {
+      "image": {
+       "asset": "media:reception.webp"
+      },
+      "title": "A welcome, not a waiting room",
+      "text": "We plan enough time for each visit, so you're seen close to the time we agreed."
+     },
+     {
+      "image": {
+       "asset": "media:daily-care.webp"
+      },
+      "title": "Care that carries on at home",
+      "text": "You leave knowing which brush to use, where to spend more time and when to come back."
+     }
+    ]
+   }
+  },
+  {
+   "key": "questions",
+   "component": "content.faq",
+   "variant": "narrow",
+   "props": {
+    "eyebrow": "Questions",
+    "heading": "Good to know",
+    "questions": [
+     {
+      "question": "How often should I come?",
+      "answer": "It depends on your teeth and gums. After your first visit we suggest an interval and explain why."
+     },
+     {
+      "question": "Do you see children?",
+      "answer": "Yes. A first visit can be just a look around and a ride in the chair."
+     },
+     {
+      "question": "I'm in pain. What should I do?",
+      "answer": "Call us instead of using the form, so we can tell you how soon you can be seen. If you have trouble breathing or swallowing, call the emergency number."
+     },
+     {
+      "question": "Can I pay in parts?",
+      "answer": "Ask us when you get your written plan. We'll tell you what's possible."
+     }
+    ],
+    "structured_data": true
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Due for a check-up?",
+    "text": "Tell us which days suit you, and we'll call to agree a time.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Willowbrook Dental looks after teeth of every age. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
