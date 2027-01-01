@@ -1,0 +1,14 @@
+{
+ "website_name": "Bustan Hill Community Centre",
+ "company_name": "Bustan Hill Community Centre",
+ "tagline": "A welcoming space for community",
+ "contact_email": "hello@bustanhill.example",
+ "contact_phone": "+1 555 0172",
+ "address": "12 Example Garden Road, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/bustanhill/facebook"
+  }
+ ]
+}

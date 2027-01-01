@@ -1,0 +1,14 @@
+{
+ "website_name": "Ohm & Away",
+ "company_name": "Ohm & Away",
+ "tagline": "Find technology that fits",
+ "contact_email": "hello@ohmaway.example",
+ "contact_phone": "+1 555 0169",
+ "address": "Unit 5, Example Centre, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/ohmaway/instagram"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "What we bake",
+   "page": "@menu"
+  },
+  {
+   "label": "Our story",
+   "page": "@story"
+  },
+  {
+   "label": "Our mornings",
+   "page": "@home",
+   "anchor": "morning"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Eat",
+   "children": [
+    {
+     "label": "What we bake",
+     "page": "@menu"
+    },
+    {
+     "label": "Order ahead",
+     "page": "@contact"
+    }
+   ]
+  },
+  {
+   "label": "Meet us",
+   "children": [
+    {
+     "label": "Our story",
+     "page": "@story"
+    },
+    {
+     "label": "Our mornings",
+     "page": "@home",
+     "anchor": "morning"
+    }
+   ]
+  }
+ ]
+}

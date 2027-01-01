@@ -1,0 +1,108 @@
+{
+ "key": "products",
+ "title": "Products",
+ "route": "/products",
+ "status": "Included",
+ "seo_description": "Products of the sample business Redfern Press.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Redfern Press",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Products"
+     }
+    ],
+    "heading": "Products",
+    "lead": "Standard formats are quick. Unusual ones are fun.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:samples.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "See formats",
+    "show_filter": true,
+    "all_label": "All products"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Got a file? Send it.",
+    "text": "Got only an idea? Send that. We'll tell you what it needs to become ink on paper.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Redfern Press prints and packs for shops, makers and offices. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

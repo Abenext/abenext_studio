@@ -1,0 +1,79 @@
+{
+ "theme_name": "Sentinel",
+ "colors": {
+  "success": "#86dba6",
+  "success-tint": "#17362a",
+  "warning": "#f2cb7f",
+  "warning-tint": "#3b2d12",
+  "error": "#ffa79e",
+  "error-tint": "#431d1b",
+  "info": "#a3c8f5",
+  "info-tint": "#1b2f47",
+  "brand": "#d6b85e",
+  "brand-on": "#000000",
+  "action": "#d6b85e",
+  "action-hover": "#dbc171",
+  "action-active": "#dfc881",
+  "action-on": "#000000",
+  "action-disabled": "#3a3c3f",
+  "action-disabled-on": "#fff9ef",
+  "ink": "#fff9ef",
+  "ink-muted": "#c7c4bd",
+  "ink-subtle": "#c7c4bd",
+  "ink-inverse": "#ffffff",
+  "link": "#d6b85e",
+  "link-hover": "#dbc171",
+  "surface": "#171b20",
+  "surface-alt": "#1c2026",
+  "surface-tint": "#21262c",
+  "surface-dark": "#2f332a",
+  "surface-dark-elevated": "#44473f",
+  "border": "#414345",
+  "border-strong": "#6f6f6f",
+  "border-interactive": "#858585",
+  "border-dark": "#787a75",
+  "focus-ring": "#d6b85e",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

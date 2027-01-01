@@ -1,0 +1,204 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Solenne & Ash makes and repairs jewellery by hand.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Solenne & Ash",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Jewellery, made by hand",
+    "heading": "Small details, lasting meaning.",
+    "lead": "Rings, necklaces and pearls from a workshop with two benches and good lamps.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    },
+    "image": {
+     "asset": "media:display.webp"
+    }
+   },
+   "style": {
+    "image_shape": "arch",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "In the salon now",
+    "eyebrow": "Collection",
+    "link_label": "Look closer",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See the whole collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "A piece of your own",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Talk",
+      "text": "Who is it for, and what should it say?"
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Draw",
+      "text": "Two or three sketches, with stones to hold."
+     },
+     {
+      "icon": "hammer",
+      "title": "Make",
+      "text": "At our bench. You may come and watch."
+     },
+     {
+      "icon": "gift",
+      "title": "Give",
+      "text": "In a small box, with a note on how to care for it."
+     }
+    ],
+    "eyebrow": "Made to order"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:sketch.webp"
+      },
+      "title": "Drawn by hand",
+      "text": "So you see the piece grow, and can change your mind while it's still a pencil line."
+     },
+     {
+      "image": {
+       "asset": "media:pearls.webp"
+      },
+      "title": "Mended by hand",
+      "text": "Loose stones, thin shanks, tired threads. Bring them in and we'll tell you what's worth doing."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you visit",
+    "questions": [
+     {
+      "question": "Can you use my old gold?",
+      "answer": "Often. We test it first and explain what's possible."
+     },
+     {
+      "question": "How long does a made-to-order piece take?",
+      "answer": "Weeks rather than days. You'll get a date before we begin."
+     },
+     {
+      "question": "Where do your stones come from?",
+      "answer": "Ask about the piece you like. We'll tell you what we know, and show you the papers if there are any."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Bring the ring, or only the idea.",
+    "text": "We'll make coffee, and a first drawing.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Solenne & Ash makes and repairs jewellery by hand. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

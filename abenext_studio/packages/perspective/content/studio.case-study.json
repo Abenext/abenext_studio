@@ -1,0 +1,107 @@
+[
+ {
+  "title": "A bakery with one shop too many",
+  "slug": "a-bakery-with-one-shop-too-many",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "short_title": "Close or keep?",
+   "year": 2026,
+   "summary": "Three shops, one of them quiet. The family wanted to close it.",
+   "icon": "store",
+   "challenge": "<p>Should the quiet shop go, or was something else wrong?</p>",
+   "steps": [
+    {
+     "kind": "Plan",
+     "icon": "search",
+     "title": "Two mornings at the till",
+     "text": "We counted who came in, and who walked past."
+    },
+    {
+     "kind": "Build",
+     "icon": "flask-conical",
+     "title": "New hours for a month",
+     "text": "Open earlier, closed at three."
+    },
+    {
+     "kind": "Launch",
+     "icon": "target",
+     "title": "Keep it, smaller",
+     "text": "The family halved the space and let the rest."
+    }
+   ],
+   "results": "<p>The shop stayed open with a shorter day. Sample story, no real figures.</p>",
+   "cover_image": "media:transformation.webp"
+  }
+ },
+ {
+  "title": "A workshop drowning in small orders",
+  "slug": "a-workshop-drowning-in-small-orders",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "short_title": "Say no to some",
+   "year": 2026,
+   "summary": "Full order books, tired people and no profit.",
+   "icon": "hammer",
+   "challenge": "<p>Which orders were worth doing?</p>",
+   "steps": [
+    {
+     "kind": "Plan",
+     "icon": "chart-column",
+     "title": "Cost per order",
+     "text": "We followed ten orders from call to invoice."
+    },
+    {
+     "kind": "Build",
+     "icon": "flask-conical",
+     "title": "A minimum order",
+     "text": "Tried with new customers first."
+    },
+    {
+     "kind": "Launch",
+     "icon": "target",
+     "title": "Fewer, better orders",
+     "text": "With a friendly list of colleagues for the rest."
+    }
+   ],
+   "results": "<p>Fewer orders, calmer weeks. Sample story, no real figures.</p>",
+   "cover_image": "media:operations.webp"
+  }
+ },
+ {
+  "title": "Two founders, two directions",
+  "slug": "two-founders-two-directions",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "short_title": "Agree on one",
+   "year": 2026,
+   "summary": "One wanted to grow abroad, the other wanted to fix things at home.",
+   "icon": "users",
+   "challenge": "<p>Which step first, and who decides?</p>",
+   "steps": [
+    {
+     "kind": "Plan",
+     "icon": "message-circle",
+     "title": "Separate talks",
+     "text": "Each wrote down the other's best argument."
+    },
+    {
+     "kind": "Build",
+     "icon": "map-pin",
+     "title": "One test market",
+     "text": "Three months, a fixed budget."
+    },
+    {
+     "kind": "Launch",
+     "icon": "handshake",
+     "title": "A shared plan",
+     "text": "With a date to look at it again."
+    }
+   ],
+   "results": "<p>Both directions, one after the other. Sample story, no real figures.</p>",
+   "cover_image": "media:strategy.webp"
+  }
+ }
+]

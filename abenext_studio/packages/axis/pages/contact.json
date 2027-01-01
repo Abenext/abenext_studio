@@ -1,0 +1,77 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Studio Norrby.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Studio Norrby",
+    "cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Discuss a project",
+    "lead": "A few lines about the place and the plan. Sketches and photos are welcome.",
+    "interests": [
+     {
+      "label": "A new house"
+     },
+     {
+      "label": "A conversion or addition"
+     },
+     {
+      "label": "A public or office building"
+     },
+     {
+      "label": "A first study"
+     }
+    ],
+    "button_label": "Discuss a project",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Enquiry",
+    "questions": [
+     {
+      "label": "Where is the site?",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "When would you like to start?",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "ask_files": true,
+    "files_label": "Photos, plans or sketches"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Studio Norrby designs homes, public buildings and workplaces. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

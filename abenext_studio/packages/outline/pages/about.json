@@ -1,0 +1,137 @@
+{
+ "key": "about",
+ "title": "About",
+ "route": "/about",
+ "status": "Included",
+ "seo_description": "About of the sample business Mika Solberg.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Mika Solberg",
+    "cta": {
+     "label": "Start a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "About"
+     }
+    ],
+    "heading": "About",
+    "lead": "Designer, early riser, collector of bad signage.",
+    "primary_cta": {
+     "label": "Start a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:desk.webp"
+    }
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>I began by redrawing the menu of a café because I couldn't read it. They kept it, and told the bakery. I've been doing this ever since.</p><p>Away from the desk I print posters, repair bicycles badly and walk a lot.</p>",
+    "heading": "The short version",
+    "eyebrow": "Hello"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "How we'd work",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Talk",
+      "text": "You tell me the problem. I ask why, several times."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Sketch",
+      "text": "Three rough ideas. No polish yet."
+     },
+     {
+      "icon": "refresh-cw",
+      "title": "Refine",
+      "text": "One of them gets good."
+     },
+     {
+      "icon": "rocket",
+      "title": "Hand over",
+      "text": "Files, rules and a walk-through."
+     }
+    ],
+    "eyebrow": "Process"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Got something half-finished?",
+    "text": "Good. That's where I like to come in.",
+    "primary_cta": {
+     "label": "Start a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Mika Solberg designs brands, websites and the odd poster. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

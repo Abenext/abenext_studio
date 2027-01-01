@@ -1,0 +1,122 @@
+[
+ {
+  "title": "Fine rib jersey",
+  "slug": "fine-rib-jersey",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Stretchy, smooth and close to the skin.",
+   "body": "<p>Knitted from long fibres, so it pills less. Our choice for T-shirts people sleep in.</p>",
+   "image": "media:rolls.webp",
+   "category": "Knits",
+   "options": [
+    {
+     "label": "Composition",
+     "value": "Add your fibre content"
+    },
+    {
+     "label": "Weight",
+     "value": "Add your weight"
+    },
+    {
+     "label": "Use",
+     "value": "T-shirts, underwear"
+    },
+    {
+     "label": "Care",
+     "value": "Gentle wash"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Yarn-dyed stripe",
+  "slug": "yarn-dyed-stripe",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Crisp stripes that don't fade at the seams.",
+   "body": "<p>The yarn is coloured before weaving. Stripe width and colours can be changed from a set quantity.</p>",
+   "image": "media:swatches.webp",
+   "category": "Wovens",
+   "options": [
+    {
+     "label": "Composition",
+     "value": "Add your fibre content"
+    },
+    {
+     "label": "Weight",
+     "value": "Add your weight"
+    },
+    {
+     "label": "Use",
+     "value": "Shirts, aprons"
+    },
+    {
+     "label": "Care",
+     "value": "Normal wash"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Everyday T-shirt blank",
+  "slug": "everyday-t-shirt-blank",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "A plain shirt with good shoulders.",
+   "body": "<p>Cut, sewn and washed here. Order it blank or with your label.</p>",
+   "image": "media:garments.webp",
+   "category": "Garments",
+   "options": [
+    {
+     "label": "Fabric",
+     "value": "Fine rib jersey"
+    },
+    {
+     "label": "Sizes",
+     "value": "Add your sizes"
+    },
+    {
+     "label": "Labels",
+     "value": "Yours or none"
+    },
+    {
+     "label": "Packing",
+     "value": "Single or bundled"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Brushed check",
+  "slug": "brushed-check",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "The blanket-shirt feeling, by the roll.",
+   "body": "<p>Brushed twice on the inside. We recommend one wash before cutting.</p>",
+   "image": "media:sewing.webp",
+   "category": "Wovens",
+   "options": [
+    {
+     "label": "Composition",
+     "value": "Add your fibre content"
+    },
+    {
+     "label": "Weight",
+     "value": "Add your weight"
+    },
+    {
+     "label": "Use",
+     "value": "Overshirts, lining"
+    },
+    {
+     "label": "Care",
+     "value": "Wash cool"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,151 @@
+{
+ "key": "pet-guide",
+ "title": "Pet guide",
+ "route": "/pet-guide",
+ "status": "Included",
+ "seo_description": "Pet guide of the sample business Burrow & Paw Vets.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Burrow & Paw Vets",
+    "cta": {
+     "label": "Request a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Pet guide"
+     }
+    ],
+    "heading": "Pet guide",
+    "lead": "Short answers for long evenings.",
+    "image": {
+     "asset": "media:at-home.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "A new friend moves in",
+    "steps": [
+     {
+      "icon": "house",
+      "title": "A quiet corner",
+      "text": "One room first. The house can wait."
+     },
+     {
+      "icon": "calendar-check",
+      "title": "First check",
+      "text": "In the first weeks, with any papers you have."
+     },
+     {
+      "icon": "shield-check",
+      "title": "Protection",
+      "text": "We plan vaccinations and parasite control."
+     },
+     {
+      "icon": "heart",
+      "title": "Patience",
+      "text": "Most of it is patience."
+     }
+    ],
+    "checklist_heading": "For the first visit",
+    "checklist": [
+     "Vaccination card",
+     "What they eat, and how much",
+     "Questions on a note",
+     "A favourite blanket"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "When to call us",
+    "questions": [
+     {
+      "question": "They aren't eating.",
+      "answer": "Call if it lasts more than a day, and sooner for young, old or small animals."
+     },
+     {
+      "question": "They ate something they shouldn't have.",
+      "answer": "Call at once and keep the packaging. Some human foods and medicines are dangerous for animals."
+     },
+     {
+      "question": "A lump, a limp or a change in mood.",
+      "answer": "Make an appointment. A short film on your phone helps us."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Who are we going to meet?",
+    "text": "Tell us the name, the species and the favourite treat.",
+    "primary_cta": {
+     "label": "Request a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Burrow & Paw Vets looks after cats, dogs and everything that fits in a basket. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

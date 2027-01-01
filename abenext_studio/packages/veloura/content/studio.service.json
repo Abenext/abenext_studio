@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Cut, colour and care",
+  "slug": "cut-colour-and-care",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "From a small trim to a new you.",
+   "body": "<p>We look at how your hair falls, how much time you give it in the morning and what you'd like to see in the mirror.</p>",
+   "image": "media:hair.webp",
+   "icon": "scissors"
+  }
+ },
+ {
+  "title": "Facials",
+  "slug": "facials",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Clean, calm and a little glowing.",
+   "body": "<p>We choose products after looking at your skin, and write down their names if you ask.</p>",
+   "image": "media:skin.webp",
+   "icon": "sparkles"
+  }
+ },
+ {
+  "title": "Massage and rest",
+  "slug": "massage-and-rest",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Warm towels, warm oil, no small talk unless you start it.",
+   "body": "<p>For shoulders that live near your ears. Please tell us about injuries, pregnancy or health conditions first.</p>",
+   "image": "media:towels.webp",
+   "icon": "heart"
+  }
+ }
+]

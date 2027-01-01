@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Worship",
+  "slug": "worship",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Daily prayers, Friday prayer and quiet hours.",
+   "body": "<p>The hall is open between the prayers for anyone who needs silence. Please switch phones off at the door.</p>",
+   "image": "media:worship.webp",
+   "icon": "moon"
+  }
+ },
+ {
+  "title": "Learning",
+  "slug": "learning",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Reading, language and questions of every kind.",
+   "body": "<p>Small groups for children and adults. Beginners are welcome all year.</p><ul><li>Reading circles</li><li>Arabic for beginners</li><li>Homework help</li></ul>",
+   "image": "media:learning.webp",
+   "icon": "book-open"
+  }
+ },
+ {
+  "title": "Community evenings",
+  "slug": "community-evenings",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Tea, food and conversation across generations.",
+   "body": "<p>Once a week the tables come out. Elders tell stories, children spill juice, and everyone helps to tidy up.</p>",
+   "image": "media:community.webp",
+   "icon": "users"
+  }
+ },
+ {
+  "title": "Ramadan and holidays",
+  "slug": "ramadan-and-holidays",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Shared meals, late lights and open doors.",
+   "body": "<p>We publish the programme before the month begins. Volunteers are needed for cooking and cleaning.</p>",
+   "image": "media:night.webp",
+   "icon": "star"
+  }
+ }
+]

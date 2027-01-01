@@ -1,0 +1,211 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: The Longtable Project brings neighbours together around food, learning and a garden.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "The Longtable Project",
+    "cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "A neighbourhood charity",
+    "heading": "Small acts,",
+    "lead": "We share meals, lessons and a garden with anyone who walks in.",
+    "primary_cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Programmes",
+     "target": {
+      "type": "page",
+      "page": "@programmes"
+     }
+    },
+    "accent": "shared purpose.",
+    "points": [
+     "Open to everyone",
+     "Run by volunteers"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:sorting.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:garden.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:learning.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint",
+    "tilt": true
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "What we do together",
+    "eyebrow": "Programmes",
+    "link_label": "Read more",
+    "more": {
+     "label": "See every programme",
+     "target": {
+      "type": "page",
+      "page": "@programmes"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "panels",
+   "component": "content.two-panels",
+   "variant": "light-dark",
+   "anchor": "panels",
+   "props": {
+    "heading": "Two good ways to help",
+    "panels": [
+     {
+      "eyebrow": "Give time",
+      "heading": "Volunteer for an hour or a year",
+      "text": "Cook, teach, dig, drive or answer the phone. We'll show you how.",
+      "cta": {
+       "label": "See what's needed",
+       "target": {
+        "type": "page",
+        "page": "@get-involved"
+       }
+      }
+     },
+     {
+      "eyebrow": "Give things or money",
+      "heading": "Ask what helps most",
+      "text": "Food that keeps, garden tools, or a donation. We'll tell you what it will be used for.",
+      "cta": {
+       "label": "Write to us",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>Someone cooked too much soup and put a sign outside. The next week there were two pots and a guitar. We've kept the table, and the rule: nobody eats alone unless they want to.</p>",
+    "heading": "It began with one long table.",
+    "eyebrow": "Our story"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Fair questions",
+    "questions": [
+     {
+      "question": "Where does the money go?",
+      "answer": "Write to us and we'll send you the latest yearly report. It's short."
+     },
+     {
+      "question": "Do I have to be religious, or local, or good at something?",
+      "answer": "No, no and no."
+     },
+     {
+      "question": "Can my company help?",
+      "answer": "Yes. Bring a team for a day, or ask us what we can't afford ourselves."
+     }
+    ],
+    "eyebrow": "Questions"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "An hour is enough to begin.",
+    "text": "Tell us what you enjoy doing. We'll find a table, a bed of beans or a reader for you.",
+    "primary_cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Programmes",
+     "target": {
+      "type": "page",
+      "page": "@programmes"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "The Longtable Project brings neighbours together around food, learning and a garden. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

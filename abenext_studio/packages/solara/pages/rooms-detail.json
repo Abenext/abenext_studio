@@ -1,0 +1,88 @@
+{
+ "key": "rooms-detail",
+ "title": "Room",
+ "route": "/rooms/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.product",
+ "seo_description": "Room of the sample business Villa Almaris.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Villa Almaris",
+    "cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.product-detail",
+   "variant": "pictures-left",
+   "props": {
+    "back_label": "All rooms",
+    "back": {
+     "type": "page",
+     "page": "@rooms"
+    },
+    "cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "options_heading": "The room",
+    "others_heading": "Other rooms",
+    "others": 3,
+    "collection": "studio.product",
+    "note": "Ask for your dates. We reply with availability and price."
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "The sea will still be here on Thursday.",
+    "text": "Tell us your dates and who's coming. We'll write back with what's free.",
+    "primary_cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Rooms",
+     "target": {
+      "type": "page",
+      "page": "@rooms"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Villa Almaris is a small hotel between the garden and the sea. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

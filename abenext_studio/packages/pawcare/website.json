@@ -1,0 +1,14 @@
+{
+ "website_name": "Burrow & Paw Vets",
+ "company_name": "Burrow & Paw Vets",
+ "tagline": "Care for every companion",
+ "contact_email": "hello@burrowpaw.example",
+ "contact_phone": "+1 555 0163",
+ "address": "6 Example Meadow, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/burrowpaw/instagram"
+  }
+ ]
+}

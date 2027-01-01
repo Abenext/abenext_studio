@@ -1,0 +1,14 @@
+{
+ "website_name": "Swiftfinch Couriers",
+ "company_name": "Swiftfinch Couriers",
+ "tagline": "From here to there",
+ "contact_email": "hello@swiftfinch.example",
+ "contact_phone": "+1 555 0177",
+ "address": "Depot 3, Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/swiftfinch/facebook"
+  }
+ ]
+}

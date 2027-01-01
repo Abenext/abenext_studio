@@ -1,0 +1,70 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Holm & Varga.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Holm & Varga",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Book a consultation",
+    "lead": "Tell us the decision you're facing. Please leave out confidential figures for now.",
+    "interests": [
+     {
+      "label": "Strategy"
+     },
+     {
+      "label": "Operations"
+     },
+     {
+      "label": "Transformation"
+     },
+     {
+      "label": "Not sure yet"
+     }
+    ],
+    "button_label": "Book a consultation",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "First talk",
+    "questions": [
+     {
+      "label": "When do you have to decide?",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "message_label": "The question in one or two sentences"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Holm & Varga advises companies that have come to a fork in the road. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

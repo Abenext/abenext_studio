@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Piano",
+  "slug": "piano",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Eighty-eight keys, and you only need five to begin.",
+   "body": "<p>From the first tune to the pieces you've always wanted to play. We have an instrument for you to practise on.</p>",
+   "image": "media:piano.webp",
+   "icon": "star"
+  }
+ },
+ {
+  "title": "Strings",
+  "slug": "strings",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Guitar and violin, for patient ears.",
+   "body": "<p>We begin with a song on day one. Instruments can be borrowed in every size.</p>",
+   "image": "media:music.webp",
+   "icon": "sparkles"
+  }
+ },
+ {
+  "title": "Painting and drawing",
+  "slug": "painting-and-drawing",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Look longer, then make a mark.",
+   "body": "<p>Pencil, ink, watercolour and oil. Each term has a theme, and you may ignore it.</p>",
+   "image": "media:visual-art.webp",
+   "icon": "palette"
+  }
+ },
+ {
+  "title": "Workshops",
+  "slug": "workshops",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Clay, print and paper, for a whole Saturday.",
+   "body": "<p>You arrive with clean hands and leave with something you made. Lunch is included in the mess.</p>",
+   "image": "media:workshops.webp",
+   "icon": "hammer"
+  }
+ }
+]

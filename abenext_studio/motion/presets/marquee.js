@@ -9,6 +9,11 @@ StudioMotion.register("marquee", {
 		}
 		var track = document.createElement("div");
 		track.className = "stu-mq-track";
+		/* The track sits between a list and its items: say so, or screen readers lose the list. */
+		if (el.matches("ul, ol")) {
+			track.setAttribute("role", "list");
+			el.setAttribute("role", "group");
+		}
 		items.forEach(function (item) {
 			track.appendChild(item);
 		});

@@ -1,0 +1,30 @@
+{
+ "counter.webp": {
+  "alt": "Laptop, headphones, phone and speaker on a counter",
+  "title": "Laptop, headphones, phone and speaker on a counter"
+ },
+ "laptop.webp": {
+  "alt": "Laptop with a colourful screen",
+  "title": "Laptop with a colourful screen"
+ },
+ "headphones.webp": {
+  "alt": "Blue over-ear headphones",
+  "title": "Blue over-ear headphones"
+ },
+ "speaker.webp": {
+  "alt": "Dark shelf speaker",
+  "title": "Dark shelf speaker"
+ },
+ "router.webp": {
+  "alt": "White router with two antennas",
+  "title": "White router with two antennas"
+ },
+ "watch.webp": {
+  "alt": "Smart watch with a blue screen",
+  "title": "Smart watch with a blue screen"
+ },
+ "home-camera.webp": {
+  "alt": "Small white indoor camera",
+  "title": "Small white indoor camera"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "website_name": "Cornerfield Market",
+ "company_name": "Cornerfield Market",
+ "tagline": "Everyday essentials, together",
+ "contact_email": "hello@cornerfield.example",
+ "contact_phone": "+1 555 0168",
+ "address": "44 Example Market Street, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/cornerfield/facebook"
+  }
+ ]
+}

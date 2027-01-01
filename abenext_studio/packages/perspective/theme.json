@@ -1,0 +1,71 @@
+{
+ "theme_name": "Perspective",
+ "colors": {
+  "brand": "#3f526a",
+  "brand-on": "#ffffff",
+  "action": "#3f526a",
+  "action-hover": "#37485d",
+  "action-active": "#314053",
+  "action-on": "#ffffff",
+  "action-disabled": "#d6d6d2",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535754",
+  "ink-subtle": "#535754",
+  "ink-inverse": "#ffffff",
+  "link": "#3f526a",
+  "link-hover": "#37485d",
+  "surface": "#f6f5f1",
+  "surface-alt": "#f1f1ee",
+  "surface-tint": "#ebeceb",
+  "surface-dark": "#20292b",
+  "surface-dark-elevated": "#363e40",
+  "border": "#cfd0cc",
+  "border-strong": "#a5a6a3",
+  "border-interactive": "#6b6c6a",
+  "border-dark": "#6e7475",
+  "focus-ring": "#3f526a",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    42,
+    76
+   ],
+   "h1": [
+    36,
+    58
+   ],
+   "h2": [
+    28,
+    44
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    17,
+    18
+   ]
+  }
+ }
+}

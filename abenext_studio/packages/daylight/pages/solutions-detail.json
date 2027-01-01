@@ -1,0 +1,77 @@
+{
+ "key": "solutions-detail",
+ "title": "Solution",
+ "route": "/solutions/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.service",
+ "seo_description": "Solution of the sample business Sunfield Energy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunfield Energy",
+    "cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.detail",
+   "variant": "split",
+   "props": {
+    "back_label": "All solutions",
+    "back": {
+     "type": "page",
+     "page": "@solutions"
+    },
+    "show_facts": false
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Is your roof any good for it?",
+    "text": "Send us the address and a photo. We'll tell you honestly.",
+    "primary_cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Solutions",
+     "target": {
+      "type": "page",
+      "page": "@solutions"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunfield Energy plans and installs solar power for homes and businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

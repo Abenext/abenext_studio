@@ -1,0 +1,107 @@
+{
+ "key": "programmes",
+ "title": "Programmes",
+ "route": "/programmes",
+ "status": "Included",
+ "seo_description": "Programmes of the sample business The Longtable Project.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "The Longtable Project",
+    "cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Programmes"
+     }
+    ],
+    "heading": "Programmes",
+    "lead": "Each has someone who knows your name and a pot of tea.",
+    "primary_cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:food.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "An hour is enough to begin.",
+    "text": "Tell us what you enjoy doing. We'll find a table, a bed of beans or a reader for you.",
+    "primary_cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Programmes",
+     "target": {
+      "type": "page",
+      "page": "@programmes"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "The Longtable Project brings neighbours together around food, learning and a garden. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

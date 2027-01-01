@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Living room with low sun",
+  "slug": "living-room-with-low-sun",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Sand, clay and one dark picture.",
+   "body": "<p>The family wanted fewer things and more light. We kept the sofa, changed its cover and turned the room towards the window.</p>",
+   "image": "media:living.webp",
+   "icon": "house"
+  }
+ },
+ {
+  "title": "Dining room for eight",
+  "slug": "dining-room-for-eight",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Three lamps, a long table and chairs that don't match too well.",
+   "body": "<p>The lamps hang lower than usual, so conversations stay at the table.</p>",
+   "image": "media:dining.webp",
+   "icon": "utensils"
+  }
+ },
+ {
+  "title": "Bedroom in warm grey",
+  "slug": "bedroom-in-warm-grey",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Dark timber, soft linen and no overhead light.",
+   "body": "<p>Every switch can be reached from bed. That was the whole brief.</p>",
+   "image": "media:bedroom.webp",
+   "icon": "moon"
+  }
+ },
+ {
+  "title": "Kitchen with hand-made tiles",
+  "slug": "kitchen-with-hand-made-tiles",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Walnut fronts, brass and a shelf for the cups you use.",
+   "body": "<p>We kept the layout and replaced what hands touch: fronts, handles and tap.</p>",
+   "image": "media:kitchen.webp",
+   "icon": "flame"
+  }
+ }
+]

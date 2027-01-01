@@ -1,0 +1,222 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Cedar Hill School is a small school for children from nursery to the end of primary.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cedar Hill School",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Nursery and primary school",
+    "heading": "A place to grow",
+    "lead": "Small classes, patient teachers and a garden that gets muddy on purpose.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Learning",
+     "target": {
+      "type": "page",
+      "page": "@learning"
+     }
+    },
+    "accent": "and learn.",
+    "points": [
+     "Small classes",
+     "Open mornings"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:classroom.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:primary.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:activities.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint",
+    "tilt": true
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "smile",
+      "title": "Known by name",
+      "text": "Every adult here knows every child."
+     },
+     {
+      "icon": "book-open",
+      "title": "Strong basics",
+      "text": "Reading, writing and numbers, every day."
+     },
+     {
+      "icon": "sun",
+      "title": "Outside daily",
+      "text": "In boots when needed."
+     }
+    ]
+   },
+   "style": {
+    "surface": "default"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "One school, three stages",
+    "eyebrow": "Learning",
+    "link_label": "Read more",
+    "more": {
+     "label": "See every stage",
+     "target": {
+      "type": "page",
+      "page": "@learning"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "A day at Cedar Hill",
+    "steps": [
+     {
+      "icon": "sun",
+      "title": "Arrival",
+      "text": "Coats on hooks, a handshake, a quiet start with a book."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Morning lessons",
+      "text": "The thinking subjects, while heads are fresh."
+     },
+     {
+      "icon": "utensils",
+      "title": "Lunch and play",
+      "text": "Together at long tables, then out."
+     },
+     {
+      "icon": "palette",
+      "title": "Afternoon",
+      "text": "Art, music, science and the garden."
+     }
+    ],
+    "eyebrow": "The day"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Parents often ask",
+    "questions": [
+     {
+      "question": "How big are the classes?",
+      "answer": "Small enough for the teacher to hear every child read. Ask us for this year's numbers."
+     },
+     {
+      "question": "Is there care after lessons?",
+      "answer": "Yes, with homework time and games. Places are limited."
+     },
+     {
+      "question": "What if my child needs extra help?",
+      "answer": "Tell us early. We'll talk about what we can offer and what we can't."
+     }
+    ],
+    "eyebrow": "Questions"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Come and see an ordinary morning.",
+    "text": "The best way to choose a school is to hear it. Visits are in small groups.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Learning",
+     "target": {
+      "type": "page",
+      "page": "@learning"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cedar Hill School is a small school for children from nursery to the end of primary. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

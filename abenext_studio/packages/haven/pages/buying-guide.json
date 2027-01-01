@@ -1,0 +1,145 @@
+{
+ "key": "buying-guide",
+ "title": "Buying guide",
+ "route": "/buying-guide",
+ "status": "Included",
+ "seo_description": "Buying guide of the sample business Alder & Finch.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Alder & Finch",
+    "cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Buying guide"
+     }
+    ],
+    "heading": "Buying guide",
+    "lead": "The order to do things in, and the questions that save money.",
+    "image": {
+     "asset": "media:living-room.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Before you make an offer",
+    "steps": [
+     {
+      "icon": "calculator",
+      "title": "Set the real budget",
+      "text": "Count taxes, fees, moving and the first repairs."
+     },
+     {
+      "icon": "search",
+      "title": "Look twice",
+      "text": "Once for the heart, once for the roof, windows and water pressure."
+     },
+     {
+      "icon": "file-check",
+      "title": "Check the papers",
+      "text": "Ownership, boundaries, permissions and running costs."
+     },
+     {
+      "icon": "message-circle",
+      "title": "Ask the neighbours",
+      "text": "Five minutes at the gate can tell you more than a brochure."
+     }
+    ],
+    "checklist_heading": "Take with you",
+    "checklist": [
+     "A tape measure",
+     "Your furniture sizes",
+     "A phone for pictures",
+     "A list of questions"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Buying, answered",
+    "questions": [
+     {
+      "question": "What is a survey, and do I need one?",
+      "answer": "An independent check of the building's condition. For older homes it's usually money well spent."
+     },
+     {
+      "question": "How long does buying take?",
+      "answer": "It varies with the papers and the people involved. We'll give you a realistic timeline for your case."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Found one you like?",
+    "text": "Tell us which property and when you're free. We'll open the door.",
+    "primary_cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Properties",
+     "target": {
+      "type": "page",
+      "page": "@properties"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Alder & Finch helps people buy, sell and let homes and business space. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

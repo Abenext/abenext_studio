@@ -1,0 +1,167 @@
+{
+ "key": "service-guide",
+ "title": "Service guide",
+ "route": "/service-guide",
+ "status": "Included",
+ "seo_description": "Service guide of the sample business Pipe & Ampere.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Pipe & Ampere",
+    "cta": {
+     "label": "Request service",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Service guide"
+     }
+    ],
+    "heading": "Service guide",
+    "lead": "What you can do safely, and when to put the screwdriver down.",
+    "primary_cta": {
+     "label": "Request service",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "shield-check",
+     "title": "Leave to us",
+     "points": [
+      "Anything behind a wall",
+      "Fuse boxes and new circuits",
+      "Gas appliances",
+      "Hot water tanks"
+     ]
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "When something leaks",
+    "steps": [
+     {
+      "icon": "lock",
+      "title": "Close the valve",
+      "text": "Usually near the meter. Try it once while all is well."
+     },
+     {
+      "icon": "camera",
+      "title": "Take a photo",
+      "text": "Of the leak and the part's label."
+     },
+     {
+      "icon": "package",
+      "title": "Save the floor",
+      "text": "Bucket, towels, and move what can't get wet."
+     },
+     {
+      "icon": "phone",
+      "title": "Call",
+      "text": "Tell us what you've already done."
+     }
+    ],
+    "checklist_heading": "Know where it is",
+    "checklist": [
+     "Main water valve",
+     "Fuse box",
+     "Heating switch",
+     "This phone number"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "A calmer house, once a year",
+    "items": [
+     {
+      "icon": "droplet",
+      "title": "Open and close the valves",
+      "text": "So they still move when it matters."
+     },
+     {
+      "icon": "zap",
+      "title": "Press the test button",
+      "text": "On the safety switch in the fuse box. It should trip."
+     },
+     {
+      "icon": "bell",
+      "title": "Test smoke alarms",
+      "text": "And change the batteries together."
+     }
+    ],
+    "eyebrow": "Maintenance"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Dripping, flickering or just annoying?",
+    "text": "Send a photo. We'll tell you if it's a job for today or for next week.",
+    "primary_cta": {
+     "label": "Request service",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Pipe & Ampere repairs pipes, cables and the things between them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

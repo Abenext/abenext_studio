@@ -1,0 +1,202 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Ladybird Lane looks after children from their first steps to school.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ladybird Lane",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Daycare and nursery",
+    "heading": "Little discoveries every day.",
+    "lead": "Paint on sleeves, sand in pockets and someone with a lap when it's all too much.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    },
+    "image": {
+     "asset": "media:playroom.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "heart",
+      "title": "Small groups",
+      "text": "And the same arms to run to."
+     },
+     {
+      "icon": "sun",
+      "title": "Outside every day",
+      "text": "There's no wrong weather, only wrong boots."
+     },
+     {
+      "icon": "utensils",
+      "title": "Fresh lunch",
+      "text": "Even the peas get a chance."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "What did you do today?",
+    "eyebrow": "Activities",
+    "lead": "“Nothing.” Here's what they mean by that.",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "The rhythm of a day",
+    "steps": [
+     {
+      "icon": "sun",
+      "title": "Morning",
+      "text": "Arrive, hang up the jacket, wave at the window."
+     },
+     {
+      "icon": "palette",
+      "title": "Play and make",
+      "text": "In small groups, inside and out."
+     },
+     {
+      "icon": "utensils",
+      "title": "Lunch and rest",
+      "text": "Soup, a story, a nap or a quiet corner."
+     },
+     {
+      "icon": "star",
+      "title": "Afternoon",
+      "text": "Snack, garden, and pick-up with news."
+     }
+    ],
+    "eyebrow": "Our day"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Parents ask",
+    "questions": [
+     {
+      "question": "How does settling in work?",
+      "answer": "Slowly. You stay at first, then for a shorter time each day. Your child sets the pace."
+     },
+     {
+      "question": "What if my child is ill?",
+      "answer": "Children with a fever stay at home. We'll give you our simple list."
+     },
+     {
+      "question": "My child has an allergy.",
+      "answer": "Tell us at the first meeting, and we'll make a plan with you and the kitchen."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Come and crouch down with us.",
+    "text": "The best view of our playroom is from seventy centimetres up.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ladybird Lane looks after children from their first steps to school. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

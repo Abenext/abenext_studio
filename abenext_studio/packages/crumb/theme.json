@@ -1,0 +1,71 @@
+{
+ "theme_name": "Crumb",
+ "colors": {
+  "brand": "#87412e",
+  "brand-on": "#ffffff",
+  "action": "#87412e",
+  "action-hover": "#773928",
+  "action-active": "#693324",
+  "action-on": "#ffffff",
+  "action-disabled": "#ded8ce",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#565853",
+  "ink-subtle": "#565853",
+  "ink-inverse": "#ffffff",
+  "link": "#87412e",
+  "link-hover": "#773928",
+  "surface": "#fff8ec",
+  "surface-alt": "#fcf2e4",
+  "surface-tint": "#f9ecdc",
+  "surface-dark": "#272725",
+  "surface-dark-elevated": "#3d3d3b",
+  "border": "#d7d2c8",
+  "border-strong": "#aaa8a0",
+  "border-interactive": "#6f6d68",
+  "border-dark": "#737371",
+  "focus-ring": "#87412e",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 8,
+   "md": 16,
+   "lg": 32,
+   "xl": 48,
+   "2xl": 64
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Fraunces', Georgia, 'Times New Roman', serif",
+   "body": "'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    42,
+    74
+   ],
+   "h1": [
+    36,
+    56
+   ],
+   "h2": [
+    30,
+    44
+   ],
+   "h3": [
+    22,
+    28
+   ],
+   "h4": [
+    19,
+    23
+   ],
+   "body": [
+    16,
+    18
+   ]
+  }
+ }
+}

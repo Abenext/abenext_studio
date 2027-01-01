@@ -1,0 +1,209 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample law firm website: legal guidance for business and personal decisions.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Hartwell Merrin",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Legal chambers",
+    "heading": "Clarity in complex matters.",
+    "lead": "Considered legal guidance for business and personal decisions, in language you can act on.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore practice areas",
+     "target": {
+      "type": "page",
+      "page": "@practice-areas"
+     }
+    },
+    "image": {
+     "asset": "media:chambers.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "practice",
+   "component": "collection.cards",
+   "variant": "icons",
+   "anchor": "practice",
+   "props": {
+    "eyebrow": "Practice areas",
+    "heading": "Where we can help",
+    "lead": "Six areas, one way of working: understand first, then advise.",
+    "collection": "studio.service",
+    "limit": 6,
+    "link_label": "Read more"
+   },
+   "style": {
+    "surface": "default",
+    "columns": "3"
+   }
+  },
+  {
+   "key": "principles",
+   "component": "content.split-list",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Working with us",
+    "heading": "Good advice should leave you calmer than it found you",
+    "lead": "How every matter is handled, whatever its size.",
+    "items": [
+     {
+      "icon": "message-circle",
+      "title": "Plain words",
+      "text": "You'll understand every letter we send without a dictionary."
+     },
+     {
+      "icon": "user",
+      "title": "One person who knows your file",
+      "text": "You won't explain your situation again each time you call."
+     },
+     {
+      "icon": "receipt-text",
+      "title": "Costs agreed before work",
+      "text": "You see the fee, or how it's worked out, before you say yes."
+     },
+     {
+      "icon": "lock",
+      "title": "Kept confidential",
+      "text": "What you tell us stays between us."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "first-steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "first-steps",
+   "props": {
+    "eyebrow": "Your first meeting",
+    "heading": "What happens after you call",
+    "steps": [
+     {
+      "icon": "phone",
+      "title": "You tell us the outline",
+      "text": "A short call, so we can check that we're the right people to help."
+     },
+     {
+      "icon": "calendar-check",
+      "title": "We meet",
+      "text": "In person or by video. Bring the papers you have; we'll tell you what's missing."
+     },
+     {
+      "icon": "file-text",
+      "title": "You get our view in writing",
+      "text": "Your options, the risks of each one and what the work would cost."
+     },
+     {
+      "icon": "handshake",
+      "title": "You decide",
+      "text": "Nothing starts until you've read it and agreed."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "questions",
+   "component": "content.faq",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Before you call",
+    "heading": "Questions people ask first",
+    "questions": [
+     {
+      "question": "Do I need a lawyer for this?",
+      "answer": "Sometimes not. If a letter or a conversation would settle it, we'll say so at the first meeting."
+     },
+     {
+      "question": "What should I bring?",
+      "answer": "Any contracts, letters or messages about the matter, and a note of the important dates."
+     },
+     {
+      "question": "How are fees worked out?",
+      "answer": "Either a fixed fee for a defined piece of work or an hourly rate. We tell you which, and why, before you agree."
+     },
+     {
+      "question": "Can we meet by video?",
+      "answer": "Yes. We send a link and a list of what to have ready."
+     }
+    ],
+    "structured_data": true
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Start with a conversation.",
+    "text": "Tell us briefly what has happened and what you need to decide. We'll suggest a sensible next step.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See practice areas",
+     "target": {
+      "type": "page",
+      "page": "@practice-areas"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Hartwell Merrin advises businesses and families on legal matters. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

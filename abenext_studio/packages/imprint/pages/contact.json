@@ -1,0 +1,84 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Redfern Press.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Redfern Press",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request a quote",
+    "lead": "Format, quantity and date. Attach your file if it's ready.",
+    "interests": [
+     {
+      "label": "Packaging"
+     },
+     {
+      "label": "Labels"
+     },
+     {
+      "label": "Business stationery"
+     },
+     {
+      "label": "Posters and leaflets"
+     },
+     {
+      "label": "Something unusual"
+     }
+    ],
+    "button_label": "Request a quote",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Quote",
+    "questions": [
+     {
+      "label": "Quantity",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Finished size",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Needed by",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "ask_files": true,
+    "files_label": "Artwork or a sketch"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Redfern Press prints and packs for shops, makers and offices. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

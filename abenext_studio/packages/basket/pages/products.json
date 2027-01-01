@@ -1,0 +1,99 @@
+{
+ "key": "products",
+ "title": "Products",
+ "route": "/products",
+ "status": "Included",
+ "seo_description": "Products of the sample business Cornerfield Market.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cornerfield Market",
+    "cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Products"
+     }
+    ],
+    "heading": "Products",
+    "lead": "A few favourites from every corner of the shop."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "More",
+    "show_filter": true,
+    "all_label": "All departments"
+   },
+   "style": {
+    "columns": "4",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Write your list. We'll pack it.",
+    "text": "Send it in the morning, pick it up on your way home.",
+    "primary_cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cornerfield Market sells fresh food and everything else the kitchen needs. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

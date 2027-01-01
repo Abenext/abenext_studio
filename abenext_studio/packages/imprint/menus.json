@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Products",
+   "page": "@products"
+  },
+  {
+   "label": "Process",
+   "page": "@process"
+  },
+  {
+   "label": "How it works",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Products",
+     "page": "@products"
+    },
+    {
+     "label": "Process",
+     "page": "@process"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "How it works",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

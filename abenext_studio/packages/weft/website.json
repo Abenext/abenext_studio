@@ -1,0 +1,14 @@
+{
+ "website_name": "Millbrook Textiles",
+ "company_name": "Millbrook Textiles",
+ "tagline": "Made to meet your brief",
+ "contact_email": "hello@millbrook.example",
+ "contact_phone": "+1 555 0156",
+ "address": "Mill Yard 2, Example Road, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/millbrook/linkedin"
+  }
+ ]
+}

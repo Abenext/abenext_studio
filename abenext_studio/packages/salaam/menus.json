@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Activities",
+   "page": "@activities"
+  },
+  {
+   "label": "Community",
+   "page": "@community"
+  },
+  {
+   "label": "Prayer times",
+   "page": "@home",
+   "anchor": "table"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Activities",
+     "page": "@activities"
+    },
+    {
+     "label": "Community",
+     "page": "@community"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Prayer times",
+     "page": "@home",
+     "anchor": "table"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

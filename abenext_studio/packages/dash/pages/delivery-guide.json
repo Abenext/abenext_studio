@@ -1,0 +1,185 @@
+{
+ "key": "delivery-guide",
+ "title": "Delivery guide",
+ "route": "/delivery-guide",
+ "status": "Included",
+ "seo_description": "Delivery guide of the sample business Swiftfinch Couriers.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Swiftfinch Couriers",
+    "cta": {
+     "label": "Book a pick-up",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Delivery guide"
+     }
+    ],
+    "heading": "Delivery guide",
+    "lead": "Pack it well, and it will arrive well.",
+    "primary_cta": {
+     "label": "Book a pick-up",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:route.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Packing in four moves",
+    "steps": [
+     {
+      "icon": "package",
+      "title": "A box that fits",
+      "text": "Two fingers of space on every side."
+     },
+     {
+      "icon": "layers",
+      "title": "Padding",
+      "text": "So nothing moves when you shake it."
+     },
+     {
+      "icon": "scissors",
+      "title": "Tape",
+      "text": "Along the seams, and once across."
+     },
+     {
+      "icon": "tag",
+      "title": "One label",
+      "text": "Flat on top. Remove the old ones."
+     }
+    ],
+    "checklist_heading": "On the label",
+    "checklist": [
+     "Full name and phone number",
+     "Street, door, floor",
+     "Postcode and town",
+     "Your own address on the back"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Too big? Too heavy?",
+    "name_label": "Parcel",
+    "column_1": "Goes by",
+    "column_2": "Good to know",
+    "column_3": "Price",
+    "rows": [
+     {
+      "icon": "mail",
+      "name": "Letter or folder",
+      "text": "Flat.",
+      "value_1": "Bike",
+      "value_2": "Please don't fold",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "package",
+      "name": "Shoe box",
+      "text": "One hand.",
+      "value_1": "Bike or van",
+      "value_2": "Our favourite size",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "boxes",
+      "name": "Moving box",
+      "text": "Two hands.",
+      "value_1": "Van",
+      "value_2": "Tell us if there's no lift",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "truck",
+      "name": "Pallet",
+      "text": "No hands.",
+      "value_1": "Truck",
+      "value_2": "Needs a ramp",
+      "value_3": "Add your price"
+     }
+    ],
+    "note": "Sample sizes. Add your own limits and prices.",
+    "eyebrow": "Sizes"
+   },
+   "style": {
+    "values": "text"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Ready when your tape is.",
+    "text": "Tell us where from, where to and how heavy.",
+    "primary_cta": {
+     "label": "Book a pick-up",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Swiftfinch Couriers carries parcels across town and across the country. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

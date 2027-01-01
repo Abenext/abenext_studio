@@ -1,0 +1,75 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Tidewell.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Tidewell",
+    "cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request a demo",
+    "lead": "Tell us about your team and we'll show you the parts that matter.",
+    "interests": [
+     {
+      "label": "A demo"
+     },
+     {
+      "label": "Prices"
+     },
+     {
+      "label": "Moving our data"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "button_label": "Request a demo",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Demo",
+    "questions": [
+     {
+      "label": "People in your team",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "What do you use today?",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. We'll write back with a few times to choose from."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tidewell is an app that keeps small teams' work in one place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

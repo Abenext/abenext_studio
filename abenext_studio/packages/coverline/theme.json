@@ -1,0 +1,71 @@
+{
+ "theme_name": "Coverline",
+ "colors": {
+  "brand": "#254d78",
+  "brand-on": "#ffffff",
+  "action": "#254d78",
+  "action-hover": "#21446a",
+  "action-active": "#1d3c5e",
+  "action-on": "#ffffff",
+  "action-disabled": "#d4d8db",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535857",
+  "ink-subtle": "#535857",
+  "ink-inverse": "#ffffff",
+  "link": "#254d78",
+  "link-hover": "#21446a",
+  "surface": "#f4f8fc",
+  "surface-alt": "#eff5fa",
+  "surface-tint": "#eaf2f7",
+  "surface-dark": "#1d282c",
+  "surface-dark-elevated": "#343e41",
+  "border": "#ced2d5",
+  "border-strong": "#a3a8aa",
+  "border-interactive": "#6a6d6f",
+  "border-dark": "#6c7376",
+  "focus-ring": "#254d78",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 2,
+   "md": 4,
+   "lg": 8,
+   "xl": 12,
+   "2xl": 16
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

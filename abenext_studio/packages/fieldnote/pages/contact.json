@@ -1,0 +1,76 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Larkrise Farm.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Larkrise Farm",
+    "cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Order a farm box",
+    "lead": "Tell us the size and where you'd like to collect it.",
+    "interests": [
+     {
+      "label": "Small box"
+     },
+     {
+      "label": "Large box"
+     },
+     {
+      "label": "Single produce"
+     },
+     {
+      "label": "A farm visit"
+     }
+    ],
+    "button_label": "Order a farm box",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Orders",
+    "questions": [
+     {
+      "label": "Collection day",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Anything to leave out?",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. We'll write back to confirm your box. You pay when you collect."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Larkrise Farm grows vegetables and fruit, and packs them into boxes. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

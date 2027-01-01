@@ -1,0 +1,14 @@
+{
+ "website_name": "Villa Almaris",
+ "company_name": "Villa Almaris",
+ "tagline": "Somewhere to slow down",
+ "contact_email": "hello@almaris.example",
+ "contact_phone": "+1 555 0152",
+ "address": "Example Bay Road 1, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/almaris/instagram"
+  }
+ ]
+}

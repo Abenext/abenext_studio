@@ -1,0 +1,211 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Sunday Broom cleans homes, kindly and thoroughly.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunday Broom",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-left",
+   "props": {
+    "eyebrow": "Home cleaning",
+    "heading": "Enjoy a fresher space.",
+    "lead": "The same friendly person each time, with their own kit and your list.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:living-room.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "How can we help?",
+    "eyebrow": "Services",
+    "link_label": "What's included",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "What's on the list",
+    "name_label": "Room",
+    "column_1": "Every visit",
+    "column_2": "Now and then",
+    "column_3": "Just ask",
+    "rows": [
+     {
+      "icon": "utensils",
+      "name": "Kitchen",
+      "text": "The busy one.",
+      "value_1": "Worktops, sink, hob, floor",
+      "value_2": "Cupboard fronts, tiles",
+      "value_3": "Oven, fridge inside"
+     },
+     {
+      "icon": "droplet",
+      "name": "Bathroom",
+      "text": "The shiny one.",
+      "value_1": "Shower, basin, toilet, mirror",
+      "value_2": "Joints, drains",
+      "value_3": "Limescale treatment"
+     },
+     {
+      "icon": "house",
+      "name": "Living rooms",
+      "text": "The soft ones.",
+      "value_1": "Dust, floors, cushions",
+      "value_2": "Skirting, lamps",
+      "value_3": "Windows, sofa"
+     }
+    ],
+    "note": "Sample list. Replace it with your own service.",
+    "eyebrow": "Room by room"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:home.webp"
+      },
+      "title": "We bring everything",
+      "text": "Cloths by colour, so the bathroom never meets the kitchen."
+     },
+     {
+      "image": {
+       "asset": "media:window.webp"
+      },
+      "title": "Streak-free, if the sun allows",
+      "text": "We do windows on cloudy days. It works better."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you hand over the key",
+    "questions": [
+     {
+      "question": "Do I have to be at home?",
+      "answer": "No. Many customers give us a key. We sign for it and keep it without your address."
+     },
+     {
+      "question": "What if something breaks?",
+      "answer": "We tell you the same day and explain how it will be settled."
+     },
+     {
+      "question": "Can we use our own products?",
+      "answer": "Gladly, if they're labelled. Tell us about allergies too."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What would you do with a free Saturday?",
+    "text": "Tell us the size of your home. We'll do the part with the bucket.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunday Broom cleans homes, kindly and thoroughly. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

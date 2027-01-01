@@ -1,0 +1,79 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Mika Solberg.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Mika Solberg",
+    "cta": {
+     "label": "Start a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Start a project",
+    "lead": "What are you making, who is it for and when should it exist?",
+    "interests": [
+     {
+      "label": "A brand"
+     },
+     {
+      "label": "A website"
+     },
+     {
+      "label": "An app"
+     },
+     {
+      "label": "A poster"
+     },
+     {
+      "label": "Just a question"
+     }
+    ],
+    "button_label": "Start a project",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Say hello",
+    "questions": [
+     {
+      "label": "Deadline, if there is one",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Budget you have in mind",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "message_label": "The idea, in your own words",
+    "success_text": "Thank you. I'll write back within a few days."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Mika Solberg designs brands, websites and the odd poster. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Ida Lindqvale Photography.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Ida Lindqvale Photography",
+    "cta": {
+     "label": "Ask about a shoot",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask about a shoot",
+    "lead": "A date, a place and a few words about the occasion.",
+    "interests": [
+     {
+      "label": "Portrait"
+     },
+     {
+      "label": "Product"
+     },
+     {
+      "label": "Wedding or event"
+     },
+     {
+      "label": "Something unusual"
+     }
+    ],
+    "button_label": "Ask about a shoot",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Enquiry",
+    "questions": [
+     {
+      "label": "Date",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Place",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "message_label": "What should the pictures be used for?",
+    "success_text": "Thank you. I'll write back within a few days."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Ida Lindqvale Photography photographs people, products and celebrations. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

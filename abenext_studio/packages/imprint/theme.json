@@ -1,0 +1,71 @@
+{
+ "theme_name": "Imprint",
+ "colors": {
+  "brand": "#a22c47",
+  "brand-on": "#ffffff",
+  "action": "#a22c47",
+  "action-hover": "#8f273e",
+  "action-active": "#7e2237",
+  "action-on": "#ffffff",
+  "action-disabled": "#ded6ca",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#565752",
+  "ink-subtle": "#565752",
+  "ink-inverse": "#ffffff",
+  "link": "#a22c47",
+  "link-hover": "#8f273e",
+  "surface": "#fff5e8",
+  "surface-alt": "#fdede3",
+  "surface-tint": "#fbe5dd",
+  "surface-dark": "#292528",
+  "surface-dark-elevated": "#3e3b3e",
+  "border": "#d7d0c5",
+  "border-strong": "#aaa69d",
+  "border-interactive": "#6f6c66",
+  "border-dark": "#747173",
+  "focus-ring": "#a22c47",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 1,
+   "md": 1,
+   "lg": 2,
+   "xl": 3,
+   "2xl": 4
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    42,
+    74
+   ],
+   "h1": [
+    36,
+    56
+   ],
+   "h2": [
+    30,
+    44
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    17,
+    18
+   ]
+  }
+ }
+}

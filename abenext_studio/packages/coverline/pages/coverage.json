@@ -1,0 +1,113 @@
+{
+ "key": "coverage",
+ "title": "Coverage",
+ "route": "/coverage",
+ "status": "Included",
+ "seo_description": "Coverage of the sample business Harbour & Hale Brokers.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Harbour & Hale Brokers",
+    "cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Coverage"
+     }
+    ],
+    "heading": "Coverage",
+    "lead": "Private life, business, and a second look at what you already have.",
+    "primary_cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "clipboard-check",
+     "title": "With every recommendation",
+     "points": [
+      "What's covered and what isn't",
+      "The excess you pay yourself",
+      "What it costs per year",
+      "Our reason, in writing"
+     ]
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "When did you last read your policy?",
+    "text": "Exactly. Bring it along, and we'll read it with you.",
+    "primary_cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Coverage",
+     "target": {
+      "type": "page",
+      "page": "@coverage"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Harbour & Hale Brokers compares insurance and explains the small print. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
