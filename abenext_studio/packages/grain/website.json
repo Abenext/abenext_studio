@@ -1,0 +1,14 @@
+{
+ "website_name": "Hollis Timberworks",
+ "company_name": "Hollis Timberworks",
+ "tagline": "Crafted for everyday living",
+ "contact_email": "hello@hollis.example",
+ "contact_phone": "+1 555 0157",
+ "address": "The Old Barn, Example Lane, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/hollis/instagram"
+  }
+ ]
+}

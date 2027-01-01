@@ -1,0 +1,240 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Harrow Machine Supply supplies machines, parts and the people who know them.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Harrow Machine Supply",
+    "cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Machinery and parts",
+    "heading": "Equipment for the work ahead.",
+    "lead": "Machining centres, automation and pumps, with data you can check and someone to call.",
+    "primary_cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Equipment",
+     "target": {
+      "type": "page",
+      "page": "@equipment"
+     }
+    },
+    "image": {
+     "asset": "media:line.webp"
+    },
+    "image_label": "Sample line: mill, robot, conveyor"
+   },
+   "style": {
+    "surface": "default",
+    "grid": true
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "In the catalogue",
+    "eyebrow": "Equipment",
+    "lead": "Sample machines with sample data.",
+    "link_label": "Data sheet",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See all equipment",
+     "target": {
+      "type": "page",
+      "page": "@equipment"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Machining centre",
+    "heading": "Read a machine in a minute",
+    "image": {
+     "asset": "media:mill.webp"
+    },
+    "points": [
+     {
+      "title": "Spindle behind glass",
+      "text": "See the cut. Keep the chips inside.",
+      "x": 44,
+      "y": 55
+     },
+     {
+      "title": "Panel at eye level",
+      "text": "Programs, offsets and the stop button.",
+      "x": 80,
+      "y": 62
+     },
+     {
+      "title": "One-piece base",
+      "text": "Heavy on purpose.",
+      "x": 50,
+      "y": 86
+     },
+     {
+      "title": "Front access",
+      "text": "Change a part without climbing.",
+      "x": 25,
+      "y": 64
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "After the delivery",
+    "name_label": "Service",
+    "column_1": "What we do",
+    "column_2": "When",
+    "column_3": "You get",
+    "rows": [
+     {
+      "icon": "settings",
+      "name": "Installation",
+      "text": "Level and powered.",
+      "value_1": "Set up, align, test",
+      "value_2": "On delivery",
+      "value_3": "A signed test report"
+     },
+     {
+      "icon": "users",
+      "name": "Training",
+      "text": "At your machine.",
+      "value_1": "Operation and daily care",
+      "value_2": "First week",
+      "value_3": "A short manual in plain words"
+     },
+     {
+      "icon": "calendar-check",
+      "name": "Maintenance",
+      "text": "Before it breaks.",
+      "value_1": "Check, clean, replace",
+      "value_2": "By agreement",
+      "value_3": "A list of worn parts"
+     },
+     {
+      "icon": "package",
+      "name": "Spare parts",
+      "text": "The right one.",
+      "value_1": "Identify and send",
+      "value_2": "On request",
+      "value_3": "A drawing with the number"
+     }
+    ],
+    "note": "Sample services. Replace them with your own terms.",
+    "eyebrow": "Service"
+   },
+   "style": {
+    "values": "text"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Technical questions",
+    "questions": [
+     {
+      "question": "Can we see a machine running?",
+      "answer": "Yes. Send us a drawing of your part and we'll arrange a demonstration."
+     },
+     {
+      "question": "Do you supply used equipment?",
+      "answer": "Sometimes, with its service record. Ask what's available."
+     },
+     {
+      "question": "What does our floor need?",
+      "answer": "Power, air, load and space are on each data sheet. We check them on site before delivery."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Tell us the part, not the machine.",
+    "text": "Material, size and quantity. We'll suggest the equipment that makes it.",
+    "primary_cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Equipment",
+     "target": {
+      "type": "page",
+      "page": "@equipment"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Harrow Machine Supply supplies machines, parts and the people who know them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Farwater Travel plans small-group trips and journeys made to measure.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Farwater Travel",
+    "cta": {
+     "label": "Plan a trip",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Trips and journeys",
+    "heading": "Find a different horizon.",
+    "lead": "Mountains, coasts and old towns, with time to look at them.",
+    "primary_cta": {
+     "label": "Plan a trip",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Destinations",
+     "target": {
+      "type": "page",
+      "page": "@destinations"
+     }
+    },
+    "image": {
+     "asset": "media:lake-road.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "feature",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "Three ways out of the door",
+    "eyebrow": "Destinations",
+    "lead": "Sample trips. Show your own here.",
+    "link_label": "See the trip",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See all destinations",
+     "target": {
+      "type": "page",
+      "page": "@destinations"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "How we plan",
+    "heading": "A route with room in it",
+    "image": {
+     "asset": "media:map.webp"
+    },
+    "points": [
+     {
+      "title": "Start somewhere easy",
+      "text": "One night near the station, one good dinner.",
+      "x": 27,
+      "y": 57
+     },
+     {
+      "title": "Stay longer in the middle",
+      "text": "Three nights, no plans on the second day.",
+      "x": 50,
+      "y": 45
+     },
+     {
+      "title": "End with a view",
+      "text": "So the last morning counts.",
+      "x": 69,
+      "y": 38
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "From daydream to departure",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Tell us",
+      "text": "Who's coming, what you love and what you'd rather skip."
+     },
+     {
+      "icon": "map-pin",
+      "title": "Route",
+      "text": "We suggest a path with honest travel times."
+     },
+     {
+      "icon": "file-check",
+      "title": "Book",
+      "text": "One offer, one set of papers."
+     },
+     {
+      "icon": "headset",
+      "title": "Go",
+      "text": "With a number that's answered while you're away."
+     }
+    ],
+    "eyebrow": "Planning"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "users",
+      "title": "Small groups",
+      "text": "Everyone fits around one table."
+     },
+     {
+      "icon": "leaf",
+      "title": "Fewer stops, longer stays",
+      "text": "Better for you and the places you visit."
+     },
+     {
+      "icon": "calendar",
+      "title": "The right season",
+      "text": "Sometimes we'll say: wait until May."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you pack",
+    "questions": [
+     {
+      "question": "Do you arrange visas?",
+      "answer": "We tell you what your passport needs and where to apply. The decision is the authorities'."
+     },
+     {
+      "question": "Can I travel alone?",
+      "answer": "Yes. About the group: tell us what you hope for, and we'll tell you honestly who's coming."
+     },
+     {
+      "question": "What if I have to cancel?",
+      "answer": "The terms are in your offer. Ask us about travel insurance before you book."
+     }
+    ],
+    "eyebrow": "Questions"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Where have you nearly gone three times?",
+    "text": "Tell us. We'll work out the season, the route and the slow days in between.",
+    "primary_cta": {
+     "label": "Plan a trip",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Destinations",
+     "target": {
+      "type": "page",
+      "page": "@destinations"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Farwater Travel plans small-group trips and journeys made to measure. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

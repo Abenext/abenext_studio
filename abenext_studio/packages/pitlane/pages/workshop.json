@@ -1,0 +1,138 @@
+{
+ "key": "workshop",
+ "title": "The workshop",
+ "route": "/workshop",
+ "status": "Included",
+ "seo_description": "The workshop of the sample business Dockside Garage.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Dockside Garage",
+    "cta": {
+     "label": "Book a workshop visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "The workshop"
+     }
+    ],
+    "heading": "The workshop",
+    "lead": "Two lifts, one dock and a dog called Bolt.",
+    "image": {
+     "asset": "media:lift.webp"
+    }
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:repairs.webp"
+      },
+      "title": "We repair before we replace",
+      "text": "If a part can be saved, we'll say so and tell you how long it should last."
+     },
+     {
+      "image": {
+       "asset": "media:diagnostics.webp"
+      },
+      "title": "Computers and ears",
+      "text": "We read the fault memory, then drive the car. One without the other misses things."
+     }
+    ]
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "House rules",
+    "items": [
+     {
+      "icon": "phone",
+      "title": "No surprises",
+      "text": "Extra work starts after your yes."
+     },
+     {
+      "icon": "receipt-text",
+      "title": "A bill you can read",
+      "text": "Parts, hours and the reason."
+     },
+     {
+      "icon": "leaf",
+      "title": "Oil goes where it should",
+      "text": "Collected, labelled and recycled."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Strange noise? Describe it.",
+    "text": "“Like a spoon in a drawer” is a perfectly good description.",
+    "primary_cta": {
+     "label": "Book a workshop visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Dockside Garage services and repairs cars of every make. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

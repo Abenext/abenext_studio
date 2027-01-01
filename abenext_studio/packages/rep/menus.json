@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Training",
+   "page": "@training"
+  },
+  {
+   "label": "Membership",
+   "page": "@membership"
+  },
+  {
+   "label": "Timetable",
+   "page": "@home",
+   "anchor": "table"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Training",
+     "page": "@training"
+    },
+    {
+     "label": "Membership",
+     "page": "@membership"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Timetable",
+     "page": "@home",
+     "anchor": "table"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

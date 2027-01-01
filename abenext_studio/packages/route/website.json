@@ -1,0 +1,14 @@
+{
+ "website_name": "Meridian Freightways",
+ "company_name": "Meridian Freightways",
+ "tagline": "Keep goods moving",
+ "contact_email": "hello@meridianfw.example",
+ "contact_phone": "+1 555 0155",
+ "address": "Terminal 2, Example Port, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/meridianfw/linkedin"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "key": "projects-detail",
+ "title": "Project",
+ "route": "/projects/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.service",
+ "seo_description": "Project of the sample business Ridgeback Building.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ridgeback Building",
+    "cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.detail",
+   "variant": "split",
+   "props": {
+    "back_label": "All projects",
+    "back": {
+     "type": "page",
+     "page": "@projects"
+    },
+    "show_facts": false
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Have drawings, or just an idea?",
+    "text": "Either is a good start. Tell us where the site is and what you want to stand there.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ridgeback Building plans, builds and renovates for homes, schools and companies. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

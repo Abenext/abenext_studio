@@ -1,0 +1,153 @@
+{
+ "key": "learning-guide",
+ "title": "Learning guide",
+ "route": "/learning-guide",
+ "status": "Included",
+ "seo_description": "Learning guide of the sample business Brightstep Academy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Brightstep Academy",
+    "cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Learning guide"
+     }
+    ],
+    "heading": "Learning guide",
+    "lead": "Habits that make online learning stick.",
+    "image": {
+     "asset": "media:notes.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "A good week",
+    "steps": [
+     {
+      "icon": "calendar",
+      "title": "Plan",
+      "text": "Choose three short slots and write them down."
+     },
+     {
+      "icon": "play",
+      "title": "Watch",
+      "text": "One lesson at a time, pausing as often as you like."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Do",
+      "text": "The exercise, before the next video."
+     },
+     {
+      "icon": "message-circle",
+      "title": "Ask",
+      "text": "One question a week keeps you from getting lost."
+     }
+    ],
+    "checklist_heading": "Your desk",
+    "checklist": [
+     "Headphones",
+     "Notebook and pen",
+     "Notifications off",
+     "A glass of water"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "When it gets hard",
+    "items": [
+     {
+      "icon": "refresh-cw",
+      "title": "Go back one lesson",
+      "text": "Most trouble starts one step earlier."
+     },
+     {
+      "icon": "users",
+      "title": "Explain it to someone",
+      "text": "Even to a plant. You'll hear the gap."
+     },
+     {
+      "icon": "clock",
+      "title": "Stop for today",
+      "text": "Tomorrow's you is cleverer."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Not sure where to start?",
+    "text": "Tell us what you can do today and what you'd like to do next. We'll suggest one course, not five.",
+    "primary_cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Courses",
+     "target": {
+      "type": "page",
+      "page": "@courses"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Brightstep Academy teaches practical skills online, in short lessons. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

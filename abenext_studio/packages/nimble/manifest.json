@@ -1,0 +1,93 @@
+{
+ "format": "abenext-studio-template",
+ "format_version": 1,
+ "id": "nimble",
+ "name": "Nimble",
+ "version": "0.1.0",
+ "summary": "A crisp website for software companies: a hero that shows the product at work, features with their own pages, solutions by team, and demo requests.",
+ "author": {
+  "name": "Abenext",
+  "url": "https://abenext.com"
+ },
+ "licence": {
+  "type": "commercial",
+  "tier": "premium",
+  "file": "LICENCE.md"
+ },
+ "categories": [
+  "software",
+  "saas",
+  "technology"
+ ],
+ "motion_level": "low",
+ "status": "concept",
+ "engine": ">=1.0.0 <2.0.0",
+ "requires": {
+  "components": {
+   "nav.header-mega": "^1.1.0",
+   "hero.product-stage": "^1.0.0",
+   "collection.cards": "^1.2.0",
+   "showcase.close-up": "^1.0.0",
+   "content.problem-outcome": "^1.0.0",
+   "content.faq": "^1.0.0",
+   "cta.band": "^1.1.0",
+   "nav.footer-columns": "^1.1.0",
+   "hero.page": "^1.0.0",
+   "collection.detail": "^1.1.0",
+   "features.grid": "^1.0.0",
+   "content.picture-rows": "^1.0.0",
+   "form.enquiry": "^1.3.0"
+  },
+  "presets": {
+   "reveal": "^1.0.0"
+  },
+  "content_types": [
+   "studio.service"
+  ]
+ },
+ "pages": [
+  "home",
+  "product",
+  "product-detail",
+  "solutions",
+  "contact"
+ ],
+ "sample": {
+  "short_name": "Tidewell",
+  "description": "Tidewell is an app that keeps small teams' work in one place. This is sample content: replace it with your own."
+ },
+ "parts": [
+  {
+   "key": "closeup",
+   "label": "Up close",
+   "description": "One picture with its details explained",
+   "sections": [
+    "home:closeup"
+   ]
+  },
+  {
+   "key": "pairs",
+   "label": "What changes",
+   "description": "Everyday problems beside what you do about them",
+   "sections": [
+    "home:pairs"
+   ]
+  },
+  {
+   "key": "faq",
+   "label": "Questions",
+   "description": "Common questions and answers",
+   "sections": [
+    "home:faq"
+   ]
+  },
+  {
+   "key": "second-page",
+   "label": "Solutions page",
+   "description": "The page “Solutions”",
+   "pages": [
+    "solutions"
+   ]
+  }
+ ]
+}

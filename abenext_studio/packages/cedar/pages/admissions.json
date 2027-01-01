@@ -1,0 +1,164 @@
+{
+ "key": "admissions",
+ "title": "Admissions",
+ "route": "/admissions",
+ "status": "Included",
+ "seo_description": "Admissions of the sample business Cedar Hill School.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cedar Hill School",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Admissions"
+     }
+    ],
+    "heading": "Admissions",
+    "lead": "Four steps, no secrets.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "calendar-check",
+     "title": "Good to know",
+     "points": [
+      "Visits all year round",
+      "Places offered in order of application",
+      "Both parents and children are invited",
+      "We answer every application"
+     ]
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "How to join us",
+    "steps": [
+     {
+      "icon": "calendar",
+      "title": "Visit",
+      "text": "Walk through, sit in, ask anything."
+     },
+     {
+      "icon": "file-text",
+      "title": "Apply",
+      "text": "One form and a few copies."
+     },
+     {
+      "icon": "smile",
+      "title": "Meet",
+      "text": "Your child spends a morning with the class."
+     },
+     {
+      "icon": "mail",
+      "title": "Answer",
+      "text": "In writing, with the next steps."
+     }
+    ],
+    "checklist_heading": "Please prepare",
+    "checklist": [
+     "The application form",
+     "A copy of the birth certificate",
+     "Recent school reports, if any",
+     "Notes about health or allergies"
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Admissions, answered",
+    "questions": [
+     {
+      "question": "What are the fees?",
+      "answer": "Ask us for the current list. It shows what's included and what isn't."
+     },
+     {
+      "question": "Can we join during the year?",
+      "answer": "Yes, if the class has a place."
+     },
+     {
+      "question": "Is there a waiting list?",
+      "answer": "Sometimes. We'll tell you honestly where you stand."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Come and see an ordinary morning.",
+    "text": "The best way to choose a school is to hear it. Visits are in small groups.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Learning",
+     "target": {
+      "type": "page",
+      "page": "@learning"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cedar Hill School is a small school for children from nursery to the end of primary. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

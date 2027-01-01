@@ -1,0 +1,93 @@
+{
+ "key": "menu",
+ "title": "What we bake",
+ "route": "/menu",
+ "status": "Included",
+ "seo_description": "Breads, pastries and drinks at the sample bakery.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Butterwick Bakes",
+    "cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "heading": "What we bake",
+    "lead": "The list is short so that everything on it is fresh. Ask about allergens before you order; our kitchen uses wheat, milk, eggs and nuts.",
+    "primary_cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "all",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "show_filter": true,
+    "all_label": "Everything",
+    "link_label": "Tell me more"
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Save me a warm one.",
+    "text": "Order by the afternoon and pick it up the next morning. We'll write your name on the bag.",
+    "primary_cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See what we bake",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Butterwick Bakes bakes bread and pastries in small batches every morning. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

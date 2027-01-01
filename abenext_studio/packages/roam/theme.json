@@ -1,0 +1,71 @@
+{
+ "theme_name": "Roam",
+ "colors": {
+  "brand": "#186e76",
+  "brand-on": "#ffffff",
+  "action": "#186e76",
+  "action-hover": "#156168",
+  "action-active": "#13565c",
+  "action-on": "#ffffff",
+  "action-disabled": "#d3d8d8",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#525856",
+  "ink-subtle": "#525856",
+  "ink-inverse": "#ffffff",
+  "link": "#186e76",
+  "link-hover": "#156168",
+  "surface": "#f2f8f8",
+  "surface-alt": "#ebf4f4",
+  "surface-tint": "#e4f0f1",
+  "surface-dark": "#1c2b2c",
+  "surface-dark-elevated": "#334041",
+  "border": "#ccd2d2",
+  "border-strong": "#a2a8a7",
+  "border-interactive": "#696d6d",
+  "border-dark": "#6b7576",
+  "focus-ring": "#186e76",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 3,
+   "md": 5,
+   "lg": 10,
+   "xl": 15,
+   "2xl": 20
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    42,
+    76
+   ],
+   "h1": [
+    36,
+    58
+   ],
+   "h2": [
+    28,
+    44
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

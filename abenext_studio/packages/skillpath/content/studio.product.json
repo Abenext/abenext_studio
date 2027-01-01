@@ -1,0 +1,122 @@
+[
+ {
+  "title": "First steps in design",
+  "slug": "first-steps-in-design",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "See how layout, colour and type work together.",
+   "body": "<p>You'll redraw three everyday things and understand why the new version reads better.</p>",
+   "image": "media:foundations.webp",
+   "category": "Beginner",
+   "options": [
+    {
+     "label": "Level",
+     "value": "Beginner"
+    },
+    {
+     "label": "Lessons",
+     "value": "Add your number"
+    },
+    {
+     "label": "You'll make",
+     "value": "A one-page poster"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Writing that gets read",
+  "slug": "writing-that-gets-read",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Clear emails, pages and reports.",
+   "body": "<p>Each lesson takes one real text and makes it half as long and twice as useful.</p>",
+   "image": "media:notes.webp",
+   "category": "Beginner",
+   "options": [
+    {
+     "label": "Level",
+     "value": "Beginner"
+    },
+    {
+     "label": "Lessons",
+     "value": "Add your number"
+    },
+    {
+     "label": "You'll make",
+     "value": "A page for your website"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Spreadsheets in practice",
+  "slug": "spreadsheets-in-practice",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "From messy lists to answers you trust.",
+   "body": "<p>Sorting, formulas and charts, with sample data from a small shop.</p>",
+   "image": "media:practice.webp",
+   "category": "Intermediate",
+   "options": [
+    {
+     "label": "Level",
+     "value": "Intermediate"
+    },
+    {
+     "label": "Lessons",
+     "value": "Add your number"
+    },
+    {
+     "label": "You'll make",
+     "value": "A monthly report"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Plan a small project",
+  "slug": "plan-a-small-project",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Goals, steps, people and what to do when it slips.",
+   "body": "<p>Bring your own project. You'll leave with a plan that fits on one page.</p>",
+   "image": "media:path.webp",
+   "category": "Intermediate",
+   "options": [
+    {
+     "label": "Level",
+     "value": "Intermediate"
+    },
+    {
+     "label": "Lessons",
+     "value": "Add your number"
+    },
+    {
+     "label": "You'll make",
+     "value": "A one-page plan"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ }
+]

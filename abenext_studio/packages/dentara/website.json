@@ -1,0 +1,14 @@
+{
+ "website_name": "Willowbrook Dental",
+ "company_name": "Willowbrook Dental",
+ "tagline": "More reasons to smile",
+ "contact_email": "hello@willowbrook.example",
+ "contact_phone": "+1 555 0132",
+ "address": "8 Example Avenue, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/willowbrook/facebook"
+  }
+ ]
+}

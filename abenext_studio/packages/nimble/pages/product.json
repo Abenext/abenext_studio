@@ -1,0 +1,114 @@
+{
+ "key": "product",
+ "title": "Product",
+ "route": "/product",
+ "status": "Included",
+ "seo_description": "Product of the sample business Tidewell.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Tidewell",
+    "cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Product"
+     }
+    ],
+    "heading": "Product",
+    "lead": "Four parts that know about each other.",
+    "primary_cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "sparkles",
+     "title": "In every plan",
+     "points": [
+      "All features",
+      "Unlimited projects",
+      "Help from people",
+      "Export whenever you like"
+     ]
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "See it with your own work in it.",
+    "text": "Bring one messy project to the demo. We'll set it up together.",
+    "primary_cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Product",
+     "target": {
+      "type": "page",
+      "page": "@product"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tidewell is an app that keeps small teams' work in one place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

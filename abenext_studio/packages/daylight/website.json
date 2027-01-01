@@ -1,0 +1,14 @@
+{
+ "website_name": "Sunfield Energy",
+ "company_name": "Sunfield Energy",
+ "tagline": "Make more of daylight",
+ "contact_email": "hello@sunfield.example",
+ "contact_phone": "+1 555 0160",
+ "address": "Example Farm Road 12, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/sunfield/instagram"
+  }
+ ]
+}

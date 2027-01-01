@@ -1,0 +1,212 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Hollis Timberworks builds furniture by hand, one piece after another.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Hollis Timberworks",
+    "cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Handmade furniture",
+    "heading": "Crafted for everyday living.",
+    "lead": "Chairs, tables and storage in solid timber, made to be used and not only looked at.",
+    "primary_cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    },
+    "image": {
+     "asset": "media:chair.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 4,
+    "heading": "Made this season",
+    "eyebrow": "Collection",
+    "link_label": "See the piece",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See the whole collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "columns": "4",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-right",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "The lounge chair",
+    "heading": "A chair in four decisions",
+    "image": {
+     "asset": "media:chair.webp"
+    },
+    "points": [
+     {
+      "title": "A back that gives a little",
+      "text": "Woven, so it follows yours.",
+      "x": 50,
+      "y": 35
+     },
+     {
+      "title": "Arms where your hands land",
+      "text": "We moved them until they were right.",
+      "x": 25,
+      "y": 51
+     },
+     {
+      "title": "A seat you can take off",
+      "text": "For washing, or changing your mind.",
+      "x": 50,
+      "y": 64
+     },
+     {
+      "title": "Legs without screws",
+      "text": "Joints that tighten when you sit.",
+      "x": 29,
+      "y": 86
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:workshop.webp"
+      },
+      "title": "One bench, one maker",
+      "text": "Whoever starts a piece finishes it, and signs it where you won't look."
+     },
+     {
+      "image": {
+       "asset": "media:cabinet.webp"
+      },
+      "title": "Oil, not varnish",
+      "text": "A scratch can be rubbed out at home. We'll send you the cloth."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before it moves in",
+    "questions": [
+     {
+      "question": "How long does a piece take?",
+      "answer": "We build to order, so there's a wait. You get the date with your offer."
+     },
+     {
+      "question": "Can you change the size?",
+      "answer": "Usually, yes. Tables and storage are easy; chairs are stubborn."
+     },
+     {
+      "question": "Do you deliver?",
+      "answer": "Yes. We carry it in, put it together and take the packaging away."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Measured your corner?",
+    "text": "Send us the sizes. We'll make something that looks as if it had always been there.",
+    "primary_cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Hollis Timberworks builds furniture by hand, one piece after another. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

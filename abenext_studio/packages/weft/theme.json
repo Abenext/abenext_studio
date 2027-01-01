@@ -1,0 +1,71 @@
+{
+ "theme_name": "Weft",
+ "colors": {
+  "brand": "#795348",
+  "brand-on": "#ffffff",
+  "action": "#795348",
+  "action-hover": "#6a493f",
+  "action-active": "#5e4138",
+  "action-on": "#ffffff",
+  "action-disabled": "#d5d0ca",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535552",
+  "ink-subtle": "#535552",
+  "ink-inverse": "#ffffff",
+  "link": "#795348",
+  "link-hover": "#6a493f",
+  "surface": "#f5eee7",
+  "surface-alt": "#f1e8e0",
+  "surface-tint": "#eee1d9",
+  "surface-dark": "#252928",
+  "surface-dark-elevated": "#3b3e3e",
+  "border": "#cfcac4",
+  "border-strong": "#a4a29d",
+  "border-interactive": "#6b6966",
+  "border-dark": "#717473",
+  "focus-ring": "#795348",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+   "body": "'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

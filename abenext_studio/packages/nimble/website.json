@@ -1,0 +1,14 @@
+{
+ "website_name": "Tidewell",
+ "company_name": "Tidewell",
+ "tagline": "Work flows better together",
+ "contact_email": "hello@tidewell.example",
+ "contact_phone": "+1 555 0141",
+ "address": "Example Works, Floor 3, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/tidewell/linkedin"
+  }
+ ]
+}

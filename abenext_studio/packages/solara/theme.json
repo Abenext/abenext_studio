@@ -1,0 +1,71 @@
+{
+ "theme_name": "Solara",
+ "colors": {
+  "brand": "#7f5e28",
+  "brand-on": "#ffffff",
+  "action": "#b48c50",
+  "action-hover": "#bd9a65",
+  "action-active": "#c5a577",
+  "action-on": "#000000",
+  "action-disabled": "#d9d7ce",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#545753",
+  "ink-subtle": "#545753",
+  "ink-inverse": "#ffffff",
+  "link": "#7f5e28",
+  "link-hover": "#664a1e",
+  "surface": "#faf6ec",
+  "surface-alt": "#f7f2e4",
+  "surface-tint": "#f4eddd",
+  "surface-dark": "#2b2e28",
+  "surface-dark-elevated": "#40433e",
+  "border": "#d3d0c8",
+  "border-strong": "#a7a7a0",
+  "border-interactive": "#6d6d68",
+  "border-dark": "#757773",
+  "focus-ring": "#7f5e28",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Playfair Display', Georgia, 'Times New Roman', serif",
+   "body": "'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    44,
+    84
+   ],
+   "h1": [
+    36,
+    60
+   ],
+   "h2": [
+    30,
+    46
+   ],
+   "h3": [
+    21,
+    28
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    16,
+    18
+   ]
+  }
+ }
+}

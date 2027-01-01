@@ -1,0 +1,88 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Meridian Freightways.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Meridian Freightways",
+    "cta": {
+     "label": "Request a freight quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request a freight quote",
+    "lead": "The more you know, the closer the first price.",
+    "interests": [
+     {
+      "label": "Road"
+     },
+     {
+      "label": "Sea"
+     },
+     {
+      "label": "Rail"
+     },
+     {
+      "label": "Warehouse"
+     },
+     {
+      "label": "Customs help"
+     }
+    ],
+    "button_label": "Request a freight quote",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Quote",
+    "questions": [
+     {
+      "label": "From",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "To",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Weight and size",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Ready on",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "message_label": "What are we moving?"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Meridian Freightways moves goods by road, sea and rail, and stores them in between. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

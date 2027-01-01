@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Haircut",
+  "slug": "haircut",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Scissors or clipper, short or long. We finish with the neck.",
+   "body": "<p>We begin dry, to see how it sits, then wash and cut. You leave knowing how to do it at home.</p>",
+   "image": "media:haircut.webp",
+   "icon": "scissors"
+  }
+ },
+ {
+  "title": "Beard trim and shave",
+  "slug": "beard-trim-and-shave",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Hot towel, warm foam, a straight line.",
+   "body": "<p>We shape to your face, not to a picture. Tell us if your skin is sensitive.</p>",
+   "image": "media:beard.webp",
+   "icon": "sparkles"
+  }
+ },
+ {
+  "title": "Styling",
+  "slug": "styling",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "For the wedding, the interview or Friday.",
+   "body": "<p>A wash, a finish and the right product, in the right amount: less than you think.</p>",
+   "image": "media:styling.webp",
+   "icon": "star"
+  }
+ }
+]
