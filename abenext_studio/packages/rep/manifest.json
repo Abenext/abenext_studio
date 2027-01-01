@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "rep",
  "name": "Rep",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A bold, dark website for gyms and studios: classes with pictures, a week at a glance, memberships side by side, and trial-session requests.",
  "author": {
   "name": "Abenext",
@@ -20,7 +20,7 @@
   "sport"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {

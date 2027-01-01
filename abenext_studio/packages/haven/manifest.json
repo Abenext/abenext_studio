@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "haven",
  "name": "Haven",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A calm, trustworthy website for estate agents: properties with pictures and key facts, a buying guide, help for sellers, and viewing requests that name the property.",
  "author": {
   "name": "Abenext",
@@ -19,7 +19,7 @@
   "property"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {
