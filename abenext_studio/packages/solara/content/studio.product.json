@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Sea room",
+  "slug": "sea-room",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Blue linen, a wide window and the sound of water.",
+   "body": "<p>On the first floor, with a desk nobody uses and a chair everybody does.</p>",
+   "image": "media:sea-room.webp",
+   "category": "Sea side",
+   "options": [
+    {
+     "label": "Sleeps",
+     "value": "Two"
+    },
+    {
+     "label": "Bed",
+     "value": "Double"
+    },
+    {
+     "label": "Bathroom",
+     "value": "Shower"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Garden room",
+  "slug": "garden-room",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Cool in summer, green all year.",
+   "body": "<p>Opens onto the herb garden. There's space for a small bed.</p>",
+   "image": "media:garden-room.webp",
+   "category": "Garden side",
+   "options": [
+    {
+     "label": "Sleeps",
+     "value": "Two and a child"
+    },
+    {
+     "label": "Bed",
+     "value": "Double or twin"
+    },
+    {
+     "label": "Bathroom",
+     "value": "Bath and shower"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ }
+]

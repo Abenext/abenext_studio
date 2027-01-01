@@ -1,0 +1,22 @@
+{
+ "reception.webp": {
+  "alt": "Hospital reception with a blue desk, flowers and a chair",
+  "title": "Hospital reception with a blue desk, flowers and a chair"
+ },
+ "general.webp": {
+  "alt": "Stethoscope and a printed form",
+  "title": "Stethoscope and a printed form"
+ },
+ "specialist.webp": {
+  "alt": "Heart with a pulse line",
+  "title": "Heart with a pulse line"
+ },
+ "diagnostics.webp": {
+  "alt": "Scanner with a patient table",
+  "title": "Scanner with a patient table"
+ },
+ "consulting-room.webp": {
+  "alt": "Consulting room with an examination couch and an eye chart",
+  "title": "Consulting room with an examination couch and an eye chart"
+ }
+}

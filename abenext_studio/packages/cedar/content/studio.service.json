@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Early years",
+  "slug": "early-years",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Learning that looks like play, because it is.",
+   "body": "<p>Children paint, build, listen and try again. They learn to wait, to share and to put on their own shoes.</p><ul><li>Story time every day</li><li>First letters and numbers</li><li>A calm corner for tired days</li></ul>",
+   "image": "media:early-years.webp",
+   "icon": "smile"
+  }
+ },
+ {
+  "title": "Primary",
+  "slug": "primary",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Reading, numbers and the confidence to ask why.",
+   "body": "<p>Class teachers stay with their group and see them grow. Homework is short and has a point.</p><ul><li>Languages and mathematics</li><li>Science with real things</li><li>Art and music each week</li></ul>",
+   "image": "media:primary.webp",
+   "icon": "book-open"
+  }
+ },
+ {
+  "title": "Activities",
+  "slug": "activities",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Clubs, sport and a garden with opinions.",
+   "body": "<p>After lessons there's football, choir, chess and vegetables. Children choose, and may change their mind.</p>",
+   "image": "media:activities.webp",
+   "icon": "star"
+  }
+ }
+]

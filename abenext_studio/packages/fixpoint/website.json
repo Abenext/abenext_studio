@@ -1,0 +1,14 @@
+{
+ "website_name": "Pipe & Ampere",
+ "company_name": "Pipe & Ampere",
+ "tagline": "Practical fixes for your property",
+ "contact_email": "hello@pipes.example",
+ "contact_phone": "+1 555 0165",
+ "address": "Workshop 8, Example Lane, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/pipes/facebook"
+  }
+ ]
+}

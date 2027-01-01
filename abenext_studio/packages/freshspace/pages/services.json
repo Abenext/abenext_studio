@@ -1,0 +1,107 @@
+{
+ "key": "services",
+ "title": "Services",
+ "route": "/services",
+ "status": "Included",
+ "seo_description": "Services of the sample business Sunday Broom.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunday Broom",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Services"
+     }
+    ],
+    "heading": "Services",
+    "lead": "Once, weekly or before the in-laws arrive.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:home.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "What's included"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What would you do with a free Saturday?",
+    "text": "Tell us the size of your home. We'll do the part with the bucket.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunday Broom cleans homes, kindly and thoroughly. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Road freight",
+  "slug": "road-freight",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Full trucks and shared loads, door to door.",
+   "body": "<p>Fixed departures on main routes, and a truck of your own when it's urgent.</p>",
+   "image": "media:road.webp",
+   "icon": "truck"
+  }
+ },
+ {
+  "title": "Sea and rail containers",
+  "slug": "sea-and-rail-containers",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Long distances, planned backwards from your deadline.",
+   "body": "<p>We book the space, bring the container and watch the dates that matter.</p>",
+   "image": "media:terminal.webp",
+   "icon": "globe"
+  }
+ },
+ {
+  "title": "Warehousing",
+  "slug": "warehousing",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Shelves, people and a stock list that's right.",
+   "body": "<p>We receive, count, store, pick and pack. For a week or for years.</p>",
+   "image": "media:warehouse.webp",
+   "icon": "boxes"
+  }
+ },
+ {
+  "title": "Coordination",
+  "slug": "coordination",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Several carriers, one plan.",
+   "body": "<p>You have one contact. We talk to everyone else.</p>",
+   "image": "media:network.webp",
+   "icon": "workflow"
+  }
+ }
+]

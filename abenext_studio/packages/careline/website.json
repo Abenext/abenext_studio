@@ -1,0 +1,14 @@
+{
+ "website_name": "Lakeview Medical Centre",
+ "company_name": "Lakeview Medical Centre",
+ "tagline": "Care starts with understanding",
+ "contact_email": "hello@lakeview.example",
+ "contact_phone": "+1 555 0161",
+ "address": "1 Example Hospital Road, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/lakeview/facebook"
+  }
+ ]
+}

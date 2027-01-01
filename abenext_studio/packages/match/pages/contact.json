@@ -1,0 +1,77 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Fairlead People.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Fairlead People",
+    "cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Talk to us",
+    "lead": "Applying for a role? Name it and attach your CV. Hiring? Tell us about the job.",
+    "interests": [
+     {
+      "label": "I'm looking for work"
+     },
+     {
+      "label": "I'm applying for a role"
+     },
+     {
+      "label": "I'm hiring"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "button_label": "Talk to us",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "First contact",
+    "questions": [
+     {
+      "label": "Which role?",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "When could you start?",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. We answer everyone, usually within a few days.",
+    "ask_files": true,
+    "files_label": "Your CV or a job description"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fairlead People finds people for companies, and companies for people. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

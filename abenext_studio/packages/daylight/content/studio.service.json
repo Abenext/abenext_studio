@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Solar for your home",
+  "slug": "solar-for-your-home",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Power from your own roof, with or without a battery.",
+   "body": "<p>We plan for how you live: when you cook, if you'll drive electric, and which part of the roof gets the evening sun.</p><ul><li>Roof check</li><li>Forecast with your own figures</li><li>Installation and explanation</li></ul>",
+   "image": "media:home.webp",
+   "icon": "house"
+  }
+ },
+ {
+  "title": "Solar for business",
+  "slug": "solar-for-business",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Your busiest hours are often the sunniest.",
+   "body": "<p>Workshops, shops and farms use most of their power by day. We size the system to that, not to the roof.</p>",
+   "image": "media:business.webp",
+   "icon": "factory"
+  }
+ },
+ {
+  "title": "Ground systems",
+  "slug": "ground-systems",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "When the field has more sun than the roof.",
+   "body": "<p>We check soil, shade and connection, and plan rows that leave space for grass, sheep or a mower.</p>",
+   "image": "media:field.webp",
+   "icon": "sun"
+  }
+ }
+]

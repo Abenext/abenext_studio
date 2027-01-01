@@ -1,0 +1,22 @@
+{
+ "living.webp": {
+  "alt": "Living room in warm colours with a sofa, an arched window and a floor lamp",
+  "title": "Living room in warm colours with a sofa, an arched window and a floor lamp"
+ },
+ "dining.webp": {
+  "alt": "Dining table with flowers under three pendant lamps",
+  "title": "Dining table with flowers under three pendant lamps"
+ },
+ "bedroom.webp": {
+  "alt": "Bed with a clay-red cover between two small lamps",
+  "title": "Bed with a clay-red cover between two small lamps"
+ },
+ "kitchen.webp": {
+  "alt": "Kitchen with walnut fronts, a brass tap and cream tiles",
+  "title": "Kitchen with walnut fronts, a brass tap and cream tiles"
+ },
+ "materials.webp": {
+  "alt": "Samples of wood, paint and fabric in warm colours",
+  "title": "Samples of wood, paint and fabric in warm colours"
+ }
+}

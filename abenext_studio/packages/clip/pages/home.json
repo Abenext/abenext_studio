@@ -1,0 +1,199 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Copper & Strop cuts hair, trims beards and remembers how you like it.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Copper & Strop",
+    "cta": {
+     "label": "Book a chair",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-left",
+   "props": {
+    "eyebrow": "Barber shop",
+    "heading": "A cut above the ordinary.",
+    "lead": "Scissors, a hot towel and a conversation if you want one.",
+    "primary_cta": {
+     "label": "Book a chair",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:chair.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "The list",
+    "name_label": "Service",
+    "column_1": "What you get",
+    "column_2": "Time",
+    "column_3": "Price",
+    "rows": [
+     {
+      "icon": "scissors",
+      "name": "Haircut",
+      "text": "Any length, any decade.",
+      "value_1": "Talk, wash, cut, style",
+      "value_2": "Add your time",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "sparkles",
+      "name": "Beard trim",
+      "text": "Shape and hot towel.",
+      "value_1": "Trim, line, oil",
+      "value_2": "Add your time",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "star",
+      "name": "The full works",
+      "text": "Hair and beard.",
+      "value_1": "Everything above, no rush",
+      "value_2": "Add your time",
+      "value_3": "Add your price"
+     }
+    ],
+    "note": "Sample list. Add your own services and prices.",
+    "eyebrow": "Services"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "Sharp tools, steady hands",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "band",
+   "props": {
+    "words": [
+     "Scissors first",
+     "Hot towels",
+     "Cold mornings",
+     "Good talk",
+     "No talk"
+    ],
+    "icon": "scissors"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "House rules",
+    "questions": [
+     {
+      "question": "Do I need a booking?",
+      "answer": "It's the sure way. Without one, you're welcome to wait for a gap."
+     },
+     {
+      "question": "Do you cut children's hair?",
+      "answer": "Yes, and we have a booster seat and patience."
+     },
+     {
+      "question": "I don't know what I want.",
+      "answer": "Most people don't. Sit down and we'll work it out from how your hair grows."
+     }
+    ],
+    "eyebrow": "Good to know"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "The chair's warm.",
+    "text": "Book a time, or look in and see if there's a gap.",
+    "primary_cta": {
+     "label": "Book a chair",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Copper & Strop cuts hair, trims beards and remembers how you like it. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

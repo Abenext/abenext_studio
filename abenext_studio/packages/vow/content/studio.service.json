@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Full planning",
+  "slug": "full-planning",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Everything, from the first list to the last taxi.",
+   "body": "<p>We keep the budget, the suppliers and the schedule, and ask you only the questions that matter.</p>",
+   "image": "media:ceremony.webp",
+   "icon": "heart"
+  }
+ },
+ {
+  "title": "Styling",
+  "slug": "styling",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Colours, flowers and tables that belong together.",
+   "body": "<p>We make a board, a sample table and a list for the florist. On the day, we set it all up.</p>",
+   "image": "media:styling.webp",
+   "icon": "palette"
+  }
+ },
+ {
+  "title": "On the day",
+  "slug": "on-the-day",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "You've planned it. We run it.",
+   "body": "<p>We take over your notes a few weeks before, call every supplier and stay until the music stops.</p>",
+   "image": "media:reception.webp",
+   "icon": "clock"
+  }
+ }
+]

@@ -1,0 +1,160 @@
+{
+ "key": "departments",
+ "title": "Departments",
+ "route": "/departments",
+ "status": "Included",
+ "seo_description": "Departments of the sample business Cornerfield Market.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cornerfield Market",
+    "cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Departments"
+     }
+    ],
+    "heading": "Departments",
+    "lead": "Where to find it, and whom to ask.",
+    "primary_cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:market.webp"
+    }
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "cards",
+   "anchor": "features",
+   "props": {
+    "heading": "Walk this way",
+    "items": [
+     {
+      "icon": "leaf",
+      "title": "Fruit and vegetables",
+      "text": "By the door, because it smells best."
+     },
+     {
+      "icon": "croissant",
+      "title": "Bread",
+      "text": "Warm twice a day."
+     },
+     {
+      "icon": "package",
+      "title": "Pantry",
+      "text": "Rice, oil, flour, tins and the long spice shelf."
+     },
+     {
+      "icon": "droplet",
+      "title": "Household",
+      "text": "Cleaning, paper and bulbs at the back."
+     }
+    ]
+   },
+   "style": {
+    "columns": "4",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Order and pick up",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Send your list",
+      "text": "By form or phone."
+     },
+     {
+      "icon": "phone",
+      "title": "We call",
+      "text": "If something's missing, or there's a better one."
+     },
+     {
+      "icon": "shopping-bag",
+      "title": "We pack",
+      "text": "Heavy things at the bottom. Promise."
+     },
+     {
+      "icon": "store",
+      "title": "You collect",
+      "text": "And pay at the till."
+     }
+    ],
+    "eyebrow": "Pick-up"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Write your list. We'll pack it.",
+    "text": "Send it in the morning, pick it up on your way home.",
+    "primary_cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cornerfield Market sells fresh food and everything else the kitchen needs. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

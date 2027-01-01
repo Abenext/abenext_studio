@@ -1,0 +1,80 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Bustan Hill Community Centre.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Bustan Hill Community Centre",
+    "cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Contact the centre",
+    "lead": "Tell us how we can help. We answer in English, Arabic and Urdu.",
+    "interests": [
+     {
+      "label": "Lessons and activities"
+     },
+     {
+      "label": "A guided visit"
+     },
+     {
+      "label": "A family occasion"
+     },
+     {
+      "label": "Volunteering"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "button_label": "Contact the centre",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Messages",
+    "questions": [
+     {
+      "label": "Language you prefer",
+      "kind": "choice",
+      "required": false,
+      "choices": "English\nالعربية\nاردو"
+     },
+     {
+      "label": "Preferred date",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. Someone from the centre will write back to you."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Bustan Hill Community Centre is a mosque and a meeting place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

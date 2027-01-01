@@ -1,0 +1,68 @@
+[
+ {
+  "title": "Health essentials",
+  "slug": "health-essentials",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Plasters, thermometers and the things you look for at night.",
+   "body": "<p>Ask us to put together a small kit for home, car or holiday.</p>",
+   "image": "media:essentials.webp",
+   "category": "Health",
+   "options": [
+    {
+     "label": "Examples",
+     "value": "Plasters, bandages, thermometers"
+    },
+    {
+     "label": "Advice",
+     "value": "At the counter"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Prescription medicines",
+  "slug": "prescription-medicines",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Prepared, checked and explained.",
+   "body": "<p>Only with a valid prescription. We'll tell you if something has to be ordered.</p>",
+   "image": "media:prescription.webp",
+   "category": "Prescription",
+   "options": [
+    {
+     "label": "You need",
+     "value": "A valid prescription"
+    },
+    {
+     "label": "Advice",
+     "value": "Pharmacist, in person"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Personal care",
+  "slug": "personal-care",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "For skin, teeth and hair that want to be left in peace.",
+   "body": "<p>Tell us what your skin doesn't like. We'll read the small print with you.</p>",
+   "image": "media:personal-care.webp",
+   "category": "Care",
+   "options": [
+    {
+     "label": "Examples",
+     "value": "Soap, creams, sun protection"
+    },
+    {
+     "label": "Samples",
+     "value": "Ask at the counter"
+    }
+   ]
+  }
+ }
+]

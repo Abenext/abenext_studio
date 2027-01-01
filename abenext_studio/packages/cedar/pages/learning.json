@@ -1,0 +1,137 @@
+{
+ "key": "learning",
+ "title": "Learning",
+ "route": "/learning",
+ "status": "Included",
+ "seo_description": "Learning of the sample business Cedar Hill School.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cedar Hill School",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Learning"
+     }
+    ],
+    "heading": "Learning",
+    "lead": "Each stage builds on the last, and nobody is hurried through.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:primary.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "cards",
+   "anchor": "features",
+   "props": {
+    "heading": "In every classroom",
+    "items": [
+     {
+      "icon": "book-open",
+      "title": "Books within reach",
+      "text": "At eye level, and allowed to go home."
+     },
+     {
+      "icon": "message-circle",
+      "title": "Talk before writing",
+      "text": "Ideas come out more easily that way."
+     },
+     {
+      "icon": "users",
+      "title": "Mixed tables",
+      "text": "Children explain things to each other surprisingly well."
+     }
+    ]
+   },
+   "style": {
+    "columns": "3",
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Come and see an ordinary morning.",
+    "text": "The best way to choose a school is to hear it. Visits are in small groups.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Learning",
+     "target": {
+      "type": "page",
+      "page": "@learning"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cedar Hill School is a small school for children from nursery to the end of primary. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

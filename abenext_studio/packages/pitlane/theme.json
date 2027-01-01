@@ -1,0 +1,71 @@
+{
+ "theme_name": "Pitlane",
+ "colors": {
+  "brand": "#994b16",
+  "brand-on": "#ffffff",
+  "action": "#994b16",
+  "action-hover": "#874213",
+  "action-active": "#773b11",
+  "action-on": "#ffffff",
+  "action-disabled": "#d7d4cd",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#545653",
+  "ink-subtle": "#545653",
+  "ink-inverse": "#ffffff",
+  "link": "#994b16",
+  "link-hover": "#874213",
+  "surface": "#f7f3eb",
+  "surface-alt": "#f3ede4",
+  "surface-tint": "#efe8dd",
+  "surface-dark": "#292823",
+  "surface-dark-elevated": "#3e3e39",
+  "border": "#d0cec7",
+  "border-strong": "#a5a59f",
+  "border-interactive": "#6b6b67",
+  "border-dark": "#747370",
+  "focus-ring": "#994b16",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 1,
+   "md": 3,
+   "lg": 5,
+   "xl": 8,
+   "2xl": 10
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

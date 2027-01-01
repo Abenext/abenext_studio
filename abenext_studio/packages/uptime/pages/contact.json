@@ -1,0 +1,78 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Northgrid IT.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Northgrid IT",
+    "cta": {
+     "label": "Talk to an engineer",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Talk to an engineer",
+    "lead": "Tell us about your company and what's bothering you. Please don't send passwords.",
+    "interests": [
+     {
+      "label": "Managed support"
+     },
+     {
+      "label": "Network"
+     },
+     {
+      "label": "Security"
+     },
+     {
+      "label": "Backups"
+     },
+     {
+      "label": "Moving offices"
+     }
+    ],
+    "button_label": "Talk to an engineer",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Contact",
+    "questions": [
+     {
+      "label": "Number of computers",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "How urgent is it?",
+      "kind": "choice",
+      "required": false,
+      "choices": "Today\nThis month\nJust planning"
+     }
+    ]
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Northgrid IT keeps the computers, networks and data of small companies working. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

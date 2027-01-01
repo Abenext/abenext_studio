@@ -1,0 +1,78 @@
+{
+ "key": "activities-detail",
+ "title": "Activity",
+ "route": "/activities/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.service",
+ "seo_description": "Activity of the sample business Bustan Hill Community Centre.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Bustan Hill Community Centre",
+    "cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.detail",
+   "variant": "split",
+   "props": {
+    "back_label": "All activities",
+    "back": {
+     "type": "page",
+     "page": "@activities"
+    },
+    "show_facts": false
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "The door is open.",
+    "text": "Come for prayer, for a lesson or for tea. If it's your first time, we'll show you round.",
+    "primary_cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Bustan Hill Community Centre is a mosque and a meeting place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

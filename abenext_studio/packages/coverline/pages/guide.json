@@ -1,0 +1,156 @@
+{
+ "key": "guide",
+ "title": "Guide",
+ "route": "/guide",
+ "status": "Included",
+ "seo_description": "Guide of the sample business Harbour & Hale Brokers.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Harbour & Hale Brokers",
+    "cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Guide"
+     }
+    ],
+    "heading": "Guide",
+    "lead": "Insurance, explained at kitchen-table level.",
+    "primary_cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:talk.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "After damage",
+    "steps": [
+     {
+      "icon": "shield-check",
+      "title": "Make it safe",
+      "text": "People first. Then water, power, fire."
+     },
+     {
+      "icon": "camera",
+      "title": "Take photos",
+      "text": "Before you tidy up."
+     },
+     {
+      "icon": "phone",
+      "title": "Call us",
+      "text": "Early. Some policies have short deadlines."
+     },
+     {
+      "icon": "package",
+      "title": "Keep everything",
+      "text": "Broken things and receipts."
+     }
+    ],
+    "checklist_heading": "Have ready",
+    "checklist": [
+     "Policy number",
+     "Date, time and place",
+     "Names of witnesses",
+     "Police report, after a theft"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Words worth knowing",
+    "questions": [
+     {
+      "question": "Excess",
+      "answer": "The part you pay yourself. Higher excess, lower premium."
+     },
+     {
+      "question": "Sum insured",
+      "answer": "The most the insurer pays. If it's too low, they may pay only part of any damage."
+     },
+     {
+      "question": "Exclusion",
+      "answer": "What isn't covered. Read this page first."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "When did you last read your policy?",
+    "text": "Exactly. Bring it along, and we'll read it with you.",
+    "primary_cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Coverage",
+     "target": {
+      "type": "page",
+      "page": "@coverage"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Harbour & Hale Brokers compares insurance and explains the small print. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

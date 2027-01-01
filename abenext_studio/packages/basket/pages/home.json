@@ -1,0 +1,221 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Cornerfield Market sells fresh food and everything else the kitchen needs.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cornerfield Market",
+    "cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Your neighbourhood market",
+    "heading": "Everyday essentials, together.",
+    "lead": "Fruit that was picked for taste, bread from this morning and the one spice you always forget.",
+    "primary_cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    },
+    "image": {
+     "asset": "media:market.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "leaf",
+      "title": "Fresh every morning",
+      "text": "We start before the birds."
+     },
+     {
+      "icon": "store",
+      "title": "Local first",
+      "text": "If it grows nearby, it's on the front shelf."
+     },
+     {
+      "icon": "smile",
+      "title": "Someone to ask",
+      "text": "Which melon? This one."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "On the shelves",
+    "eyebrow": "Products",
+    "link_label": "More",
+    "show_filter": true,
+    "all_label": "All departments",
+    "more": {
+     "label": "See all products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "What's in season",
+    "name_label": "Season",
+    "column_1": "From the field",
+    "column_2": "From the tree",
+    "column_3": "Cook this",
+    "rows": [
+     {
+      "icon": "leaf",
+      "name": "Spring",
+      "text": "Light and green.",
+      "value_1": "Leeks, lettuce",
+      "value_2": "The first berries",
+      "value_3": "Green soup"
+     },
+     {
+      "icon": "sun",
+      "name": "Summer",
+      "text": "Eat it raw.",
+      "value_1": "Tomatoes, peppers, corn",
+      "value_2": "Peaches, cherries",
+      "value_3": "Anything on the grill"
+     },
+     {
+      "icon": "flame",
+      "name": "Autumn",
+      "text": "Roast it.",
+      "value_1": "Cabbage, aubergine, carrots",
+      "value_2": "Apples, pears",
+      "value_3": "A tray from the oven"
+     },
+     {
+      "icon": "snowflake",
+      "name": "Winter",
+      "text": "Stew it.",
+      "value_1": "Roots and cabbage",
+      "value_2": "Oranges",
+      "value_3": "Something that takes all afternoon"
+     }
+    ],
+    "note": "Sample calendar. Change it to fit your region.",
+    "eyebrow": "The year"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "At the till",
+    "questions": [
+     {
+      "question": "Do you deliver?",
+      "answer": "Ask us for your street. We'll tell you the days and the smallest order."
+     },
+     {
+      "question": "Can I order a large amount?",
+      "answer": "Yes, for parties and kitchens. Two days' notice helps."
+     },
+     {
+      "question": "How do I know if something contains nuts?",
+      "answer": "Read the label, and ask us for loose goods. We keep a list at the counter."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Write your list. We'll pack it.",
+    "text": "Send it in the morning, pick it up on your way home.",
+    "primary_cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cornerfield Market sells fresh food and everything else the kitchen needs. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

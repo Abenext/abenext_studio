@@ -1,0 +1,224 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Lakeview Medical Centre brings several medical departments together in one building.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Lakeview Medical Centre",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-left",
+   "props": {
+    "eyebrow": "Hospital and outpatient clinic",
+    "heading": "Care starts with understanding.",
+    "lead": "Departments that talk to each other, and people who explain what happens next.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Departments",
+     "target": {
+      "type": "page",
+      "page": "@departments"
+     }
+    },
+    "image": {
+     "asset": "media:reception.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "panels",
+   "component": "content.two-panels",
+   "variant": "light",
+   "anchor": "panels",
+   "props": {
+    "heading": "What do you need today?",
+    "panels": [
+     {
+      "eyebrow": "Emergency",
+      "heading": "Call your local emergency number",
+      "text": "For chest pain, trouble breathing, heavy bleeding or any danger to life, don't use this website.",
+      "cta": {
+       "label": "How to find us",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      }
+     },
+     {
+      "eyebrow": "Everything else",
+      "heading": "Ask for an appointment",
+      "text": "Tell us the department and when you're free. We'll call to agree a time.",
+      "cta": {
+       "label": "Request an appointment",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "services",
+   "component": "features.service-grid",
+   "variant": "highlight-top",
+   "anchor": "services",
+   "props": {
+    "heading": "Find your department",
+    "highlight": {
+     "icon": "stethoscope",
+     "badge": "Start here",
+     "title": "General medicine",
+     "text": "If you don't know where a symptom belongs, this is the right place. A doctor listens, examines and sends you on if needed.",
+     "points": [
+      "Check-ups and first consultations",
+      "Referrals inside the building",
+      "Care for long-term conditions"
+     ],
+     "link": {
+      "label": "See every department",
+      "target": {
+       "type": "page",
+       "page": "@departments"
+      }
+     }
+    },
+    "source": "collection",
+    "collection": "studio.service",
+    "limit": 3,
+    "offset": 1,
+    "link_label": "Read more",
+    "eyebrow": "Departments"
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Your appointment",
+    "steps": [
+     {
+      "icon": "phone",
+      "title": "We call you",
+      "text": "To agree the day and tell you what to bring."
+     },
+     {
+      "icon": "clipboard-check",
+      "title": "Arrival",
+      "text": "Reception checks your details and shows you the way."
+     },
+     {
+      "icon": "stethoscope",
+      "title": "Consultation",
+      "text": "Ask everything. Write it down, if you like."
+     },
+     {
+      "icon": "file-text",
+      "title": "Afterwards",
+      "text": "You get the next steps on paper."
+     }
+    ],
+    "eyebrow": "Step by step"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Patients often ask",
+    "questions": [
+     {
+      "question": "Can I bring someone with me?",
+      "answer": "Yes. A second pair of ears helps."
+     },
+     {
+      "question": "How do I get my results?",
+      "answer": "The department tells you how and when. We don't send results through this website."
+     },
+     {
+      "question": "Is the building accessible?",
+      "answer": "There's a level entrance and a lift. Tell us if you need help, and we'll meet you at the door."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Not sure which department you need?",
+    "text": "Ask us to call you back. Our reception will point you to the right door.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Departments",
+     "target": {
+      "type": "page",
+      "page": "@departments"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Lakeview Medical Centre brings several medical departments together in one building. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

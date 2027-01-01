@@ -1,0 +1,167 @@
+{
+ "key": "services",
+ "title": "Services",
+ "route": "/services",
+ "status": "Included",
+ "seo_description": "Services of the sample business Loudmouse Studio.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Loudmouse Studio",
+    "cta": {
+     "label": "Start a conversation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Services"
+     }
+    ],
+    "heading": "Services",
+    "lead": "You can hire us for one thing.",
+    "primary_cta": {
+     "label": "Start a conversation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "check",
+     "title": "How we work",
+     "points": [
+      "One contact person",
+      "A plan on one page",
+      "Weekly calls that end early",
+      "Results, good or bad"
+     ]
+    }
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "Pick a verb",
+    "items": [
+     {
+      "icon": "target",
+      "title": "Plan",
+      "text": "Research, positioning and a message that fits on a mug."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Make",
+      "text": "Texts, design, film, newsletters and pages."
+     },
+     {
+      "icon": "rocket",
+      "title": "Launch",
+      "text": "Media plan, adverts and the calendar behind them."
+     },
+     {
+      "icon": "chart-line",
+      "title": "Learn",
+      "text": "We measure, tell you what we got wrong and change it."
+     }
+    ],
+    "eyebrow": "Services"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "From brief to billboard",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Listen",
+      "text": "One long conversation, two short ones with your customers."
+     },
+     {
+      "icon": "lightbulb",
+      "title": "Idea",
+      "text": "Three directions. You may hate one."
+     },
+     {
+      "icon": "play",
+      "title": "Test",
+      "text": "Small, cheap and honest."
+     },
+     {
+      "icon": "rocket",
+      "title": "Go",
+      "text": "Louder, with what worked."
+     }
+    ],
+    "eyebrow": "How it goes"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Say it to us first.",
+    "text": "Tell us what you'd shout from a roof if you had one. We'll find the roof.",
+    "primary_cta": {
+     "label": "Start a conversation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Loudmouse Studio plans, writes and runs campaigns for brands with something to say. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

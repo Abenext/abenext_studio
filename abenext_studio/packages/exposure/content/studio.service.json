@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Portraits",
+  "slug": "portraits",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Faces at ease, in the light they live in.",
+   "body": "<p>In the studio or where you work. We take our time, and you see pictures as we go.</p>",
+   "image": "media:portrait.webp",
+   "icon": "user"
+  }
+ },
+ {
+  "title": "Products",
+  "slug": "products",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Clean, true to colour and ready for your shop.",
+   "body": "<p>Bottles, books, ceramics, tools. I build small sets and keep the light the same for the whole range.</p>",
+   "image": "media:product.webp",
+   "icon": "package"
+  }
+ },
+ {
+  "title": "Celebrations",
+  "slug": "celebrations",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "The speech, the hands, the empty dance floor at the end.",
+   "body": "<p>I stay in the background and know where to stand. You'll get the day in order, with a few surprises.</p>",
+   "image": "media:event.webp",
+   "icon": "heart"
+  }
+ }
+]

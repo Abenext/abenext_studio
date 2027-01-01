@@ -1,0 +1,163 @@
+{
+ "key": "experiences",
+ "title": "Experiences",
+ "route": "/experiences",
+ "status": "Included",
+ "seo_description": "Experiences of the sample business Villa Almaris.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Villa Almaris",
+    "cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Experiences"
+     }
+    ],
+    "heading": "Experiences",
+    "lead": "Optional, all of them.",
+    "primary_cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:bay.webp"
+    }
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:dinner.webp"
+      },
+      "title": "A table at the edge",
+      "text": "For birthdays, proposals or no reason."
+     },
+     {
+      "image": {
+       "asset": "media:bay.webp"
+      },
+      "title": "Out with the boat",
+      "text": "With a skipper, before the wind wakes up."
+     },
+     {
+      "image": {
+       "asset": "media:terrace.webp"
+      },
+      "title": "The long afternoon",
+      "text": "Shade, lemonade and a book from our shelf."
+     }
+    ]
+   }
+  },
+  {
+   "key": "gallery",
+   "component": "media.gallery",
+   "variant": "mosaic",
+   "anchor": "gallery",
+   "props": {
+    "heading": "Around the house",
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:terrace.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:sea-room.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:bay.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:garden-room.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:dinner.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "The sea will still be here on Thursday.",
+    "text": "Tell us your dates and who's coming. We'll write back with what's free.",
+    "primary_cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Rooms",
+     "target": {
+      "type": "page",
+      "page": "@rooms"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Villa Almaris is a small hotel between the garden and the sea. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

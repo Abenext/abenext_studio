@@ -1,0 +1,234 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Millbrook Textiles makes fabrics and garments for brands and shops.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Millbrook Textiles",
+    "cta": {
+     "label": "Request production",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Fabrics and garments",
+    "heading": "Made to",
+    "lead": "From the first swatch to the last packed box, under one roof.",
+    "primary_cta": {
+     "label": "Request production",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Materials",
+     "target": {
+      "type": "page",
+      "page": "@materials"
+     }
+    },
+    "accent": "meet your brief.",
+    "points": [
+     "Small and large runs",
+     "Samples first"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:rolls.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:swatches.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:sewing.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint",
+    "tilt": false
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "wide",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 4,
+    "heading": "Feel the difference",
+    "eyebrow": "Fabric library",
+    "lead": "Four sample fabrics. Add the ones you make.",
+    "link_label": "Fabric details",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See the fabric library",
+     "target": {
+      "type": "page",
+      "page": "@materials"
+     }
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "From brief to shipment",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Brief",
+      "text": "Use, quantity, colours and the date it has to arrive."
+     },
+     {
+      "icon": "scissors",
+      "title": "Sample",
+      "text": "We cut and sew one. You wash it, wear it and complain."
+     },
+     {
+      "icon": "factory",
+      "title": "Production",
+      "text": "Cut, sewn and checked on one floor."
+     },
+     {
+      "icon": "truck",
+      "title": "Shipment",
+      "text": "Folded, packed and labelled the way your store needs it."
+     }
+    ],
+    "eyebrow": "How we work"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-right",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Swatches",
+    "heading": "Know it by its weave",
+    "image": {
+     "asset": "media:swatches.webp"
+    },
+    "points": [
+     {
+      "title": "Fine rib",
+      "text": "Stretches and comes back. For cuffs and close fits.",
+      "x": 17,
+      "y": 29
+     },
+     {
+      "title": "Yarn-dyed stripe",
+      "text": "The colour goes all the way through.",
+      "x": 35,
+      "y": 26
+     },
+     {
+      "title": "Brushed check",
+      "text": "Soft on one side, sturdy on the other.",
+      "x": 56,
+      "y": 30
+     },
+     {
+      "title": "Dense twill",
+      "text": "For aprons and work jackets.",
+      "x": 21,
+      "y": 69
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Buyers ask first",
+    "questions": [
+     {
+      "question": "What is your minimum quantity?",
+      "answer": "It depends on the fabric and the style. Tell us your plan and we'll give you the number for it."
+     },
+     {
+      "question": "Can you match our colour?",
+      "answer": "Yes, against a sample or a colour code. You approve a dyed swatch before we begin."
+     },
+     {
+      "question": "Who pays for samples?",
+      "answer": "Samples have a price. We explain it in the offer, along with what happens when you order."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Send us a sketch, a sample or a favourite shirt.",
+    "text": "We'll tell you how we'd make it, in which fabric and from what quantity.",
+    "primary_cta": {
+     "label": "Request production",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Materials",
+     "target": {
+      "type": "page",
+      "page": "@materials"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Millbrook Textiles makes fabrics and garments for brands and shops. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Managed support",
+  "slug": "managed-support",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Daily care for computers, accounts and the people using them.",
+   "body": "<p>We install, update, watch and fix. Your team calls one number and speaks to someone who knows your set-up.</p>",
+   "image": "media:support-desk.webp",
+   "icon": "headset"
+  }
+ },
+ {
+  "title": "Networks",
+  "slug": "networks",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Wi-Fi that reaches the meeting room.",
+   "body": "<p>We measure, plan and install cables, switches and access points, and label every one.</p>",
+   "image": "media:network.webp",
+   "icon": "globe"
+  }
+ },
+ {
+  "title": "Security",
+  "slug": "security",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Sensible protection, explained without fear.",
+   "body": "<p>Second checks at login, filtered mail, tested backups and a short training your team won't dread.</p>",
+   "image": "media:security.webp",
+   "icon": "shield-check"
+  }
+ },
+ {
+  "title": "Servers and backups",
+  "slug": "servers-and-backups",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Your data in two places, and proof that it can come back.",
+   "body": "<p>On your premises, in a data centre or both. We test a restore every month and send you the result.</p>",
+   "image": "media:racks.webp",
+   "icon": "server"
+  }
+ }
+]

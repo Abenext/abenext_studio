@@ -1,0 +1,166 @@
+{
+ "key": "capabilities",
+ "title": "Capabilities",
+ "route": "/capabilities",
+ "status": "Included",
+ "seo_description": "Capabilities of the sample business Harrow Machine Supply.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Harrow Machine Supply",
+    "cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Capabilities"
+     }
+    ],
+    "heading": "Capabilities",
+    "lead": "From one pump to a linked line.",
+    "primary_cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "clipboard-list",
+     "title": "Before we quote",
+     "points": [
+      "We ask for your part",
+      "We check floor, power and air",
+      "We name what isn't included",
+      "We put dates in writing"
+     ]
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "A project with us",
+    "steps": [
+     {
+      "icon": "file-text",
+      "title": "Task",
+      "text": "Drawing, material, quantity per year."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Concept",
+      "text": "A layout with cycle times and an honest margin."
+     },
+     {
+      "icon": "settings",
+      "title": "Build and test",
+      "text": "At our hall, with your parts."
+     },
+     {
+      "icon": "rocket",
+      "title": "Start-up",
+      "text": "On your floor, until your team says it's fine."
+     }
+    ],
+    "eyebrow": "How we work"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "What we supply",
+    "items": [
+     {
+      "icon": "cpu",
+      "title": "Machining",
+      "text": "Mills and lathes for single parts and series."
+     },
+     {
+      "icon": "bot",
+      "title": "Automation",
+      "text": "Robots, conveyors and the fences around them."
+     },
+     {
+      "icon": "droplet",
+      "title": "Fluid handling",
+      "text": "Pumps and fittings for water, oil and coolant."
+     },
+     {
+      "icon": "settings-2",
+      "title": "Components",
+      "text": "Gears, shafts, bearings and fasteners."
+     }
+    ],
+    "eyebrow": "Range"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Tell us the part, not the machine.",
+    "text": "Material, size and quantity. We'll suggest the equipment that makes it.",
+    "primary_cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Equipment",
+     "target": {
+      "type": "page",
+      "page": "@equipment"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Harrow Machine Supply supplies machines, parts and the people who know them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

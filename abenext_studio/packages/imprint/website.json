@@ -1,0 +1,14 @@
+{
+ "website_name": "Redfern Press",
+ "company_name": "Redfern Press",
+ "tagline": "Give your ideas a physical form",
+ "contact_email": "hello@redfern.example",
+ "contact_phone": "+1 555 0158",
+ "address": "Press House, Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/redfern/linkedin"
+  }
+ ]
+}

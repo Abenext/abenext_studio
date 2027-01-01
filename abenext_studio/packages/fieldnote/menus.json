@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Produce",
+   "page": "@produce"
+  },
+  {
+   "label": "Our farm",
+   "page": "@our-farm"
+  },
+  {
+   "label": "Field diary",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Produce",
+     "page": "@produce"
+    },
+    {
+     "label": "Our farm",
+     "page": "@our-farm"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Field diary",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

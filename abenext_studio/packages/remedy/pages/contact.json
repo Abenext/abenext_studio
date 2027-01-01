@@ -1,0 +1,79 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Greenhouse Pharmacy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Greenhouse Pharmacy",
+    "cta": {
+     "label": "Ask the pharmacy",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask the pharmacy",
+    "lead": "Write the name on the box, or what you're looking for. Please don't send prescriptions or health details here.",
+    "interests": [
+     {
+      "label": "Is it in stock?"
+     },
+     {
+      "label": "Order something in"
+     },
+     {
+      "label": "Delivery"
+     },
+     {
+      "label": "A service"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "button_label": "Ask the pharmacy",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Availability",
+    "questions": [
+     {
+      "label": "Product name and size",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "When do you need it?",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "message_label": "Your question",
+    "success_text": "Thank you. We'll call or write back. For urgent questions, please phone us."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Greenhouse Pharmacy is the pharmacy round the corner. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

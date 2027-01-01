@@ -1,0 +1,14 @@
+{
+ "website_name": "Marigold & Lace",
+ "company_name": "Marigold & Lace",
+ "tagline": "Make your day feel like you",
+ "contact_email": "hello@marigold.example",
+ "contact_phone": "+1 555 0145",
+ "address": "Example Gardens 3, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/marigold/instagram"
+  }
+ ]
+}

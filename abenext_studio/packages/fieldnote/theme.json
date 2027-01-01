@@ -1,0 +1,71 @@
+{
+ "theme_name": "Fieldnote",
+ "colors": {
+  "brand": "#55703c",
+  "brand-on": "#ffffff",
+  "action": "#55703c",
+  "action-hover": "#4b6335",
+  "action-active": "#42572f",
+  "action-on": "#ffffff",
+  "action-disabled": "#d6d5c9",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535752",
+  "ink-subtle": "#535752",
+  "ink-inverse": "#ffffff",
+  "link": "#55703c",
+  "link-hover": "#4b6335",
+  "surface": "#f6f4e6",
+  "surface-alt": "#f2f1e0",
+  "surface-tint": "#eeeeda",
+  "surface-dark": "#222c26",
+  "surface-dark-elevated": "#38413c",
+  "border": "#cfcfc3",
+  "border-strong": "#a5a59c",
+  "border-interactive": "#6b6b65",
+  "border-dark": "#6f7672",
+  "focus-ring": "#55703c",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 2,
+   "md": 4,
+   "lg": 8,
+   "xl": 12,
+   "2xl": 16
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Lora', Georgia, 'Times New Roman', serif",
+   "body": "'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

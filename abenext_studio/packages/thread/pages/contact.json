@@ -1,0 +1,76 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Atelier Maren.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Atelier Maren",
+    "cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask about a piece",
+    "lead": "Name the piece and your usual size. We'll check the rail.",
+    "interests": [
+     {
+      "label": "Size and fit"
+     },
+     {
+      "label": "Reserve a piece"
+     },
+     {
+      "label": "Alterations"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "button_label": "Ask about a piece",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Questions",
+    "questions": [
+     {
+      "label": "Which piece?",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Your usual size",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. We'll write back during shop hours."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Atelier Maren is a small shop with clothes worth keeping. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

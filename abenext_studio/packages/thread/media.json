@@ -1,0 +1,26 @@
+{
+ "rack.webp": {
+  "alt": "Clothes rail with coats, dresses and a shirt beside a bag and flowers",
+  "title": "Clothes rail with coats, dresses and a shirt beside a bag and flowers"
+ },
+ "coat.webp": {
+  "alt": "Sand-coloured coat on a hanger",
+  "title": "Sand-coloured coat on a hanger"
+ },
+ "dress.webp": {
+  "alt": "Wine red dress on a hanger",
+  "title": "Wine red dress on a hanger"
+ },
+ "shirt.webp": {
+  "alt": "White cotton shirt",
+  "title": "White cotton shirt"
+ },
+ "bag.webp": {
+  "alt": "Brown leather handbag",
+  "title": "Brown leather handbag"
+ },
+ "scarf.webp": {
+  "alt": "Ribbed red scarf with fringe",
+  "title": "Ribbed red scarf with fringe"
+ }
+}

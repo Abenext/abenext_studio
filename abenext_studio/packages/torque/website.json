@@ -1,0 +1,14 @@
+{
+ "website_name": "Harrow Machine Supply",
+ "company_name": "Harrow Machine Supply",
+ "tagline": "Equipment for the work ahead",
+ "contact_email": "hello@harrow.example",
+ "contact_phone": "+1 555 0159",
+ "address": "Hall 3, Example Industrial Park, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/harrow/linkedin"
+  }
+ ]
+}

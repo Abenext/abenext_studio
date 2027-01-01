@@ -1,0 +1,146 @@
+{
+ "key": "travel-guide",
+ "title": "Travel guide",
+ "route": "/travel-guide",
+ "status": "Included",
+ "seo_description": "Travel guide of the sample business Farwater Travel.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Farwater Travel",
+    "cta": {
+     "label": "Plan a trip",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Travel guide"
+     }
+    ],
+    "heading": "Travel guide",
+    "lead": "Small advice that saves large suitcases.",
+    "image": {
+     "asset": "media:map.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "The week before",
+    "steps": [
+     {
+      "icon": "file-check",
+      "title": "Papers",
+      "text": "Passport, tickets and insurance: copies on paper and on your phone."
+     },
+     {
+      "icon": "sun",
+      "title": "Weather",
+      "text": "Look once. Pack for one surprise."
+     },
+     {
+      "icon": "banknote",
+      "title": "Money",
+      "text": "Two cards in two pockets and a little cash."
+     },
+     {
+      "icon": "house",
+      "title": "Home",
+      "text": "Plants, post and the neighbour's number."
+     }
+    ],
+    "checklist_heading": "In your hand luggage",
+    "checklist": [
+     "Medicines in their boxes",
+     "A warm layer",
+     "Charger and adapter",
+     "Something to read"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "On the road",
+    "questions": [
+     {
+      "question": "My luggage didn't arrive.",
+      "answer": "Report it at the airport before you leave, keep the receipt and call us."
+     },
+     {
+      "question": "May I drink the tap water?",
+      "answer": "It depends on the place. It's in the notes we send before you go."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Where have you nearly gone three times?",
+    "text": "Tell us. We'll work out the season, the route and the slow days in between.",
+    "primary_cta": {
+     "label": "Plan a trip",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Destinations",
+     "target": {
+      "type": "page",
+      "page": "@destinations"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Farwater Travel plans small-group trips and journeys made to measure. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Harrow Machine Supply.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Harrow Machine Supply",
+    "cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request technical data",
+    "lead": "Tell us the part, the material and the quantity. Drawings help.",
+    "interests": [
+     {
+      "label": "A machine"
+     },
+     {
+      "label": "Automation"
+     },
+     {
+      "label": "Pumps"
+     },
+     {
+      "label": "Spare parts"
+     },
+     {
+      "label": "Service"
+     }
+    ],
+    "button_label": "Request technical data",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Technical enquiry",
+    "questions": [
+     {
+      "label": "Part or material",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Quantity per year",
+      "kind": "number",
+      "required": false
+     }
+    ],
+    "ask_files": true,
+    "files_label": "Drawings or photos"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Harrow Machine Supply supplies machines, parts and the people who know them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

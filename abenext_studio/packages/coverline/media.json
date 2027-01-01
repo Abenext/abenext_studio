@@ -1,0 +1,22 @@
+{
+ "documents.webp": {
+  "alt": "Insurance papers with a shield, a house, a car and a pencil",
+  "title": "Insurance papers with a shield, a house, a car and a pencil"
+ },
+ "personal.webp": {
+  "alt": "Large blue umbrella over a house and a car in the rain",
+  "title": "Large blue umbrella over a house and a car in the rain"
+ },
+ "business.webp": {
+  "alt": "Small shop with a striped awning and a green shield",
+  "title": "Small shop with a striped awning and a green shield"
+ },
+ "review.webp": {
+  "alt": "Document with ticks under a magnifying glass",
+  "title": "Document with ticks under a magnifying glass"
+ },
+ "talk.webp": {
+  "alt": "Two people talking at a table in front of a window",
+  "title": "Two people talking at a table in front of a window"
+ }
+}

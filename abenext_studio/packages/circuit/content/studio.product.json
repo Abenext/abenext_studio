@@ -1,0 +1,182 @@
+[
+ {
+  "title": "Laptop, 14 inch",
+  "slug": "laptop-14-inch",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Light, quiet and enough for most people.",
+   "body": "<p>A good screen and keyboard, and a battery that reaches the evening.</p>",
+   "image": "media:laptop.webp",
+   "category": "Computing",
+   "options": [
+    {
+     "label": "Screen",
+     "value": "14 inch"
+    },
+    {
+     "label": "Memory",
+     "value": "Add your values"
+    },
+    {
+     "label": "Battery",
+     "value": "Add your values"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Over-ear headphones",
+  "slug": "over-ear-headphones",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Soft cushions, and a button for silence.",
+   "body": "<p>They fold flat and work with a cable when the battery is empty.</p>",
+   "image": "media:headphones.webp",
+   "category": "Audio",
+   "options": [
+    {
+     "label": "Type",
+     "value": "Closed, over-ear"
+    },
+    {
+     "label": "Battery",
+     "value": "Add your values"
+    },
+    {
+     "label": "Cable",
+     "value": "Included"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Shelf speaker",
+  "slug": "shelf-speaker",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Small box, large evening.",
+   "body": "<p>Place it a hand's width from the wall. We'll show you why.</p>",
+   "image": "media:speaker.webp",
+   "category": "Audio",
+   "options": [
+    {
+     "label": "Power",
+     "value": "Add your values"
+    },
+    {
+     "label": "Inputs",
+     "value": "Wireless and cable"
+    },
+    {
+     "label": "Size",
+     "value": "Add your size"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Home router",
+  "slug": "home-router",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Reaches the room at the end of the corridor.",
+   "body": "<p>We set the name and password with you, and write them down.</p>",
+   "image": "media:router.webp",
+   "category": "Connectivity",
+   "options": [
+    {
+     "label": "Range",
+     "value": "Add your values"
+    },
+    {
+     "label": "Ports",
+     "value": "Add your values"
+    },
+    {
+     "label": "Set-up",
+     "value": "On request"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Smart watch",
+  "slug": "smart-watch",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Time, steps and who's calling.",
+   "body": "<p>Works with most phones. Ask us about yours.</p>",
+   "image": "media:watch.webp",
+   "category": "Wearables",
+   "options": [
+    {
+     "label": "Strap",
+     "value": "Two sizes"
+    },
+    {
+     "label": "Battery",
+     "value": "Add your values"
+    },
+    {
+     "label": "Water",
+     "value": "See the manual"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Indoor camera",
+  "slug": "indoor-camera",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "See the cat from the office.",
+   "body": "<p>You decide where pictures are stored. Tell visitors and family that it's there.</p>",
+   "image": "media:home-camera.webp",
+   "category": "Connectivity",
+   "options": [
+    {
+     "label": "Storage",
+     "value": "Local or online"
+    },
+    {
+     "label": "Night view",
+     "value": "Yes"
+    },
+    {
+     "label": "Power",
+     "value": "Cable"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ }
+]

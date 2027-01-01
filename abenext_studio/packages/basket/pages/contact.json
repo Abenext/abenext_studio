@@ -1,0 +1,77 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Cornerfield Market.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cornerfield Market",
+    "cta": {
+     "label": "Ask about availability",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask about availability",
+    "lead": "Tell us what you're looking for, or send your shopping list.",
+    "interests": [
+     {
+      "label": "Is it in stock?"
+     },
+     {
+      "label": "Pick-up order"
+     },
+     {
+      "label": "A large order"
+     },
+     {
+      "label": "Something you don't have yet"
+     }
+    ],
+    "button_label": "Ask about availability",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Your list",
+    "questions": [
+     {
+      "label": "Pick-up date",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Time",
+      "kind": "choice",
+      "required": false,
+      "choices": "Morning\nAfternoon\nEvening"
+     }
+    ],
+    "message_label": "Products and quantities",
+    "success_text": "Thank you. We'll call to confirm. You pay when you collect."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cornerfield Market sells fresh food and everything else the kitchen needs. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

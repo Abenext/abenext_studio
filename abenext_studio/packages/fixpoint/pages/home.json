@@ -1,0 +1,212 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Pipe & Ampere repairs pipes, cables and the things between them.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Pipe & Ampere",
+    "cta": {
+     "label": "Request service",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Plumbing and electrical",
+    "heading": "Practical fixes for your property.",
+    "lead": "One team for water and wires, with a clear price before the toolbox opens.",
+    "primary_cta": {
+     "label": "Request service",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:bench.webp"
+    },
+    "image_label": "Everything in its place"
+   },
+   "style": {
+    "surface": "tint",
+    "grid": false
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "phone",
+      "title": "You speak to a technician",
+      "text": "Not to a menu."
+     },
+     {
+      "icon": "receipt-text",
+      "title": "Price first",
+      "text": "For small jobs, before we start."
+     },
+     {
+      "icon": "sparkles",
+      "title": "Left tidy",
+      "text": "Dust sheet down, old parts out."
+     }
+    ]
+   },
+   "style": {
+    "surface": "default"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "What needs fixing?",
+    "eyebrow": "Services",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Do this first",
+    "name_label": "What happened",
+    "column_1": "Right away",
+    "column_2": "Don't",
+    "column_3": "Then",
+    "rows": [
+     {
+      "icon": "droplet",
+      "name": "Water is running",
+      "text": "Every minute counts.",
+      "value_1": "Close the main water valve",
+      "value_2": "Touch wet sockets or lamps",
+      "value_3": "Call us"
+     },
+     {
+      "icon": "zap",
+      "name": "A fuse keeps tripping",
+      "text": "Something's wrong.",
+      "value_1": "Unplug what you switched on last",
+      "value_2": "Push it back again and again",
+      "value_3": "Call us"
+     },
+     {
+      "icon": "flame",
+      "name": "You smell gas",
+      "text": "Leave the building.",
+      "value_1": "Go outside and warn others",
+      "value_2": "Use switches, phones or flames inside",
+      "value_3": "Call the gas emergency number"
+     }
+    ],
+    "note": "General safety advice. Add the emergency numbers for your area.",
+    "eyebrow": "Right now"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before we come",
+    "questions": [
+     {
+      "question": "How soon can you be here?",
+      "answer": "Water and power faults go first. We'll give you a time window on the phone."
+     },
+     {
+      "question": "What does a visit cost?",
+      "answer": "We tell you our call-out and hourly rates when you call, and agree a price before larger jobs."
+     },
+     {
+      "question": "Can I buy the parts myself?",
+      "answer": "You can. Ask us first, so they fit and the guarantee is clear."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Dripping, flickering or just annoying?",
+    "text": "Send a photo. We'll tell you if it's a job for today or for next week.",
+    "primary_cta": {
+     "label": "Request service",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Pipe & Ampere repairs pipes, cables and the things between them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
