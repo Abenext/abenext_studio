@@ -1,0 +1,14 @@
+{
+ "website_name": "Cedar Hill School",
+ "company_name": "Cedar Hill School",
+ "tagline": "A place to grow and learn",
+ "contact_email": "hello@cedarhill.example",
+ "contact_phone": "+1 555 0134",
+ "address": "Cedar Hill, Example Road, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/cedarhill/facebook"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "website_name": "Copper & Strop",
+ "company_name": "Copper & Strop",
+ "tagline": "A cut above the ordinary",
+ "contact_email": "hello@strop.example",
+ "contact_phone": "+1 555 0133",
+ "address": "41 Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/strop/instagram"
+  }
+ ]
+}

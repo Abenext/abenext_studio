@@ -1,0 +1,38 @@
+[
+ {
+  "title": "City express",
+  "slug": "city-express",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Across town before the coffee is cold.",
+   "body": "<p>Direct from door to door, by bike or small van. Good for papers, keys, samples and forgotten laptops.</p>",
+   "image": "media:bike.webp",
+   "icon": "zap"
+  }
+ },
+ {
+  "title": "Business parcels",
+  "slug": "business-parcels",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "A fixed time every day, and one bill a month.",
+   "body": "<p>We collect from your desk or warehouse and deliver nationwide. You get one contact and one list.</p>",
+   "image": "media:parcels.webp",
+   "icon": "boxes"
+  }
+ },
+ {
+  "title": "Long distance",
+  "slug": "long-distance",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Over the hills, with papers in order.",
+   "body": "<p>We plan the route, prepare the customs papers with you and tell you honestly how long it takes.</p>",
+   "image": "media:route.webp",
+   "icon": "globe"
+  }
+ }
+]

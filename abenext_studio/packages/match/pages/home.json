@@ -1,0 +1,233 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Fairlead People finds people for companies, and companies for people.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Fairlead People",
+    "cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Recruitment with manners",
+    "heading": "Bring the right people",
+    "lead": "We listen to both sides, say what we think and always call back.",
+    "primary_cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Open roles",
+     "target": {
+      "type": "page",
+      "page": "@roles"
+     }
+    },
+    "accent": "together.",
+    "points": [
+     "Every applicant gets an answer"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:meeting.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:cards.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:employers.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint",
+    "tilt": true
+   }
+  },
+  {
+   "key": "panels",
+   "component": "content.two-panels",
+   "variant": "light-dark",
+   "anchor": "panels",
+   "props": {
+    "heading": "Which side of the table?",
+    "panels": [
+     {
+      "eyebrow": "For candidates",
+      "heading": "Find a job you'll still like in a year",
+      "text": "Tell us what you're good at, what you want to learn and what you won't do again.",
+      "cta": {
+       "label": "Read the candidate guide",
+       "target": {
+        "type": "page",
+        "page": "@candidate-guide"
+       }
+      }
+     },
+     {
+      "eyebrow": "For employers",
+      "heading": "Meet three people, not thirty",
+      "text": "We visit, ask what the job is really like, and introduce only people we'd hire.",
+      "cta": {
+       "label": "Describe your role",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "default"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "wide",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 4,
+    "heading": "Open right now",
+    "eyebrow": "Open roles",
+    "lead": "Sample roles at fictional companies.",
+    "link_label": "About this role",
+    "show_filter": true,
+    "all_label": "All fields",
+    "more": {
+     "label": "See all open roles",
+     "target": {
+      "type": "page",
+      "page": "@roles"
+     }
+    }
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "How we find a match",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Listen",
+      "text": "To the company, and to the team."
+     },
+     {
+      "icon": "search",
+      "title": "Search",
+      "text": "In our network first, then wider."
+     },
+     {
+      "icon": "users",
+      "title": "Meet",
+      "text": "We talk to everyone before you do."
+     },
+     {
+      "icon": "handshake",
+      "title": "Stay close",
+      "text": "A call after the first week, and after the third month."
+     }
+    ],
+    "eyebrow": "For employers"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Asked by both sides",
+    "questions": [
+     {
+      "question": "What does it cost a candidate?",
+      "answer": "Nothing. The employer pays our fee."
+     },
+     {
+      "question": "Will my boss find out?",
+      "answer": "Not from us. We don't share your name without your yes."
+     },
+     {
+      "question": "What if it doesn't work out?",
+      "answer": "Employers: our agreement says what happens then. Candidates: call us."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Looking for work, or for someone?",
+    "text": "Either way, it starts with a conversation and not with a form of forty fields.",
+    "primary_cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Open roles",
+     "target": {
+      "type": "page",
+      "page": "@roles"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fairlead People finds people for companies, and companies for people. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

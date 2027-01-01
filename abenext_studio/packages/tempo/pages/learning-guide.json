@@ -1,0 +1,148 @@
+{
+ "key": "learning-guide",
+ "title": "Learning guide",
+ "route": "/learning-guide",
+ "status": "Included",
+ "seo_description": "Learning guide of the sample business The Blue Easel School.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "The Blue Easel School",
+    "cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Learning guide"
+     }
+    ],
+    "heading": "Learning guide",
+    "lead": "How to begin, and how to carry on in week three.",
+    "image": {
+     "asset": "media:workshops.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "The first month",
+    "steps": [
+     {
+      "icon": "smile",
+      "title": "Try",
+      "text": "One lesson, no promises."
+     },
+     {
+      "icon": "play",
+      "title": "Choose",
+      "text": "The instrument or material that made you forget the time."
+     },
+     {
+      "icon": "calendar",
+      "title": "Make it a habit",
+      "text": "Same place, same ten minutes."
+     },
+     {
+      "icon": "star",
+      "title": "Show someone",
+      "text": "One song, one picture, one person."
+     }
+    ],
+    "eyebrow": "Getting started"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "For parents",
+    "items": [
+     {
+      "icon": "message-circle",
+      "title": "Ask to hear it",
+      "text": "“Play me something” works better than “have you practised?”"
+     },
+     {
+      "icon": "clock",
+      "title": "Short and often",
+      "text": "Before dinner is a good time."
+     },
+     {
+      "icon": "heart",
+      "title": "Let them stop",
+      "text": "And start something else. It isn't wasted."
+     }
+    ],
+    "eyebrow": "At home"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "You're not too old, and your fingers aren't too short.",
+    "text": "Come for one lesson. Borrow an instrument, or an apron.",
+    "primary_cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "The Blue Easel School teaches music and art to anyone who wants to try. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

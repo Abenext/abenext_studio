@@ -1,0 +1,71 @@
+{
+ "theme_name": "Torque",
+ "colors": {
+  "brand": "#344b60",
+  "brand-on": "#ffffff",
+  "action": "#344b60",
+  "action-hover": "#2e4254",
+  "action-active": "#293b4b",
+  "action-on": "#ffffff",
+  "action-disabled": "#d3d5d6",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#525756",
+  "ink-subtle": "#525756",
+  "ink-inverse": "#ffffff",
+  "link": "#344b60",
+  "link-hover": "#2e4254",
+  "surface": "#f2f4f6",
+  "surface-alt": "#eceff2",
+  "surface-tint": "#e6eaee",
+  "surface-dark": "#1e282a",
+  "surface-dark-elevated": "#353e3f",
+  "border": "#cccfd0",
+  "border-strong": "#a2a5a6",
+  "border-interactive": "#696b6c",
+  "border-dark": "#6d7375",
+  "focus-ring": "#344b60",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'IBM Plex Mono', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    34,
+    58
+   ],
+   "h1": [
+    30,
+    46
+   ],
+   "h2": [
+    25,
+    36
+   ],
+   "h3": [
+    19,
+    24
+   ],
+   "h4": [
+    17,
+    19
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

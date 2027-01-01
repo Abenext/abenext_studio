@@ -1,0 +1,162 @@
+{
+ "key": "buying-guide",
+ "title": "Buying guide",
+ "route": "/buying-guide",
+ "status": "Included",
+ "seo_description": "Buying guide of the sample business Ohm & Away.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ohm & Away",
+    "cta": {
+     "label": "Ask about a product",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Buying guide"
+     }
+    ],
+    "heading": "Buying guide",
+    "lead": "Three questions per device. That's usually enough.",
+    "image": {
+     "asset": "media:laptop.webp"
+    }
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "What decides",
+    "name_label": "Looking for",
+    "column_1": "Ask yourself",
+    "column_2": "Worth paying for",
+    "column_3": "You can skip",
+    "rows": [
+     {
+      "icon": "cpu",
+      "name": "A computer",
+      "text": "Be honest.",
+      "value_1": "Writing, or video?",
+      "value_2": "Memory and a good screen",
+      "value_3": "The fastest chip"
+     },
+     {
+      "icon": "headset",
+      "name": "Headphones",
+      "text": "Try them on.",
+      "value_1": "Train, desk or gym?",
+      "value_2": "Comfort and battery",
+      "value_3": "Ten sound modes"
+     },
+     {
+      "icon": "globe",
+      "name": "A router",
+      "text": "Walk the flat.",
+      "value_1": "How many rooms?",
+      "value_2": "Range",
+      "value_3": "Blinking lights"
+     },
+     {
+      "icon": "camera",
+      "name": "A home camera",
+      "text": "Who sees it?",
+      "value_1": "Inside or out?",
+      "value_2": "Local storage",
+      "value_3": "A second subscription"
+     }
+    ],
+    "note": "General advice. Change it to suit your range.",
+    "eyebrow": "At a glance"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Make it last",
+    "questions": [
+     {
+      "question": "How do I care for the battery?",
+      "answer": "Keep it out of the heat, and don't leave it empty for weeks."
+     },
+     {
+      "question": "When should I update?",
+      "answer": "Soon, and after a backup. Updates close security gaps."
+     },
+     {
+      "question": "Repair or replace?",
+      "answer": "We look at age, price and parts, and tell you what we'd do with ours."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Tell us what it should do.",
+    "text": "Not what it should be called. We'll find the one that fits, and say so if yours is still fine.",
+    "primary_cta": {
+     "label": "Ask about a product",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ohm & Away sells electronics, and explains them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

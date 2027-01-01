@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Shared kitchen",
+  "slug": "shared-kitchen",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Dinner for whoever comes, every week.",
+   "body": "<p>Shops give us what they can't sell. Volunteers turn it into three courses. Guests wash up, if they like.</p><ul><li>No forms, no questions</li><li>Food to take home</li><li>Children's table</li></ul>",
+   "image": "media:food.webp",
+   "icon": "utensils"
+  }
+ },
+ {
+  "title": "Learning room",
+  "slug": "learning-room",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Homework, languages and help with letters.",
+   "body": "<p>One volunteer, one learner, one hour. Some come for a spelling test and stay for years.</p>",
+   "image": "media:learning.webp",
+   "icon": "book-open"
+  }
+ },
+ {
+  "title": "Community garden",
+  "slug": "community-garden",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Beans, flowers and a bench for everyone.",
+   "body": "<p>Anyone can take a bed, or help with the big one. The harvest goes to the kitchen.</p>",
+   "image": "media:garden.webp",
+   "icon": "leaf"
+  }
+ }
+]

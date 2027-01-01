@@ -1,0 +1,22 @@
+{
+ "van.webp": {
+  "alt": "Red courier van driving through town beside parcels",
+  "title": "Red courier van driving through town beside parcels"
+ },
+ "bike.webp": {
+  "alt": "Red cargo bike with a parcel on the back",
+  "title": "Red cargo bike with a parcel on the back"
+ },
+ "parcels.webp": {
+  "alt": "Three stacked parcels and an envelope",
+  "title": "Three stacked parcels and an envelope"
+ },
+ "handover.webp": {
+  "alt": "Parcel in front of a green door and a red letter box",
+  "title": "Parcel in front of a green door and a red letter box"
+ },
+ "route.webp": {
+  "alt": "Map with a dotted route between two pins",
+  "title": "Map with a dotted route between two pins"
+ }
+}

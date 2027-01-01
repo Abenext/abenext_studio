@@ -1,0 +1,71 @@
+{
+ "theme_name": "Fixpoint",
+ "colors": {
+  "brand": "#ab431b",
+  "brand-on": "#ffffff",
+  "action": "#ab431b",
+  "action-hover": "#963b18",
+  "action-active": "#853415",
+  "action-on": "#ffffff",
+  "action-disabled": "#ded8d0",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#565754",
+  "ink-subtle": "#565754",
+  "ink-inverse": "#ffffff",
+  "link": "#ab431b",
+  "link-hover": "#963b18",
+  "surface": "#fff7ef",
+  "surface-alt": "#fcf1e7",
+  "surface-tint": "#f9ebde",
+  "surface-dark": "#2a2723",
+  "surface-dark-elevated": "#3f3d39",
+  "border": "#d7d1ca",
+  "border-strong": "#aaa7a1",
+  "border-interactive": "#6f6d69",
+  "border-dark": "#757370",
+  "focus-ring": "#ab431b",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    42,
+    72
+   ],
+   "h1": [
+    36,
+    56
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "key": "roles",
+ "title": "Open roles",
+ "route": "/roles",
+ "status": "Included",
+ "seo_description": "Open roles of the sample business Fairlead People.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Fairlead People",
+    "cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Open roles"
+     }
+    ],
+    "heading": "Open roles",
+    "lead": "Updated when something changes. If nothing fits, write to us anyway.",
+    "primary_cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:search.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "About this role",
+    "show_filter": true,
+    "all_label": "All fields"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Looking for work, or for someone?",
+    "text": "Either way, it starts with a conversation and not with a form of forty fields.",
+    "primary_cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Open roles",
+     "target": {
+      "type": "page",
+      "page": "@roles"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fairlead People finds people for companies, and companies for people. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

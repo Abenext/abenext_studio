@@ -1,0 +1,77 @@
+{
+ "key": "activities-detail",
+ "title": "Activity",
+ "route": "/activities/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.service",
+ "seo_description": "Activity of the sample business Ladybird Lane.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ladybird Lane",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.detail",
+   "variant": "split",
+   "props": {
+    "back_label": "All activities",
+    "back": {
+     "type": "page",
+     "page": "@activities"
+    },
+    "show_facts": false
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Come and crouch down with us.",
+    "text": "The best view of our playroom is from seventy centimetres up.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ladybird Lane looks after children from their first steps to school. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

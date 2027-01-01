@@ -1,0 +1,152 @@
+[
+ {
+  "title": "Long sand coat",
+  "slug": "long-sand-coat",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Light enough for spring, long enough for wind.",
+   "body": "<p>Wool blend with a soft collar and deep pockets.</p>",
+   "image": "media:coat.webp",
+   "category": "Coats",
+   "options": [
+    {
+     "label": "Fabric",
+     "value": "Add your fabric"
+    },
+    {
+     "label": "Fit",
+     "value": "Relaxed"
+    },
+    {
+     "label": "Sizes",
+     "value": "Add your sizes"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Wine red dress",
+  "slug": "wine-red-dress",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "A wide skirt and a waist that stays put.",
+   "body": "<p>Cut from one piece of cloth, with a hidden zip and lining.</p>",
+   "image": "media:dress.webp",
+   "category": "Dresses",
+   "options": [
+    {
+     "label": "Fabric",
+     "value": "Add your fabric"
+    },
+    {
+     "label": "Fit",
+     "value": "True to size"
+    },
+    {
+     "label": "Sizes",
+     "value": "Add your sizes"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "The white shirt",
+  "slug": "the-white-shirt",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Heavy cotton that isn't see-through.",
+   "body": "<p>Washed before sewing, so it keeps its size.</p>",
+   "image": "media:shirt.webp",
+   "category": "Tops",
+   "options": [
+    {
+     "label": "Fabric",
+     "value": "Cotton"
+    },
+    {
+     "label": "Fit",
+     "value": "Straight"
+    },
+    {
+     "label": "Sizes",
+     "value": "Add your sizes"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Everyday bag",
+  "slug": "everyday-bag",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "One big room, one small pocket.",
+   "body": "<p>Smooth leather that gets better when you don't look after it too much.</p>",
+   "image": "media:bag.webp",
+   "category": "Accessories",
+   "options": [
+    {
+     "label": "Material",
+     "value": "Leather"
+    },
+    {
+     "label": "Strap",
+     "value": "Short handles"
+    },
+    {
+     "label": "Size",
+     "value": "Add your size"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Ribbed scarf",
+  "slug": "ribbed-scarf",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Wraps twice, warms at once.",
+   "body": "<p>Knitted in a wide rib. The fringe is tied by hand.</p>",
+   "image": "media:scarf.webp",
+   "category": "Accessories",
+   "options": [
+    {
+     "label": "Material",
+     "value": "Add your fibre"
+    },
+    {
+     "label": "Length",
+     "value": "Add your length"
+    },
+    {
+     "label": "Care",
+     "value": "Hand wash"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ }
+]

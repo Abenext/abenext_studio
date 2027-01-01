@@ -1,0 +1,218 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Meridian Freightways moves goods by road, sea and rail, and stores them in between.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Meridian Freightways",
+    "cta": {
+     "label": "Request a freight quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Freight and logistics",
+    "heading": "Keep goods moving.",
+    "lead": "One contact for the truck, the container, the papers and the warehouse.",
+    "primary_cta": {
+     "label": "Request a freight quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:terminal.webp"
+    },
+    "image_label": "Sample terminal, berth two"
+   },
+   "style": {
+    "grid": true,
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 4,
+    "heading": "Four ways we carry weight",
+    "eyebrow": "Services",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "What a shipment needs",
+    "name_label": "Step",
+    "column_1": "From you",
+    "column_2": "From us",
+    "column_3": "Good to know",
+    "rows": [
+     {
+      "icon": "clipboard-list",
+      "name": "Booking",
+      "text": "Early is cheaper.",
+      "value_1": "Weight, size, addresses",
+      "value_2": "Route, date and price",
+      "value_3": "Measure the pallet, too"
+     },
+     {
+      "icon": "package",
+      "name": "Collection",
+      "text": "Ready at the door.",
+      "value_1": "Packed and labelled goods",
+      "value_2": "Truck and loading papers",
+      "value_3": "Photos help if something breaks"
+     },
+     {
+      "icon": "globe",
+      "name": "Border",
+      "text": "If there is one.",
+      "value_1": "Invoice and goods codes",
+      "value_2": "Customs papers and agent",
+      "value_3": "One wrong number costs a day"
+     },
+     {
+      "icon": "map-pin",
+      "name": "Delivery",
+      "text": "Signed for.",
+      "value_1": "A name and opening hours",
+      "value_2": "Notice before arrival",
+      "value_3": "We send the signed copy"
+     }
+    ],
+    "note": "Sample process. Replace it with your own.",
+    "eyebrow": "Step by step"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "stack",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Problems we've already had",
+    "pairs": [
+     {
+      "problem": "The ship is late",
+      "outcome": "You hear it from us, with a new plan."
+     },
+     {
+      "problem": "The load is higher than booked",
+      "outcome": "We measure at the dock and call before it costs more."
+     },
+     {
+      "problem": "Nobody at the delivery address",
+      "outcome": "We ask for two phone numbers, and use them."
+     }
+    ],
+    "eyebrow": "Experience"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you book",
+    "questions": [
+     {
+      "question": "Do you take small loads?",
+      "answer": "Yes. They share a truck, which takes a little longer and costs less."
+     },
+     {
+      "question": "Is my cargo insured?",
+      "answer": "Carriers are liable within legal limits. Ask us about cover for the full value."
+     },
+     {
+      "question": "Can I follow my shipment?",
+      "answer": "Your contact tells you when it's loaded, on the way and delivered."
+     }
+    ],
+    "eyebrow": "Questions"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What, how heavy, from where to where?",
+    "text": "Four answers are enough for a first price.",
+    "primary_cta": {
+     "label": "Request a freight quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Meridian Freightways moves goods by road, sea and rail, and stores them in between. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

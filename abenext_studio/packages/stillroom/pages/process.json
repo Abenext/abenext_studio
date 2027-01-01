@@ -1,0 +1,144 @@
+{
+ "key": "process",
+ "title": "Process",
+ "route": "/process",
+ "status": "Included",
+ "seo_description": "Process of the sample business Wren & Oake Interiors.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Wren & Oake Interiors",
+    "cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Process"
+     }
+    ],
+    "heading": "Process",
+    "lead": "You make the decisions. We make them easier.",
+    "primary_cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:materials.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Four unhurried steps",
+    "steps": [
+     {
+      "icon": "house",
+      "title": "Visit",
+      "text": "We walk through together and talk about how the days run."
+     },
+     {
+      "icon": "palette",
+      "title": "Mood",
+      "text": "Colours, materials and a few reference pictures on one board."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Plan",
+      "text": "Layouts, lists and prices for each room."
+     },
+     {
+      "icon": "sparkles",
+      "title": "Finish",
+      "text": "We place, hang and light everything, then hand you the key."
+     }
+    ],
+    "checklist_heading": "You'll receive",
+    "checklist": [
+     "A floor plan to scale",
+     "A board with real samples",
+     "A shopping list with prices",
+     "Notes for your builder"
+    ]
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>Rooms fail for small reasons: a lamp in the wrong corner, nowhere to put the keys. We find those first, because fixing them costs little and changes a lot.</p>",
+    "heading": "Why we begin with listening"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Which room bothers you most?",
+    "text": "Start there. Send a picture and tell us what you wish it did.",
+    "primary_cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Portfolio",
+     "target": {
+      "type": "page",
+      "page": "@portfolio"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Wren & Oake Interiors designs calm, lived-in rooms. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Ladybird Lane.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ladybird Lane",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Arrange a visit",
+    "lead": "Tell us your child's age group and when you'd like to begin. Please keep names and health details for our talk.",
+    "interests": [
+     {
+      "label": "A visit"
+     },
+     {
+      "label": "A place from a certain date"
+     },
+     {
+      "label": "The waiting list"
+     },
+     {
+      "label": "A question"
+     }
+    ],
+    "button_label": "Arrange a visit",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Visits",
+    "questions": [
+     {
+      "label": "Age group",
+      "kind": "choice",
+      "required": false,
+      "choices": "Under 1\n1 to 2\n3 to 5"
+     },
+     {
+      "label": "Start",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Days per week",
+      "kind": "choice",
+      "required": false,
+      "choices": "2\n3\n4\n5"
+     }
+    ],
+    "success_text": "Thank you. We'll write back with a time to visit."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ladybird Lane looks after children from their first steps to school. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

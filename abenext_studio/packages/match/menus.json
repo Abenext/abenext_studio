@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Open roles",
+   "page": "@roles"
+  },
+  {
+   "label": "Candidate guide",
+   "page": "@candidate-guide"
+  },
+  {
+   "label": "For employers",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Open roles",
+     "page": "@roles"
+    },
+    {
+     "label": "Candidate guide",
+     "page": "@candidate-guide"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "For employers",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

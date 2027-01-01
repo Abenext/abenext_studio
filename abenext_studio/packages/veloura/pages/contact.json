@@ -1,0 +1,81 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Maison Rosewell.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Maison Rosewell",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request an appointment",
+    "lead": "Tell us what you'd like and two times that suit you.",
+    "interests": [
+     {
+      "label": "Cut and finish"
+     },
+     {
+      "label": "Colour"
+     },
+     {
+      "label": "Facial"
+     },
+     {
+      "label": "Massage"
+     },
+     {
+      "label": "Something for two"
+     }
+    ],
+    "button_label": "Request an appointment",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Appointments",
+    "questions": [
+     {
+      "label": "Preferred date",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Time of day",
+      "kind": "choice",
+      "required": false,
+      "choices": "Morning\nAfternoon\nEvening"
+     }
+    ],
+    "message_label": "Allergies, wishes or questions?",
+    "success_text": "Thank you. We'll call or write to confirm your time."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Maison Rosewell looks after hair, skin and tired shoulders. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

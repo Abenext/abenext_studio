@@ -1,0 +1,99 @@
+{
+ "key": "collection",
+ "title": "Collection",
+ "route": "/collection",
+ "status": "Included",
+ "seo_description": "Collection of the sample business Solenne & Ash.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Solenne & Ash",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Collection"
+     }
+    ],
+    "heading": "Collection",
+    "lead": "Each piece exists once, or a few times with small differences."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "Look closer",
+    "show_filter": true,
+    "all_label": "Everything"
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Bring the ring, or only the idea.",
+    "text": "We'll make coffee, and a first drawing.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Solenne & Ash makes and repairs jewellery by hand. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

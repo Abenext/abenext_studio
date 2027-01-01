@@ -1,0 +1,71 @@
+{
+ "theme_name": "Basket",
+ "colors": {
+  "brand": "#38703f",
+  "brand-on": "#ffffff",
+  "action": "#38703f",
+  "action-hover": "#316337",
+  "action-active": "#2c5731",
+  "action-on": "#ffffff",
+  "action-disabled": "#d8dad1",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#545854",
+  "ink-subtle": "#545854",
+  "ink-inverse": "#ffffff",
+  "link": "#38703f",
+  "link-hover": "#316337",
+  "surface": "#f9faf0",
+  "surface-alt": "#f5f8e8",
+  "surface-tint": "#f2f5e0",
+  "surface-dark": "#1f2c27",
+  "surface-dark-elevated": "#35413d",
+  "border": "#d2d4cb",
+  "border-strong": "#a7a9a2",
+  "border-interactive": "#6d6e69",
+  "border-dark": "#6d7673",
+  "focus-ring": "#38703f",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 4,
+   "md": 7,
+   "lg": 14,
+   "xl": 21,
+   "2xl": 28
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

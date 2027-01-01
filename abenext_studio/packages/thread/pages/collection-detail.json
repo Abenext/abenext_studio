@@ -1,0 +1,88 @@
+{
+ "key": "collection-detail",
+ "title": "Piece",
+ "route": "/collection/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.product",
+ "seo_description": "Piece of the sample business Atelier Maren.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Atelier Maren",
+    "cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.product-detail",
+   "variant": "pictures-left",
+   "props": {
+    "back_label": "All collection",
+    "back": {
+     "type": "page",
+     "page": "@collection"
+    },
+    "cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "options_heading": "Fabric and fit",
+    "others_heading": "Wear it with",
+    "others": 3,
+    "collection": "studio.product",
+    "note": "Call before you come, and we'll put it aside."
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Not sure about your size?",
+    "text": "Tell us what fits you well at home. We'll put two sizes aside.",
+    "primary_cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Atelier Maren is a small shop with clothes worth keeping. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

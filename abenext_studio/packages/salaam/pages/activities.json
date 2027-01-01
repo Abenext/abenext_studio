@@ -1,0 +1,108 @@
+{
+ "key": "activities",
+ "title": "Activities",
+ "route": "/activities",
+ "status": "Included",
+ "seo_description": "Activities of the sample business Bustan Hill Community Centre.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Bustan Hill Community Centre",
+    "cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Activities"
+     }
+    ],
+    "heading": "Activities",
+    "lead": "For children, elders and everyone in between.",
+    "primary_cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:learning.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "The door is open.",
+    "text": "Come for prayer, for a lesson or for tea. If it's your first time, we'll show you round.",
+    "primary_cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Bustan Hill Community Centre is a mosque and a meeting place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "website_name": "Mika Solberg",
+ "company_name": "Mika Solberg",
+ "tagline": "Ideas made visible",
+ "contact_email": "hello@solberg.example",
+ "contact_phone": "+1 555 0180",
+ "address": "Studio 5, Example Yard, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/solberg/instagram"
+  }
+ ]
+}

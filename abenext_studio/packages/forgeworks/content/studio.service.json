@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Depot for a delivery company",
+  "slug": "depot-for-a-delivery-company",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Three loading doors, a steel frame and a floor for heavy trucks.",
+   "body": "<p>A simple building with no patience for delays. The frame went up first, so work inside could begin under cover.</p><ul><li>Steel frame and insulated walls</li><li>Three loading doors</li><li>Yard with drainage</li></ul>",
+   "image": "media:warehouse.webp",
+   "icon": "truck"
+  }
+ },
+ {
+  "title": "Village school",
+  "slug": "village-school",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Nine classrooms around a light stair hall.",
+   "body": "<p>Built next to the old school, which stayed open. Noisy work happened in the holidays.</p><ul><li>Brick walls</li><li>Level entrance</li><li>Trees kept</li></ul>",
+   "image": "media:school.webp",
+   "icon": "building"
+  }
+ },
+ {
+  "title": "Town house renovation",
+  "slug": "town-house-renovation",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Old brick uncovered, new windows and warm floors.",
+   "body": "<p>We opened one wall at a time and agreed each next step with the owners.</p><ul><li>Structural repairs</li><li>Windows and insulation</li><li>Plaster and paint</li></ul>",
+   "image": "media:renovation.webp",
+   "icon": "house"
+  }
+ },
+ {
+  "title": "Office block, phase one",
+  "slug": "office-block-phase-one",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "A five-storey frame on a tight city plot.",
+   "body": "<p>Deliveries came at set hours, and the crane plan was shared with the neighbours.</p>",
+   "image": "media:site.webp",
+   "icon": "building-2"
+  }
+ }
+]

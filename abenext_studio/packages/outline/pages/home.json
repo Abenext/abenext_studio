@@ -1,0 +1,197 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Mika Solberg designs brands, websites and the odd poster.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Mika Solberg",
+    "cta": {
+     "label": "Start a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Independent designer",
+    "heading": "Ideas made visible.",
+    "lead": "I help small teams look as good as their work is.",
+    "primary_cta": {
+     "label": "Start a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    },
+    "image": {
+     "asset": "media:work.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square"
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "band",
+   "props": {
+    "words": [
+     "Draw it",
+     "Cut it",
+     "Say it aloud",
+     "Cut it again",
+     "Ship it"
+    ],
+    "icon": "sparkles"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 4,
+    "heading": "Selected work",
+    "eyebrow": "Work",
+    "lead": "Sample projects for fictional clients.",
+    "link_label": "Read the story",
+    "more": {
+     "label": "See all work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>If a poster needs a caption, it isn't finished. If a website needs a manual, neither is that.</p><p>I work alone, which means you talk to the person who does the work. When a project needs more hands, I know some very good ones.</p>",
+    "heading": "I like things that explain themselves.",
+    "eyebrow": "Manifesto"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "minimal",
+   "anchor": "features",
+   "props": {
+    "heading": "What you can hire me for",
+    "items": [
+     {
+      "icon": "palette",
+      "title": "Identity",
+      "text": "Name, mark, colours and the rules for using them."
+     },
+     {
+      "icon": "code",
+      "title": "Websites",
+      "text": "Designed, written and built, so you can edit them."
+     },
+     {
+      "icon": "smartphone",
+      "title": "Apps",
+      "text": "Screens people understand on the bus."
+     }
+    ],
+    "eyebrow": "Services"
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you write",
+    "questions": [
+     {
+      "question": "How much does it cost?",
+      "answer": "Tell me what you need, and I'll name a fixed price before we start."
+     },
+     {
+      "question": "How long are you booked?",
+      "answer": "Usually a few weeks ahead. Small things fit in between."
+     },
+     {
+      "question": "Do you do free pitches?",
+      "answer": "No, but I'm happy to talk for half an hour and tell you what I'd do first."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Got something half-finished?",
+    "text": "Good. That's where I like to come in.",
+    "primary_cta": {
+     "label": "Start a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Mika Solberg designs brands, websites and the odd poster. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

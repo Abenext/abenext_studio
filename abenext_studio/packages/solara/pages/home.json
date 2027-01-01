@@ -1,0 +1,221 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Villa Almaris is a small hotel between the garden and the sea.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Villa Almaris",
+    "cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Hotel by the sea",
+    "heading": "Somewhere to slow down.",
+    "lead": "A few rooms, a long terrace and a bell that rings only for dinner.",
+    "primary_cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Rooms",
+     "target": {
+      "type": "page",
+      "page": "@rooms"
+     }
+    },
+    "image": {
+     "asset": "media:terrace.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square"
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "outline",
+   "props": {
+    "words": [
+     "Salt air",
+     "Late breakfast",
+     "White linen",
+     "Long shadows",
+     "Early swim"
+    ],
+    "icon": "sun"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "wide",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 2,
+    "heading": "Wake up to one of these",
+    "eyebrow": "Rooms",
+    "link_label": "See the room",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See all rooms",
+     "target": {
+      "type": "page",
+      "page": "@rooms"
+     }
+    }
+   },
+   "style": {
+    "columns": "2"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:bay.webp"
+      },
+      "title": "The bay",
+      "text": "Two rowing boats and a sailing boat wait at the steps. Towels are in the basket."
+     },
+     {
+      "image": {
+       "asset": "media:dinner.webp"
+      },
+      "title": "Dinner outside",
+      "text": "One menu each evening, cooked from what came in that morning."
+     }
+    ],
+    "heading": "Days without a programme",
+    "eyebrow": "Experiences"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "Small comforts",
+    "items": [
+     {
+      "icon": "coffee",
+      "title": "Breakfast until you're ready",
+      "text": "On the terrace, or outside your door."
+     },
+     {
+      "icon": "moon",
+      "title": "Quiet by nature",
+      "text": "Thick walls, no televisions unless you ask."
+     },
+     {
+      "icon": "heart",
+      "title": "Children are welcome",
+      "text": "There's a shallow beach and a drawer full of crayons."
+     }
+    ],
+    "eyebrow": "The house",
+    "cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you arrive",
+    "questions": [
+     {
+      "question": "When can we check in?",
+      "answer": "Your confirmation shows the times. Come earlier and leave your bags; the sea is open."
+     },
+     {
+      "question": "How do we get here?",
+      "answer": "By car along the bay road, or by train. We'll pick you up at the station if you tell us when."
+     },
+     {
+      "question": "May we bring a dog?",
+      "answer": "In the garden rooms, yes. Please tell us when you ask for dates."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "The sea will still be here on Thursday.",
+    "text": "Tell us your dates and who's coming. We'll write back with what's free.",
+    "primary_cta": {
+     "label": "Ask about your stay",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Rooms",
+     "target": {
+      "type": "page",
+      "page": "@rooms"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Villa Almaris is a small hotel between the garden and the sea. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

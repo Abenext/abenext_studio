@@ -1,0 +1,178 @@
+{
+ "key": "get-involved",
+ "title": "Get involved",
+ "route": "/get-involved",
+ "status": "Included",
+ "seo_description": "Get involved of the sample business The Longtable Project.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "The Longtable Project",
+    "cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Get involved"
+     }
+    ],
+    "heading": "Get involved",
+    "lead": "Pick something that suits your week.",
+    "primary_cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:hands.webp"
+    }
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Where hands are needed",
+    "name_label": "Task",
+    "column_1": "You'd enjoy it if",
+    "column_2": "How much time",
+    "column_3": "Starts",
+    "rows": [
+     {
+      "icon": "utensils",
+      "name": "Kitchen",
+      "text": "Loud and warm.",
+      "value_1": "You like feeding people",
+      "value_2": "One evening a week",
+      "value_3": "Any week"
+     },
+     {
+      "icon": "book-open",
+      "name": "Reading partner",
+      "text": "One to one.",
+      "value_1": "You're patient",
+      "value_2": "An hour a week",
+      "value_3": "Start of a month"
+     },
+     {
+      "icon": "leaf",
+      "name": "Garden",
+      "text": "Boots provided.",
+      "value_1": "You don't mind rain",
+      "value_2": "Whenever you like",
+      "value_3": "Spring to autumn"
+     },
+     {
+      "icon": "truck",
+      "name": "Driver",
+      "text": "With our van.",
+      "value_1": "You know the back streets",
+      "value_2": "A morning now and then",
+      "value_3": "Any week"
+     }
+    ],
+    "note": "Sample tasks. Replace them with your own.",
+    "eyebrow": "Volunteering"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Your first day",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Say hello",
+      "text": "By form, or just come by."
+     },
+     {
+      "icon": "coffee",
+      "title": "Have tea",
+      "text": "We tell you how things work."
+     },
+     {
+      "icon": "users",
+      "title": "Try it",
+      "text": "Beside someone who's done it before."
+     },
+     {
+      "icon": "heart",
+      "title": "Decide",
+      "text": "Stay, switch or say it isn't for you."
+     }
+    ],
+    "eyebrow": "How it starts"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "An hour is enough to begin.",
+    "text": "Tell us what you enjoy doing. We'll find a table, a bed of beans or a reader for you.",
+    "primary_cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Programmes",
+     "target": {
+      "type": "page",
+      "page": "@programmes"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "The Longtable Project brings neighbours together around food, learning and a garden. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

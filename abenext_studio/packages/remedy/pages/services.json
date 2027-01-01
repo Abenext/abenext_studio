@@ -1,0 +1,160 @@
+{
+ "key": "services",
+ "title": "Services",
+ "route": "/services",
+ "status": "Included",
+ "seo_description": "Services of the sample business Greenhouse Pharmacy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Greenhouse Pharmacy",
+    "cta": {
+     "label": "Ask the pharmacy",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Services"
+     }
+    ],
+    "heading": "Services",
+    "lead": "Small things that make a long week easier.",
+    "primary_cta": {
+     "label": "Ask the pharmacy",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "calendar-check",
+     "title": "Good to know",
+     "points": [
+      "No appointment for short questions",
+      "A quiet room for longer ones",
+      "Interpreting on request",
+      "Level entrance"
+     ]
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Bringing a prescription",
+    "steps": [
+     {
+      "icon": "file-text",
+      "title": "Hand it over",
+      "text": "With your insurance details."
+     },
+     {
+      "icon": "search",
+      "title": "We check",
+      "text": "Dose, allergies and what else you take."
+     },
+     {
+      "icon": "message-circle",
+      "title": "We explain",
+      "text": "When, how, and what to avoid."
+     },
+     {
+      "icon": "package",
+      "title": "You leave",
+      "text": "With a note you can read at home."
+     }
+    ],
+    "checklist_heading": "Please tell us",
+    "checklist": [
+     "Other medicines you take",
+     "Known allergies",
+     "If you're pregnant or breastfeeding",
+     "If it's for a child"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "In an emergency",
+    "questions": [
+     {
+      "question": "I took too much, or the wrong one.",
+      "answer": "Call your local emergency number or poison centre at once. Keep the box at hand."
+     },
+     {
+      "question": "It's night and we need something.",
+      "answer": "Look up the nearest pharmacy on night duty, or call your local medical helpline."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Is it on the shelf?",
+    "text": "Ask before you walk. We'll check and put it aside for you.",
+    "primary_cta": {
+     "label": "Ask the pharmacy",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Greenhouse Pharmacy is the pharmacy round the corner. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

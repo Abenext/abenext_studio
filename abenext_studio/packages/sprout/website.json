@@ -1,0 +1,14 @@
+{
+ "website_name": "Ladybird Lane",
+ "company_name": "Ladybird Lane",
+ "tagline": "Little discoveries every day",
+ "contact_email": "hello@ladybird.example",
+ "contact_phone": "+1 555 0178",
+ "address": "1 Ladybird Lane, Example Park, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/ladybird/facebook"
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Nightgate Security protects buildings, sites and events.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Nightgate Security",
+    "cta": {
+     "label": "Request a site survey",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Security for companies",
+    "heading": "Prepared for your requirements.",
+    "lead": "People at the gate, technology on the wall and a plan that connects the two.",
+    "primary_cta": {
+     "label": "Request a site survey",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:entrance.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "user",
+      "title": "Known faces",
+      "text": "The same team at your site."
+     },
+     {
+      "icon": "clipboard-check",
+      "title": "Written orders",
+      "text": "Everyone knows what to do, and whom to call."
+     },
+     {
+      "icon": "phone",
+      "title": "Someone answers",
+      "text": "At three in the morning, too."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "What we look after",
+    "eyebrow": "Services",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Up close",
+    "heading": "An entrance in four layers",
+    "image": {
+     "asset": "media:entrance.webp"
+    },
+    "points": [
+     {
+      "title": "Camera with a purpose",
+      "text": "It watches the door, not the street.",
+      "x": 33,
+      "y": 40
+     },
+     {
+      "title": "Light where people walk",
+      "text": "Nobody likes a dark doorstep.",
+      "x": 50,
+      "y": 62
+     },
+     {
+      "title": "A reader at the door",
+      "text": "Opens for those who should come in.",
+      "x": 65,
+      "y": 87
+     },
+     {
+      "title": "Bollards",
+      "text": "Quiet, and very convincing.",
+      "x": 26,
+      "y": 86
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before we begin",
+    "questions": [
+     {
+      "question": "Are your guards licensed?",
+      "answer": "Ask us for the licences and training records required where you are. We send them with the offer."
+     },
+     {
+      "question": "What about privacy?",
+      "answer": "Cameras need a reason, a sign and a limit on how long pictures are kept. We plan that with you."
+     },
+     {
+      "question": "Can you start at short notice?",
+      "answer": "For a single night, often. For a long contract, we'd like to walk the site first."
+     }
+    ],
+    "eyebrow": "Questions"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Which door worries you?",
+    "text": "Show us round. We'll tell you what we'd change, and what's fine as it is.",
+    "primary_cta": {
+     "label": "Request a site survey",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Nightgate Security protects buildings, sites and events. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

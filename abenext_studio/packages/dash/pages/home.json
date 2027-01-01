@@ -1,0 +1,215 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Swiftfinch Couriers carries parcels across town and across the country.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Swiftfinch Couriers",
+    "cta": {
+     "label": "Book a pick-up",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Courier service",
+    "heading": "From here to there.",
+    "lead": "Parcels, papers and the cake for your sister, carried by people who read the label.",
+    "primary_cta": {
+     "label": "Book a pick-up",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:van.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "band",
+   "props": {
+    "words": [
+     "Pick up",
+     "Pack",
+     "Go",
+     "Ring the bell",
+     "Smile"
+    ],
+    "icon": "truck"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "How fast, how far?",
+    "eyebrow": "Services",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "A parcel's day",
+    "steps": [
+     {
+      "icon": "phone",
+      "title": "You book",
+      "text": "By form or phone. We confirm the time."
+     },
+     {
+      "icon": "package",
+      "title": "We collect",
+      "text": "At your door, with a receipt."
+     },
+     {
+      "icon": "truck",
+      "title": "We drive",
+      "text": "The shortest way that isn't under construction."
+     },
+     {
+      "icon": "check",
+      "title": "We hand over",
+      "text": "To a person, or where you told us to leave it."
+     }
+    ],
+    "eyebrow": "On the road"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:bike.webp"
+      },
+      "title": "By bike, where vans get stuck",
+      "text": "Small parcels cross the centre on two wheels. Quicker, quieter and no parking fine."
+     },
+     {
+      "image": {
+       "asset": "media:handover.webp"
+      },
+      "title": "A handover, not a drop",
+      "text": "We ring, wait and ask for a name. If nobody's home, we follow your plan B."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Quick answers",
+    "questions": [
+     {
+      "question": "Where is my parcel?",
+      "answer": "Call us with the number on your receipt, and we'll ask the driver."
+     },
+     {
+      "question": "What won't you carry?",
+      "answer": "Animals, cash, weapons and dangerous goods. Ask us if you're unsure."
+     },
+     {
+      "question": "Is it insured?",
+      "answer": "Each service has a limit. Tell us the value when you book, and we'll explain what's covered."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Ready when your tape is.",
+    "text": "Tell us where from, where to and how heavy.",
+    "primary_cta": {
+     "label": "Book a pick-up",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Swiftfinch Couriers carries parcels across town and across the country. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

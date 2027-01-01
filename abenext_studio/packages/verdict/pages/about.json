@@ -1,0 +1,123 @@
+{
+ "key": "about",
+ "title": "About",
+ "route": "/about",
+ "status": "Included",
+ "seo_description": "About the sample law firm.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Hartwell Merrin",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "About"
+     }
+    ],
+    "heading": "A small firm, on purpose",
+    "lead": "We take on the matters we can give proper attention to, and recommend someone else for the rest.",
+    "image": {
+     "asset": "media:meeting-room.webp"
+    }
+   }
+  },
+  {
+   "key": "story",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "eyebrow": "How we think",
+    "heading": "The law is rarely the hard part",
+    "body": "<p>Most people who come to us already know something is wrong. What they need is a clear picture: what the law says, what it would cost to rely on it, and what else could work.</p><p>So we start by listening, put our view in writing and keep it short. If a settlement serves you better than a hearing, that's what we'll recommend.</p>"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "compass",
+      "title": "Direction",
+      "text": "You always know the next step."
+     },
+     {
+      "icon": "clock",
+      "title": "Time",
+      "text": "We reply when we say we will."
+     },
+     {
+      "icon": "shield-check",
+      "title": "Discretion",
+      "text": "Your matter isn't a story we tell."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Start with a conversation.",
+    "text": "Tell us briefly what has happened and what you need to decide. We'll suggest a sensible next step.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See practice areas",
+     "target": {
+      "type": "page",
+      "page": "@practice-areas"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Hartwell Merrin advises businesses and families on legal matters. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

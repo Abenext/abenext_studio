@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Programmes",
+   "page": "@programmes"
+  },
+  {
+   "label": "Get involved",
+   "page": "@get-involved"
+  },
+  {
+   "label": "Questions",
+   "page": "@home",
+   "anchor": "faq"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Programmes",
+     "page": "@programmes"
+    },
+    {
+     "label": "Get involved",
+     "page": "@get-involved"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Questions",
+     "page": "@home",
+     "anchor": "faq"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

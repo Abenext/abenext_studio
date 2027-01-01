@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Plumbing",
+  "slug": "plumbing",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Leaks, drains, taps and bathrooms.",
+   "body": "<p>We find the cause before we replace the part. If a seal is enough, you get a seal.</p><ul><li>Leaks and blocked drains</li><li>Taps, toilets, boilers</li><li>New bathrooms and kitchens</li></ul>",
+   "image": "media:plumbing.webp",
+   "icon": "droplet"
+  }
+ },
+ {
+  "title": "Electrical",
+  "slug": "electrical",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Sockets, lights and circuits that stay quiet.",
+   "body": "<p>Done by qualified electricians, tested and written down.</p><ul><li>Faults and fuses</li><li>Sockets, switches, lighting</li><li>Charging points</li></ul>",
+   "image": "media:electrical.webp",
+   "icon": "zap"
+  }
+ },
+ {
+  "title": "Maintenance",
+  "slug": "maintenance",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "One visit a year, fewer surprises.",
+   "body": "<p>We check valves, safety switches, seals and filters, and send you a short list: fine, soon, now.</p>",
+   "image": "media:maintenance.webp",
+   "icon": "settings"
+  }
+ }
+]

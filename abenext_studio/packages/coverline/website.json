@@ -1,0 +1,14 @@
+{
+ "website_name": "Harbour & Hale Brokers",
+ "company_name": "Harbour & Hale Brokers",
+ "tagline": "Understand your coverage options",
+ "contact_email": "hello@harbourhale.example",
+ "contact_phone": "+1 555 0175",
+ "address": "Example Quay House, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/harbourhale/linkedin"
+  }
+ ]
+}

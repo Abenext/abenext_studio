@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Materials",
+   "page": "@materials"
+  },
+  {
+   "label": "Capabilities",
+   "page": "@capabilities"
+  },
+  {
+   "label": "How we work",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Materials",
+     "page": "@materials"
+    },
+    {
+     "label": "Capabilities",
+     "page": "@capabilities"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "How we work",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

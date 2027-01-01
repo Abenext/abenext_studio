@@ -1,0 +1,92 @@
+[
+ {
+  "title": "Printed boxes",
+  "slug": "printed-boxes",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "From one sturdy carton to a shelf of small ones.",
+   "body": "<p>We build a white sample first. Your product moves in for a day, and then we print.</p>",
+   "image": "media:packaging.webp",
+   "category": "Packaging",
+   "options": [
+    {
+     "label": "Quantity",
+     "value": "Add your minimum"
+    },
+    {
+     "label": "Material",
+     "value": "Folding or corrugated board"
+    },
+    {
+     "label": "Print",
+     "value": "One colour to full colour"
+    },
+    {
+     "label": "Extras",
+     "value": "Inserts, windows, foil"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Labels on a roll",
+  "slug": "labels-on-a-roll",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "For jars, bottles and things that get wet.",
+   "body": "<p>Paper or film, permanent or removable. Tell us the surface and the temperature.</p>",
+   "image": "media:labels.webp",
+   "category": "Labels",
+   "options": [
+    {
+     "label": "Shape",
+     "value": "Round, square or your own"
+    },
+    {
+     "label": "Material",
+     "value": "Paper or film"
+    },
+    {
+     "label": "Roll",
+     "value": "To fit your machine"
+    },
+    {
+     "label": "Extras",
+     "value": "Numbering"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Cards and posters",
+  "slug": "cards-and-posters",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Small things to hand over, large things to look up at.",
+   "body": "<p>Business cards, leaflets and posters on paper you can feel.</p>",
+   "image": "media:print.webp",
+   "category": "Print",
+   "options": [
+    {
+     "label": "Formats",
+     "value": "Card to poster"
+    },
+    {
+     "label": "Paper",
+     "value": "Coated or natural"
+    },
+    {
+     "label": "Print",
+     "value": "One or two sides"
+    },
+    {
+     "label": "Extras",
+     "value": "Round corners, folding"
+    }
+   ]
+  }
+ }
+]

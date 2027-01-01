@@ -1,0 +1,212 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Harbour & Hale Brokers compares insurance and explains the small print.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Harbour & Hale Brokers",
+    "cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Independent insurance advice",
+    "heading": "Understand your coverage options.",
+    "lead": "We compare, explain and tell you which insurance you can do without.",
+    "primary_cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Coverage",
+     "target": {
+      "type": "page",
+      "page": "@coverage"
+     }
+    },
+    "image": {
+     "asset": "media:documents.webp"
+    },
+    "image_label": "House, car, company: one overview"
+   },
+   "style": {
+    "surface": "default",
+    "grid": true
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "scan-text",
+      "title": "Small print, read aloud",
+      "text": "What's covered, what isn't and who pays first."
+     },
+     {
+      "icon": "users",
+      "title": "On your side",
+      "text": "We work for you, with several insurers."
+     },
+     {
+      "icon": "phone",
+      "title": "There when it happens",
+      "text": "You call us, not a hotline."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "What would you like to protect?",
+    "eyebrow": "Coverage",
+    "link_label": "Read more",
+    "more": {
+     "label": "See every kind of cover",
+     "target": {
+      "type": "page",
+      "page": "@coverage"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Who needs what",
+    "name_label": "Cover",
+    "column_1": "Helps when",
+    "column_2": "Think about it if",
+    "column_3": "Usually not included",
+    "rows": [
+     {
+      "icon": "shield-check",
+      "name": "Liability",
+      "text": "The first one.",
+      "value_1": "You damage something of someone else's",
+      "value_2": "You live among people",
+      "value_3": "Damage you cause on purpose"
+     },
+     {
+      "icon": "house",
+      "name": "Home and contents",
+      "text": "Your things.",
+      "value_1": "Fire, water or theft hits your home",
+      "value_2": "Replacing it all would hurt",
+      "value_3": "Wear, and some natural events"
+     },
+     {
+      "icon": "briefcase",
+      "name": "Business interruption",
+      "text": "Time is money.",
+      "value_1": "You can't work after damage",
+      "value_2": "Rent and wages keep running",
+      "value_3": "Slow business"
+     }
+    ],
+    "note": "General information, not advice. What counts is the text of each policy.",
+    "eyebrow": "At a glance"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Honest answers",
+    "questions": [
+     {
+      "question": "How are you paid?",
+      "answer": "By commission from the insurer or by a fee from you. We tell you which, and how much, before you sign."
+     },
+     {
+      "question": "Do you work with every insurer?",
+      "answer": "No. We'll show you the list we compare, and who's missing."
+     },
+     {
+      "question": "Can I cancel my old policy right away?",
+      "answer": "Please wait until the new one is confirmed in writing. We'll watch the dates with you."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "When did you last read your policy?",
+    "text": "Exactly. Bring it along, and we'll read it with you.",
+    "primary_cta": {
+     "label": "Ask for advice",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Coverage",
+     "target": {
+      "type": "page",
+      "page": "@coverage"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Harbour & Hale Brokers compares insurance and explains the small print. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

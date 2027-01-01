@@ -1,0 +1,14 @@
+{
+ "website_name": "Dockside Garage",
+ "company_name": "Dockside Garage",
+ "tagline": "Keep your car ready for the road",
+ "contact_email": "hello@dockside.example",
+ "contact_phone": "+1 555 0154",
+ "address": "Dock 11, Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/dockside/facebook"
+  }
+ ]
+}

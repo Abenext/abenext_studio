@@ -1,0 +1,14 @@
+{
+ "website_name": "Greenhouse Pharmacy",
+ "company_name": "Greenhouse Pharmacy",
+ "tagline": "Everyday health essentials",
+ "contact_email": "hello@greenhouse.example",
+ "contact_phone": "+1 555 0162",
+ "address": "30 Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/greenhouse/facebook"
+  }
+ ]
+}

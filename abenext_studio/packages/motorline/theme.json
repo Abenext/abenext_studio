@@ -1,0 +1,79 @@
+{
+ "theme_name": "Motorline",
+ "colors": {
+  "success": "#86dba6",
+  "success-tint": "#17362a",
+  "warning": "#f2cb7f",
+  "warning-tint": "#3b2d12",
+  "error": "#ffa79e",
+  "error-tint": "#431d1b",
+  "info": "#a3c8f5",
+  "info-tint": "#1b2f47",
+  "brand": "#f0735f",
+  "brand-on": "#000000",
+  "action": "#e85b48",
+  "action-hover": "#eb6f5e",
+  "action-active": "#ed7f70",
+  "action-on": "#000000",
+  "action-disabled": "#3c3f42",
+  "action-disabled-on": "#fff9ef",
+  "ink": "#fff9ef",
+  "ink-muted": "#c8c4be",
+  "ink-subtle": "#c8c4be",
+  "ink-inverse": "#ffffff",
+  "link": "#f0735f",
+  "link-hover": "#f58c7b",
+  "surface": "#191e24",
+  "surface-alt": "#1e242a",
+  "surface-tint": "#232930",
+  "surface-dark": "#302a28",
+  "surface-dark-elevated": "#453f3e",
+  "border": "#424549",
+  "border-strong": "#707171",
+  "border-interactive": "#858686",
+  "border-dark": "#787573",
+  "focus-ring": "#e85b48",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 1,
+   "md": 2,
+   "lg": 4,
+   "xl": 6,
+   "2xl": 8
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    42,
+    74
+   ],
+   "h1": [
+    36,
+    56
+   ],
+   "h2": [
+    28,
+    44
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

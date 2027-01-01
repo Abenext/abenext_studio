@@ -1,0 +1,210 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Greenhouse Pharmacy is the pharmacy round the corner.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Greenhouse Pharmacy",
+    "cta": {
+     "label": "Ask the pharmacy",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Your local pharmacy",
+    "heading": "Everyday health essentials.",
+    "lead": "Advice without an appointment, and someone who knows which box you had last time.",
+    "primary_cta": {
+     "label": "Ask the pharmacy",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    },
+    "image": {
+     "asset": "media:shelves.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "message-circle",
+      "title": "Ask at the counter",
+      "text": "Quietly, if you like. We have a small room."
+     },
+     {
+      "icon": "clipboard-check",
+      "title": "Checked twice",
+      "text": "Two people look at every prescription."
+     },
+     {
+      "icon": "truck",
+      "title": "Brought to your door",
+      "text": "For people who can't come to us."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "What you'll find here",
+    "eyebrow": "Products",
+    "link_label": "Look inside",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See all product groups",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "More than a shop",
+    "items": [
+     {
+      "icon": "activity",
+      "title": "Measure and talk",
+      "text": "Blood pressure, and what the numbers mean."
+     },
+     {
+      "icon": "package",
+      "title": "Medicines sorted by day",
+      "text": "For long lists and busy carers."
+     },
+     {
+      "icon": "heart",
+      "title": "Travel advice",
+      "text": "Bring your destination and your health record."
+     },
+     {
+      "icon": "refresh-cw",
+      "title": "Old medicines",
+      "text": "Ask how to return them safely."
+     }
+    ],
+    "eyebrow": "Services",
+    "cta": {
+     "label": "Ask about a service",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "At the counter",
+    "questions": [
+     {
+      "question": "Can I send my prescription online?",
+      "answer": "Not through this form. Bring it in, or call us and we'll tell you what's possible."
+     },
+     {
+      "question": "Do you have it in stock?",
+      "answer": "Ask us with the name and strength on the box. Most things arrive quickly if we have to order."
+     },
+     {
+      "question": "Can you tell me if two medicines go together?",
+      "answer": "Yes. Bring the boxes or a list, and ask the pharmacist in person or by phone."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Is it on the shelf?",
+    "text": "Ask before you walk. We'll check and put it aside for you.",
+    "primary_cta": {
+     "label": "Ask the pharmacy",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Greenhouse Pharmacy is the pharmacy round the corner. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

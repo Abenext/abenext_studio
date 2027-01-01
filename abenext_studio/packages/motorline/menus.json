@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Cars",
+   "page": "@cars"
+  },
+  {
+   "label": "Buying guide",
+   "page": "@buying-guide"
+  },
+  {
+   "label": "How it works",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Cars",
+     "page": "@cars"
+    },
+    {
+     "label": "Buying guide",
+     "page": "@buying-guide"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "How it works",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

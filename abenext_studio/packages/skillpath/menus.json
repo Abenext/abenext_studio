@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Courses",
+   "page": "@courses"
+  },
+  {
+   "label": "Learning guide",
+   "page": "@learning-guide"
+  },
+  {
+   "label": "Questions",
+   "page": "@home",
+   "anchor": "faq"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Courses",
+     "page": "@courses"
+    },
+    {
+     "label": "Learning guide",
+     "page": "@learning-guide"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Questions",
+     "page": "@home",
+     "anchor": "faq"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

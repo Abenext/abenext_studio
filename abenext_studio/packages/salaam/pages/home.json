@@ -1,0 +1,236 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Bustan Hill Community Centre is a mosque and a meeting place.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Bustan Hill Community Centre",
+    "cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Mosque and community centre",
+    "heading": "A welcoming space for community.",
+    "lead": "A place to pray, to learn and to sit together after a long week.",
+    "primary_cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    },
+    "image": {
+     "asset": "media:courtyard.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Today at the centre",
+    "name_label": "Prayer",
+    "column_1": "Begins",
+    "column_2": "Congregation",
+    "column_3": "Good to know",
+    "rows": [
+     {
+      "icon": "moon",
+      "name": "Fajr",
+      "text": "Before sunrise.",
+      "value_1": "Add your time",
+      "value_2": "Add your time",
+      "value_3": "Side entrance"
+     },
+     {
+      "icon": "sun",
+      "name": "Dhuhr",
+      "text": "Midday.",
+      "value_1": "Add your time",
+      "value_2": "Add your time",
+      "value_3": "Main hall"
+     },
+     {
+      "icon": "clock",
+      "name": "Asr",
+      "text": "Afternoon.",
+      "value_1": "Add your time",
+      "value_2": "Add your time",
+      "value_3": "Main hall"
+     },
+     {
+      "icon": "flame",
+      "name": "Maghrib",
+      "text": "Sunset.",
+      "value_1": "Add your time",
+      "value_2": "Add your time",
+      "value_3": "Main hall"
+     },
+     {
+      "icon": "star",
+      "name": "Isha",
+      "text": "Night.",
+      "value_1": "Add your time",
+      "value_2": "Add your time",
+      "value_3": "Main hall"
+     }
+    ],
+    "note": "Sample table. Add your own times, and change them with the season.",
+    "eyebrow": "Prayer times"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "More than five times a day",
+    "eyebrow": "Activities",
+    "link_label": "Read more",
+    "more": {
+     "label": "See every activity",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Your first visit",
+    "steps": [
+     {
+      "icon": "map-pin",
+      "title": "Arrive",
+      "text": "Shoes go on the shelf by the door. Scarves are beside it."
+     },
+     {
+      "icon": "smile",
+      "title": "Say salaam",
+      "text": "Or hello. Someone will greet you."
+     },
+     {
+      "icon": "users",
+      "title": "Find a place",
+      "text": "Ask where to sit. There's room for families."
+     },
+     {
+      "icon": "coffee",
+      "title": "Stay for tea",
+      "text": "Questions are welcome, the simple ones too."
+     }
+    ],
+    "eyebrow": "Visitors"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Often asked",
+    "questions": [
+     {
+      "question": "Can people of other faiths visit?",
+      "answer": "Yes. Write to us for a guided visit, or come to an open day."
+     },
+     {
+      "question": "Is there space for women and children?",
+      "answer": "Yes. Ask us on arrival, and we'll show you the rooms."
+     },
+     {
+      "question": "Is the building step-free?",
+      "answer": "Tell us before you come, and we'll open the level entrance."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "The door is open.",
+    "text": "Come for prayer, for a lesson or for tea. If it's your first time, we'll show you round.",
+    "primary_cta": {
+     "label": "Contact the centre",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Bustan Hill Community Centre is a mosque and a meeting place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

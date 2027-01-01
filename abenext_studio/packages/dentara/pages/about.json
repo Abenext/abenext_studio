@@ -1,0 +1,126 @@
+{
+ "key": "about",
+ "title": "About",
+ "route": "/about",
+ "status": "Included",
+ "seo_description": "About the sample dental clinic.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Willowbrook Dental",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "About"
+     }
+    ],
+    "heading": "A clinic people don't put off",
+    "lead": "Most people who dislike the dentist had one bad visit long ago. We'd like to change that.",
+    "image": {
+     "asset": "media:reception.webp"
+    }
+   }
+  },
+  {
+   "key": "how",
+   "component": "cards.icon-grid",
+   "variant": "cards",
+   "props": {
+    "heading": "What you can expect from us",
+    "groups": [
+     {
+      "items": [
+       {
+        "icon": "clock",
+        "title": "Unhurried visits",
+        "text": "Time to ask, and time to rest between steps."
+       },
+       {
+        "icon": "user",
+        "title": "The same faces",
+        "text": "We try to book you with the dentist who knows you."
+       },
+       {
+        "icon": "shield-check",
+        "title": "Clean by routine",
+        "text": "Instruments are sterilised between patients, every time."
+       },
+       {
+        "icon": "smile",
+        "title": "Honest advice",
+        "text": "If something can wait, we'll say so."
+       }
+      ]
+     }
+    ]
+   },
+   "style": {
+    "columns": "2",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "story",
+   "component": "content.rich-text",
+   "variant": "narrow",
+   "props": {
+    "heading": "Why we explain so much",
+    "body": "<p>A tooth is small, but decisions about it can feel big. We show you pictures of what we see, tell you what happens if you wait, and give you the choices side by side.</p><p>Then you decide. Some people say yes on the spot; others go home and think. Both are fine.</p>"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Due for a check-up?",
+    "text": "Tell us which days suit you, and we'll call to agree a time.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Willowbrook Dental looks after teeth of every age. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "field.webp": {
+  "alt": "Rows of vegetables leading to a red barn",
+  "title": "Rows of vegetables leading to a red barn"
+ },
+ "farm-box.webp": {
+  "alt": "Wooden crate with leeks, carrots, cabbage, tomatoes and corn",
+  "title": "Wooden crate with leeks, carrots, cabbage, tomatoes and corn"
+ },
+ "vegetables.webp": {
+  "alt": "Cabbage, carrot, pepper, leek and aubergine",
+  "title": "Cabbage, carrot, pepper, leek and aubergine"
+ },
+ "fruit.webp": {
+  "alt": "Crate of red apples",
+  "title": "Crate of red apples"
+ },
+ "barn.webp": {
+  "alt": "Red barn with trees, a fence and white hens",
+  "title": "Red barn with trees, a fence and white hens"
+ }
+}

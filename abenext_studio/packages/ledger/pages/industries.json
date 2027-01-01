@@ -1,0 +1,121 @@
+{
+ "key": "industries",
+ "title": "Industries",
+ "route": "/industries",
+ "status": "Included",
+ "seo_description": "Industries the sample accounting practice works with.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Norbury Counts",
+    "cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Industries"
+     }
+    ],
+    "heading": "Industries",
+    "lead": "Numbers are the same everywhere. What they mean depends on the business."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "icons",
+   "props": {
+    "collection": "studio.industry",
+    "limit": 12
+   },
+   "style": {
+    "columns": "2"
+   }
+  },
+  {
+   "key": "questions",
+   "component": "content.faq",
+   "variant": "split",
+   "props": {
+    "heading": "Is your business different?",
+    "lead": "It probably is. Ask us anyway.",
+    "questions": [
+     {
+      "question": "My business isn't listed. Can you help?",
+      "answer": "Very likely. Tell us what you do and how you're paid, and we'll say honestly whether we're a good fit."
+     },
+     {
+      "question": "Do you work with new businesses?",
+      "answer": "Yes. Starting with tidy records is cheaper than tidying them later."
+     },
+     {
+      "question": "Which software do we need?",
+      "answer": "Keep yours if it works. If it doesn't, we'll suggest one and help you move."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Next step",
+    "heading": "Hand over the shoebox.",
+    "text": "Tell us how you keep your records today. We'll suggest what to change and what it would cost.",
+    "primary_cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Norbury Counts keeps the books and prepares the taxes of small businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+[
+ {
+  "title": "Vegetable basket",
+  "slug": "vegetable-basket",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Whatever looked best this morning.",
+   "body": "<p>Five or six kinds, chosen by the person who unpacked them.</p>",
+   "image": "media:produce.webp",
+   "category": "Fruit and vegetables",
+   "options": [
+    {
+     "label": "Contents",
+     "value": "Changes daily"
+    },
+    {
+     "label": "Origin",
+     "value": "On the shelf label"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Apples and oranges",
+  "slug": "apples-and-oranges",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Yes, you may compare them.",
+   "body": "<p>Sold loose. Take one or a whole crate.</p>",
+   "image": "media:fruit.webp",
+   "category": "Fruit and vegetables",
+   "options": [
+    {
+     "label": "Sold",
+     "value": "Loose or by the crate"
+    },
+    {
+     "label": "Origin",
+     "value": "On the shelf label"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bread of the day",
+  "slug": "bread-of-the-day",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Long ones, round ones, gone by evening.",
+   "body": "<p>Ask us to slice it, or don't.</p>",
+   "image": "media:bread.webp",
+   "category": "Bread",
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Wheat"
+    },
+    {
+     "label": "Best",
+     "value": "Today"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Pantry basics",
+  "slug": "pantry-basics",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Oil, flour and a good tin of tomatoes.",
+   "body": "<p>The three things that turn an empty fridge into dinner.</p>",
+   "image": "media:pantry.webp",
+   "category": "Pantry",
+   "options": [
+    {
+     "label": "Keeps",
+     "value": "See the label"
+    },
+    {
+     "label": "Allergens",
+     "value": "See the label"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Clean kitchen set",
+  "slug": "clean-kitchen-set",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Spray, soap and cloths.",
+   "body": "<p>Refills are on the shelf beside it.</p>",
+   "image": "media:household.webp",
+   "category": "Household",
+   "options": [
+    {
+     "label": "Refill",
+     "value": "Available"
+    },
+    {
+     "label": "Use",
+     "value": "See the label"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ }
+]

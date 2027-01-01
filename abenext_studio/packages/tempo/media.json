@@ -1,0 +1,22 @@
+{
+ "studio.webp": {
+  "alt": "Art studio with an easel, brushes and a guitar",
+  "title": "Art studio with an easel, brushes and a guitar"
+ },
+ "music.webp": {
+  "alt": "Violin with coloured notes",
+  "title": "Violin with coloured notes"
+ },
+ "piano.webp": {
+  "alt": "Piano keyboard with open sheet music",
+  "title": "Piano keyboard with open sheet music"
+ },
+ "visual-art.webp": {
+  "alt": "Painter's palette with two brushes",
+  "title": "Painter's palette with two brushes"
+ },
+ "workshops.webp": {
+  "alt": "Clay pot on a potter's wheel under a shelf of vases",
+  "title": "Clay pot on a potter's wheel under a shelf of vases"
+ }
+}

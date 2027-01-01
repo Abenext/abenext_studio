@@ -1,0 +1,14 @@
+{
+ "website_name": "Fernhollow Yoga",
+ "company_name": "Fernhollow Yoga",
+ "tagline": "Make space for yourself",
+ "contact_email": "hello@fernhollow.example",
+ "contact_phone": "+1 555 0131",
+ "address": "Garden House, Example Lane, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/fernhollow/instagram"
+  }
+ ]
+}

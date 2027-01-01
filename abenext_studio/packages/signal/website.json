@@ -1,0 +1,14 @@
+{
+ "website_name": "Loudmouse Studio",
+ "company_name": "Loudmouse Studio",
+ "tagline": "Make your message matter",
+ "contact_email": "hello@loud.example",
+ "contact_phone": "+1 555 0143",
+ "address": "Example Yard 12, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/loud/instagram"
+  }
+ ]
+}

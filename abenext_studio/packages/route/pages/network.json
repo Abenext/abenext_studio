@@ -1,0 +1,155 @@
+{
+ "key": "network",
+ "title": "Network",
+ "route": "/network",
+ "status": "Included",
+ "seo_description": "Network of the sample business Meridian Freightways.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Meridian Freightways",
+    "cta": {
+     "label": "Request a freight quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Network"
+     }
+    ],
+    "heading": "Network",
+    "lead": "Where we're at home, and who helps us elsewhere.",
+    "primary_cta": {
+     "label": "Request a freight quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:network.webp"
+    }
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "How it holds together",
+    "items": [
+     {
+      "icon": "building-2",
+      "title": "Our own terminals",
+      "text": "Sample: two, with cranes and a night shift."
+     },
+     {
+      "icon": "truck",
+      "title": "Partners we know",
+      "text": "We've drunk coffee in their offices."
+     },
+     {
+      "icon": "workflow",
+      "title": "Fixed departures",
+      "text": "The same days each week, so you can plan."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "cards",
+   "anchor": "features",
+   "props": {
+    "heading": "Goods we know",
+    "items": [
+     {
+      "icon": "boxes",
+      "title": "Pallets and boxes",
+      "text": "The everyday kind."
+     },
+     {
+      "icon": "factory",
+      "title": "Machines",
+      "text": "Lifted once, slowly."
+     },
+     {
+      "icon": "snowflake",
+      "title": "Cool goods",
+      "text": "At the temperature you write down."
+     },
+     {
+      "icon": "flask-conical",
+      "title": "Goods with rules",
+      "text": "Ask first: some loads need special papers."
+     }
+    ]
+   },
+   "style": {
+    "columns": "2"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What, how heavy, from where to where?",
+    "text": "Four answers are enough for a first price.",
+    "primary_cta": {
+     "label": "Request a freight quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Meridian Freightways moves goods by road, sea and rail, and stores them in between. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

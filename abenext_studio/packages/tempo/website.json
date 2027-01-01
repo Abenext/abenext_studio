@@ -1,0 +1,14 @@
+{
+ "website_name": "The Blue Easel School",
+ "company_name": "The Blue Easel School",
+ "tagline": "Make room for creativity",
+ "contact_email": "hello@blueeasel.example",
+ "contact_phone": "+1 555 0179",
+ "address": "Old Dairy, Example Yard, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/blueeasel/instagram"
+  }
+ ]
+}

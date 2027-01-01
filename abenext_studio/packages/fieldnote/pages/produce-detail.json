@@ -1,0 +1,89 @@
+{
+ "key": "produce-detail",
+ "title": "Produce",
+ "route": "/produce/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.product",
+ "seo_description": "Produce of the sample business Larkrise Farm.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Larkrise Farm",
+    "cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.product-detail",
+   "variant": "pictures-left",
+   "props": {
+    "back_label": "All produce",
+    "back": {
+     "type": "page",
+     "page": "@produce"
+    },
+    "cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "options_heading": "Good to know",
+    "others_heading": "Also from our fields",
+    "others": 3,
+    "collection": "studio.product",
+    "note": "Order by midweek, collect at the gate."
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Muddy boots, full crates.",
+    "text": "Order a box by midweek and collect it at the gate, or come and say hello to the hens.",
+    "primary_cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Produce",
+     "target": {
+      "type": "page",
+      "page": "@produce"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Larkrise Farm grows vegetables and fruit, and packs them into boxes. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

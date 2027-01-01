@@ -1,0 +1,152 @@
+{
+ "key": "classes",
+ "title": "Classes",
+ "route": "/classes",
+ "status": "Included",
+ "seo_description": "Classes of the sample business Fernhollow Yoga.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Fernhollow Yoga",
+    "cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Classes"
+     }
+    ],
+    "heading": "Classes",
+    "lead": "Morning, lunch and evening, in groups small enough to know your name.",
+    "primary_cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:mats.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "About this class"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "The week",
+    "name_label": "Class",
+    "column_1": "Good for",
+    "column_2": "Pace",
+    "column_3": "When",
+    "rows": [
+     {
+      "icon": "sun",
+      "name": "Slow flow",
+      "text": "The gentle classic.",
+      "value_1": "Mornings and beginners",
+      "value_2": "Unhurried",
+      "value_3": "Add your times"
+     },
+     {
+      "icon": "flame",
+      "name": "Warm practice",
+      "text": "A little more effort.",
+      "value_1": "Regulars with energy",
+      "value_2": "Steady",
+      "value_3": "Add your times"
+     },
+     {
+      "icon": "moon",
+      "name": "Evening rest",
+      "text": "Blankets included.",
+      "value_1": "Busy heads",
+      "value_2": "Nearly still",
+      "value_3": "Add your times"
+     }
+    ],
+    "note": "Sample timetable. Add your own times."
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Come as you are.",
+    "text": "Borrow a mat, take the spot by the window and leave your phone in your shoe.",
+    "primary_cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fernhollow Yoga offers yoga, breathwork and quiet hours for every body. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

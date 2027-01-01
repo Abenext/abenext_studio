@@ -1,0 +1,164 @@
+{
+ "key": "parent-guide",
+ "title": "Parent guide",
+ "route": "/parent-guide",
+ "status": "Included",
+ "seo_description": "Parent guide of the sample business Ladybird Lane.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ladybird Lane",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Parent guide"
+     }
+    ],
+    "heading": "Parent guide",
+    "lead": "What to pack, when to call and how we stay in touch.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "check",
+     "title": "We promise",
+     "points": [
+      "A word at every pick-up",
+      "No photos without your yes",
+      "A call if something's wrong",
+      "Coffee on bad mornings"
+     ]
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Before the first day",
+    "steps": [
+     {
+      "icon": "calendar",
+      "title": "Visit",
+      "text": "See the rooms and meet the team."
+     },
+     {
+      "icon": "file-text",
+      "title": "Sign up",
+      "text": "One form, and a talk about your child."
+     },
+     {
+      "icon": "users",
+      "title": "Settle in",
+      "text": "Together, for as long as it takes."
+     },
+     {
+      "icon": "smile",
+      "title": "First day alone",
+      "text": "For you, too."
+     }
+    ],
+    "checklist_heading": "In the bag",
+    "checklist": [
+     "Spare clothes, twice",
+     "Rain boots and a hat",
+     "Something soft from home",
+     "Nappies, if needed"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Small practical things",
+    "questions": [
+     {
+      "question": "What are the fees?",
+      "answer": "Ask us for the current list. We explain what's included, and which support you may be able to apply for."
+     },
+     {
+      "question": "Who may pick up my child?",
+      "answer": "Only people you've named in writing."
+     },
+     {
+      "question": "Is there a place for us?",
+      "answer": "Write to us early. We keep a waiting list and tell you honestly where you stand."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Come and crouch down with us.",
+    "text": "The best view of our playroom is from seventy centimetres up.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Activities",
+     "target": {
+      "type": "page",
+      "page": "@activities"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ladybird Lane looks after children from their first steps to school. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

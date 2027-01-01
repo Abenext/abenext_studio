@@ -1,0 +1,158 @@
+{
+ "key": "candidate-guide",
+ "title": "Candidate guide",
+ "route": "/candidate-guide",
+ "status": "Included",
+ "seo_description": "Candidate guide of the sample business Fairlead People.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Fairlead People",
+    "cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Candidate guide"
+     }
+    ],
+    "heading": "Candidate guide",
+    "lead": "Short advice from people who've read a lot of CVs.",
+    "primary_cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:candidates.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Before the interview",
+    "steps": [
+     {
+      "icon": "file-text",
+      "title": "Your CV",
+      "text": "Two pages. What you did, and what changed because of it."
+     },
+     {
+      "icon": "search",
+      "title": "Look them up",
+      "text": "What do they make, and who buys it?"
+     },
+     {
+      "icon": "message-circle",
+      "title": "Three questions",
+      "text": "Bring some. It's your interview, too."
+     },
+     {
+      "icon": "clock",
+      "title": "Arrive early",
+      "text": "Then walk round the block."
+     }
+    ],
+    "checklist_heading": "Leave out",
+    "checklist": [
+     "A photo, unless you want one",
+     "Your age and family status",
+     "Hobbies you gave up",
+     "The word “motivated”"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "stack",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Questions you'll hear",
+    "pairs": [
+     {
+      "problem": "“Tell us about yourself”",
+      "outcome": "Two minutes: now, before, and why you're here."
+     },
+     {
+      "problem": "“What's your weakness?”",
+      "outcome": "A real one, and what you do about it."
+     },
+     {
+      "problem": "“What do you expect to earn?”",
+      "outcome": "A range you've looked up. We'll help you find it."
+     }
+    ],
+    "eyebrow": "In the room"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Looking for work, or for someone?",
+    "text": "Either way, it starts with a conversation and not with a form of forty fields.",
+    "primary_cta": {
+     "label": "Talk to us",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Open roles",
+     "target": {
+      "type": "page",
+      "page": "@roles"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fairlead People finds people for companies, and companies for people. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

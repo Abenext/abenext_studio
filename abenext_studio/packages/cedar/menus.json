@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Learning",
+   "page": "@learning"
+  },
+  {
+   "label": "Admissions",
+   "page": "@admissions"
+  },
+  {
+   "label": "The day",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Learning",
+     "page": "@learning"
+    },
+    {
+     "label": "Admissions",
+     "page": "@admissions"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "The day",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

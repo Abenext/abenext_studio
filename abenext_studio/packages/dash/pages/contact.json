@@ -1,0 +1,86 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Swiftfinch Couriers.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Swiftfinch Couriers",
+    "cta": {
+     "label": "Book a pick-up",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Book a pick-up",
+    "lead": "Where from, where to, when and how heavy. We'll confirm the price before we come.",
+    "interests": [
+     {
+      "label": "Today"
+     },
+     {
+      "label": "Tomorrow or later"
+     },
+     {
+      "label": "Regular pick-ups"
+     },
+     {
+      "label": "International"
+     }
+    ],
+    "button_label": "Book a pick-up",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Booking",
+    "questions": [
+     {
+      "label": "Pick-up address",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Delivery address",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Size and weight",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Pick-up date",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "message_label": "Anything fragile or special?",
+    "success_text": "Thank you. Your pick-up is booked once we've confirmed the time and price."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Swiftfinch Couriers carries parcels across town and across the country. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
