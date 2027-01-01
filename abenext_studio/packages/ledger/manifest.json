@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "ledger",
  "name": "Ledger",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A clear, organised website for accountants and tax advisers: services around one monthly core, a table of who does what and when, the industries you know, and proposal requests.",
  "author": {
   "name": "Abenext",
@@ -19,7 +19,7 @@
   "professional-services"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {
