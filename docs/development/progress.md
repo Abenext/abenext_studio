@@ -46,6 +46,7 @@
 | 4.1 Quote form with own questions and private files; Stitch template (concept) for patches and embroidery, from the owner's design | ✅ | R102, R103. Python tests 542, shell 75, browser 20 (local) |
 | Industry templates from the 50 approved designs, batch 1 of 10: Verdict, Dentara, Ledger, Nocturne, Crumb | ✅ | R110. In review (#26) |
 | Industry templates, batch 2 of 10: Haven (estate agents), Forgeworks (builders), Axis (architects), Stillroom (interior designers) and Rep (gyms) | ✅ | R110 |
+| Industry templates, batch 3 of 10: Still (yoga studios), Veloura (salons and spas), Clip (barbers), Cedar (schools) and Skillpath (online academies) | ✅ | R110 |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

@@ -1,0 +1,192 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Fernhollow Yoga offers yoga, breathwork and quiet hours for every body.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Fernhollow Yoga",
+    "cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Yoga and breathwork",
+    "heading": "Make space for yourself.",
+    "lead": "Small classes, warm floors and teachers who notice how you're standing today.",
+    "primary_cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    },
+    "image": {
+     "asset": "media:studio.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "Ways to slow down",
+    "eyebrow": "Classes",
+    "link_label": "About this class",
+    "more": {
+     "label": "See all classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>You won't find mirrors, medals or a right way to touch your toes. You'll find a teacher who offers three versions of every pose and means it when they say rest.</p>",
+    "heading": "Nobody here is counting.",
+    "eyebrow": "How it feels"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Your first class",
+    "steps": [
+     {
+      "icon": "mail",
+      "title": "Write to us",
+      "text": "Tell us if you're new, pregnant or nursing an injury."
+     },
+     {
+      "icon": "clock",
+      "title": "Arrive a little early",
+      "text": "Shoes off, tea on, time to choose a mat."
+     },
+     {
+      "icon": "heart",
+      "title": "Move",
+      "text": "At your own pace. Stopping is part of the practice."
+     },
+     {
+      "icon": "leaf",
+      "title": "Stay a while",
+      "text": "There's more tea, and nobody rushes you out."
+     }
+    ],
+    "eyebrow": "New here?",
+    "checklist_heading": "Good to bring",
+    "checklist": [
+     "Clothes you can stretch in",
+     "A warm layer for the end",
+     "Water",
+     "Nothing else: mats are here"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Gentle answers",
+    "questions": [
+     {
+      "question": "I'm not flexible. Can I come?",
+      "answer": "That's like being too thirsty to drink. Yes, please come."
+     },
+     {
+      "question": "Which class should I begin with?",
+      "answer": "Slow flow, or an evening of breathwork if you're tired."
+     },
+     {
+      "question": "I'm pregnant or have a health condition.",
+      "answer": "Please ask your doctor or midwife first, then tell the teacher, so they can suggest safer versions."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Come as you are.",
+    "text": "Borrow a mat, take the spot by the window and leave your phone in your shoe.",
+    "primary_cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fernhollow Yoga offers yoga, breathwork and quiet hours for every body. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

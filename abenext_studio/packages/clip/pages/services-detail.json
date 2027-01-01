@@ -1,0 +1,76 @@
+{
+ "key": "services-detail",
+ "title": "Service",
+ "route": "/services/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.service",
+ "seo_description": "Service of the sample business Copper & Strop.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Copper & Strop",
+    "cta": {
+     "label": "Book a chair",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.detail",
+   "variant": "split",
+   "props": {
+    "back_label": "All services",
+    "back": {
+     "type": "page",
+     "page": "@services"
+    },
+    "show_facts": false
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "The chair's warm.",
+    "text": "Book a time, or look in and see if there's a gap.",
+    "primary_cta": {
+     "label": "Book a chair",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Copper & Strop cuts hair, trims beards and remembers how you like it. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
