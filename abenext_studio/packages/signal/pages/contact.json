@@ -1,0 +1,76 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Loudmouse Studio.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Loudmouse Studio",
+    "cta": {
+     "label": "Start a conversation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Start a conversation",
+    "lead": "What do you want people to do, think or feel? Two lines are enough.",
+    "interests": [
+     {
+      "label": "A campaign"
+     },
+     {
+      "label": "A new message"
+     },
+     {
+      "label": "Regular content"
+     },
+     {
+      "label": "A second opinion"
+     }
+    ],
+    "button_label": "Start a conversation",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Brief",
+    "questions": [
+     {
+      "label": "When should it start?",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Budget you have in mind",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "message_label": "Your message, before we touch it"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Loudmouse Studio plans, writes and runs campaigns for brands with something to say. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

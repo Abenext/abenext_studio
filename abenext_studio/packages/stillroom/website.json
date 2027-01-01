@@ -1,0 +1,14 @@
+{
+ "website_name": "Wren & Oake Interiors",
+ "company_name": "Wren & Oake Interiors",
+ "tagline": "Rooms with a quieter rhythm",
+ "contact_email": "hello@wrenoake.example",
+ "contact_phone": "+1 555 0124",
+ "address": "9 Example Mews, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/wrenoake/instagram"
+  }
+ ]
+}

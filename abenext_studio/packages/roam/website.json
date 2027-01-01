@@ -1,0 +1,14 @@
+{
+ "website_name": "Farwater Travel",
+ "company_name": "Farwater Travel",
+ "tagline": "Find a different horizon",
+ "contact_email": "hello@farwater.example",
+ "contact_phone": "+1 555 0151",
+ "address": "Example Quay 7, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/farwater/instagram"
+  }
+ ]
+}

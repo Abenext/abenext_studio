@@ -1,0 +1,22 @@
+{
+ "session.webp": {
+  "alt": "Photo studio with a person, a soft light and a camera on a tripod",
+  "title": "Photo studio with a person, a soft light and a camera on a tripod"
+ },
+ "portrait.webp": {
+  "alt": "Illustrated portrait of a person with dark hair",
+  "title": "Illustrated portrait of a person with dark hair"
+ },
+ "product.webp": {
+  "alt": "Two bottles and leaves on a white stand",
+  "title": "Two bottles and leaves on a white stand"
+ },
+ "event.webp": {
+  "alt": "Table with flowers and candles under strings of lights",
+  "title": "Table with flowers and candles under strings of lights"
+ },
+ "camera.webp": {
+  "alt": "Black camera with two printed pictures",
+  "title": "Black camera with two printed pictures"
+ }
+}

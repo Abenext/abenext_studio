@@ -1,6 +1,6 @@
 {
 	"id": "hero.split",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Hero",
 	"category": "hero",
 	"description": "The page's opening: headline with optional rotating words, supporting text, up to two buttons and an image.",

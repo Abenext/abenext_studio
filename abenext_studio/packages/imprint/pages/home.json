@@ -1,0 +1,215 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Redfern Press prints and packs for shops, makers and offices.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Redfern Press",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Print and packaging",
+    "heading": "Give your ideas",
+    "lead": "Boxes, labels, cards and posters, printed by people who still smell the paper.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    },
+    "accent": "a physical form.",
+    "points": [
+     "Proof before printing",
+     "Short runs welcome"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:samples.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:print.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:labels.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint",
+    "tilt": true
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "band",
+   "props": {
+    "words": [
+     "Boxes",
+     "Labels",
+     "Posters",
+     "Business cards",
+     "Leaflets"
+    ],
+    "icon": "printer"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "What's on the press",
+    "eyebrow": "Products",
+    "link_label": "See formats",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See all products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Four stops to finished",
+    "steps": [
+     {
+      "icon": "cloud-upload",
+      "title": "File",
+      "text": "Upload what you have. We check size, colour and edges."
+     },
+     {
+      "icon": "file-check",
+      "title": "Proof",
+      "text": "On screen, or on the real paper."
+     },
+     {
+      "icon": "printer",
+      "title": "Print",
+      "text": "You approve, we press the button."
+     },
+     {
+      "icon": "truck",
+      "title": "Delivery",
+      "text": "Packed flat, dry and on the day we said."
+     }
+    ],
+    "eyebrow": "Process"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "grid",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Why prints go wrong",
+    "pairs": [
+     {
+      "problem": "The edge is cut off",
+      "outcome": "We ask for a little extra picture all around."
+     },
+     {
+      "problem": "The red turned brown",
+      "outcome": "We proof on the paper you chose."
+     },
+     {
+      "problem": "The box arrived too small",
+      "outcome": "We build a white sample and try your product in it."
+     },
+     {
+      "problem": "The text is blurry",
+      "outcome": "We tell you before it's printed, not after."
+     }
+    ],
+    "eyebrow": "Good to know"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Got a file? Send it.",
+    "text": "Got only an idea? Send that. We'll tell you what it needs to become ink on paper.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Redfern Press prints and packs for shops, makers and offices. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

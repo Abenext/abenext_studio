@@ -1,0 +1,14 @@
+{
+ "website_name": "Ida Lindqvale Photography",
+ "company_name": "Ida Lindqvale Photography",
+ "tagline": "Moments, thoughtfully framed",
+ "contact_email": "hello@lindqvale.example",
+ "contact_phone": "+1 555 0144",
+ "address": "Studio 2, Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/lindqvale/instagram"
+  }
+ ]
+}

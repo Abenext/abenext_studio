@@ -1,0 +1,22 @@
+{
+ "board.webp": {
+  "alt": "Task board in an app window, with a small chart and a message beside it",
+  "title": "Task board in an app window, with a small chart and a message beside it"
+ },
+ "workflows.webp": {
+  "alt": "List of tasks with their status in an app window",
+  "title": "List of tasks with their status in an app window"
+ },
+ "collaboration.webp": {
+  "alt": "Shared task board with three people around it",
+  "title": "Shared task board with three people around it"
+ },
+ "reporting.webp": {
+  "alt": "Line chart with three figures in an app window",
+  "title": "Line chart with three figures in an app window"
+ },
+ "phone-app.webp": {
+  "alt": "Task list on a phone",
+  "title": "Task list on a phone"
+ }
+}

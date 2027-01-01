@@ -1,0 +1,153 @@
+{
+ "key": "how-it-works",
+ "title": "How it works",
+ "route": "/how-it-works",
+ "status": "Included",
+ "seo_description": "How it works of the sample business Sunday Broom.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunday Broom",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "How it works"
+     }
+    ],
+    "heading": "How it works",
+    "lead": "Three messages and you're done.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "check",
+     "title": "With every visit",
+     "points": [
+      "The same person, if possible",
+      "Your list, in your order",
+      "A note if we notice something",
+      "Nothing moved without asking"
+     ]
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "From message to clean",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Tell us",
+      "text": "Rooms, pets, people and wishes."
+     },
+     {
+      "icon": "calculator",
+      "title": "Get a price",
+      "text": "Before anyone lifts a cloth."
+     },
+     {
+      "icon": "calendar-check",
+      "title": "Pick a day",
+      "text": "Once, weekly or every two weeks."
+     },
+     {
+      "icon": "sparkles",
+      "title": "Come home",
+      "text": "To a floor you can walk on in socks."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Small print, large letters",
+    "questions": [
+     {
+      "question": "How do I cancel a visit?",
+      "answer": "Tell us a day or two before. The exact time is in your agreement."
+     },
+     {
+      "question": "Can I change the list?",
+      "answer": "Any time. Leave a note on the table."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What would you do with a free Saturday?",
+    "text": "Tell us the size of your home. We'll do the part with the bucket.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunday Broom cleans homes, kindly and thoroughly. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

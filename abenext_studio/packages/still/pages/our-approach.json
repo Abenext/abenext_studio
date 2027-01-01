@@ -1,0 +1,132 @@
+{
+ "key": "our-approach",
+ "title": "Our approach",
+ "route": "/our-approach",
+ "status": "Included",
+ "seo_description": "Our approach of the sample business Fernhollow Yoga.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Fernhollow Yoga",
+    "cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Our approach"
+     }
+    ],
+    "heading": "Our approach",
+    "lead": "Less, done with attention.",
+    "image": {
+     "asset": "media:tea.webp"
+    }
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "What we hold on to",
+    "items": [
+     {
+      "icon": "users",
+      "title": "Small groups",
+      "text": "So the teacher can see everyone."
+     },
+     {
+      "icon": "message-circle",
+      "title": "Plain words",
+      "text": "We say “breathe out”, and explain why."
+     },
+     {
+      "icon": "heart",
+      "title": "No performance",
+      "text": "Your practice isn't a picture."
+     },
+     {
+      "icon": "leaf",
+      "title": "Care for the place",
+      "text": "Refilled bottles, mended mats, windows instead of air conditioning."
+     }
+    ],
+    "eyebrow": "Our approach"
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "narrow",
+   "props": {
+    "body": "<p>It's the one thing you always bring along. When it gets short, we make the pose smaller. When it settles, so do you.</p>",
+    "heading": "Why we begin with the breath"
+   },
+   "style": {
+    "surface": "tint",
+    "size": "large"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Come as you are.",
+    "text": "Borrow a mat, take the spot by the window and leave your phone in your shoe.",
+    "primary_cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fernhollow Yoga offers yoga, breathwork and quiet hours for every body. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

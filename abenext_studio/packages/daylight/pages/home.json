@@ -1,0 +1,208 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Sunfield Energy plans and installs solar power for homes and businesses.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunfield Energy",
+    "cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Solar for homes and businesses",
+    "heading": "Make more of daylight.",
+    "lead": "We plan, install and look after solar systems, and explain what they can and can't do for you.",
+    "primary_cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Solutions",
+     "target": {
+      "type": "page",
+      "page": "@solutions"
+     }
+    },
+    "image": {
+     "asset": "media:roof.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "sun",
+      "title": "Planned for your roof",
+      "text": "Direction, angle and the tree next door."
+     },
+     {
+      "icon": "receipt-text",
+      "title": "Numbers you can check",
+      "text": "Every assumption is written in the offer."
+     },
+     {
+      "icon": "headset",
+      "title": "Still here afterwards",
+      "text": "We answer when the app shows something odd."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "Where will the sun work for you?",
+    "eyebrow": "Solutions",
+    "link_label": "Read more",
+    "more": {
+     "label": "See every solution",
+     "target": {
+      "type": "page",
+      "page": "@solutions"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-right",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "One house, one day",
+    "heading": "How it fits together",
+    "image": {
+     "asset": "media:home.webp"
+    },
+    "points": [
+     {
+      "title": "Panels",
+      "text": "Turn light into power, even on grey days, only less of it.",
+      "x": 52,
+      "y": 29
+     },
+     {
+      "title": "Your home",
+      "text": "Uses what it needs first.",
+      "x": 45,
+      "y": 70
+     },
+     {
+      "title": "Charging point",
+      "text": "Fill the car at lunchtime.",
+      "x": 83,
+      "y": 78
+     },
+     {
+      "title": "The grid",
+      "text": "Takes the rest, and gives back at night.",
+      "x": 16,
+      "y": 60
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Sunny questions",
+    "questions": [
+     {
+      "question": "How much will I save?",
+      "answer": "It depends on your roof, your use and your tariff. We calculate it with your bills and show our assumptions."
+     },
+     {
+      "question": "Do I need a battery?",
+      "answer": "Not always. We'll show you the figures with and without one."
+     },
+     {
+      "question": "What happens when it snows?",
+      "answer": "Less power for a few days. Please don't climb up to clean it."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Is your roof any good for it?",
+    "text": "Send us the address and a photo. We'll tell you honestly.",
+    "primary_cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Solutions",
+     "target": {
+      "type": "page",
+      "page": "@solutions"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunfield Energy plans and installs solar power for homes and businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

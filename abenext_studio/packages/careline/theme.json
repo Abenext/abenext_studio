@@ -1,0 +1,71 @@
+{
+ "theme_name": "Careline",
+ "colors": {
+  "brand": "#2256a0",
+  "brand-on": "#ffffff",
+  "action": "#2256a0",
+  "action-hover": "#1e4c8d",
+  "action-active": "#1b437d",
+  "action-on": "#ffffff",
+  "action-disabled": "#d5d9de",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535858",
+  "ink-subtle": "#535858",
+  "ink-inverse": "#ffffff",
+  "link": "#2256a0",
+  "link-hover": "#1e4c8d",
+  "surface": "#f5f9ff",
+  "surface-alt": "#eff5fe",
+  "surface-tint": "#eaf2fd",
+  "surface-dark": "#1d2930",
+  "surface-dark-elevated": "#343e45",
+  "border": "#cfd3d7",
+  "border-strong": "#a4a8ab",
+  "border-interactive": "#6b6d6f",
+  "border-dark": "#6c7478",
+  "focus-ring": "#2256a0",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 3,
+   "md": 6,
+   "lg": 12,
+   "xl": 18,
+   "2xl": 24
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

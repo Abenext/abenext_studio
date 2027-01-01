@@ -1,0 +1,108 @@
+{
+ "key": "equipment",
+ "title": "Equipment",
+ "route": "/equipment",
+ "status": "Included",
+ "seo_description": "Equipment of the sample business Harrow Machine Supply.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Harrow Machine Supply",
+    "cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Equipment"
+     }
+    ],
+    "heading": "Equipment",
+    "lead": "Data sheets with the values that decide.",
+    "primary_cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:components.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "Data sheet",
+    "show_filter": true,
+    "all_label": "All equipment"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Tell us the part, not the machine.",
+    "text": "Material, size and quantity. We'll suggest the equipment that makes it.",
+    "primary_cta": {
+     "label": "Request technical data",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Equipment",
+     "target": {
+      "type": "page",
+      "page": "@equipment"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Harrow Machine Supply supplies machines, parts and the people who know them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

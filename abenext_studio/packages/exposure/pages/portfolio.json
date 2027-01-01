@@ -1,0 +1,97 @@
+{
+ "key": "portfolio",
+ "title": "Portfolio",
+ "route": "/portfolio",
+ "status": "Included",
+ "seo_description": "Portfolio of the sample business Ida Lindqvale Photography.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Ida Lindqvale Photography",
+    "cta": {
+     "label": "Ask about a shoot",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Portfolio"
+     }
+    ],
+    "heading": "Portfolio",
+    "lead": "Three kinds of work, one way of looking."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "View series"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Tell me what you'd like to remember.",
+    "text": "I'll suggest a place, a time of day and how long we'll need.",
+    "primary_cta": {
+     "label": "Ask about a shoot",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Portfolio",
+     "target": {
+      "type": "page",
+      "page": "@portfolio"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Ida Lindqvale Photography photographs people, products and celebrations. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Alder & Finch helps people buy, sell and let homes and business space.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Alder & Finch",
+    "cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Homes and business space",
+    "heading": "A place that feels",
+    "lead": "Explore homes and commercial space with an agent who has walked through every one of them.",
+    "primary_cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Properties",
+     "target": {
+      "type": "page",
+      "page": "@properties"
+     }
+    },
+    "accent": "like yours.",
+    "points": [
+     "Viewings by appointment",
+     "Honest descriptions"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:garden-house.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:living-room.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:town-house.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint",
+    "tilt": false
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "feature",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "On the market now",
+    "eyebrow": "Properties",
+    "lead": "A few of our current sample listings.",
+    "link_label": "View property",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See all properties",
+     "target": {
+      "type": "page",
+      "page": "@properties"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "panels",
+   "component": "content.two-panels",
+   "variant": "light-dark",
+   "anchor": "panels",
+   "props": {
+    "heading": "Which side of the door are you on?",
+    "panels": [
+     {
+      "eyebrow": "Buying or renting",
+      "heading": "Find the one worth the move",
+      "text": "Tell us what matters and what doesn't. We'll only call about places that fit.",
+      "cta": {
+       "label": "Read the buying guide",
+       "target": {
+        "type": "page",
+        "page": "@buying-guide"
+       }
+      }
+     },
+     {
+      "eyebrow": "Selling or letting",
+      "heading": "Get a clear picture first",
+      "text": "We visit, look at comparable homes and explain how we reached our figure.",
+      "cta": {
+       "label": "Ask for a valuation",
+       "target": {
+        "type": "page",
+        "page": "@contact"
+       }
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "default"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "From first viewing to front door",
+    "steps": [
+     {
+      "icon": "search",
+      "title": "Look",
+      "text": "Shortlist the places that fit your life, not only your budget."
+     },
+     {
+      "icon": "calendar-check",
+      "title": "View",
+      "text": "See them in daylight, and again in the evening if you like."
+     },
+     {
+      "icon": "handshake",
+      "title": "Agree",
+      "text": "We carry the offers and keep every side informed."
+     },
+     {
+      "icon": "house",
+      "title": "Move",
+      "text": "Papers signed, meters read, keys in your hand."
+     }
+    ],
+    "eyebrow": "How it works"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Good to ask early",
+    "questions": [
+     {
+      "question": "Do I need my finances ready before viewing?",
+      "answer": "It helps. Sellers take an offer more seriously when they know it can go ahead."
+     },
+     {
+      "question": "Can I view at the weekend?",
+      "answer": "Often, yes. Ask for the day you need and we'll check with the owner."
+     },
+     {
+      "question": "What does selling through you cost?",
+      "answer": "It depends on the property and the service you choose. You get the fee in writing before you decide."
+     }
+    ],
+    "eyebrow": "Questions"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Found one you like?",
+    "text": "Tell us which property and when you're free. We'll open the door.",
+    "primary_cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Properties",
+     "target": {
+      "type": "page",
+      "page": "@properties"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Alder & Finch helps people buy, sell and let homes and business space. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

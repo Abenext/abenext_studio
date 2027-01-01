@@ -1,0 +1,87 @@
+{
+ "key": "products-detail",
+ "title": "Product",
+ "route": "/products/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.product",
+ "seo_description": "Product of the sample business Redfern Press.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Redfern Press",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.product-detail",
+   "variant": "pictures-left",
+   "props": {
+    "back_label": "All products",
+    "back": {
+     "type": "page",
+     "page": "@products"
+    },
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "options_heading": "Formats and options",
+    "others_heading": "More from the press",
+    "others": 3,
+    "collection": "studio.product",
+    "note": "Not sure? Describe what it's for."
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Got a file? Send it.",
+    "text": "Got only an idea? Send that. We'll tell you what it needs to become ink on paper.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Redfern Press prints and packs for shops, makers and offices. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

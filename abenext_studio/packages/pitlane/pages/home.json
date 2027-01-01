@@ -1,0 +1,227 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Dockside Garage services and repairs cars of every make.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Dockside Garage",
+    "cta": {
+     "label": "Book a workshop visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-left",
+   "props": {
+    "eyebrow": "Car workshop",
+    "heading": "Keep your car ready for the road.",
+    "lead": "Servicing, diagnostics and repairs. You'll see the worn part before you pay for the new one.",
+    "primary_cta": {
+     "label": "Book a workshop visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:lift.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "services",
+   "component": "features.service-grid",
+   "variant": "highlight-top",
+   "anchor": "services",
+   "props": {
+    "heading": "What can we look at?",
+    "highlight": {
+     "icon": "settings",
+     "badge": "Most asked for",
+     "title": "Regular service",
+     "text": "Oil, filters, brakes, lights and everything that wears out quietly. You get the list with what we checked and what can wait.",
+     "points": [
+      "A call before any extra work",
+      "Old parts shown on request",
+      "Your service book kept up to date"
+     ],
+     "link": {
+      "label": "See all services",
+      "target": {
+       "type": "page",
+       "page": "@services"
+      }
+     }
+    },
+    "source": "collection",
+    "collection": "studio.service",
+    "limit": 3,
+    "offset": 1,
+    "link_label": "Read more",
+    "eyebrow": "Services"
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "When a light comes on",
+    "name_label": "Light",
+    "column_1": "What it means",
+    "column_2": "What to do",
+    "column_3": "How soon",
+    "rows": [
+     {
+      "icon": "circle-alert",
+      "name": "Red",
+      "text": "Don't wait.",
+      "value_1": "Something important has failed",
+      "value_2": "Stop safely and call us",
+      "value_3": "Now"
+     },
+     {
+      "icon": "activity",
+      "name": "Yellow",
+      "text": "Keep an eye on it.",
+      "value_1": "The car has noticed something",
+      "value_2": "Drive gently and book a visit",
+      "value_3": "This week"
+     },
+     {
+      "icon": "check",
+      "name": "Green or blue",
+      "text": "All is well.",
+      "value_1": "Something is switched on",
+      "value_2": "Nothing",
+      "value_3": "Enjoy the drive"
+     }
+    ],
+    "note": "General advice. Your car's handbook comes first.",
+    "eyebrow": "Good to know"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Your car's day with us",
+    "steps": [
+     {
+      "icon": "message-circle",
+      "title": "Arrival",
+      "text": "You tell us what you've noticed."
+     },
+     {
+      "icon": "search",
+      "title": "Check",
+      "text": "We look, measure and take pictures."
+     },
+     {
+      "icon": "phone",
+      "title": "Call",
+      "text": "You hear the price and decide."
+     },
+     {
+      "icon": "badge-check",
+      "title": "Done",
+      "text": "Tested, cleaned and explained."
+     }
+    ],
+    "eyebrow": "The workshop"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Often asked",
+    "questions": [
+     {
+      "question": "Will a service here affect my guarantee?",
+      "answer": "It depends on your maker's terms. Bring them and we'll read them with you."
+     },
+     {
+      "question": "Do you have a car I can borrow?",
+      "answer": "Ask when you book. We have a small number."
+     },
+     {
+      "question": "Can I wait here?",
+      "answer": "Yes. There's coffee, a table and a window onto the lift."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Strange noise? Describe it.",
+    "text": "“Like a spoon in a drawer” is a perfectly good description.",
+    "primary_cta": {
+     "label": "Book a workshop visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Dockside Garage services and repairs cars of every make. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

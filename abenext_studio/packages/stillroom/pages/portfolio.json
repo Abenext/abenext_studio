@@ -1,0 +1,132 @@
+{
+ "key": "portfolio",
+ "title": "Portfolio",
+ "route": "/portfolio",
+ "status": "Included",
+ "seo_description": "Portfolio of the sample business Wren & Oake Interiors.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Wren & Oake Interiors",
+    "cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Portfolio"
+     }
+    ],
+    "heading": "Portfolio",
+    "lead": "Living rooms, kitchens and quiet corners."
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Look inside"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "gallery",
+   "component": "media.gallery",
+   "variant": "even",
+   "anchor": "gallery",
+   "props": {
+    "heading": "Details",
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:materials.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:dining.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:bedroom.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:kitchen.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Which room bothers you most?",
+    "text": "Start there. Send a picture and tell us what you wish it did.",
+    "primary_cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Portfolio",
+     "target": {
+      "type": "page",
+      "page": "@portfolio"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Wren & Oake Interiors designs calm, lived-in rooms. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

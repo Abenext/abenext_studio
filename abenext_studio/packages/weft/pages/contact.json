@@ -1,0 +1,76 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Millbrook Textiles.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Millbrook Textiles",
+    "cta": {
+     "label": "Request production",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request production",
+    "lead": "Tell us what you'd like to make. Attach a sketch, a tech pack or a photo.",
+    "interests": [
+     {
+      "label": "Fabric by the roll"
+     },
+     {
+      "label": "Garments to our design"
+     },
+     {
+      "label": "A sample"
+     },
+     {
+      "label": "Private label"
+     }
+    ],
+    "button_label": "Request production",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Production",
+    "questions": [
+     {
+      "label": "Quantity per style",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "When do you need it?",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "ask_files": true,
+    "files_label": "Sketches, patterns or photos"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Millbrook Textiles makes fabrics and garments for brands and shops. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

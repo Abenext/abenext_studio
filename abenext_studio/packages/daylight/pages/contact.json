@@ -1,0 +1,83 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Sunfield Energy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunfield Energy",
+    "cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request a site visit",
+    "lead": "Where is the roof, and what do you hope to achieve?",
+    "interests": [
+     {
+      "label": "My home"
+     },
+     {
+      "label": "My business"
+     },
+     {
+      "label": "A field or large roof"
+     },
+     {
+      "label": "Service for an existing system"
+     }
+    ],
+    "button_label": "Request a site visit",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Site visit",
+    "questions": [
+     {
+      "label": "Where is it?",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Roof type",
+      "kind": "choice",
+      "required": false,
+      "choices": "Pitched\nFlat\nOpen ground\nNot sure"
+     },
+     {
+      "label": "Yearly electricity use, if you know it",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. We'll call to arrange a visit.",
+    "ask_files": true,
+    "files_label": "Photos of the roof or a bill"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunfield Energy plans and installs solar power for homes and businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

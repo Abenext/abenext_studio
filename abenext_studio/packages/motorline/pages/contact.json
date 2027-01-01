@@ -1,0 +1,75 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Kestrel Motors.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Kestrel Motors",
+    "cta": {
+     "label": "Ask for a test drive",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask for a test drive",
+    "lead": "Name the car and a day that suits you.",
+    "interests": [
+     {
+      "label": "A test drive"
+     },
+     {
+      "label": "An offer for my old car"
+     },
+     {
+      "label": "Finance"
+     },
+     {
+      "label": "A question"
+     }
+    ],
+    "button_label": "Ask for a test drive",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Test drive",
+    "questions": [
+     {
+      "label": "Which car?",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Preferred date",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. We'll confirm your time shortly."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Kestrel Motors sells new and used cars, and takes time over the handover. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

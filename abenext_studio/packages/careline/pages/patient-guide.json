@@ -1,0 +1,154 @@
+{
+ "key": "patient-guide",
+ "title": "Patient guide",
+ "route": "/patient-guide",
+ "status": "Included",
+ "seo_description": "Patient guide of the sample business Lakeview Medical Centre.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Lakeview Medical Centre",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Patient guide"
+     }
+    ],
+    "heading": "Patient guide",
+    "lead": "Before, during and after your visit.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "clipboard-list",
+     "title": "Please bring",
+     "points": [
+      "Identity card and insurance details",
+      "Your referral, if you have one",
+      "A list of medicines you take",
+      "Earlier reports"
+     ]
+    }
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "cards",
+   "anchor": "features",
+   "props": {
+    "heading": "Good to know",
+    "items": [
+     {
+      "icon": "clock",
+      "title": "Waiting times",
+      "text": "Urgent cases go first. We tell you if it takes longer."
+     },
+     {
+      "icon": "users",
+      "title": "Visitors",
+      "text": "Two at a time, and quietly in the evening."
+     },
+     {
+      "icon": "utensils",
+      "title": "Food and drink",
+      "text": "Ask the ward before you bring something."
+     },
+     {
+      "icon": "heart",
+      "title": "Interpreting",
+      "text": "Tell us your language when you book."
+     }
+    ]
+   },
+   "style": {
+    "columns": "2",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "If you're staying with us",
+    "questions": [
+     {
+      "question": "What should I pack?",
+      "answer": "Night clothes, slippers, wash things and a phone charger. Leave valuables at home."
+     },
+     {
+      "question": "When can I go home?",
+      "answer": "Your doctor decides with you. You'll get a letter and a number to call."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Not sure which department you need?",
+    "text": "Ask us to call you back. Our reception will point you to the right door.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Departments",
+     "target": {
+      "type": "page",
+      "page": "@departments"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Lakeview Medical Centre brings several medical departments together in one building. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

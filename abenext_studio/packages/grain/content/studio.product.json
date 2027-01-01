@@ -1,0 +1,122 @@
+[
+ {
+  "title": "Lounge chair",
+  "slug": "lounge-chair",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "For the last hour of the day.",
+   "body": "<p>Solid frame, woven back and a loose seat cushion. It weighs less than it looks.</p>",
+   "image": "media:chair.webp",
+   "category": "Seating",
+   "options": [
+    {
+     "label": "Timber",
+     "value": "Oak or ash"
+    },
+    {
+     "label": "Seat",
+     "value": "Wool, in green or sand"
+    },
+    {
+     "label": "Size",
+     "value": "Add your size"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Long table",
+  "slug": "long-table",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Six people, or four and a puzzle.",
+   "body": "<p>The top is made from full-length boards. Small cracks may appear over the years, and we think they belong.</p>",
+   "image": "media:table.webp",
+   "category": "Tables",
+   "options": [
+    {
+     "label": "Timber",
+     "value": "Oak or walnut"
+    },
+    {
+     "label": "Finish",
+     "value": "Hard-wax oil"
+    },
+    {
+     "label": "Size",
+     "value": "Add your size"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Sideboard",
+  "slug": "sideboard",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Hides everything, squeaks at nothing.",
+   "body": "<p>Three doors, two shelves and a back panel you can be proud of.</p>",
+   "image": "media:cabinet.webp",
+   "category": "Storage",
+   "options": [
+    {
+     "label": "Timber",
+     "value": "Walnut"
+    },
+    {
+     "label": "Handles",
+     "value": "Brass"
+    },
+    {
+     "label": "Size",
+     "value": "Add your size"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Round stool",
+  "slug": "round-stool",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Seat, step or small table.",
+   "body": "<p>Three legs, so it never wobbles. Order one and you'll want two more.</p>",
+   "image": "media:stool.webp",
+   "category": "Seating",
+   "options": [
+    {
+     "label": "Timber",
+     "value": "Ash"
+    },
+    {
+     "label": "Seat",
+     "value": "Timber or felt"
+    },
+    {
+     "label": "Size",
+     "value": "Add your size"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ }
+]

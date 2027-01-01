@@ -1,0 +1,149 @@
+{
+ "key": "craft",
+ "title": "Craft",
+ "route": "/craft",
+ "status": "Included",
+ "seo_description": "Craft of the sample business Hollis Timberworks.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Hollis Timberworks",
+    "cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Craft"
+     }
+    ],
+    "heading": "Craft",
+    "lead": "What happens between the tree and your table.",
+    "image": {
+     "asset": "media:workshop.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Slowly, in this order",
+    "steps": [
+     {
+      "icon": "leaf",
+      "title": "Choose",
+      "text": "We pick boards that grew near each other, so the colours agree."
+     },
+     {
+      "icon": "clock",
+      "title": "Rest",
+      "text": "Timber moves. We let it, before we cut."
+     },
+     {
+      "icon": "hammer",
+      "title": "Join",
+      "text": "Cut by machine, fitted by hand."
+     },
+     {
+      "icon": "droplet",
+      "title": "Oil",
+      "text": "Three thin coats and a day between them."
+     }
+    ],
+    "eyebrow": "The making"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "Looking after it",
+    "items": [
+     {
+      "icon": "sun",
+      "title": "Mind the window",
+      "text": "Direct sun changes the colour. Turn the piece now and then."
+     },
+     {
+      "icon": "droplet",
+      "title": "Wipe it dry",
+      "text": "Water is fine. Puddles aren't."
+     },
+     {
+      "icon": "refresh-cw",
+      "title": "Oil it once a year",
+      "text": "Twenty minutes, and it looks new again."
+     }
+    ],
+    "eyebrow": "Care"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Measured your corner?",
+    "text": "Send us the sizes. We'll make something that looks as if it had always been there.",
+    "primary_cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Hollis Timberworks builds furniture by hand, one piece after another. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Wren & Oake Interiors designs calm, lived-in rooms.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Wren & Oake Interiors",
+    "cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-left",
+   "props": {
+    "eyebrow": "Interior design",
+    "heading": "Rooms with a quieter rhythm.",
+    "lead": "We plan spaces, choose materials and add the last cushion, so your home feels like itself.",
+    "primary_cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Portfolio",
+     "target": {
+      "type": "page",
+      "page": "@portfolio"
+     }
+    },
+    "image": {
+     "asset": "media:living.webp"
+    }
+   },
+   "style": {
+    "image_shape": "arch",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "photo",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 4,
+    "heading": "Recent rooms",
+    "eyebrow": "Portfolio",
+    "lead": "Sample projects from a fictional studio.",
+    "more": {
+     "label": "See the whole portfolio",
+     "target": {
+      "type": "page",
+      "page": "@portfolio"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Materials",
+    "heading": "Five materials, one mood",
+    "image": {
+     "asset": "media:materials.webp"
+    },
+    "points": [
+     {
+      "title": "Oak, oiled",
+      "text": "Warm to the touch and easy to repair.",
+      "x": 21,
+      "y": 37
+     },
+     {
+      "title": "Walnut",
+      "text": "For the pieces you look at every day.",
+      "x": 36,
+      "y": 62
+     },
+     {
+      "title": "Clay red",
+      "text": "Used once in each room, never twice.",
+      "x": 55,
+      "y": 33
+     },
+     {
+      "title": "Linen white",
+      "text": "Softer than paint can be.",
+      "x": 58,
+      "y": 66
+     },
+     {
+      "title": "Moss green",
+      "text": "Brings the garden in.",
+      "x": 75,
+      "y": 46
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "What you can ask us for",
+    "items": [
+     {
+      "icon": "pencil-ruler",
+      "title": "Space planning",
+      "text": "Where the sofa goes, and why the door should open the other way."
+     },
+     {
+      "icon": "palette",
+      "title": "Materials and colour",
+      "text": "A palette that works in morning and evening light."
+     },
+     {
+      "icon": "sparkles",
+      "title": "Styling",
+      "text": "The finishing layer: lamps, art, textiles and things you already own."
+     }
+    ],
+    "eyebrow": "Services",
+    "cta": {
+     "label": "Ask about your home",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Often asked",
+    "questions": [
+     {
+      "question": "Do we have to replace everything?",
+      "answer": "No. We start with what you love and build around it."
+     },
+     {
+      "question": "Can we do it in stages?",
+      "answer": "Yes. A plan for the whole home lets you do one room at a time without regrets."
+     },
+     {
+      "question": "Do you work with our builder?",
+      "answer": "Gladly. They get drawings, a materials list and answers on the phone."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Which room bothers you most?",
+    "text": "Start there. Send a picture and tell us what you wish it did.",
+    "primary_cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Portfolio",
+     "target": {
+      "type": "page",
+      "page": "@portfolio"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Wren & Oake Interiors designs calm, lived-in rooms. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

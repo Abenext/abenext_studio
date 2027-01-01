@@ -1,0 +1,74 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Ask the sample law firm for a consultation.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Hartwell Merrin",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Book a consultation",
+    "heading": "Tell us the outline",
+    "lead": "A few lines are enough. Please don't send confidential documents or sensitive personal details through this form.",
+    "interests": [
+     {
+      "label": "Business and contracts"
+     },
+     {
+      "label": "Property"
+     },
+     {
+      "label": "Family"
+     },
+     {
+      "label": "Wills and inheritance"
+     },
+     {
+      "label": "Employment"
+     },
+     {
+      "label": "Disputes"
+     },
+     {
+      "label": "I'm not sure"
+     }
+    ],
+    "message_label": "What is it about?",
+    "button_label": "Send request",
+    "show_company": true,
+    "show_phone": true,
+    "privacy_note": "We use these details only to reply to you. Sending this form doesn't make you a client."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Hartwell Merrin advises businesses and families on legal matters. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

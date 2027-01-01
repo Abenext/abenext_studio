@@ -1,0 +1,82 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Sunday Broom.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunday Broom",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request a quote",
+    "lead": "The size of your home and how often you'd like us are enough for a first price.",
+    "interests": [
+     {
+      "label": "Regular cleaning"
+     },
+     {
+      "label": "Deep cleaning"
+     },
+     {
+      "label": "Moving in or out"
+     },
+     {
+      "label": "Windows"
+     }
+    ],
+    "button_label": "Request a quote",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Quote",
+    "questions": [
+     {
+      "label": "Number of rooms",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "How often?",
+      "kind": "choice",
+      "required": false,
+      "choices": "Once\nEvery week\nEvery two weeks\nEvery month"
+     },
+     {
+      "label": "Pets",
+      "kind": "choice",
+      "required": false,
+      "choices": "No\nCats\nDogs\nOther"
+     }
+    ],
+    "message_label": "Anything special about your home?"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunday Broom cleans homes, kindly and thoroughly. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

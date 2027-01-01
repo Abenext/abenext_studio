@@ -1,0 +1,196 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Burrow & Paw Vets looks after cats, dogs and everything that fits in a basket.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Burrow & Paw Vets",
+    "cta": {
+     "label": "Request a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Veterinary clinic",
+    "heading": "Care for every companion.",
+    "lead": "Gentle hands, quiet rooms and biscuits at the right height.",
+    "primary_cta": {
+     "label": "Request a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:friends.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "heart",
+      "title": "Low-stress visits",
+      "text": "Cats and dogs wait in separate corners."
+     },
+     {
+      "icon": "message-circle",
+      "title": "Clear advice",
+      "text": "What's needed, what can wait and what it costs."
+     },
+     {
+      "icon": "house",
+      "title": "Home visits",
+      "text": "For the old, the large and the very offended."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "From first jab to silver whiskers",
+    "eyebrow": "Services",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:exam-room.webp"
+      },
+      "title": "We say hello first",
+      "text": "A biscuit, a sniff at the stethoscope, and only then the examination."
+     },
+     {
+      "image": {
+       "asset": "media:at-home.webp"
+      },
+      "title": "And we finish at home",
+      "text": "You get written notes for the days after, with a number to call."
+     }
+    ],
+    "heading": "Making it easier",
+    "eyebrow": "The visit"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Owners often ask",
+    "questions": [
+     {
+      "question": "My cat hates the carrier.",
+      "answer": "Leave it open at home with a blanket for a few days. We'll send you more tricks."
+     },
+     {
+      "question": "How often should we come?",
+      "answer": "It depends on age and health. We suggest a rhythm after the first visit."
+     },
+     {
+      "question": "It's an emergency!",
+      "answer": "Please call us straight away, or the nearest animal hospital if we're closed. Don't use the form."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Who are we going to meet?",
+    "text": "Tell us the name, the species and the favourite treat.",
+    "primary_cta": {
+     "label": "Request a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Burrow & Paw Vets looks after cats, dogs and everything that fits in a basket. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

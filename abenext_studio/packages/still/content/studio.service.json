@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Slow flow",
+  "slug": "slow-flow",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Simple poses joined by the breath, with time between them.",
+   "body": "<p>A good first class. We move on the floor and standing, and every pose has an easier cousin.</p>",
+   "image": "media:mats.webp",
+   "icon": "sun"
+  }
+ },
+ {
+  "title": "Breathwork",
+  "slug": "breathwork",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Seated or lying down, for a head that won't be quiet.",
+   "body": "<p>Soft, steady techniques. If a breath feels uncomfortable, you return to your own.</p>",
+   "image": "media:stones.webp",
+   "icon": "droplet"
+  }
+ },
+ {
+  "title": "Evening rest",
+  "slug": "evening-rest",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Long holds, blankets and very little talking.",
+   "body": "<p>Four or five shapes in one hour. Falling asleep is allowed.</p>",
+   "image": "media:tea.webp",
+   "icon": "moon"
+  }
+ },
+ {
+  "title": "Private session",
+  "slug": "private-session",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "One teacher, your questions, your pace.",
+   "body": "<p>Useful for beginners, after a break or when you want a short routine for home.</p>",
+   "image": "media:studio.webp",
+   "icon": "user"
+  }
+ }
+]

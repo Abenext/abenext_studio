@@ -1,0 +1,80 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Request a table at the sample restaurant.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Maison Velmora",
+    "cta": {
+     "label": "Request a table",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Reservations",
+    "heading": "Request a table",
+    "lead": "Your table is booked once we've confirmed it by email or phone.",
+    "interests": [
+     {
+      "label": "A table for dinner"
+     },
+     {
+      "label": "A private dinner"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "questions": [
+     {
+      "label": "Date",
+      "kind": "date",
+      "required": true
+     },
+     {
+      "label": "Time",
+      "kind": "choice",
+      "choices": "Early evening\nMid evening\nLate evening",
+      "required": true
+     },
+     {
+      "label": "Number of guests",
+      "kind": "number",
+      "required": true
+     }
+    ],
+    "message_label": "Allergies, wishes or an occasion?",
+    "button_label": "Request a table",
+    "show_company": false,
+    "show_phone": true,
+    "success_text": "Thank you. We've received your request and will reply to confirm your table."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Maison Velmora serves a short menu that changes with the season. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

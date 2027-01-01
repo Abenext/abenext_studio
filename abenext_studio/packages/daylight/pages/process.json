@@ -1,0 +1,165 @@
+{
+ "key": "process",
+ "title": "Process",
+ "route": "/process",
+ "status": "Included",
+ "seo_description": "Process of the sample business Sunfield Energy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunfield Energy",
+    "cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Process"
+     }
+    ],
+    "heading": "Process",
+    "lead": "From the first visit to the first sunny bill.",
+    "primary_cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:assessment.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "Five steps, one contact",
+    "steps": [
+     {
+      "icon": "map-pin",
+      "title": "Visit",
+      "text": "We measure the roof, look at the wiring and ask how you live."
+     },
+     {
+      "icon": "calculator",
+      "title": "Plan",
+      "text": "A layout, a forecast and a price."
+     },
+     {
+      "icon": "file-check",
+      "title": "Paperwork",
+      "text": "We prepare the forms for the grid and the authorities."
+     },
+     {
+      "icon": "hammer",
+      "title": "Installation",
+      "text": "Scaffold up, panels on, floor swept."
+     },
+     {
+      "icon": "zap",
+      "title": "Switch on",
+      "text": "We explain the app and leave our number."
+     }
+    ],
+    "checklist_heading": "Have ready",
+    "checklist": [
+     "Your last electricity bills",
+     "The age of your roof",
+     "Photos of the meter cupboard",
+     "Plans, such as an electric car"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "Looking after it",
+    "items": [
+     {
+      "icon": "activity",
+      "title": "Watch",
+      "text": "The app tells you if something drops."
+     },
+     {
+      "icon": "droplet",
+      "title": "Clean",
+      "text": "Rain does most of it."
+     },
+     {
+      "icon": "calendar-check",
+      "title": "Check",
+      "text": "We suggest a regular safety check by a professional."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Is your roof any good for it?",
+    "text": "Send us the address and a photo. We'll tell you honestly.",
+    "primary_cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Solutions",
+     "target": {
+      "type": "page",
+      "page": "@solutions"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunfield Energy plans and installs solar power for homes and businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "website_name": "Brightstep Academy",
+ "company_name": "Brightstep Academy",
+ "tagline": "Learn at your own pace",
+ "contact_email": "hello@brightstep.example",
+ "contact_phone": "+1 555 0135",
+ "address": "Example House, Floor 2, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/brightstep/linkedin"
+  }
+ ]
+}
