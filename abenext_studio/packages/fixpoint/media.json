@@ -1,0 +1,22 @@
+{
+ "bench.webp": {
+  "alt": "Workbench with a red toolbox, pipes and tools on the wall",
+  "title": "Workbench with a red toolbox, pipes and tools on the wall"
+ },
+ "plumbing.webp": {
+  "alt": "Dripping tap above a washbasin",
+  "title": "Dripping tap above a washbasin"
+ },
+ "electrical.webp": {
+  "alt": "Glowing bulb, a socket, a switch and a plug",
+  "title": "Glowing bulb, a socket, a switch and a plug"
+ },
+ "maintenance.webp": {
+  "alt": "Small house with gears and a wrench",
+  "title": "Small house with gears and a wrench"
+ },
+ "van.webp": {
+  "alt": "Orange service van in front of two houses",
+  "title": "Orange service van in front of two houses"
+ }
+}

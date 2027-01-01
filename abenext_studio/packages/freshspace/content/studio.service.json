@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Regular cleaning",
+  "slug": "regular-cleaning",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "The weekly reset for kitchen, bathroom and floors.",
+   "body": "<p>We follow your list and our order, so nothing is forgotten and the house is never upside down.</p><ul><li>Same person, if possible</li><li>Your list on paper</li><li>Change or pause any time</li></ul>",
+   "image": "media:home.webp",
+   "icon": "house"
+  }
+ },
+ {
+  "title": "Deep cleaning",
+  "slug": "deep-cleaning",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Behind, under and inside.",
+   "body": "<p>Once or twice a year: tiles, joints, cupboard tops and the place behind the washing machine.</p>",
+   "image": "media:deep.webp",
+   "icon": "sparkles"
+  }
+ },
+ {
+  "title": "Moving in or out",
+  "slug": "moving-in-or-out",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Empty rooms, clean slate.",
+   "body": "<p>We clean before you unpack, or before you hand over the keys. You get photos for the handover.</p>",
+   "image": "media:moving.webp",
+   "icon": "package"
+  }
+ }
+]
