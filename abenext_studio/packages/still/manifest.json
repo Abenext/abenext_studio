@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "still",
  "name": "Still",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A quiet, botanical website for yoga and wellness studios: classes with pictures, a gentle timetable, what to bring to a first class, and place requests.",
  "author": {
   "name": "Abenext",
@@ -20,7 +20,7 @@
   "fitness"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {

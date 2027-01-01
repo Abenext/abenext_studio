@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "cedar",
  "name": "Cedar",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A friendly, clear website for schools: stages with pictures, a day at school, admissions step by step with a checklist, and visit requests for parents.",
  "author": {
   "name": "Abenext",
@@ -19,7 +19,7 @@
   "school"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {
