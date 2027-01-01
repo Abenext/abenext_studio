@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (one login)
+- Customers open the Studio console straight from their Abenext account, with no second password, sign-up form or activation code. The account is made from the purchase the first time (R109).
+
 ### Added (accounts that stop paying)
 - Accounts for several websites that stop paying: after the grace period their websites show a paused page, and 30 days later the server helper deletes them with their data and closes the account. Emails before each step; paying brings everything back; **Hold** on the Customers screen stops it. Removed websites are deleted 30 days after removal (R107).
 

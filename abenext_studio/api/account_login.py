@@ -27,3 +27,21 @@ def enter(token: str | None = None):
 	frappe.local.login_manager.login_as(email)
 	frappe.local.response["type"] = "redirect"
 	frappe.local.response["location"] = "/studio"
+
+
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+@rate_limit(limit=30, seconds=60 * 60)
+def from_abenext(t: str | None = None):
+	"""One login (R109): the customer's Abenext account sends them here with a signed ticket; they land in the console."""
+	from abenext_studio.engine import handoff
+
+	try:
+		user = handoff.enter(t)
+	except handoff.HandoffError as e:
+		frappe.db.rollback()
+		frappe.respond_as_web_page(_("Couldn't open the Studio console"), str(e), http_status_code=400, indicator_color="red")
+		return
+	frappe.db.commit()  # nosemgrep: the account and its licence are kept before the login
+	frappe.local.login_manager.login_as(user)
+	frappe.local.response["type"] = "redirect"
+	frappe.local.response["location"] = "/studio-account"
