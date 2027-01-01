@@ -1,0 +1,177 @@
+{
+ "key": "capabilities",
+ "title": "Capabilities",
+ "route": "/capabilities",
+ "status": "Included",
+ "seo_description": "Capabilities of the sample business Millbrook Textiles.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Millbrook Textiles",
+    "cta": {
+     "label": "Request production",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Capabilities"
+     }
+    ],
+    "heading": "Capabilities",
+    "lead": "What our floor can do, and what we send elsewhere.",
+    "primary_cta": {
+     "label": "Request production",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "clipboard-check",
+     "title": "You can expect",
+     "points": [
+      "One contact person",
+      "A sealed sample as reference",
+      "Checks during sewing, not only after",
+      "Photos before shipping"
+     ]
+    }
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "On our floor",
+    "name_label": "Step",
+    "column_1": "What we do",
+    "column_2": "From what quantity",
+    "column_3": "Good to know",
+    "rows": [
+     {
+      "icon": "palette",
+      "name": "Dyeing and finishing",
+      "text": "Colour and touch.",
+      "value_1": "Solid colours, washing, softening",
+      "value_2": "Add your minimum",
+      "value_3": "A dyed swatch first"
+     },
+     {
+      "icon": "scissors",
+      "name": "Cutting",
+      "text": "Little waste.",
+      "value_1": "Layered cutting from your patterns",
+      "value_2": "Add your minimum",
+      "value_3": "We can grade sizes"
+     },
+     {
+      "icon": "factory",
+      "name": "Sewing",
+      "text": "Everyday garments.",
+      "value_1": "T-shirts, shirts, aprons, bags",
+      "value_2": "Add your minimum",
+      "value_3": "Labels sewn in"
+     },
+     {
+      "icon": "package",
+      "name": "Packing",
+      "text": "Ready for the shelf.",
+      "value_1": "Folding, tags, cartons",
+      "value_2": "Every order",
+      "value_3": "To your packing list"
+     }
+    ],
+    "note": "Sample values. Replace them with your own.",
+    "eyebrow": "Capabilities"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:sewing.webp"
+      },
+      "title": "Checked while it's being made",
+      "text": "A seam that's caught early costs a minute. A seam that's caught late costs a carton."
+     },
+     {
+      "image": {
+       "asset": "media:garments.webp"
+      },
+      "title": "Packed for your customer",
+      "text": "Sorted by size, tagged and ready to hang."
+     }
+    ],
+    "heading": "Two pairs of eyes"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Send us a sketch, a sample or a favourite shirt.",
+    "text": "We'll tell you how we'd make it, in which fabric and from what quantity.",
+    "primary_cta": {
+     "label": "Request production",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Materials",
+     "target": {
+      "type": "page",
+      "page": "@materials"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Millbrook Textiles makes fabrics and garments for brands and shops. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

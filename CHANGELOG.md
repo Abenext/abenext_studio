@@ -10,6 +10,7 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Batch 3 of 10: Still (yoga studios), Veloura (salons and spas), Clip (barbers), Cedar (schools) and Skillpath (online academies).
 - Batch 4 of 10: Nimble (software companies), Uptime (IT companies), Signal (marketing agencies), Exposure (photographers) and Vow (wedding planners).
 - Batch 5 of 10: Roam (travel agencies), Solara (hotels), Motorline (car dealers), Pitlane (garages) and Route (freight companies).
+- Batch 6 of 10: Weft (textile makers), Grain (furniture makers), Imprint (printers and packaging), Torque (machinery suppliers) and Daylight (solar installers).
 - Centred heroes and centred call-to-action bands keep their small heading in the middle.
 
 ### Added (one login)

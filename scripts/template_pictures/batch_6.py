@@ -72,7 +72,7 @@ def imprint():
 	lab = lambda c, t, x, y, a, s2=1: at(g(circle(0, 0, 105, c) + circle(0, 0, 88, "none", f'stroke="{t}" stroke-width="4" stroke-dasharray="9 8"') + at(leaf(74, t), 0, 36)), x, y, a, s2)  # noqa: E731
 	out["labels"] = (W, H, backdrop(W, H, "#d3e0dd", "#e6eeec") + at(g(ellipse(0, 0, 60, 150, "#e9dccb") + rect(0, -150, 330, 300, cr) + ellipse(330, 0, 60, 150, "#f3e8d8") + ellipse(330, 0, 24, 60, "#b99a7a") + "".join(rect(30 + i * 92, -60, 70, 120, r, 35) for i in range(3)), SH), 280, 430) + lab(r, cr, 850, 330, -8) + lab("#f2b84b", k, 980, 560, 9, 0.85) + lab("#3f6f7a", cr, 760, 640, 4, 0.9))
 	rolls = "".join(circle(x, 0, 62, "#8f979e") + circle(x, 0, 44, c) + circle(x, 0, 12, k) for x, c in ((-300, "#4fb3d1"), (-130, "#d9447a"), (40, "#f2c93f"), (210, "#333")))
-	out["press"] = (W, H, room(W, H, "#f0dccb", "#b9a294", 0.78, cr) + at(g(rect(-470, -330, 900, 330, "#5f6f78", 12) + rect(-470, -330, 900, 26, r) + rect(-430, -270, 820, 170, "#3b474e", 8) + at(rolls, 20, -185) + rect(-430, -70, 820, 20, "#8f979e") + rect(430, -130, 170, 20, "#8f979e") + rect(450, -152, 130, 22, cr, 2) + rect(450, -168, 130, 16, "#ffffff", 2) + rect(-560, -210, 90, 210, "#46535b", 6) + rect(-548, -240, 66, 30, cr, 2)), SH), 590, 790))
+	out["press"] = (W, H, room(W, H, "#f0dccb", "#b9a294", 0.78, cr) + at(g(rect(-470, -330, 900, 330, "#5f6f78", 12) + rect(-470, -330, 900, 26, r) + rect(-430, -270, 820, 170, "#3b474e", 8) + at(rolls, 20, -185) + rect(-430, -70, 820, 20, "#8f979e") + rect(430, -130, 170, 20, "#8f979e") + rect(450, -152, 130, 22, cr, 2) + rect(450, -168, 130, 16, "#ffffff", 2) + rect(-560, -210, 90, 210, "#46535b", 6) + rect(-548, -240, 66, 30, cr, 2), SH), 590, 790))
 	return out
 
 
