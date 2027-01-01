@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "clip",
  "name": "Clip",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A dark, warm website for barber shops: services with your own prices, the shop in pictures, simple house rules, and chair bookings.",
  "author": {
   "name": "Abenext",
@@ -19,7 +19,7 @@
   "salon"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {

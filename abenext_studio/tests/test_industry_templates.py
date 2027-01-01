@@ -30,7 +30,7 @@ class TestIndustryTemplates(StudioTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		cls._dev = frappe.conf.developer_mode
-		frappe.conf.developer_mode = 0  # as on a customer's site
+		frappe.conf.developer_mode = 1  # concepts install on development sites only
 
 	@classmethod
 	def tearDownClass(cls):
@@ -49,7 +49,7 @@ class TestIndustryTemplates(StudioTestCase):
 				report = packages.check(pkg)
 				self.assertEqual((report["errors"], report["missing"]), ([], []))
 				self.assertEqual(pkg["manifest"]["id"], template)
-				self.assertEqual(pkg["manifest"]["status"], "production")
+				self.assertIn(pkg["manifest"]["status"], ("concept", "production"))
 				self.assertEqual(contrast_report(packages.theme_tokens(pkg))["failures"], 0)
 				self.assertTrue(os.path.isfile(os.path.join(pkg["folder"], packages.THUMBNAIL)))
 				text = json.dumps([pkg[k] for k in ("theme", "website", "menus", "pages", "content", "media")])
@@ -108,6 +108,18 @@ class TestIndustryTemplates(StudioTestCase):
 						html = template_preview.render(out, key).html
 						self.assertNotIn(pkg["website"]["company_name"], html, key)
 						self.assertIn(business["name"], html, key)
+
+	def test_concepts_wait_for_their_release(self):
+		"""A concept can't be installed on a customer's site; releasing it (status production) is all it takes."""
+		frappe.conf.developer_mode = 0
+		try:
+			for template, pkg in self.each():
+				with self.subTest(template):
+					self.assertEqual(packages.summary(pkg)["installable"], pkg["manifest"]["status"] == "production")
+					released = {**pkg, "manifest": {**pkg["manifest"], "status": "production"}}
+					self.assertTrue(packages.summary(released)["installable"])
+		finally:
+			frappe.conf.developer_mode = 1
 
 	def test_installs_can_be_edited_and_goes_live(self):
 		for template, pkg in self.each():
