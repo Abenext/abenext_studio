@@ -33,6 +33,19 @@ In **Studio Sign-up Settings**, tick **Customers get an account for several webs
 
 With the server helper ([`server-helper.md`](server-helper.md)), spare sites and clients' domains need nothing from you.
 
+## One login from abenext.com (R109)
+
+Set the same secret on both sites, typed on the server (never pasted in chat):
+
+```bash
+SECRET=$(python3 -c "import secrets; print(secrets.token_urlsafe(48))")
+cd ~/studio-bench && bench --site start.sites.abenext.com set-config studio_handoff_secret "$SECRET"
+cd ~/abenext-bench && bench --site abenext.com set-config studio_handoff_secret "$SECRET"
+unset SECRET
+```
+
+Then **Open Studio console** in the customer's Abenext account signs them straight in. Without the secret, the portal falls back to the old link and activation code.
+
 ## What the software house sees
 
 1. **Sign up** at `/studio-signup`: business, an account name, name and email, then the link in the email.

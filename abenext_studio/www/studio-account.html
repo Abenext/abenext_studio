@@ -41,18 +41,26 @@
 		<section class="cn-welcome cn-rise">
 			<span class="cn-eyebrow">{{ icon("sparkles", 16) }} Abenext Studio</span>
 			<h1>Your clients' websites, in one place</h1>
-			<p class="cn-lead">Create a website for each client, edit it in Studio and publish it, on Abenext's servers. Your Studio licence and its activation code are in your Abenext account.</p>
+			<p class="cn-lead">Create a website for each client, edit it in Studio and publish it, on Abenext's servers. {% if handoff %}Buy Studio in your Abenext account, then open this console from there.{% else %}Your Studio licence and its activation code are in your Abenext account.{% endif %}</p>
 			<div class="cn-choices">
 				<a class="cn-choice" href="/login?redirect-to=/studio-account">
 					<span class="cn-choice__ic">{{ icon("key", 22) }}</span>
 					<strong>Sign in</strong>
 					<span>You already have a Studio account.</span>
 				</a>
+				{%- if handoff %}
+				<a class="cn-choice" href="{{ portal | e }}">
+					<span class="cn-choice__ic">{{ icon("plus", 22) }}</span>
+					<strong>First time here?</strong>
+					<span>Open the console from your Abenext account, where you bought Studio. No second password.</span>
+				</a>
+				{%- else %}
 				<a class="cn-choice" href="/studio-signup">
 					<span class="cn-choice__ic">{{ icon("plus", 22) }}</span>
 					<strong>Open your account</strong>
 					<span>First time here. You'll need your activation code.</span>
 				</a>
+				{%- endif %}
 			</div>
 		</section>
 	{%- elif problem %}

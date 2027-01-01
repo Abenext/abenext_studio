@@ -17,6 +17,11 @@ def get_context(context):
 	if frappe.session.user == "Guest":
 		# Software houses arrive here from their abenext.com portal: sign in, or open the account the first time.
 		context.guest, context.problem, context.state = True, None, None
+		# One login (R109): customers open the console from their Abenext account; no separate sign-up.
+		context.handoff = len(frappe.conf.get("studio_handoff_secret") or "") >= 32
+		from abenext_studio.licensing import licence
+
+		context.portal = licence.PORTAL
 		return context
 	context.guest = False
 	context.csrf_token = frappe.sessions.get_csrf_token()

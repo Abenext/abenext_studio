@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (one login)
+- Customers open the Studio console straight from their Abenext account, with no second password, sign-up form or activation code. The account is made from the purchase the first time (R109).
+
 ### Added (deleting test sites)
 - Customers screen: **Delete website** and **Delete account** for account websites. The owner types the address to confirm; the server helper deletes the website within a minute. Deleting an account closes it and switches its login off, without a payment email.
 
