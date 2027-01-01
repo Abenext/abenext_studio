@@ -173,6 +173,36 @@ def _requests() -> list:
 	return frappe.get_all(signup.DOCTYPE, fields=["name", "business", "person", "email", "status", "address", "site", "confirmed_on", "made_on", "last_error"], order_by="creation desc", limit_page_length=0)
 
 
+def _deletion(websites: list):
+	"""For account websites: what the owner's Delete buttons need, and whether deletion is under way."""
+	from abenext_studio.engine import accounts
+
+	if not frappe.db.table_exists(accounts.WEBSITE):
+		return
+	rows = {
+		r.site: r
+		for r in frappe.get_all(accounts.WEBSITE, filters={"status": ["in", ["Creating", "Ready", "Removed"]]}, fields=["name", "site", "account", "status", "delete_on"])
+	}
+	names = {a.name: a for a in frappe.get_all(accounts.ACCOUNT, fields=["name", "account_name", "user"])}
+	counts = {}
+	for r in rows.values():
+		counts[r.account] = counts.get(r.account, 0) + 1
+	for w in websites:
+		r = rows.get(w.get("site"))
+		if not r:
+			continue
+		a = names.get(r.account) or frappe._dict()
+		w["deletion"] = {
+			"website": r.name,
+			"account": r.account,
+			"account_name": a.account_name,
+			"account_user": a.user,
+			"account_websites": counts.get(r.account, 0),
+			"removed": r.status == "Removed",
+			"delete_on": str(r.delete_on) if r.delete_on else None,
+		}
+
+
 def overview() -> dict:
 	found = _found()
 	requests = _requests()
@@ -203,6 +233,7 @@ def overview() -> dict:
 			gone = not os.path.isdir(os.path.join(signup._sites(), d.site))
 			text = _("This website isn't on this server any more.") if gone else _("This website is new. Look again to see its details.")
 			websites.append({"site": d.site, "name": d.business, "url": None if gone else signup.url(d.site), "customer": _person(d), "signed_up": d.made_on, "notes": [_note("gone" if gone else "new", "error" if gone else "info", text)]})
+	_deletion(websites)
 	rank = lambda w: min([TONES.index(n["tone"]) for n in w["notes"]] or [len(TONES)])  # noqa: E731
 	websites.sort(key=lambda w: (rank(w), w["name"].lower()))
 	spares = len(signup.spares())

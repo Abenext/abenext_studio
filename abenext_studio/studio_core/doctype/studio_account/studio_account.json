@@ -31,6 +31,7 @@
   "delete_on",
   "closed_on",
   "lapse_sent",
+  "delete_requested",
   "installation_id",
   "licence_domain",
   "signing_secret",
@@ -195,6 +196,14 @@
    "hidden": 1
   },
   {
+   "fieldname": "delete_requested",
+   "fieldtype": "Check",
+   "label": "Deleted by the server's owner",
+   "read_only": 1,
+   "hidden": 1,
+   "default": "0"
+  },
+  {
    "fieldname": "installation_id",
    "fieldtype": "Data",
    "label": "Installation",
@@ -232,7 +241,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2027-01-01 12:00:00.000000",
+ "modified": "2027-01-01 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Account",
