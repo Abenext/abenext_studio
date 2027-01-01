@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "verdict",
  "name": "Verdict",
- "version": "0.1.0",
+ "version": "1.0.0",
  "summary": "A calm, traditional website for law firms: practice areas with their own pages, what happens at a first meeting, answers to common worries, and consultation requests.",
  "author": {
   "name": "Abenext",
@@ -19,7 +19,7 @@
   "professional-services"
  ],
  "motion_level": "low",
- "status": "concept",
+ "status": "production",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {

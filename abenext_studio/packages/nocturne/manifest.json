@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "nocturne",
  "name": "Nocturne",
- "version": "0.1.0",
+ "version": "1.0.0",
  "summary": "A dark, candle-lit website for restaurants: a menu with pictures by course, the story of the evening, private dinners, and table requests with date and number of guests.",
  "author": {
   "name": "Abenext",
@@ -19,7 +19,7 @@
   "hospitality"
  ],
  "motion_level": "low",
- "status": "concept",
+ "status": "production",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {
