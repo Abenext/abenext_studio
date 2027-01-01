@@ -1,0 +1,68 @@
+[
+ {
+  "title": "Check-up and cleaning",
+  "slug": "check-up-and-cleaning",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "A careful look, a thorough clean and a plan if you need one.",
+   "icon": "sparkles",
+   "body": "<p>We check teeth, gums and bite, remove the build-up a brush can't reach and show you anything worth watching.</p><ul><li>Gum check</li><li>Cleaning and polishing</li><li>Advice for home</li></ul>"
+  }
+ },
+ {
+  "title": "Fillings and repairs",
+  "slug": "fillings-and-repairs",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Tooth-coloured repairs for decay, chips and cracks.",
+   "icon": "hammer",
+   "body": "<p>We remove only what has to go, rebuild the shape and check that you can bite comfortably.</p><ul><li>Fillings matched to your tooth</li><li>Crowns when a filling isn't enough</li></ul>"
+  }
+ },
+ {
+  "title": "Root canal treatment",
+  "slug": "root-canal-treatment",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Saves a tooth that would otherwise have to come out.",
+   "icon": "activity",
+   "body": "<p>The inside of the tooth is cleaned and sealed while the area is numb. We explain each step before it happens.</p>"
+  }
+ },
+ {
+  "title": "Whitening",
+  "slug": "whitening",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "A lighter shade, planned with a dentist.",
+   "icon": "sun",
+   "body": "<p>We first check that whitening suits your teeth, then agree a shade that looks like you.</p>"
+  }
+ },
+ {
+  "title": "Braces and aligners",
+  "slug": "braces-and-aligners",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Straighter teeth for teenagers and adults.",
+   "icon": "smile",
+   "body": "<p>We compare the options that suit your bite and tell you honestly which would take longer.</p>"
+  }
+ },
+ {
+  "title": "Children's dentistry",
+  "slug": "children-s-dentistry",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "Short, friendly visits that build trust early.",
+   "icon": "heart",
+   "body": "<p>First visits are about getting used to the chair. Treatment comes later, and only if it's needed.</p>"
+  }
+ }
+]

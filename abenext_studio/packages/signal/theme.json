@@ -1,0 +1,71 @@
+{
+ "theme_name": "Signal",
+ "colors": {
+  "brand": "#a52a64",
+  "brand-on": "#ffffff",
+  "action": "#a52a64",
+  "action-hover": "#912558",
+  "action-active": "#81214e",
+  "action-on": "#ffffff",
+  "action-disabled": "#ded5cc",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#565753",
+  "ink-subtle": "#565753",
+  "ink-inverse": "#ffffff",
+  "link": "#a52a64",
+  "link-hover": "#912558",
+  "surface": "#fff4ea",
+  "surface-alt": "#fdede6",
+  "surface-tint": "#fbe6e3",
+  "surface-dark": "#2a252a",
+  "surface-dark-elevated": "#3f3b3f",
+  "border": "#d7cfc6",
+  "border-strong": "#aaa59e",
+  "border-interactive": "#6f6b67",
+  "border-dark": "#757175",
+  "focus-ring": "#a52a64",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    46,
+    88
+   ],
+   "h1": [
+    38,
+    64
+   ],
+   "h2": [
+    30,
+    48
+   ],
+   "h3": [
+    22,
+    28
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    16,
+    18
+   ]
+  }
+ }
+}

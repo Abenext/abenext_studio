@@ -1,0 +1,14 @@
+{
+ "website_name": "Studio Norrby",
+ "company_name": "Studio Norrby",
+ "tagline": "Space shaped by intent",
+ "contact_email": "hello@norrby.example",
+ "contact_phone": "+1 555 0123",
+ "address": "Loft 2, Example Dock, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/norrby/instagram"
+  }
+ ]
+}

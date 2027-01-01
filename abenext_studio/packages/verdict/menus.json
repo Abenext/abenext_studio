@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Practice areas",
+   "page": "@practice-areas"
+  },
+  {
+   "label": "About",
+   "page": "@about"
+  },
+  {
+   "label": "First meeting",
+   "page": "@home",
+   "anchor": "first-steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "The firm",
+   "children": [
+    {
+     "label": "Practice areas",
+     "page": "@practice-areas"
+    },
+    {
+     "label": "About",
+     "page": "@about"
+    }
+   ]
+  },
+  {
+   "label": "Get help",
+   "children": [
+    {
+     "label": "Your first meeting",
+     "page": "@home",
+     "anchor": "first-steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

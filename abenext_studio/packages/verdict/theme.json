@@ -1,0 +1,71 @@
+{
+ "theme_name": "Verdict",
+ "colors": {
+  "brand": "#183b32",
+  "brand-on": "#ffffff",
+  "action": "#183b32",
+  "action-hover": "#15342c",
+  "action-active": "#132e27",
+  "action-on": "#ffffff",
+  "action-disabled": "#d6d3ca",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535652",
+  "ink-subtle": "#535652",
+  "ink-inverse": "#ffffff",
+  "link": "#183b32",
+  "link-hover": "#15342c",
+  "surface": "#f6f2e8",
+  "surface-alt": "#f0ebdf",
+  "surface-tint": "#ebe4d6",
+  "surface-dark": "#1c2625",
+  "surface-dark-elevated": "#333c3b",
+  "border": "#cfcdc5",
+  "border-strong": "#a5a49d",
+  "border-interactive": "#6b6b66",
+  "border-dark": "#6b7271",
+  "focus-ring": "#183b32",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Playfair Display', Georgia, 'Times New Roman', serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

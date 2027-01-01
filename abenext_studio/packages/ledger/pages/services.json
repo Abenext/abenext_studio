@@ -1,0 +1,129 @@
+{
+ "key": "services",
+ "title": "Services",
+ "route": "/services",
+ "status": "Included",
+ "seo_description": "Services of the sample accounting practice.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Norbury Counts",
+    "cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Services"
+     }
+    ],
+    "heading": "Services",
+    "lead": "Take one or take them all. Most clients start with bookkeeping and add the rest when they need it.",
+    "primary_cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "clipboard-check",
+     "title": "Every client gets",
+     "points": [
+      "A named contact",
+      "Monthly questions in one list",
+      "Reminders before filing dates",
+      "Your records back whenever you ask"
+     ]
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "rows",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   }
+  },
+  {
+   "key": "handover",
+   "component": "content.picture-rows",
+   "variant": "left",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:receipts-to-records.webp"
+      },
+      "title": "Changing accountants is simpler than it sounds",
+      "text": "We ask your previous accountant for the records, check the opening figures and tell you if anything needs correcting."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Next step",
+    "heading": "Hand over the shoebox.",
+    "text": "Tell us how you keep your records today. We'll suggest what to change and what it would cost.",
+    "primary_cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Norbury Counts keeps the books and prepares the taxes of small businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

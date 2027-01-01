@@ -1,0 +1,74 @@
+{
+ "key": "contact",
+ "title": "Order ahead",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Order ahead or ask the sample bakery a question.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Butterwick Bakes",
+    "cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Order ahead",
+    "heading": "What shall we put aside?",
+    "lead": "Tell us what you'd like and when you'll come. We'll reply to confirm.",
+    "interests": [
+     {
+      "label": "Order to pick up"
+     },
+     {
+      "label": "A cake or large order"
+     },
+     {
+      "label": "A question"
+     }
+    ],
+    "questions": [
+     {
+      "label": "Pick-up date",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Time",
+      "kind": "choice",
+      "choices": "Morning\nMidday\nAfternoon",
+      "required": false
+     }
+    ],
+    "message_label": "What would you like, and how many?",
+    "button_label": "Send my order",
+    "show_company": false,
+    "show_phone": true,
+    "success_text": "Thank you. We'll reply soon to confirm your order."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Butterwick Bakes bakes bread and pastries in small batches every morning. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

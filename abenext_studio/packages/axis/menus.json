@@ -1,0 +1,40 @@
+{
+ "Header": [
+  {
+   "label": "Projects",
+   "page": "@projects"
+  },
+  {
+   "label": "Approach",
+   "page": "@approach"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Projects",
+     "page": "@projects"
+    },
+    {
+     "label": "Approach",
+     "page": "@approach"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

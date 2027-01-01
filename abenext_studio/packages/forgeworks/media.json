@@ -1,0 +1,22 @@
+{
+ "site.webp": {
+  "alt": "Building site with an orange crane and a steel frame",
+  "title": "Building site with an orange crane and a steel frame"
+ },
+ "warehouse.webp": {
+  "alt": "Warehouse with three loading doors and a truck",
+  "title": "Warehouse with three loading doors and a truck"
+ },
+ "school.webp": {
+  "alt": "Brick school building with a clock",
+  "title": "Brick school building with a clock"
+ },
+ "renovation.webp": {
+  "alt": "Room with half its old brick wall uncovered, a ladder and a bucket",
+  "title": "Room with half its old brick wall uncovered, a ladder and a bucket"
+ },
+ "plans.webp": {
+  "alt": "Blueprint of a house with a safety helmet and a pencil",
+  "title": "Blueprint of a house with a safety helmet and a pencil"
+ }
+}
