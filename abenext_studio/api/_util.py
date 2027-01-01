@@ -14,7 +14,8 @@ def plain(value):
 def get_website_name(required: bool = True) -> str | None:
 	name = frappe.db.get_value("Studio Website", {}, "name")
 	if not name and required:
-		raise frappe.DoesNotExistError(_("No Studio website exists on this site yet."))
+		# frappe.throw, so the message reaches Studio's screens, not only the exception's type.
+		frappe.throw(_("No Studio website exists on this site yet."), frappe.DoesNotExistError, title=_("No website yet"))
 	return name
 
 

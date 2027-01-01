@@ -18,7 +18,12 @@ describe("navigation", () => {
 	it("shows Customers only on the sign-up site", () => {
 		const keys = (boot) => navGroups(boot).flatMap((g) => g.items.map((i) => i.key));
 		expect(keys({})).not.toContain("customers");
-		expect(keys({ customers: true })).toHaveLength(NAV_ITEMS.length);
+		expect(keys({ customers: true, website: { exists: true } })).toHaveLength(NAV_ITEMS.length);
+	});
+	it("leaves out the website's areas on a site without a website", () => {
+		const keys = (boot) => navGroups(boot).flatMap((g) => g.items.map((i) => i.key));
+		expect(keys({ customers: true, website: { exists: false } })).toEqual(["overview", "templates", "customers", "licence", "access"]);
+		expect(keys({ website: { exists: true } })).toContain("settings");
 	});
 	it("finds items by key", () => {
 		expect(findNavItem("motion").capability).toBe("design");
