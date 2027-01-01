@@ -1,0 +1,71 @@
+{
+ "theme_name": "Forgeworks",
+ "colors": {
+  "brand": "#a34716",
+  "brand-on": "#ffffff",
+  "action": "#a34716",
+  "action-hover": "#8f3e13",
+  "action-active": "#7f3711",
+  "action-on": "#ffffff",
+  "action-disabled": "#d3d2cc",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#525653",
+  "ink-subtle": "#525653",
+  "ink-inverse": "#ffffff",
+  "link": "#a34716",
+  "link-hover": "#8f3e13",
+  "surface": "#f2f0ea",
+  "surface-alt": "#ede9e2",
+  "surface-tint": "#e7e3da",
+  "surface-dark": "#2a2823",
+  "surface-dark-elevated": "#3f3e39",
+  "border": "#cccbc6",
+  "border-strong": "#a2a39e",
+  "border-interactive": "#696a67",
+  "border-dark": "#757370",
+  "focus-ring": "#a34716",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 0,
+   "md": 0,
+   "lg": 0,
+   "xl": 0,
+   "2xl": 0
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    42,
+    72
+   ],
+   "h1": [
+    36,
+    56
+   ],
+   "h2": [
+    28,
+    44
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    22
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

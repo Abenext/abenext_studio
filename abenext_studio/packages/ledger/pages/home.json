@@ -1,0 +1,241 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample accounting and tax website for small businesses.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Norbury Counts",
+    "cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Accounting and tax",
+    "heading": "Make your numbers more useful.",
+    "lead": "Bookkeeping, tax and plain advice for small businesses that would rather be doing something else.",
+    "primary_cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:reports.webp"
+    },
+    "image_label": "Sample monthly report"
+   },
+   "style": {
+    "grid": true
+   }
+  },
+  {
+   "key": "services",
+   "component": "features.service-grid",
+   "variant": "highlight-left",
+   "anchor": "services",
+   "props": {
+    "eyebrow": "Services",
+    "heading": "Everything hangs on good books",
+    "lead": "Once the records are right, tax, payroll and planning get easier.",
+    "highlight": {
+     "icon": "book-open",
+     "badge": "The core",
+     "title": "Monthly bookkeeping",
+     "text": "We record every invoice and payment, match them with the bank and ask about the ones that don't fit.",
+     "hub": "Your books",
+     "nodes": [
+      "Sales",
+      "Purchases",
+      "Bank",
+      "Payroll",
+      "Tax",
+      "Reports"
+     ],
+     "points": [
+      "One person who knows your numbers",
+      "Questions sent once a month, in one list",
+      "A summary you can read in two minutes"
+     ],
+     "link": {
+      "label": "How it works",
+      "target": {
+       "type": "page",
+       "page": "@services"
+      }
+     }
+    },
+    "source": "collection",
+    "collection": "studio.service",
+    "limit": 4,
+    "offset": 1,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "2"
+   }
+  },
+  {
+   "key": "rhythm",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "rhythm",
+   "props": {
+    "eyebrow": "The working year",
+    "heading": "Who does what, and when",
+    "name_label": "When",
+    "column_1": "You send",
+    "column_2": "We do",
+    "column_3": "You get",
+    "rows": [
+     {
+      "icon": "calendar",
+      "name": "Every month",
+      "text": "Keeps surprises small.",
+      "value_1": "Invoices, receipts and bank statements",
+      "value_2": "Record, match and query",
+      "value_3": "A one-page summary"
+     },
+     {
+      "icon": "calendar-check",
+      "name": "Every quarter",
+      "text": "Time to look ahead.",
+      "value_1": "Your plans and any big purchases",
+      "value_2": "Review results and prepare filings",
+      "value_3": "A short call about what changed"
+     },
+     {
+      "icon": "file-check",
+      "name": "Every year",
+      "text": "Closed properly.",
+      "value_1": "Your approval",
+      "value_2": "Annual accounts and tax return",
+      "value_3": "Signed accounts and a list of improvements"
+     }
+    ],
+    "note": "Sample schedule. Replace it with your own services and filing dates.",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "alt",
+    "values": "text"
+   }
+  },
+  {
+   "key": "changes",
+   "component": "content.problem-outcome",
+   "variant": "grid",
+   "props": {
+    "eyebrow": "What changes",
+    "heading": "From receipts in a drawer to answers on a page",
+    "pairs": [
+     {
+      "problem": "Receipts in the car, the kitchen and three inboxes",
+      "outcome": "One address to send them to, and a list of what's missing."
+     },
+     {
+      "problem": "Tax is a surprise",
+      "outcome": "You see the amount building up each month and can set it aside."
+     },
+     {
+      "problem": "You don't know who still owes you",
+      "outcome": "A list of unpaid invoices, oldest first, every month."
+     },
+     {
+      "problem": "Your accountant speaks another language",
+      "outcome": "Short answers, without jargon, from someone who knows your business."
+     }
+    ]
+   }
+  },
+  {
+   "key": "industries",
+   "component": "collection.cards",
+   "variant": "icons",
+   "anchor": "industries",
+   "props": {
+    "eyebrow": "Industries",
+    "heading": "Businesses we understand",
+    "collection": "studio.industry",
+    "limit": 4,
+    "more": {
+     "label": "All industries",
+     "target": {
+      "type": "page",
+      "page": "@industries"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint",
+    "columns": "2"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Next step",
+    "heading": "Hand over the shoebox.",
+    "text": "Tell us how you keep your records today. We'll suggest what to change and what it would cost.",
+    "primary_cta": {
+     "label": "Ask for a proposal",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Norbury Counts keeps the books and prepares the taxes of small businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

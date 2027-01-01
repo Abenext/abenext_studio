@@ -1,0 +1,213 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Ridgeback Building plans, builds and renovates for homes, schools and companies.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ridgeback Building",
+    "cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.blueprint",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Building and renovation",
+    "heading": "Built with purpose.",
+    "lead": "New buildings, extensions and careful renovations, run by people who answer the phone.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Our projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    },
+    "image": {
+     "asset": "media:site.webp"
+    },
+    "image_label": "Sample site: frame, level five"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "clipboard-check",
+      "title": "One site manager",
+      "text": "The same person from the first survey to the last key."
+     },
+     {
+      "icon": "calendar",
+      "title": "A programme you can read",
+      "text": "Who is on site, and what comes next."
+     },
+     {
+      "icon": "shield-check",
+      "title": "Safe and tidy",
+      "text": "Fenced, swept and explained to the neighbours."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "Work we're proud of",
+    "eyebrow": "Projects",
+    "lead": "Sample projects. Show your own here.",
+    "link_label": "See the project",
+    "more": {
+     "label": "See all projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "What we take on",
+    "name_label": "Service",
+    "column_1": "Typical work",
+    "column_2": "You provide",
+    "column_3": "We provide",
+    "rows": [
+     {
+      "icon": "building-2",
+      "name": "New buildings",
+      "text": "From the ground up.",
+      "value_1": "Homes, halls, schools",
+      "value_2": "A site and a brief",
+      "value_3": "Planning, building and handover"
+     },
+     {
+      "icon": "hammer",
+      "name": "Renovation",
+      "text": "Old fabric, new life.",
+      "value_1": "Walls, roofs, windows, layouts",
+      "value_2": "Access and decisions",
+      "value_3": "Survey, protection and finishing"
+     },
+     {
+      "icon": "workflow",
+      "name": "Site coordination",
+      "text": "When others build too.",
+      "value_1": "Trades, deliveries, inspections",
+      "value_2": "Your contracts",
+      "value_3": "One programme and a weekly report"
+     }
+    ],
+    "note": "Sample values. Replace them with your own.",
+    "eyebrow": "Services"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:plans.webp"
+      },
+      "title": "Priced from real drawings",
+      "text": "We measure, ask and list what's included. You can compare it line by line."
+     },
+     {
+      "image": {
+       "asset": "media:renovation.webp"
+      },
+      "title": "Changes agreed before they're made",
+      "text": "Every surprise behind a wall comes with a price and a choice."
+     }
+    ],
+    "heading": "How a job runs",
+    "eyebrow": "On site"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Have drawings, or just an idea?",
+    "text": "Either is a good start. Tell us where the site is and what you want to stand there.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ridgeback Building plans, builds and renovates for homes, schools and companies. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

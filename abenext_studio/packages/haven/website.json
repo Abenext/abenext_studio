@@ -1,0 +1,14 @@
+{
+ "website_name": "Alder & Finch",
+ "company_name": "Alder & Finch",
+ "tagline": "A place that feels like yours",
+ "contact_email": "hello@alderfinch.example",
+ "contact_phone": "+1 555 0121",
+ "address": "18 Example Square, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/alderfinch/instagram"
+  }
+ ]
+}

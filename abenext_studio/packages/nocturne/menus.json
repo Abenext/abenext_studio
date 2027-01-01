@@ -1,0 +1,40 @@
+{
+ "Header": [
+  {
+   "label": "Menu",
+   "page": "@menu"
+  },
+  {
+   "label": "Experience",
+   "page": "@experience"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Dine",
+   "children": [
+    {
+     "label": "Menu",
+     "page": "@menu"
+    },
+    {
+     "label": "Experience",
+     "page": "@experience"
+    }
+   ]
+  },
+  {
+   "label": "Visit",
+   "children": [
+    {
+     "label": "Request a table",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

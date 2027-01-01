@@ -1,0 +1,71 @@
+{
+ "theme_name": "Stillroom",
+ "colors": {
+  "brand": "#795440",
+  "brand-on": "#ffffff",
+  "action": "#795440",
+  "action-hover": "#6a4a38",
+  "action-active": "#5e4232",
+  "action-on": "#ffffff",
+  "action-disabled": "#d6d0c6",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535551",
+  "ink-subtle": "#535551",
+  "ink-inverse": "#ffffff",
+  "link": "#795440",
+  "link-hover": "#6a4a38",
+  "surface": "#f6eee3",
+  "surface-alt": "#f3e9dd",
+  "surface-tint": "#efe4d7",
+  "surface-dark": "#252927",
+  "surface-dark-elevated": "#3b3e3d",
+  "border": "#cfcac0",
+  "border-strong": "#a5a29a",
+  "border-interactive": "#6b6964",
+  "border-dark": "#717473",
+  "focus-ring": "#795440",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 1,
+   "md": 2,
+   "lg": 3,
+   "xl": 5,
+   "2xl": 6
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

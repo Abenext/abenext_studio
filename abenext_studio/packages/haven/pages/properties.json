@@ -1,0 +1,108 @@
+{
+ "key": "properties",
+ "title": "Properties",
+ "route": "/properties",
+ "status": "Included",
+ "seo_description": "Properties of the sample business Alder & Finch.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Alder & Finch",
+    "cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Properties"
+     }
+    ],
+    "heading": "Properties",
+    "lead": "Homes, flats and business space. Each page lists what you'd want to know before a visit.",
+    "primary_cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:keys.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "View property",
+    "show_filter": true,
+    "all_label": "All properties"
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Found one you like?",
+    "text": "Tell us which property and when you're free. We'll open the door.",
+    "primary_cta": {
+     "label": "Book a viewing",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Properties",
+     "target": {
+      "type": "page",
+      "page": "@properties"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Alder & Finch helps people buy, sell and let homes and business space. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
