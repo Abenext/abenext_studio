@@ -1,0 +1,14 @@
+{
+ "website_name": "Larkrise Farm",
+ "company_name": "Larkrise Farm",
+ "tagline": "Closer to the land",
+ "contact_email": "hello@larkrise.example",
+ "contact_phone": "+1 555 0170",
+ "address": "Larkrise, Example Valley Road, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/larkrise/instagram"
+  }
+ ]
+}

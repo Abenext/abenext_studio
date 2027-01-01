@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Treatments",
+   "page": "@treatments"
+  },
+  {
+   "label": "Your first visit",
+   "page": "@home",
+   "anchor": "first-visit"
+  },
+  {
+   "label": "About",
+   "page": "@about"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Visit us",
+   "children": [
+    {
+     "label": "Treatments",
+     "page": "@treatments"
+    },
+    {
+     "label": "Your first visit",
+     "page": "@home",
+     "anchor": "first-visit"
+    }
+   ]
+  },
+  {
+   "label": "The clinic",
+   "children": [
+    {
+     "label": "About",
+     "page": "@about"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

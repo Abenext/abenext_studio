@@ -1,0 +1,77 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Wren & Oake Interiors.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Wren & Oake Interiors",
+    "cta": {
+     "label": "Start a design enquiry",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Tell us about the room",
+    "lead": "A few words and a photo are enough to begin.",
+    "interests": [
+     {
+      "label": "One room"
+     },
+     {
+      "label": "A whole home"
+     },
+     {
+      "label": "A kitchen"
+     },
+     {
+      "label": "A shop or office"
+     }
+    ],
+    "button_label": "Start a design enquiry",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Design enquiry",
+    "questions": [
+     {
+      "label": "How do you use the room?",
+      "kind": "long",
+      "required": false
+     },
+     {
+      "label": "When would you like it finished?",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "ask_files": true,
+    "files_label": "Photos or a floor plan"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Wren & Oake Interiors designs calm, lived-in rooms. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

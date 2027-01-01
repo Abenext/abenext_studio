@@ -1,0 +1,272 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Tidewell is an app that keeps small teams' work in one place.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Tidewell",
+    "cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.product-stage",
+   "variant": "stage-below",
+   "props": {
+    "eyebrow": "Teamwork software",
+    "heading": "Work flows better",
+    "heading_end": "together.",
+    "lead": "Tasks, conversations and reports in one calm place, so nobody has to ask where things are.",
+    "primary_cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Explore the product",
+     "target": {
+      "type": "page",
+      "page": "@product"
+     }
+    },
+    "stage_label": "Tidewell",
+    "sample_label": "Sample data",
+    "scenes": [
+     {
+      "name": "Today",
+      "icon": "calendar-check",
+      "status": "On track",
+      "title": "Website launch",
+      "subtitle": "Sample project · this week",
+      "summary": "Sample project list: two tasks are done, one is in review and one is waiting for a text.",
+      "layout": "rows",
+      "progress_label": "Project progress",
+      "progress": 68,
+      "rows": [
+       {
+        "label": "Home page design",
+        "detail": "Approved this morning",
+        "status": "Done",
+        "tone": "ok"
+       },
+       {
+        "label": "Product pictures",
+        "detail": "Two versions uploaded",
+        "status": "Review",
+        "tone": "review"
+       },
+       {
+        "label": "Opening text",
+        "detail": "Waiting for marketing",
+        "status": "Waiting",
+        "tone": "info"
+       },
+       {
+        "label": "Contact form",
+        "detail": "Tested on phones",
+        "status": "Done",
+        "tone": "ok"
+       }
+      ],
+      "actions": [
+       "Open project",
+       "Share"
+      ]
+     },
+     {
+      "name": "Conversation",
+      "icon": "message-circle",
+      "status": "Live",
+      "title": "Beside the task",
+      "subtitle": "Sample messages",
+      "summary": "Sample conversation about a picture, next to the task it belongs to.",
+      "layout": "chat",
+      "chat": [
+       {
+        "from": "them",
+        "text": "Which picture goes on the first page?"
+       },
+       {
+        "from": "us",
+        "text": "The second one. I've marked it in the task."
+       },
+       {
+        "from": "them",
+        "text": "Found it. Moving the task to Done."
+       }
+      ],
+      "actions": [
+       "Reply"
+      ]
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "One place instead of five tabs",
+    "eyebrow": "Product",
+    "link_label": "Read more",
+    "more": {
+     "label": "See every feature",
+     "target": {
+      "type": "page",
+      "page": "@product"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-right",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "The board",
+    "heading": "A board you can read in ten seconds",
+    "image": {
+     "asset": "media:board.webp"
+    },
+    "points": [
+     {
+      "title": "Columns that match how you work",
+      "text": "Rename them. Nobody will mind.",
+      "x": 52,
+      "y": 28
+     },
+     {
+      "title": "Cards with one owner",
+      "text": "So “someone should” becomes “Sam will”.",
+      "x": 66,
+      "y": 48
+     },
+     {
+      "title": "Numbers in the corner",
+      "text": "Open when you want them, quiet when you don't.",
+      "x": 83,
+      "y": 70
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "grid",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Before and after",
+    "pairs": [
+     {
+      "problem": "“Where's the latest version?”",
+      "outcome": "It's in the task, with the older ones underneath."
+     },
+     {
+      "problem": "A meeting to find out what's going on",
+      "outcome": "A page that says it, updated as people work."
+     },
+     {
+      "problem": "New colleagues need two weeks to catch up",
+      "outcome": "They read the project from the top."
+     },
+     {
+      "problem": "Reports built on Friday night",
+      "outcome": "Reports that were ready on Monday."
+     }
+    ],
+    "eyebrow": "Why teams switch"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Short answers",
+    "questions": [
+     {
+      "question": "Can we bring our existing tasks?",
+      "answer": "Yes, from a spreadsheet. We help with the first import."
+     },
+     {
+      "question": "Does it work on phones?",
+      "answer": "Yes, in the browser, without installing anything."
+     },
+     {
+      "question": "What does it cost?",
+      "answer": "Ask for the current price list. It depends on how many people use it."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "See it with your own work in it.",
+    "text": "Bring one messy project to the demo. We'll set it up together.",
+    "primary_cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Product",
+     "target": {
+      "type": "page",
+      "page": "@product"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tidewell is an app that keeps small teams' work in one place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

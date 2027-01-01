@@ -4,6 +4,17 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (industry templates)
+- Batch 1 of 10: Verdict (law firms), Dentara (dental clinics), Ledger (accountants), Nocturne (restaurants) and Crumb (cafés and bakeries), with 25 original pictures (R110).
+- Batch 2 of 10: Haven (estate agents), Forgeworks (builders), Axis (architects), Stillroom (interior designers) and Rep (gyms).
+- Batch 3 of 10: Still (yoga studios), Veloura (salons and spas), Clip (barbers), Cedar (schools) and Skillpath (online academies).
+- Batch 4 of 10: Nimble (software companies), Uptime (IT companies), Signal (marketing agencies), Exposure (photographers) and Vow (wedding planners).
+- Batch 5 of 10: Roam (travel agencies), Solara (hotels), Motorline (car dealers), Pitlane (garages) and Route (freight companies).
+- Batch 6 of 10: Weft (textile makers), Grain (furniture makers), Imprint (printers and packaging), Torque (machinery suppliers) and Daylight (solar installers).
+- Batch 7 of 10: Careline (hospitals and clinics), Remedy (pharmacies), Pawcare (vets), Freshspace (cleaning companies) and Fixpoint (plumbers and electricians).
+- Batch 8 of 10: Thread (fashion boutiques), Aurelia (jewellers), Basket (grocers), Circuit (electronics shops) and Fieldnote (farms).
+- Centred heroes and centred call-to-action bands keep their small heading in the middle.
+
 ### Added (one login)
 - Customers open the Studio console straight from their Abenext account, with no second password, sign-up form or activation code. The account is made from the purchase the first time (R109).
 

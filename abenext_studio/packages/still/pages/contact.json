@@ -1,0 +1,81 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Fernhollow Yoga.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Fernhollow Yoga",
+    "cta": {
+     "label": "Reserve a place",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Reserve a place",
+    "lead": "Tell us which class and we'll keep a mat for you.",
+    "interests": [
+     {
+      "label": "Slow flow"
+     },
+     {
+      "label": "Warm practice"
+     },
+     {
+      "label": "Evening rest and breathwork"
+     },
+     {
+      "label": "A private session"
+     },
+     {
+      "label": "A question"
+     }
+    ],
+    "button_label": "Reserve a place",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Classes",
+    "questions": [
+     {
+      "label": "Preferred date",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Is this your first time?",
+      "kind": "choice",
+      "required": false,
+      "choices": "Yes\nNo"
+     }
+    ],
+    "message_label": "Anything the teacher should know?",
+    "success_text": "Thank you. We'll write back to confirm your place."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Fernhollow Yoga offers yoga, breathwork and quiet hours for every body. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

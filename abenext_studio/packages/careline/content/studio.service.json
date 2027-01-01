@@ -1,0 +1,50 @@
+[
+ {
+  "title": "General medicine",
+  "slug": "general-medicine",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "The first door for most questions.",
+   "body": "<p>Check-ups, infections, tiredness, blood pressure: we look at the whole person and decide with you what comes next.</p><ul><li>First consultations</li><li>Long-term care</li><li>Referrals</li></ul>",
+   "image": "media:general.webp",
+   "icon": "stethoscope"
+  }
+ },
+ {
+  "title": "Heart and circulation",
+  "slug": "heart-and-circulation",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Examinations, advice and follow-up care.",
+   "body": "<p>We explain what each examination shows, and what it doesn't. Please bring earlier reports and your list of medicines.</p>",
+   "image": "media:specialist.webp",
+   "icon": "heart"
+  }
+ },
+ {
+  "title": "Diagnostics",
+  "slug": "diagnostics",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Pictures and tests that help your doctor decide.",
+   "body": "<p>Our team tells you how long the examination takes, what you'll hear and when your doctor gets the report. Tell us beforehand if you're pregnant or have an implant.</p>",
+   "image": "media:diagnostics.webp",
+   "icon": "activity"
+  }
+ },
+ {
+  "title": "Outpatient clinic",
+  "slug": "outpatient-clinic",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Treatment by day, home by evening.",
+   "body": "<p>For small procedures and check-ups afterwards. You'll need someone to take you home after some of them, and we'll tell you if so.</p>",
+   "image": "media:consulting-room.webp",
+   "icon": "calendar-check"
+  }
+ }
+]

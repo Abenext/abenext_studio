@@ -1,0 +1,14 @@
+{
+ "website_name": "Atelier Maren",
+ "company_name": "Atelier Maren",
+ "tagline": "Dress for your own story",
+ "contact_email": "hello@maren.example",
+ "contact_phone": "+1 555 0166",
+ "address": "17 Example Passage, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/maren/instagram"
+  }
+ ]
+}

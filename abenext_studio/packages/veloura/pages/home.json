@@ -1,0 +1,226 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Maison Rosewell looks after hair, skin and tired shoulders.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Maison Rosewell",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Hair, skin and rest",
+    "heading": "A little time for you.",
+    "lead": "A small salon with good light, soft towels and nobody hurrying you out of the chair.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Treatments",
+     "target": {
+      "type": "page",
+      "page": "@treatments"
+     }
+    },
+    "image": {
+     "asset": "media:salon.webp"
+    }
+   },
+   "style": {
+    "image_shape": "arch",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "outline",
+   "props": {
+    "words": [
+     "Cut",
+     "Colour",
+     "Facials",
+     "Massage",
+     "Quiet"
+    ],
+    "icon": "sparkles"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "What would you like today?",
+    "eyebrow": "Treatments",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all treatments",
+     "target": {
+      "type": "page",
+      "page": "@treatments"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Products",
+    "heading": "On our shelf",
+    "image": {
+     "asset": "media:skin.webp"
+    },
+    "points": [
+     {
+      "title": "Cleanser",
+      "text": "Takes the day off, not your skin.",
+      "x": 27,
+      "y": 62
+     },
+     {
+      "title": "Hydrating milk",
+      "text": "Light enough for summer.",
+      "x": 43,
+      "y": 70
+     },
+     {
+      "title": "Night cream",
+      "text": "A small amount goes a long way.",
+      "x": 75,
+      "y": 75
+     },
+     {
+      "title": "Green leaves",
+      "text": "Most of what we use began as a plant.",
+      "x": 88,
+      "y": 40
+     }
+    ],
+    "lead": "Sample products. Show the ones you use."
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "values",
+   "component": "content.value-strip",
+   "variant": "icons",
+   "props": {
+    "points": [
+     {
+      "icon": "message-circle",
+      "title": "A talk before we start",
+      "text": "What you like, what you don't, and how much time you have."
+     },
+     {
+      "icon": "shield-check",
+      "title": "A patch test for colour",
+      "text": "Two days before, so there are no surprises."
+     },
+     {
+      "icon": "leaf",
+      "title": "Gentle by choice",
+      "text": "Tell us about allergies and we'll adapt."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you visit",
+    "questions": [
+     {
+      "question": "How early should I come?",
+      "answer": "A few minutes is enough. There's tea."
+     },
+     {
+      "question": "What if I need to cancel?",
+      "answer": "Call us as soon as you know, so someone else can have the time."
+     },
+     {
+      "question": "Do you offer gift cards?",
+      "answer": "Yes. Ask for one at the desk or in your message."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "When did you last sit still?",
+    "text": "Pick an afternoon. We'll put the kettle on.",
+    "primary_cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Treatments",
+     "target": {
+      "type": "page",
+      "page": "@treatments"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Maison Rosewell looks after hair, skin and tired shoulders. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

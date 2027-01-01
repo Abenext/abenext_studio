@@ -1,0 +1,122 @@
+[
+ {
+  "title": "City hatchback",
+  "slug": "city-hatchback",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Short, bright and easy to park.",
+   "body": "<p>Folds its seats flat and turns in one go. One careful sample owner.</p>",
+   "image": "media:city.webp",
+   "category": "City",
+   "options": [
+    {
+     "label": "Year",
+     "value": "Add the year"
+    },
+    {
+     "label": "Distance driven",
+     "value": "Add the figure"
+    },
+    {
+     "label": "Fuel",
+     "value": "Petrol"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Family estate",
+  "slug": "family-estate",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Room for five, a dog and a tent.",
+   "body": "<p>High seats, a wide boot and a cover that comes out clean.</p>",
+   "image": "media:family.webp",
+   "category": "Family",
+   "options": [
+    {
+     "label": "Year",
+     "value": "Add the year"
+    },
+    {
+     "label": "Distance driven",
+     "value": "Add the figure"
+    },
+    {
+     "label": "Fuel",
+     "value": "Diesel"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Long-distance saloon",
+  "slug": "long-distance-saloon",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Quiet at speed, kind to your back.",
+   "body": "<p>For people who drive far and like to arrive rested.</p>",
+   "image": "media:saloon.webp",
+   "category": "Saloon",
+   "options": [
+    {
+     "label": "Year",
+     "value": "Add the year"
+    },
+    {
+     "label": "Distance driven",
+     "value": "Add the figure"
+    },
+    {
+     "label": "Fuel",
+     "value": "Hybrid"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Electric hatchback",
+  "slug": "electric-hatchback",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Plug in at night, leave with a full battery.",
+   "body": "<p>We show you charging at home and on the road before you take it.</p>",
+   "image": "media:electric.webp",
+   "category": "Electric",
+   "options": [
+    {
+     "label": "Year",
+     "value": "Add the year"
+    },
+    {
+     "label": "Range",
+     "value": "Add the figure"
+    },
+    {
+     "label": "Charging",
+     "value": "Home and fast"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ }
+]

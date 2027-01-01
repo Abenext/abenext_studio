@@ -1,0 +1,93 @@
+{
+ "format": "abenext-studio-template",
+ "format_version": 1,
+ "id": "torque",
+ "name": "Torque",
+ "version": "0.1.0",
+ "summary": "A precise, technical website for machinery suppliers: a catalogue with data sheets, a machine explained by number, service in a table, and technical enquiries from companies.",
+ "author": {
+  "name": "Abenext",
+  "url": "https://abenext.com"
+ },
+ "licence": {
+  "type": "commercial",
+  "tier": "premium",
+  "file": "LICENCE.md"
+ },
+ "categories": [
+  "industrial",
+  "machinery",
+  "b2b"
+ ],
+ "motion_level": "low",
+ "status": "concept",
+ "engine": ">=1.0.0 <2.0.0",
+ "requires": {
+  "components": {
+   "nav.header-mega": "^1.1.0",
+   "hero.blueprint": "^1.0.0",
+   "collection.products": "^1.2.0",
+   "showcase.close-up": "^1.0.0",
+   "content.capabilities": "^1.1.0",
+   "content.faq": "^1.0.0",
+   "cta.band": "^1.1.0",
+   "nav.footer-columns": "^1.1.0",
+   "hero.page": "^1.0.0",
+   "collection.product-detail": "^1.1.0",
+   "timeline.progress": "^1.2.0",
+   "content.split-list": "^1.0.0",
+   "form.enquiry": "^1.3.0"
+  },
+  "presets": {
+   "reveal": "^1.0.0"
+  },
+  "content_types": [
+   "studio.product"
+  ]
+ },
+ "pages": [
+  "home",
+  "equipment",
+  "equipment-detail",
+  "capabilities",
+  "contact"
+ ],
+ "sample": {
+  "short_name": "Harrow Machine Supply",
+  "description": "Harrow Machine Supply supplies machines, parts and the people who know them. This is sample content: replace it with your own."
+ },
+ "parts": [
+  {
+   "key": "closeup",
+   "label": "Up close",
+   "description": "One picture with its details explained",
+   "sections": [
+    "home:closeup"
+   ]
+  },
+  {
+   "key": "table",
+   "label": "Comparison table",
+   "description": "A table that compares what you offer",
+   "sections": [
+    "home:table"
+   ]
+  },
+  {
+   "key": "faq",
+   "label": "Questions",
+   "description": "Common questions and answers",
+   "sections": [
+    "home:faq"
+   ]
+  },
+  {
+   "key": "second-page",
+   "label": "Capabilities page",
+   "description": "The page “Capabilities”",
+   "pages": [
+    "capabilities"
+   ]
+  }
+ ]
+}

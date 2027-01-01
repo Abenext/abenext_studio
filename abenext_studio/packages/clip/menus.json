@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Services",
+   "page": "@services"
+  },
+  {
+   "label": "Our shop",
+   "page": "@our-shop"
+  },
+  {
+   "label": "At a glance",
+   "page": "@home",
+   "anchor": "table"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Services",
+     "page": "@services"
+    },
+    {
+     "label": "Our shop",
+     "page": "@our-shop"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "At a glance",
+     "page": "@home",
+     "anchor": "table"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

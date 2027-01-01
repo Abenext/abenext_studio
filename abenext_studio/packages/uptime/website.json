@@ -1,0 +1,14 @@
+{
+ "website_name": "Northgrid IT",
+ "company_name": "Northgrid IT",
+ "tagline": "Technology that stays connected",
+ "contact_email": "hello@northgrid.example",
+ "contact_phone": "+1 555 0142",
+ "address": "Unit 9, Example Park, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/northgrid/linkedin"
+  }
+ ]
+}

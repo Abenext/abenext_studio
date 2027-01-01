@@ -1,0 +1,110 @@
+{
+ "key": "produce",
+ "title": "Produce",
+ "route": "/produce",
+ "status": "Included",
+ "seo_description": "Produce of the sample business Larkrise Farm.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Larkrise Farm",
+    "cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Produce"
+     }
+    ],
+    "heading": "Produce",
+    "lead": "It's here when it's ripe, and gone when it's gone.",
+    "primary_cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:vegetables.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "Read more",
+    "show_filter": true,
+    "all_label": "Everything"
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Muddy boots, full crates.",
+    "text": "Order a box by midweek and collect it at the gate, or come and say hello to the hens.",
+    "primary_cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Produce",
+     "target": {
+      "type": "page",
+      "page": "@produce"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Larkrise Farm grows vegetables and fruit, and packs them into boxes. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

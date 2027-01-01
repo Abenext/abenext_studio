@@ -1,0 +1,144 @@
+[
+ {
+  "title": "Butter croissant",
+  "slug": "butter-croissant",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Crisp outside, soft inside, and not tidy to eat.",
+   "category": "Pastries",
+   "image": "media:croissant.webp",
+   "gallery": [
+    {
+     "image": "media:coffee.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Wheat, milk, eggs"
+    },
+    {
+     "label": "Best",
+     "value": "Within the hour"
+    }
+   ],
+   "body": "<p>Folded with butter and rested overnight, so the layers stay apart.</p>"
+  }
+ },
+ {
+  "title": "Country sourdough",
+  "slug": "country-sourdough",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "A large round loaf with a dark crust.",
+   "category": "Breads",
+   "image": "media:sourdough.webp",
+   "gallery": [
+    {
+     "image": "media:open-loaf.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Wheat"
+    },
+    {
+     "label": "Keeps",
+     "value": "Three to four days"
+    }
+   ],
+   "body": "<p>Made with our own starter. Ask for it sliced, or keep it whole and it lasts longer.</p>"
+  }
+ },
+ {
+  "title": "Cinnamon roll",
+  "slug": "cinnamon-roll",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Soft, sticky and generous with the icing.",
+   "category": "Pastries",
+   "image": "media:cinnamon-roll.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Wheat, milk, eggs"
+    }
+   ],
+   "body": "<p>Rolled by hand and iced while it's still warm.</p>"
+  }
+ },
+ {
+  "title": "Baguette",
+  "slug": "baguette",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Thin crust, light crumb, gone by noon.",
+   "category": "Breads",
+   "image": "media:baguettes.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Wheat"
+    },
+    {
+     "label": "Best",
+     "value": "The same day"
+    }
+   ],
+   "body": "<p>Baked twice each morning.</p>"
+  }
+ },
+ {
+  "title": "Berry tart",
+  "slug": "berry-tart",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Vanilla cream and whatever berries are good today.",
+   "category": "Pastries",
+   "image": "media:berry-tart.webp",
+   "gallery": [],
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Wheat, milk, eggs"
+    },
+    {
+     "label": "Size",
+     "value": "One person, or a whole tart to order"
+    }
+   ],
+   "body": "<p>Order a large one two days ahead.</p>"
+  }
+ },
+ {
+  "title": "Flat white",
+  "slug": "flat-white",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "Two shots, silky milk and a heart if we have time.",
+   "category": "Drinks",
+   "image": "media:coffee.webp",
+   "gallery": [
+    {
+     "image": "media:croissant.webp"
+    }
+   ],
+   "options": [
+    {
+     "label": "Milk",
+     "value": "Cow, oat or soya"
+    }
+   ],
+   "body": "<p>Decaf too. We won't judge.</p>"
+  }
+ }
+]

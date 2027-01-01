@@ -1,0 +1,177 @@
+{
+ "key": "process",
+ "title": "Process",
+ "route": "/process",
+ "status": "Included",
+ "seo_description": "Process of the sample business Redfern Press.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Redfern Press",
+    "cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Process"
+     }
+    ],
+    "heading": "Process",
+    "lead": "What we do with your file, and what you can do to help.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:press.webp"
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "beside-checklist",
+   "anchor": "steps",
+   "props": {
+    "heading": "A file that prints well",
+    "steps": [
+     {
+      "icon": "pencil-ruler",
+      "title": "Final size",
+      "text": "Set the page to the size you'd like to hold."
+     },
+     {
+      "icon": "plus",
+      "title": "Bleed",
+      "text": "Let pictures run over the edge a little."
+     },
+     {
+      "icon": "palette",
+      "title": "Print colours",
+      "text": "Ask us for the right profile."
+     },
+     {
+      "icon": "file-text",
+      "title": "Save as PDF",
+      "text": "With fonts included."
+     }
+    ],
+    "checklist_heading": "Before you upload",
+    "checklist": [
+     "Spelling read by someone else",
+     "Pictures sharp at full size",
+     "Folds and cuts marked",
+     "The phone number, called once"
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Paper, in short",
+    "name_label": "Paper",
+    "column_1": "Feels like",
+    "column_2": "Good for",
+    "column_3": "Ask for",
+    "rows": [
+     {
+      "icon": "file-text",
+      "name": "Smooth coated",
+      "text": "Bright pictures.",
+      "value_1": "Cool and even",
+      "value_2": "Leaflets, catalogues",
+      "value_3": "A sample sheet"
+     },
+     {
+      "icon": "leaf",
+      "name": "Natural uncoated",
+      "text": "Quiet and warm.",
+      "value_1": "A good notebook",
+      "value_2": "Letterheads, cards",
+      "value_3": "Recycled options"
+     },
+     {
+      "icon": "package",
+      "name": "Sturdy board",
+      "text": "Stands by itself.",
+      "value_1": "A gift box",
+      "value_2": "Packaging, covers",
+      "value_3": "Thickness by weight"
+     }
+    ],
+    "note": "Sample materials. Replace them with your own range.",
+    "eyebrow": "Materials"
+   },
+   "style": {
+    "values": "text"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Got a file? Send it.",
+    "text": "Got only an idea? Send that. We'll tell you what it needs to become ink on paper.",
+    "primary_cta": {
+     "label": "Request a quote",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Redfern Press prints and packs for shops, makers and offices. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

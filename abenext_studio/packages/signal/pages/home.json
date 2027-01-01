@@ -1,0 +1,217 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Loudmouse Studio plans, writes and runs campaigns for brands with something to say.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Loudmouse Studio",
+    "cta": {
+     "label": "Start a conversation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "centered",
+   "props": {
+    "eyebrow": "Marketing studio",
+    "heading": "Make your message matter.",
+    "lead": "Strategy, content and campaigns from a small team with strong opinions and good manners.",
+    "primary_cta": {
+     "label": "Start a conversation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    },
+    "image": {
+     "asset": "media:planning.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square"
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "band",
+   "props": {
+    "words": [
+     "Say less",
+     "Mean more",
+     "Test it",
+     "Change it",
+     "Say it again"
+    ],
+    "icon": "zap"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 4,
+    "heading": "Work that got talked about",
+    "eyebrow": "Work",
+    "lead": "Sample projects for fictional clients.",
+    "link_label": "Read the story",
+    "more": {
+     "label": "See all work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "minimal",
+   "anchor": "features",
+   "props": {
+    "heading": "Three things we do",
+    "items": [
+     {
+      "icon": "target",
+      "title": "Strategy",
+      "text": "Who it's for, what they care about and the one sentence they should remember."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Content",
+      "text": "Words, pictures and films people would miss if they stopped."
+     },
+     {
+      "icon": "rocket",
+      "title": "Campaigns",
+      "text": "The right place, the right week, and a number to check afterwards."
+     }
+    ],
+    "eyebrow": "Services"
+   },
+   "style": {
+    "columns": "3",
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "grid",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Things we'll talk you out of",
+    "pairs": [
+     {
+      "problem": "Being on every channel",
+      "outcome": "Two, done well."
+     },
+     {
+      "problem": "A slogan that says “quality”",
+      "outcome": "A sentence only you could say."
+     },
+     {
+      "problem": "A report with forty charts",
+      "outcome": "Three numbers and what to do next."
+     },
+     {
+      "problem": "Waiting for the perfect moment",
+      "outcome": "A small test this month."
+     }
+    ],
+    "eyebrow": "Honest advice"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before the brief",
+    "questions": [
+     {
+      "question": "How big does our budget need to be?",
+      "answer": "Big enough to repeat the message. Tell us what you have, and we'll tell you what it can do."
+     },
+     {
+      "question": "Do we need a new logo?",
+      "answer": "Usually not. You need to be clearer."
+     },
+     {
+      "question": "How long until we see something?",
+      "answer": "Tests come first, so you'll see early signs before we spend the larger part."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Say it to us first.",
+    "text": "Tell us what you'd shout from a roof if you had one. We'll find the roof.",
+    "primary_cta": {
+     "label": "Start a conversation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Work",
+     "target": {
+      "type": "page",
+      "page": "@work"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Loudmouse Studio plans, writes and runs campaigns for brands with something to say. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

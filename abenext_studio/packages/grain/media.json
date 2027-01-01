@@ -1,0 +1,22 @@
+{
+ "chair.webp": {
+  "alt": "Lounge chair with a green seat beside a plant",
+  "title": "Lounge chair with a green seat beside a plant"
+ },
+ "table.webp": {
+  "alt": "Long timber table with flowers, a book and a cup",
+  "title": "Long timber table with flowers, a book and a cup"
+ },
+ "cabinet.webp": {
+  "alt": "Walnut sideboard with a plant and a candle",
+  "title": "Walnut sideboard with a plant and a candle"
+ },
+ "stool.webp": {
+  "alt": "Three round stools",
+  "title": "Three round stools"
+ },
+ "workshop.webp": {
+  "alt": "Workbench with a plane under a board of tools",
+  "title": "Workbench with a plane under a board of tools"
+ }
+}

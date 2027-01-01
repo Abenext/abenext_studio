@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Check-ups",
+  "slug": "check-ups",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Nose to tail, with a conversation in between.",
+   "body": "<p>We weigh, listen, look and ask. You'll learn what's normal for your animal, so you notice sooner when it isn't.</p>",
+   "image": "media:routine.webp",
+   "icon": "stethoscope"
+  }
+ },
+ {
+  "title": "Protection",
+  "slug": "protection",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Vaccinations and parasites, planned for your animal.",
+   "body": "<p>We ask how you live: indoors or out, forest or city, travel or sofa. Then we suggest what's useful.</p>",
+   "image": "media:prevention.webp",
+   "icon": "shield-check"
+  }
+ },
+ {
+  "title": "Consultations",
+  "slug": "consultations",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "When something isn't right.",
+   "body": "<p>We explain what we suspect, which tests would help and what they cost, before we do them.</p>",
+   "image": "media:exam-room.webp",
+   "icon": "search"
+  }
+ },
+ {
+  "title": "Care at home",
+  "slug": "care-at-home",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "For nervous patients and last goodbyes.",
+   "body": "<p>Some visits are better on your own carpet. Ask us what's possible at your address.</p>",
+   "image": "media:at-home.webp",
+   "icon": "house"
+  }
+ }
+]

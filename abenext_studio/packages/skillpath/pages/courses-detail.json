@@ -1,0 +1,88 @@
+{
+ "key": "courses-detail",
+ "title": "Course",
+ "route": "/courses/{slug}",
+ "status": "Included",
+ "page_type": "Collection detail",
+ "content_type": "studio.product",
+ "seo_description": "Course of the sample business Brightstep Academy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Brightstep Academy",
+    "cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "detail",
+   "component": "collection.product-detail",
+   "variant": "pictures-left",
+   "props": {
+    "back_label": "All courses",
+    "back": {
+     "type": "page",
+     "page": "@courses"
+    },
+    "cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "options_heading": "Course facts",
+    "others_heading": "More courses",
+    "others": 3,
+    "collection": "studio.product",
+    "note": "Questions first? Write to us before you enrol."
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Not sure where to start?",
+    "text": "Tell us what you can do today and what you'd like to do next. We'll suggest one course, not five.",
+    "primary_cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Courses",
+     "target": {
+      "type": "page",
+      "page": "@courses"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Brightstep Academy teaches practical skills online, in short lessons. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

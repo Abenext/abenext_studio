@@ -1,0 +1,152 @@
+[
+ {
+  "title": "Garden house in Alderbrook",
+  "slug": "garden-house-in-alderbrook",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "A detached family home with a wide garden and a quiet street.",
+   "body": "<p>The kitchen opens onto the garden, and two of the bedrooms get the morning sun. The roof and windows were renewed by the sample owner.</p>",
+   "image": "media:garden-house.webp",
+   "category": "For sale",
+   "options": [
+    {
+     "label": "Bedrooms",
+     "value": "4"
+    },
+    {
+     "label": "Living area",
+     "value": "Add your size"
+    },
+    {
+     "label": "Outside",
+     "value": "Garden and garage"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Town house on Mill Row",
+  "slug": "town-house-on-mill-row",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Four floors, tall windows and a front door with character.",
+   "body": "<p>A narrow house with a generous feel. The top floor works well as a studio or guest room.</p>",
+   "image": "media:town-house.webp",
+   "category": "For sale",
+   "options": [
+    {
+     "label": "Bedrooms",
+     "value": "3"
+    },
+    {
+     "label": "Living area",
+     "value": "Add your size"
+    },
+    {
+     "label": "Outside",
+     "value": "Small courtyard"
+    },
+    {
+     "label": "Price",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Seventh-floor apartment",
+  "slug": "seventh-floor-apartment",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Light from two sides and a balcony for breakfast.",
+   "body": "<p>Lift, storage room and a shared bicycle room. The balcony faces the evening sun.</p>",
+   "image": "media:apartment.webp",
+   "category": "To let",
+   "options": [
+    {
+     "label": "Bedrooms",
+     "value": "2"
+    },
+    {
+     "label": "Living area",
+     "value": "Add your size"
+    },
+    {
+     "label": "Parking",
+     "value": "One space"
+    },
+    {
+     "label": "Rent",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Corner shop on Market Lane",
+  "slug": "corner-shop-on-market-lane",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "A bright shop with two windows and a store room.",
+   "body": "<p>Ready for a café, salon or small showroom. The awning stays.</p>",
+   "image": "media:shop-unit.webp",
+   "category": "Business",
+   "options": [
+    {
+     "label": "Use",
+     "value": "Retail or café"
+    },
+    {
+     "label": "Floor area",
+     "value": "Add your size"
+    },
+    {
+     "label": "Access",
+     "value": "Level entrance"
+    },
+    {
+     "label": "Rent",
+     "value": "On request"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Furnished garden flat",
+  "slug": "furnished-garden-flat",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Move in with a suitcase: furniture, linen and lamps included.",
+   "body": "<p>On the ground floor, with its own entrance and a small terrace.</p>",
+   "image": "media:living-room.webp",
+   "category": "To let",
+   "options": [
+    {
+     "label": "Bedrooms",
+     "value": "1"
+    },
+    {
+     "label": "Living area",
+     "value": "Add your size"
+    },
+    {
+     "label": "Outside",
+     "value": "Terrace"
+    },
+    {
+     "label": "Rent",
+     "value": "On request"
+    }
+   ]
+  }
+ }
+]

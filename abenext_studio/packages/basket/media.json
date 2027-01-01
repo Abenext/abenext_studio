@@ -1,0 +1,26 @@
+{
+ "market.webp": {
+  "alt": "Market stall with a striped awning, crates of vegetables and full shelves",
+  "title": "Market stall with a striped awning, crates of vegetables and full shelves"
+ },
+ "produce.webp": {
+  "alt": "Basket full of vegetables",
+  "title": "Basket full of vegetables"
+ },
+ "fruit.webp": {
+  "alt": "Crate with apples and oranges",
+  "title": "Crate with apples and oranges"
+ },
+ "bread.webp": {
+  "alt": "Baguette and a round loaf",
+  "title": "Baguette and a round loaf"
+ },
+ "pantry.webp": {
+  "alt": "Bottle of oil, a bag of flour and a tin",
+  "title": "Bottle of oil, a bag of flour and a tin"
+ },
+ "household.webp": {
+  "alt": "Spray bottle, soap dispenser and cloths",
+  "title": "Spray bottle, soap dispenser and cloths"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "website_name": "Sunday Broom",
+ "company_name": "Sunday Broom",
+ "tagline": "Enjoy a fresher space",
+ "contact_email": "hello@broom.example",
+ "contact_phone": "+1 555 0164",
+ "address": "Example Works 5, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/broom/facebook"
+  }
+ ]
+}

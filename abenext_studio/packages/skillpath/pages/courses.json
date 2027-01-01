@@ -1,0 +1,109 @@
+{
+ "key": "courses",
+ "title": "Courses",
+ "route": "/courses",
+ "status": "Included",
+ "seo_description": "Courses of the sample business Brightstep Academy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Brightstep Academy",
+    "cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Courses"
+     }
+    ],
+    "heading": "Courses",
+    "lead": "Arranged by level, so you can begin where you are.",
+    "primary_cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:foundations.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.product",
+    "limit": 24,
+    "link_label": "View course",
+    "show_filter": true,
+    "all_label": "All levels"
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Not sure where to start?",
+    "text": "Tell us what you can do today and what you'd like to do next. We'll suggest one course, not five.",
+    "primary_cta": {
+     "label": "Ask about a course",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Courses",
+     "target": {
+      "type": "page",
+      "page": "@courses"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Brightstep Academy teaches practical skills online, in short lessons. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

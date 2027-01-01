@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Projects",
+   "page": "@projects"
+  },
+  {
+   "label": "Services",
+   "page": "@services"
+  },
+  {
+   "label": "At a glance",
+   "page": "@home",
+   "anchor": "table"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Projects",
+     "page": "@projects"
+    },
+    {
+     "label": "Services",
+     "page": "@services"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "At a glance",
+     "page": "@home",
+     "anchor": "table"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

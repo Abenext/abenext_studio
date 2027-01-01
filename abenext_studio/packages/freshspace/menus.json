@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Services",
+   "page": "@services"
+  },
+  {
+   "label": "How it works",
+   "page": "@how-it-works"
+  },
+  {
+   "label": "Room by room",
+   "page": "@home",
+   "anchor": "table"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Services",
+     "page": "@services"
+    },
+    {
+     "label": "How it works",
+     "page": "@how-it-works"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Room by room",
+     "page": "@home",
+     "anchor": "table"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

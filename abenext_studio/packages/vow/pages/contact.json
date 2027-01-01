@@ -1,0 +1,82 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Marigold & Lace.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Marigold & Lace",
+    "cta": {
+     "label": "Discuss your event",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Discuss your event",
+    "lead": "Tell us about the two of you, or about the occasion.",
+    "interests": [
+     {
+      "label": "Full planning"
+     },
+     {
+      "label": "Styling only"
+     },
+     {
+      "label": "Help on the day"
+     },
+     {
+      "label": "Another celebration"
+     }
+    ],
+    "button_label": "Discuss your event",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Enquiry",
+    "questions": [
+     {
+      "label": "Date or season",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Number of guests",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "Place, if you have one",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "message_label": "What should people say the day after?",
+    "success_text": "Thank you. We'll write back soon to arrange a first talk."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Marigold & Lace plans weddings and celebrations. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

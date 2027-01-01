@@ -1,0 +1,134 @@
+{
+ "key": "solutions",
+ "title": "Solutions",
+ "route": "/solutions",
+ "status": "Included",
+ "seo_description": "Solutions of the sample business Sunfield Energy.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Sunfield Energy",
+    "cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Solutions"
+     }
+    ],
+    "heading": "Solutions",
+    "lead": "For one roof, ten roofs or an open field.",
+    "primary_cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:field.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "Read more"
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "stack",
+   "anchor": "pairs",
+   "props": {
+    "heading": "Clear answers",
+    "pairs": [
+     {
+      "problem": "“Solar makes you independent”",
+      "outcome": "It makes you less dependent. We'll tell you by how much."
+     },
+     {
+      "problem": "“It pays for itself at once”",
+      "outcome": "It takes years. We show you how many, and what could change that."
+     },
+     {
+      "problem": "“Any roof will do”",
+      "outcome": "Some won't. Then we say so and suggest something else."
+     }
+    ],
+    "eyebrow": "No sunny promises"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Is your roof any good for it?",
+    "text": "Send us the address and a photo. We'll tell you honestly.",
+    "primary_cta": {
+     "label": "Request a site visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Solutions",
+     "target": {
+      "type": "page",
+      "page": "@solutions"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Sunfield Energy plans and installs solar power for homes and businesses. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

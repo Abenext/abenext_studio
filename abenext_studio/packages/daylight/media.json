@@ -1,0 +1,22 @@
+{
+ "roof.webp": {
+  "alt": "White house with solar panels on the roof and a van outside",
+  "title": "White house with solar panels on the roof and a van outside"
+ },
+ "home.webp": {
+  "alt": "House with solar panels and a charging point",
+  "title": "House with solar panels and a charging point"
+ },
+ "business.webp": {
+  "alt": "Workshop with a row of solar panels on a flat roof",
+  "title": "Workshop with a row of solar panels on a flat roof"
+ },
+ "field.webp": {
+  "alt": "Rows of solar panels in a green field",
+  "title": "Rows of solar panels in a green field"
+ },
+ "assessment.webp": {
+  "alt": "Drawing of a roof with panels, a calculator and a pencil",
+  "title": "Drawing of a roof with panels, a calculator and a pencil"
+ }
+}

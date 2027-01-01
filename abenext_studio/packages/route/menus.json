@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Services",
+   "page": "@services"
+  },
+  {
+   "label": "Network",
+   "page": "@network"
+  },
+  {
+   "label": "Step by step",
+   "page": "@home",
+   "anchor": "table"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Services",
+     "page": "@services"
+    },
+    {
+     "label": "Network",
+     "page": "@network"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Step by step",
+     "page": "@home",
+     "anchor": "table"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

@@ -44,6 +44,14 @@
 | 3.5 A customer's own domain: ask in Studio, DNS watched, connected with one command | 🟡 | R99, R100. Python tests 517, shell 72, browser 9 with real nginx, bench and certbot and a stand-in for Let's Encrypt (local). Not tried on a public server |
 | 3.6 Customers: every website on the server, its licence, use and waiting domain; approve requests; one command for updates | ✅ | R101. Python tests 529, shell 75, browser 14 with real sites (local) |
 | 4.1 Quote form with own questions and private files; Stitch template (concept) for patches and embroidery, from the owner's design | ✅ | R102, R103. Python tests 542, shell 75, browser 20 (local) |
+| Industry templates from the 50 approved designs, batch 1 of 10: Verdict, Dentara, Ledger, Nocturne, Crumb | ✅ | R110. In review (#26) |
+| Industry templates, batch 2 of 10: Haven (estate agents), Forgeworks (builders), Axis (architects), Stillroom (interior designers) and Rep (gyms) | ✅ | R110 |
+| Industry templates, batch 3 of 10: Still (yoga studios), Veloura (salons and spas), Clip (barbers), Cedar (schools) and Skillpath (online academies) | ✅ | R110 |
+| Industry templates, batch 4 of 10: Nimble (software companies), Uptime (IT companies), Signal (marketing agencies), Exposure (photographers) and Vow (wedding planners) | ✅ | R110 |
+| Industry templates, batch 5 of 10: Roam (travel agencies), Solara (hotels), Motorline (car dealers), Pitlane (garages) and Route (freight companies) | ✅ | R110 |
+| Industry templates, batch 6 of 10: Weft (textile makers), Grain (furniture makers), Imprint (printers and packaging), Torque (machinery suppliers) and Daylight (solar installers) | ✅ | R110 |
+| Industry templates, batch 7 of 10: Careline (hospitals and clinics), Remedy (pharmacies), Pawcare (vets), Freshspace (cleaning companies) and Fixpoint (plumbers and electricians) | ✅ | R110 |
+| Industry templates, batch 8 of 10: Thread (fashion boutiques), Aurelia (jewellers), Basket (grocers), Circuit (electronics shops) and Fieldnote (farms) | ✅ | R110 |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

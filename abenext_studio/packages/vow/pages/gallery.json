@@ -1,0 +1,156 @@
+{
+ "key": "gallery",
+ "title": "Gallery",
+ "route": "/gallery",
+ "status": "Included",
+ "seo_description": "Gallery of the sample business Marigold & Lace.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Marigold & Lace",
+    "cta": {
+     "label": "Discuss your event",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "plain",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Gallery"
+     }
+    ],
+    "heading": "Gallery",
+    "lead": "Arches, tables and the quiet minute before it all begins."
+   }
+  },
+  {
+   "key": "gallery",
+   "component": "media.gallery",
+   "variant": "mosaic",
+   "anchor": "gallery",
+   "props": {
+    "heading": "Celebrations",
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:table.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:ceremony.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:reception.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:styling.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:planner.webp"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "Up close",
+    "heading": "One table, five decisions",
+    "image": {
+     "asset": "media:table.webp"
+    },
+    "points": [
+     {
+      "title": "Flowers below eye level",
+      "text": "So people can see each other.",
+      "x": 50,
+      "y": 45
+     },
+     {
+      "title": "Candles in pairs",
+      "text": "Light that flatters everyone.",
+      "x": 32,
+      "y": 70
+     },
+     {
+      "title": "A linen napkin",
+      "text": "And one leaf from the garden.",
+      "x": 21,
+      "y": 80
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Have a date in mind?",
+    "text": "Or only a season? Both are enough to begin.",
+    "primary_cta": {
+     "label": "Discuss your event",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Marigold & Lace plans weddings and celebrations. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Destinations",
+   "page": "@destinations"
+  },
+  {
+   "label": "Travel guide",
+   "page": "@travel-guide"
+  },
+  {
+   "label": "Planning",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Destinations",
+     "page": "@destinations"
+    },
+    {
+     "label": "Travel guide",
+     "page": "@travel-guide"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Planning",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

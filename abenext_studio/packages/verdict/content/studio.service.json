@@ -1,0 +1,68 @@
+[
+ {
+  "title": "Business and contracts",
+  "slug": "business-and-contracts",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Agreements that say what you meant, and help when one is broken.",
+   "icon": "briefcase",
+   "body": "<p>Contracts work best when nobody has to look at them again. We write, check and negotiate the ones your business depends on.</p><ul><li>Supplier, customer and partnership agreements</li><li>Starting, buying or selling a company</li><li>Terms for your website or shop</li></ul>"
+  }
+ },
+ {
+  "title": "Property",
+  "slug": "property",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Buying, selling, leasing and the disagreements in between.",
+   "icon": "building",
+   "body": "<p>We read what the other side sent you, tell you what's unusual and follow the matter until the papers are signed.</p><ul><li>Purchases and sales</li><li>Leases for shops, offices and homes</li><li>Boundary and repair questions</li></ul>"
+  }
+ },
+ {
+  "title": "Family",
+  "slug": "family",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Separation, children and agreements, handled with care.",
+   "icon": "users",
+   "body": "<p>We look for the arrangement that will still work in a few years, and keep arguments out of court when that's possible.</p><ul><li>Separation and divorce</li><li>Arrangements for children</li><li>Agreements before marriage</li></ul>"
+  }
+ },
+ {
+  "title": "Wills and inheritance",
+  "slug": "wills-and-inheritance",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Your wishes written down, and help when someone has died.",
+   "icon": "file-text",
+   "body": "<p>A clear will is a kindness. We help you write one, and help families carry one out.</p><ul><li>Wills and changes to them</li><li>Dealing with an estate</li><li>Disagreements between heirs</li></ul>"
+  }
+ },
+ {
+  "title": "Employment",
+  "slug": "employment",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "For employers and for employees, before it becomes a dispute.",
+   "icon": "handshake",
+   "body": "<p>Most workplace problems can be settled early if both sides know where they stand.</p><ul><li>Employment contracts and policies</li><li>Dismissal and redundancy</li><li>Settlement agreements</li></ul>"
+  }
+ },
+ {
+  "title": "Disputes",
+  "slug": "disputes",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "A firm letter, a negotiation or a hearing, in that order.",
+   "icon": "landmark",
+   "body": "<p>We tell you how strong your position is and what it would cost to find out in court. Then you choose.</p><ul><li>Unpaid invoices</li><li>Broken agreements</li><li>Mediation and hearings</li></ul>"
+  }
+ }
+]

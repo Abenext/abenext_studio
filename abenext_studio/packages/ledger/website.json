@@ -1,0 +1,14 @@
+{
+ "website_name": "Norbury Counts",
+ "company_name": "Norbury Counts",
+ "tagline": "Make your numbers more useful",
+ "contact_email": "hello@norbury.example",
+ "contact_phone": "+1 555 0143",
+ "address": "Suite 3, 51 Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/norbury/linkedin"
+  }
+ ]
+}

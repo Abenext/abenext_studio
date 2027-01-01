@@ -1,0 +1,226 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Larkrise Farm grows vegetables and fruit, and packs them into boxes.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Larkrise Farm",
+    "cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-left",
+   "props": {
+    "eyebrow": "Family farm",
+    "heading": "Closer to the land.",
+    "lead": "Vegetables that were in the ground yesterday, and people who can tell you which row.",
+    "primary_cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Produce",
+     "target": {
+      "type": "page",
+      "page": "@produce"
+     }
+    },
+    "image": {
+     "asset": "media:field.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded",
+    "size": "tall"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 3,
+    "heading": "This week at the gate",
+    "eyebrow": "Produce",
+    "link_label": "Read more",
+    "show_filter": false,
+    "all_label": "Everything",
+    "more": {
+     "label": "See all produce",
+     "target": {
+      "type": "page",
+      "page": "@produce"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-right",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "The farm box",
+    "heading": "What's in the box",
+    "image": {
+     "asset": "media:farm-box.webp"
+    },
+    "points": [
+     {
+      "title": "Leeks",
+      "text": "Sweet, and sandy. Wash them twice.",
+      "x": 36,
+      "y": 38
+     },
+     {
+      "title": "Carrots",
+      "text": "Not all of them straight.",
+      "x": 45,
+      "y": 41
+     },
+     {
+      "title": "Cabbage",
+      "text": "Keeps for weeks.",
+      "x": 55,
+      "y": 46
+     },
+     {
+      "title": "Tomatoes",
+      "text": "Never in the fridge.",
+      "x": 64,
+      "y": 47
+     },
+     {
+      "title": "Corn",
+      "text": "Cook it today.",
+      "x": 75,
+      "y": 47
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "A year on the farm",
+    "steps": [
+     {
+      "icon": "leaf",
+      "title": "Spring",
+      "text": "Sowing, hoping, covering everything when the frost returns."
+     },
+     {
+      "icon": "sun",
+      "title": "Summer",
+      "text": "Picking before breakfast."
+     },
+     {
+      "icon": "wheat",
+      "title": "Autumn",
+      "text": "Roots, apples and a very full barn."
+     },
+     {
+      "icon": "snowflake",
+      "title": "Winter",
+      "text": "Mending, planning and soup."
+     }
+    ],
+    "eyebrow": "Field diary"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Ask the farmer",
+    "questions": [
+     {
+      "question": "Do you use sprays?",
+      "answer": "Ask us about any crop. We'll tell you what we did, and when."
+     },
+     {
+      "question": "Can I choose what's in the box?",
+      "answer": "You can leave out two things. The field decides the rest."
+     },
+     {
+      "question": "May we visit?",
+      "answer": "Yes, on open days or by arrangement. Dogs on a lead, please."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Muddy boots, full crates.",
+    "text": "Order a box by midweek and collect it at the gate, or come and say hello to the hens.",
+    "primary_cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Produce",
+     "target": {
+      "type": "page",
+      "page": "@produce"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Larkrise Farm grows vegetables and fruit, and packs them into boxes. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "racks.webp": {
+  "alt": "Four server racks with cyan lights",
+  "title": "Four server racks with cyan lights"
+ },
+ "support-desk.webp": {
+  "alt": "Support desk with a monitor, a headset and a cup",
+  "title": "Support desk with a monitor, a headset and a cup"
+ },
+ "network.webp": {
+  "alt": "Diagram of a network with one centre and six points",
+  "title": "Diagram of a network with one centre and six points"
+ },
+ "security.webp": {
+  "alt": "Shield with a tick between two padlocks",
+  "title": "Shield with a tick between two padlocks"
+ }
+}

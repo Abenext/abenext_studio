@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Shops and online sellers",
+  "slug": "shops-and-online-sellers",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "icon": "store",
+   "summary": "Daily takings, card fees, returns and stock that adds up."
+  }
+ },
+ {
+  "title": "Builders and trades",
+  "slug": "builders-and-trades",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "icon": "hammer",
+   "summary": "Jobs costed one by one, with materials and hours in the right place."
+  }
+ },
+ {
+  "title": "Cafés and restaurants",
+  "slug": "caf-s-and-restaurants",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "icon": "utensils",
+   "summary": "Tight margins, tips and suppliers who want paying on Friday."
+  }
+ },
+ {
+  "title": "Agencies and freelancers",
+  "slug": "agencies-and-freelancers",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "icon": "briefcase",
+   "summary": "Irregular income made regular enough to plan with."
+  }
+ }
+]

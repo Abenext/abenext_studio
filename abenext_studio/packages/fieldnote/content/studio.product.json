@@ -1,0 +1,84 @@
+[
+ {
+  "title": "Farm box",
+  "slug": "farm-box",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "A crate of whatever the week brought in.",
+   "body": "<p>Five to eight kinds, with a note on how to cook the strange one.</p>",
+   "image": "media:farm-box.webp",
+   "category": "Boxes",
+   "options": [
+    {
+     "label": "Sizes",
+     "value": "Small, large"
+    },
+    {
+     "label": "Contents",
+     "value": "Change weekly"
+    },
+    {
+     "label": "Collect",
+     "value": "At the farm gate"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Vegetables",
+  "slug": "vegetables",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "From the first leeks to the last cabbage.",
+   "body": "<p>Picked in the morning, sold unwashed: soil keeps them fresh.</p>",
+   "image": "media:vegetables.webp",
+   "category": "Vegetables",
+   "options": [
+    {
+     "label": "Season",
+     "value": "Spring to winter"
+    },
+    {
+     "label": "Sold",
+     "value": "Loose"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Orchard fruit",
+  "slug": "orchard-fruit",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Apples with names your grandmother knew.",
+   "body": "<p>Some for eating, some for cake. We'll tell you which is which.</p>",
+   "image": "media:fruit.webp",
+   "category": "Fruit",
+   "options": [
+    {
+     "label": "Season",
+     "value": "Late summer to autumn"
+    },
+    {
+     "label": "Sold",
+     "value": "Loose or by the crate"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ }
+]

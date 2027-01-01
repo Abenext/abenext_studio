@@ -1,0 +1,122 @@
+[
+ {
+  "title": "Machining centre HM-3",
+  "slug": "machining-centre-hm-3",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Three axes, closed cabin, clear panel.",
+   "body": "<p>For steel, aluminium and plastics in single parts and small series.</p>",
+   "image": "media:mill.webp",
+   "category": "Machining",
+   "options": [
+    {
+     "label": "Axes",
+     "value": "3"
+    },
+    {
+     "label": "Work area",
+     "value": "Add your values"
+    },
+    {
+     "label": "Spindle",
+     "value": "Add your values"
+    },
+    {
+     "label": "Power",
+     "value": "Add your values"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Handling robot HR-6",
+  "slug": "handling-robot-hr-6",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Loads, unloads and doesn't mind nights.",
+   "body": "<p>Six joints, a simple gripper and a teaching mode your operators will understand.</p>",
+   "image": "media:robot.webp",
+   "category": "Automation",
+   "options": [
+    {
+     "label": "Joints",
+     "value": "6"
+    },
+    {
+     "label": "Reach",
+     "value": "Add your values"
+    },
+    {
+     "label": "Load",
+     "value": "Add your values"
+    },
+    {
+     "label": "Mounting",
+     "value": "Floor or frame"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Centrifugal pump HP-2",
+  "slug": "centrifugal-pump-hp-2",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "For water, coolant and long shifts.",
+   "body": "<p>Cast housing and a seal you can change without moving the motor.</p>",
+   "image": "media:pump.webp",
+   "category": "Pumps",
+   "options": [
+    {
+     "label": "Flow",
+     "value": "Add your values"
+    },
+    {
+     "label": "Pressure",
+     "value": "Add your values"
+    },
+    {
+     "label": "Housing",
+     "value": "Cast iron"
+    },
+    {
+     "label": "Motor",
+     "value": "Flange-mounted"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Gears, shafts and bearings",
+  "slug": "gears-shafts-and-bearings",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Standard parts from stock, others from a drawing.",
+   "body": "<p>Send the old part or a photo with a ruler beside it.</p>",
+   "image": "media:components.webp",
+   "category": "Components",
+   "options": [
+    {
+     "label": "Material",
+     "value": "Steel or bronze"
+    },
+    {
+     "label": "Sizes",
+     "value": "Add your range"
+    },
+    {
+     "label": "Finish",
+     "value": "Bare or blackened"
+    },
+    {
+     "label": "Delivery",
+     "value": "By agreement"
+    }
+   ]
+  }
+ }
+]
