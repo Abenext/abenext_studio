@@ -28,6 +28,25 @@ const copied = ref("");
 const busy = ref("");
 const filter = reactive({ search: "", only: "all" });
 const declining = reactive({ request: null, error: "" });
+// Deleting a website or a whole account (test sites): the owner types the address to confirm.
+const deleting = reactive({ w: null, whole: false, typed: "", error: "" });
+function askDelete(w, whole) {
+	Object.assign(deleting, { w, whole, typed: "", error: "" });
+}
+async function confirmDelete() {
+	const { w, whole } = deleting;
+	busy.value = "delete";
+	try {
+		const d = w.deletion;
+		take(await call(`${API}.${whole ? "delete_account" : "delete_website"}`, { name: whole ? d.account : d.website }, { http: "POST" }));
+		done.value = whole ? `${d.account_name}: its websites are deleted within a minute, then the account is closed.` : `${w.address || w.site} is deleted within a minute.`;
+		deleting.w = null;
+	} catch (e) {
+		deleting.error = e.message;
+	} finally {
+		busy.value = "";
+	}
+}
 let timer = 0;
 let gone = false;
 
@@ -254,6 +273,13 @@ async function copy(text) {
 							<div><dt>People</dt><dd>{{ w.people }}</dd></div>
 							<div><dt>Files</dt><dd>{{ fileSize(w.bytes) }}</dd></div>
 						</dl>
+						<div v-if="w.deletion" class="cu-actions cu-del">
+							<StudioBadge v-if="w.deletion.removed" tone="error" dot>{{ w.deletion.delete_on ? `Deleted on ${day(w.deletion.delete_on)}` : "Removed" }}</StudioBadge>
+							<template v-else>
+								<StudioButton size="sm" icon="Trash2" :disabled="!!busy" :aria-label="`Delete ${w.name}`" @click="askDelete(w, false)">Delete website</StudioButton>
+								<StudioButton size="sm" :disabled="!!busy" :aria-label="`Delete the account ${w.deletion.account_name}`" @click="askDelete(w, true)">Delete account</StudioButton>
+							</template>
+						</div>
 						<ul v-if="w.notes.length" class="cu-notes">
 							<li v-for="n in w.notes" :key="n.kind" class="cu-note" :class="`is-${n.tone}`">
 								<StudioIcon :name="NOTE_ICON[n.tone]" :size="16" />
@@ -265,6 +291,20 @@ async function copy(text) {
 				<p v-else class="sc-text">{{ data.websites.length ? "No website matches." : data.looking || !data.looked_on ? "The websites appear here in a moment." : "There are no customer websites on this server yet." }}</p>
 			</StudioCard>
 		</template>
+
+		<StudioDialog :open="!!deleting.w" :title="deleting.w ? (deleting.whole ? `Delete the account ${deleting.w.deletion.account_name}?` : `Delete ${deleting.w.name}?`) : 'Delete'" width="480px" @close="deleting.w = null">
+			<template v-if="deleting.w">
+				<p v-if="deleting.whole">All {{ deleting.w.deletion.account_websites }} {{ deleting.w.deletion.account_websites === 1 ? "website" : "websites" }} of this account and all their data are deleted within about a minute. The account is closed and {{ deleting.w.deletion.account_user }} can no longer sign in. The customer gets no email.</p>
+				<p v-else>The website, its data and its certificate are deleted within about a minute, and its place on the plan is freed. The account stays.</p>
+				<p><b>This can't be undone.</b> Type <code dir="ltr">{{ deleting.w.site }}</code> to confirm.</p>
+				<input v-model="deleting.typed" class="cu-confirm" type="text" dir="ltr" autocomplete="off" spellcheck="false" :aria-label="`Type ${deleting.w.site} to confirm`" />
+				<p v-if="deleting.error" class="sc-problem" role="alert"><StudioIcon name="CircleAlert" :size="16" />{{ deleting.error }}</p>
+			</template>
+			<template #footer>
+				<StudioButton @click="deleting.w = null">Cancel</StudioButton>
+				<StudioButton variant="primary" :disabled="!!busy || !deleting.w || deleting.typed.trim() !== deleting.w.site" @click="confirmDelete">{{ busy === "delete" ? "Deleting…" : deleting.whole ? "Delete account" : "Delete website" }}</StudioButton>
+			</template>
+		</StudioDialog>
 
 		<StudioDialog :open="!!declining.request" :title="declining.request ? `Decline ${declining.request.business}?` : 'Decline'" width="460px" @close="declining.request = null">
 			<p v-if="declining.request">{{ declining.request.person }} gets an email that you can't create a website at the moment. The address becomes free again.</p>
@@ -290,6 +330,8 @@ async function copy(text) {
 .cu-sub a { color: var(--stu-action); }
 .cu-sub.is-error { color: var(--stu-error); }
 .cu-actions { display: flex; align-items: flex-start; gap: 8px; }
+.cu-del { flex-wrap: wrap; margin-top: 10px; }
+.cu-confirm { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--stu-border); border-radius: 10px; font: 16px var(--stu-font-ui); }
 .cu-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .cu-bar .sc-h2 { margin-inline-end: auto; }
 .cu-seg { display: flex; padding: 3px; border-radius: 10px; background: var(--stu-frost); }
