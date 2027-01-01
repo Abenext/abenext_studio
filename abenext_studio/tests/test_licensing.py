@@ -65,6 +65,8 @@ ALLOWED_READ_ONLY = {
 	"accounts.remove_website": "only on the sign-up site; frees a place of the account's licence",
 	"customers.answer": "only on the sign-up site; changes no website",
 	"customers.update_all": "only on the sign-up site; asks the server helper to update the websites",
+	"customers.delete_website": "only on the sign-up site; the server's owner deletes a website, for example a test site",
+	"customers.delete_account": "only on the sign-up site; the server's owner deletes an account and its websites",
 	"customers.hold": "only on the sign-up site; stops an unpaid account's websites being paused or deleted",
 	"people.invite": "access can always be managed; changes no website",
 	"people.resend": "access can always be managed; changes no website",

@@ -50,3 +50,23 @@ def hold(name: str, on: bool) -> dict:
 
 	lapse.hold(name, frappe.utils.cint(on))
 	return customers.overview()
+
+
+@frappe.whitelist(methods=["POST"])
+def delete_website(name: str) -> dict:
+	"""Delete one account website now (for example a test site). The server helper drops it within a minute."""
+	customers.require()
+	from abenext_studio.engine import lapse
+
+	lapse.delete_website_now(name)
+	return customers.overview()
+
+
+@frappe.whitelist(methods=["POST"])
+def delete_account(name: str) -> dict:
+	"""Delete a whole Studio account and all its websites now, and switch its login off."""
+	customers.require()
+	from abenext_studio.engine import lapse
+
+	lapse.delete_account_now(name)
+	return customers.overview()

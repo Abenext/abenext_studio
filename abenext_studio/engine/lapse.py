@@ -141,6 +141,10 @@ def due() -> list[dict]:
 
 
 def _deletable(row) -> bool:
+	if not row.site or row.site == frappe.local.site or row.site.startswith("spare-"):
+		return False
+	if row.status == "Removed" and cint(frappe.db.get_value(accounts.WEBSITE, row.name, "delete_requested")):
+		return bool(row.delete_on) and getdate(row.delete_on) <= getdate(today())  # the owner's own word; not switched off
 	if not enabled() or not row.site or row.site == frappe.local.site or row.site.startswith("spare-"):
 		return False
 	account = frappe.get_doc(accounts.ACCOUNT, row.account)
@@ -201,13 +205,54 @@ def drop(site: str, root_login: str = "root") -> dict:
 
 
 def _close_if_done(account):
-	if not account.paused_on or frappe.db.exists(accounts.WEBSITE, {"account": account.name, "status": ["in", list(LIVE)]}):
+	owner = cint(account.get("delete_requested"))
+	if not (account.paused_on or owner) or frappe.db.exists(accounts.WEBSITE, {"account": account.name, "status": ["in", list(LIVE)]}):
 		return
 	account.db_set({"status": "Closed", "closed_on": today()})
 	if account.user and account.user not in ("Administrator", "Guest"):
 		frappe.db.set_value("User", account.user, "enabled", 0)
+	if owner:
+		return  # the server's owner asked for it; the customer gets no "you didn't pay" email
 	_notice(account, "deleted")
 	signup._tell_owner(_("Studio account closed and its websites deleted: {0}").format(account.account_name), _who(account))
+
+
+# ---------------------------------------------------------------- deleting on the owner's word (test sites)
+
+
+def delete_website_now(name: str) -> dict:
+	"""The server's owner deletes one website of an account now, for example a test site. Its place on the plan is
+	given back to abenext.com when possible; the server helper drops it within about a minute."""
+	row = frappe.get_doc(accounts.WEBSITE, name)
+	if row.status not in LIVE:
+		frappe.throw(_("This website is already deleted."))
+	if not row.site or row.site == frappe.local.site or row.site.startswith("spare-"):
+		frappe.throw(_("This site can't be deleted from here."))
+	account = frappe.get_doc(accounts.ACCOUNT, row.account)
+	if row.status != "Removed":
+		try:
+			accounts._signed(account, "release_site", website_domain=row.site)
+		except Exception:
+			pass  # a test licence may be gone already; deleting the site doesn't depend on it
+	account.db_set("hold", 0)
+	row.db_set({"status": "Removed", "removed_on": row.removed_on or now_datetime(), "delete_on": today(), "delete_requested": 1})
+	from abenext_studio.engine import helper
+
+	helper.log("delete website", row.site, True, "asked by the server's owner")
+	return {"site": row.site, "delete_on": str(getdate(today()))}
+
+
+def delete_account_now(name: str) -> dict:
+	"""Delete a whole account: every website of it, then the account is closed and its login switched off."""
+	account = frappe.get_doc(accounts.ACCOUNT, name)
+	if account.status == "Closed":
+		frappe.throw(_("This account is already closed."))
+	account.db_set({"delete_requested": 1, "hold": 0, "status": "Suspended"})
+	sites = []
+	for row in _rows(account, LIVE):
+		sites.append(delete_website_now(row.name)["site"])
+	_close_if_done(frappe.get_doc(accounts.ACCOUNT, name))
+	return {"account": name, "sites": sites}
 
 
 # ---------------------------------------------------------------- emails, each once

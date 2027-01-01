@@ -17,6 +17,7 @@
   "removed_on",
   "delete_on",
   "deleted_on",
+  "delete_requested",
   "last_error"
  ],
  "fields": [
@@ -94,6 +95,14 @@
    "read_only": 1
   },
   {
+   "fieldname": "delete_requested",
+   "fieldtype": "Check",
+   "label": "Deleted by the server's owner",
+   "read_only": 1,
+   "hidden": 1,
+   "default": "0"
+  },
+  {
    "fieldname": "last_error",
    "fieldtype": "Small Text",
    "label": "Last problem",
@@ -102,7 +111,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2027-01-01 12:00:00.000000",
+ "modified": "2027-01-01 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Account Website",

@@ -191,3 +191,60 @@ class TestCustomersScreen(LapseCase):
 		row = next(r for r in out["unpaid"] if r["name"] == self.account.name)
 		self.assertEqual((row["hold"], row["websites"]), (1, 1))
 		self.assertEqual(out["keep_days"], 30)
+
+
+class TestOwnerDeletes(LapseCase):
+	def row(self):
+		return frappe.get_last_doc(accounts.WEBSITE, {"site": self.site})
+
+	def test_the_owner_deletes_a_test_website_at_once_even_with_the_rule_off(self):
+		self.rules(delete_unpaid=0)
+		lapse.delete_website_now(self.row().name)
+		self.assertEqual((self.row().status, getdate(self.row().delete_on)), ("Removed", getdate(today())))
+		self.assertEqual(lapse.due(), [{"site": self.site}])
+		self.assertIn("release_site", self.server.calls, "its place on the plan goes back to abenext.com")
+
+	def test_deleting_an_account_closes_it_when_its_websites_are_gone_without_a_payment_email(self):
+		out = lapse.delete_account_now(self.account.name)
+		self.assertEqual(out["sites"], [self.site])
+		self.assertEqual(frappe.db.get_value(accounts.ACCOUNT, self.account.name, "status"), "Suspended")
+		before = len(self.mails)
+		config = signup._config(self.site)
+		config["db_name"] = "_abc123"
+		signup._write_config(self.site, config)
+
+		class Conn:
+			def cursor(self):
+				return self
+
+			def __enter__(self):
+				return self
+
+			def __exit__(self, *a):
+				pass
+
+			def execute(self, *a):
+				pass
+
+			commit = close = lambda self: None
+
+		with patch("pymysql.connect", return_value=Conn()), patch("sys.stdin") as stdin:
+			stdin.readline.return_value = "pw\n"
+			self.assertTrue(lapse.drop(self.site)["ok"])
+		account = frappe.get_doc(accounts.ACCOUNT, self.account.name)
+		self.assertEqual(account.status, "Closed")
+		self.assertFalse(frappe.db.get_value("User", account.user, "enabled"))
+		self.assertFalse(any("were deleted" in m["subject"] for m in self.mails[before:]))
+
+	def test_an_account_without_websites_closes_at_once(self):
+		row = self.row()
+		row.db_set({"status": "Deleted"})
+		lapse.delete_account_now(self.account.name)
+		self.assertEqual(frappe.db.get_value(accounts.ACCOUNT, self.account.name, "status"), "Closed")
+
+	def test_the_customers_screen_shows_the_buttons_data(self):
+		with patch.object(accounts, "enabled", return_value=True), patch("abenext_studio.engine.customers._found", return_value={"sites": {self.site: {"report": None, "error": "x"}}, "at": None}):
+			out = customers_api.delete_website(self.row().name)
+		entry = next(w for w in out["websites"] if w["site"] == self.site)
+		self.assertTrue(entry["deletion"]["removed"])
+		self.assertEqual(entry["deletion"]["account"], self.account.name)
