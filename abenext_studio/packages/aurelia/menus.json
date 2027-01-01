@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Collection",
+   "page": "@collection"
+  },
+  {
+   "label": "Care guide",
+   "page": "@care-guide"
+  },
+  {
+   "label": "Made to order",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Collection",
+     "page": "@collection"
+    },
+    {
+     "label": "Care guide",
+     "page": "@care-guide"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Made to order",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "key": "style-guide",
+ "title": "Style guide",
+ "route": "/style-guide",
+ "status": "Included",
+ "seo_description": "Style guide of the sample business Atelier Maren.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Atelier Maren",
+    "cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Style guide"
+     }
+    ],
+    "heading": "Style guide",
+    "lead": "Three ideas we repeat to ourselves in the mirror.",
+    "image": {
+     "asset": "media:bag.webp"
+    }
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "Small rules that help",
+    "items": [
+     {
+      "icon": "scissors",
+      "title": "Fit beats fashion",
+      "text": "Shoulders first. The rest can be altered."
+     },
+     {
+      "icon": "palette",
+      "title": "Three colours at most",
+      "text": "Two quiet, one that talks."
+     },
+     {
+      "icon": "refresh-cw",
+      "title": "One in, one out",
+      "text": "Give something away when something new arrives."
+     }
+    ],
+    "eyebrow": "Getting dressed"
+   }
+  },
+  {
+   "key": "care",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "care",
+   "props": {
+    "heading": "Make it last",
+    "items": [
+     {
+      "icon": "droplet",
+      "title": "Wash less, air more",
+      "text": "An evening on the balcony does wonders."
+     },
+     {
+      "icon": "sun",
+      "title": "Dry in the shade",
+      "text": "Colours stay, fibres too."
+     },
+     {
+      "icon": "heart",
+      "title": "Mend early",
+      "text": "A loose button is a two-minute job."
+     }
+    ],
+    "eyebrow": "Care"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Not sure about your size?",
+    "text": "Tell us what fits you well at home. We'll put two sizes aside.",
+    "primary_cta": {
+     "label": "Ask about a piece",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Atelier Maren is a small shop with clothes worth keeping. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

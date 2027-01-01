@@ -1,0 +1,134 @@
+{
+ "key": "our-farm",
+ "title": "Our farm",
+ "route": "/our-farm",
+ "status": "Included",
+ "seo_description": "Our farm of the sample business Larkrise Farm.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Larkrise Farm",
+    "cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Our farm"
+     }
+    ],
+    "heading": "Our farm",
+    "lead": "Small enough to walk round before lunch.",
+    "image": {
+     "asset": "media:barn.webp"
+    }
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>Each field rests every few years. Clover feeds it, hens tidy it, and we leave the edges to the bees.</p><p>It means less from the land at once, and more over time.</p>",
+    "heading": "We grow for taste, and for next year.",
+    "eyebrow": "How we farm"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "Come and visit",
+    "items": [
+     {
+      "icon": "calendar",
+      "title": "Open days",
+      "text": "Walk the rows, pick a pumpkin, get dirty."
+     },
+     {
+      "icon": "users",
+      "title": "School groups",
+      "text": "Children dig. Teachers rest."
+     },
+     {
+      "icon": "shopping-bag",
+      "title": "The farm gate",
+      "text": "Help yourself, and leave the crate."
+     }
+    ],
+    "eyebrow": "Visits",
+    "cta": {
+     "label": "Plan a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Muddy boots, full crates.",
+    "text": "Order a box by midweek and collect it at the gate, or come and say hello to the hens.",
+    "primary_cta": {
+     "label": "Order a farm box",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Produce",
+     "target": {
+      "type": "page",
+      "page": "@produce"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Larkrise Farm grows vegetables and fruit, and packs them into boxes. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

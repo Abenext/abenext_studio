@@ -1,0 +1,92 @@
+[
+ {
+  "title": "Two rings, one light",
+  "slug": "two-rings-one-light",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "A clear stone in gold, and a blue one in silver.",
+   "body": "<p>Both have a low setting, so they don't catch on gloves.</p>",
+   "image": "media:rings.webp",
+   "category": "Rings",
+   "options": [
+    {
+     "label": "Metal",
+     "value": "Gold, silver"
+    },
+    {
+     "label": "Stones",
+     "value": "Add your details"
+    },
+    {
+     "label": "Sizes",
+     "value": "Made to fit"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Drop necklace",
+  "slug": "drop-necklace",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "A small blue stone in a golden drop.",
+   "body": "<p>It sits just below the collarbone. The chain can be shortened while you wait.</p>",
+   "image": "media:necklace.webp",
+   "category": "Necklaces",
+   "options": [
+    {
+     "label": "Metal",
+     "value": "Gold"
+    },
+    {
+     "label": "Stone",
+     "value": "Add your details"
+    },
+    {
+     "label": "Chain",
+     "value": "Add your length"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Pearls with earrings",
+  "slug": "pearls-with-earrings",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "A strand that gets more beautiful with wear.",
+   "body": "<p>Knotted between every pearl, so you never lose more than one.</p>",
+   "image": "media:pearls.webp",
+   "category": "Pearls",
+   "options": [
+    {
+     "label": "Pearls",
+     "value": "Add your details"
+    },
+    {
+     "label": "Thread",
+     "value": "Silk"
+    },
+    {
+     "label": "Clasp",
+     "value": "Gold"
+    },
+    {
+     "label": "Price",
+     "value": "Add your price"
+    }
+   ]
+  }
+ }
+]

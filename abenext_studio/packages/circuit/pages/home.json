@@ -1,0 +1,209 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Ohm & Away sells electronics, and explains them.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ohm & Away",
+    "cta": {
+     "label": "Ask about a product",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Electronics, explained",
+    "heading": "Find technology that fits.",
+    "lead": "Computers, sound and smart things for the home, without the small print giving you a headache.",
+    "primary_cta": {
+     "label": "Ask about a product",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    },
+    "image": {
+     "asset": "media:counter.webp"
+    }
+   },
+   "style": {
+    "image_shape": "rounded"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.products",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.product",
+    "limit": 6,
+    "heading": "Popular on the counter",
+    "eyebrow": "Products",
+    "link_label": "Specifications",
+    "show_filter": true,
+    "all_label": "All categories",
+    "more": {
+     "label": "See all products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "columns": "3",
+    "image_ratio": "square"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "grid",
+   "anchor": "pairs",
+   "props": {
+    "heading": "In plain words",
+    "pairs": [
+     {
+      "problem": "“More megapixels”",
+      "outcome": "Better light matters more. We'll show you two photos."
+     },
+     {
+      "problem": "“The newest model”",
+      "outcome": "Last year's is often enough, and kinder to your wallet."
+     },
+     {
+      "problem": "“It needs an app”",
+      "outcome": "We'll tell you which one, and whether it works without."
+     },
+     {
+      "problem": "“Just restart it”",
+      "outcome": "Sometimes. If not, bring it in."
+     }
+    ],
+    "eyebrow": "No jargon"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "After you've bought it",
+    "items": [
+     {
+      "icon": "settings",
+      "title": "Set-up",
+      "text": "We move your data and leave you with a working device."
+     },
+     {
+      "icon": "hammer",
+      "title": "Repairs",
+      "text": "Screens, batteries and ports, after a look and a price."
+     },
+     {
+      "icon": "refresh-cw",
+      "title": "Trade-in and recycling",
+      "text": "Ask what we can still use."
+     }
+    ],
+    "eyebrow": "Service",
+    "cta": {
+     "label": "Ask for help",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Questions at the counter",
+    "questions": [
+     {
+      "question": "Can I try it first?",
+      "answer": "Most things are switched on. Bring your own headphones."
+     },
+     {
+      "question": "How long is the guarantee?",
+      "answer": "It depends on the product. It's on the box and on your receipt."
+     },
+     {
+      "question": "Do you price-match?",
+      "answer": "Ask us. If we can't, we'll tell you why."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Tell us what it should do.",
+    "text": "Not what it should be called. We'll find the one that fits, and say so if yours is still fine.",
+    "primary_cta": {
+     "label": "Ask about a product",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Products",
+     "target": {
+      "type": "page",
+      "page": "@products"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ohm & Away sells electronics, and explains them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

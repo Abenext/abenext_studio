@@ -12,6 +12,7 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Batch 5 of 10: Roam (travel agencies), Solara (hotels), Motorline (car dealers), Pitlane (garages) and Route (freight companies).
 - Batch 6 of 10: Weft (textile makers), Grain (furniture makers), Imprint (printers and packaging), Torque (machinery suppliers) and Daylight (solar installers).
 - Batch 7 of 10: Careline (hospitals and clinics), Remedy (pharmacies), Pawcare (vets), Freshspace (cleaning companies) and Fixpoint (plumbers and electricians).
+- Batch 8 of 10: Thread (fashion boutiques), Aurelia (jewellers), Basket (grocers), Circuit (electronics shops) and Fieldnote (farms).
 - Centred heroes and centred call-to-action bands keep their small heading in the middle.
 
 ### Added (one login)

@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Products",
+   "page": "@products"
+  },
+  {
+   "label": "Departments",
+   "page": "@departments"
+  },
+  {
+   "label": "The year",
+   "page": "@home",
+   "anchor": "table"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Products",
+     "page": "@products"
+    },
+    {
+     "label": "Departments",
+     "page": "@departments"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "The year",
+     "page": "@home",
+     "anchor": "table"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

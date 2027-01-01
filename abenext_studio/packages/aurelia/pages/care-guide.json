@@ -1,0 +1,163 @@
+{
+ "key": "care-guide",
+ "title": "Care guide",
+ "route": "/care-guide",
+ "status": "Included",
+ "seo_description": "Care guide of the sample business Solenne & Ash.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Solenne & Ash",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Care guide"
+     }
+    ],
+    "heading": "Care guide",
+    "lead": "Five minutes that save a stone.",
+    "image": {
+     "asset": "media:rings.webp"
+    }
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "At home",
+    "items": [
+     {
+      "icon": "droplet",
+      "title": "Warm water, mild soap",
+      "text": "And a soft brush. Dry with a cloth."
+     },
+     {
+      "icon": "sparkles",
+      "title": "Last on, first off",
+      "text": "After perfume and cream, before washing up."
+     },
+     {
+      "icon": "lock",
+      "title": "Each in its own bag",
+      "text": "Stones scratch gold, and each other."
+     },
+     {
+      "icon": "moon",
+      "title": "Pearls like company",
+      "text": "Wear them. They don't like drawers."
+     }
+    ],
+    "eyebrow": "Every week"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "When to bring it in",
+    "name_label": "Sign",
+    "column_1": "What it may mean",
+    "column_2": "Until then",
+    "column_3": "We do",
+    "rows": [
+     {
+      "icon": "circle-alert",
+      "name": "A stone moves",
+      "text": "Stop wearing it.",
+      "value_1": "A claw is worn",
+      "value_2": "Keep it in a bag",
+      "value_3": "Reset the stone"
+     },
+     {
+      "icon": "activity",
+      "name": "The ring feels thin",
+      "text": "Look at the back.",
+      "value_1": "The shank is worn",
+      "value_2": "Wear it less",
+      "value_3": "Strengthen it"
+     },
+     {
+      "icon": "minus",
+      "name": "The thread is loose",
+      "text": "Gaps between pearls.",
+      "value_1": "The silk is tired",
+      "value_2": "Lay it flat",
+      "value_3": "String it again"
+     }
+    ],
+    "note": "General advice. Add your own services and prices.",
+    "eyebrow": "The workshop"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Bring the ring, or only the idea.",
+    "text": "We'll make coffee, and a first drawing.",
+    "primary_cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Collection",
+     "target": {
+      "type": "page",
+      "page": "@collection"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Solenne & Ash makes and repairs jewellery by hand. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

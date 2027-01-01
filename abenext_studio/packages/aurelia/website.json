@@ -1,0 +1,14 @@
+{
+ "website_name": "Solenne & Ash",
+ "company_name": "Solenne & Ash",
+ "tagline": "Small details, lasting meaning",
+ "contact_email": "hello@solenne.example",
+ "contact_phone": "+1 555 0167",
+ "address": "2 Example Court, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/solenne/instagram"
+  }
+ ]
+}

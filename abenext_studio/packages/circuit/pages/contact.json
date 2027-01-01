@@ -1,0 +1,76 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Ohm & Away.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ohm & Away",
+    "cta": {
+     "label": "Ask about a product",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Ask about a product",
+    "lead": "Tell us what you need it for, and your budget if you like.",
+    "interests": [
+     {
+      "label": "Advice"
+     },
+     {
+      "label": "Is it in stock?"
+     },
+     {
+      "label": "Repair"
+     },
+     {
+      "label": "Order for a company"
+     }
+    ],
+    "button_label": "Ask about a product",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Questions",
+    "questions": [
+     {
+      "label": "Product",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "Budget",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "ask_files": true,
+    "files_label": "A photo of the device or label"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ohm & Away sells electronics, and explains them. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
