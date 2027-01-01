@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Activities",
+   "page": "@activities"
+  },
+  {
+   "label": "Parent guide",
+   "page": "@parent-guide"
+  },
+  {
+   "label": "Our day",
+   "page": "@home",
+   "anchor": "steps"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Activities",
+     "page": "@activities"
+    },
+    {
+     "label": "Parent guide",
+     "page": "@parent-guide"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Our day",
+     "page": "@home",
+     "anchor": "steps"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

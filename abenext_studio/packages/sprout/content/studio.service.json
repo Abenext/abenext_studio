@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Play",
+  "slug": "play",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Trains, towers and very important negotiations.",
+   "body": "<p>Children choose, build, knock down and begin again. We help when it gets loud, and watch when it gets interesting.</p>",
+   "image": "media:play.webp",
+   "icon": "smile"
+  }
+ },
+ {
+  "title": "Making things",
+  "slug": "making-things",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Paint, paper, glue and the occasional masterpiece.",
+   "body": "<p>No templates. The sky may be green, and houses may have legs.</p>",
+   "image": "media:create.webp",
+   "icon": "palette"
+  }
+ },
+ {
+  "title": "Outside",
+  "slug": "outside",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Slide, sand and a hunt for snails.",
+   "body": "<p>The garden belongs to everyone, including the beetles. We go out every day.</p>",
+   "image": "media:outside.webp",
+   "icon": "sun"
+  }
+ },
+ {
+  "title": "Rest",
+  "slug": "rest",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "A story, a blanket and a bear.",
+   "body": "<p>Those who sleep, sleep. Those who don't, look at books with someone who whispers well.</p>",
+   "image": "media:rest.webp",
+   "icon": "moon"
+  }
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Half Moon, a small bakery brand",
+  "slug": "half-moon-a-small-bakery-brand",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "A mark you can stamp on a paper bag.",
+   "body": "<p><strong>The brief:</strong> “Something with bread, but not bread.”</p><p><strong>The answer:</strong> a half circle that's a loaf, a moon and a smile. One stamp, one colour, and no printing costs.</p>",
+   "image": "media:identity.webp",
+   "icon": "star"
+  }
+ },
+ {
+  "title": "A website for a cabinet maker",
+  "slug": "a-website-for-a-cabinet-maker",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "One page, six pieces, no slider.",
+   "body": "<p><strong>The brief:</strong> “People think we're expensive.”</p><p><strong>The answer:</strong> show how each piece is made, and say what it costs. The phone calls got shorter and better.</p>",
+   "image": "media:website.webp",
+   "icon": "code"
+  }
+ },
+ {
+  "title": "Lunch, an app for deciding",
+  "slug": "lunch-an-app-for-deciding",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Four friends, one table, less arguing.",
+   "body": "<p><strong>The brief:</strong> my own hunger.</p><p><strong>The answer:</strong> everyone removes one place they don't want. What's left wins.</p>",
+   "image": "media:app.webp",
+   "icon": "smartphone"
+  }
+ },
+ {
+  "title": "Posters nobody asked for",
+  "slug": "posters-nobody-asked-for",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "One a month, printed by hand.",
+   "body": "<p><strong>The brief:</strong> none. That's the point.</p><p><strong>What I learned:</strong> shapes do more than words, and ink gets everywhere.</p>",
+   "image": "media:posters.webp",
+   "icon": "palette"
+  }
+ }
+]

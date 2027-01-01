@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Site security",
+  "slug": "site-security",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Gates, patrols and keys in good hands.",
+   "body": "<p>For warehouses, building sites and offices. Our people know the routes, the regulars and what doesn't belong.</p><ul><li>Gate and reception</li><li>Patrols by day and night</li><li>Opening and closing</li></ul>",
+   "image": "media:site.webp",
+   "icon": "shield-check"
+  }
+ },
+ {
+  "title": "Access control",
+  "slug": "access-control",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "The right people, through the right door.",
+   "body": "<p>Badges, codes or keys, with rights you can change in a minute when someone joins or leaves.</p>",
+   "image": "media:access.webp",
+   "icon": "lock"
+  }
+ },
+ {
+  "title": "Monitoring",
+  "slug": "monitoring",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Eyes on the screens, and someone to send.",
+   "body": "<p>Alarms and cameras reach our control room. We check first, then act as agreed with you.</p>",
+   "image": "media:monitoring.webp",
+   "icon": "activity"
+  }
+ },
+ {
+  "title": "Events",
+  "slug": "events",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Friendly at the entrance, calm in the crowd.",
+   "body": "<p>We plan queues, exits and quiet corners with the organiser and the emergency services.</p>",
+   "image": "media:event.webp",
+   "icon": "users"
+  }
+ }
+]

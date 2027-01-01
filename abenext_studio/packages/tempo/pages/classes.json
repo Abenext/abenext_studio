@@ -1,0 +1,152 @@
+{
+ "key": "classes",
+ "title": "Classes",
+ "route": "/classes",
+ "status": "Included",
+ "seo_description": "Classes of the sample business The Blue Easel School.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "The Blue Easel School",
+    "cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Classes"
+     }
+    ],
+    "heading": "Classes",
+    "lead": "Alone, in pairs or in a noisy little group.",
+    "primary_cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:piano.webp"
+    }
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "props": {
+    "collection": "studio.service",
+    "limit": 12,
+    "link_label": "About this class"
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Find your format",
+    "name_label": "Format",
+    "column_1": "Good for",
+    "column_2": "How often",
+    "column_3": "Price",
+    "rows": [
+     {
+      "icon": "user",
+      "name": "One to one",
+      "text": "Your own pace.",
+      "value_1": "Instruments, portfolios",
+      "value_2": "Weekly",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "users",
+      "name": "Small group",
+      "text": "Learn from each other.",
+      "value_1": "Painting, rhythm, choir",
+      "value_2": "Weekly",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "calendar",
+      "name": "Weekend workshop",
+      "text": "Finish something.",
+      "value_1": "Pottery, printing",
+      "value_2": "Once a month",
+      "value_3": "Add your price"
+     }
+    ],
+    "note": "Sample formats. Add your own times and prices.",
+    "eyebrow": "At a glance"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "You're not too old, and your fingers aren't too short.",
+    "text": "Come for one lesson. Borrow an instrument, or an apron.",
+    "primary_cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "The Blue Easel School teaches music and art to anyone who wants to try. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

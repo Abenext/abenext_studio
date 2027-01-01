@@ -1,0 +1,75 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Nightgate Security.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Nightgate Security",
+    "cta": {
+     "label": "Request a site survey",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Request a site survey",
+    "lead": "Tell us about the place. Please don't describe weak points or codes here: we'll talk about those in person.",
+    "interests": [
+     {
+      "label": "Site security"
+     },
+     {
+      "label": "Access control"
+     },
+     {
+      "label": "Monitoring"
+     },
+     {
+      "label": "An event"
+     }
+    ],
+    "button_label": "Request a site survey",
+    "show_company": true,
+    "show_phone": true,
+    "eyebrow": "Enquiry",
+    "questions": [
+     {
+      "label": "Type of site",
+      "kind": "choice",
+      "required": false,
+      "choices": "Office\nWarehouse or factory\nBuilding site\nShop\nEvent"
+     },
+     {
+      "label": "Start date",
+      "kind": "date",
+      "required": false
+     }
+    ]
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Nightgate Security protects buildings, sites and events. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: The Blue Easel School teaches music and art to anyone who wants to try.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "The Blue Easel School",
+    "cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "side",
+   "props": {
+    "eyebrow": "Music and art school",
+    "heading": "Make room",
+    "lead": "Lessons for children and grown-ups, in a house that smells of paint and sounds of scales.",
+    "primary_cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    },
+    "accent": "for creativity.",
+    "points": [
+     "Instruments to borrow",
+     "All ages"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:studio.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:music.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:visual-art.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint",
+    "tilt": true
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 4,
+    "heading": "What would you like to try?",
+    "eyebrow": "Classes",
+    "link_label": "About this class",
+    "more": {
+     "label": "See all classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "closeup",
+   "component": "showcase.close-up",
+   "variant": "picture-left",
+   "anchor": "closeup",
+   "props": {
+    "eyebrow": "The studio",
+    "heading": "One room, three lessons",
+    "image": {
+     "asset": "media:studio.webp"
+    },
+    "points": [
+     {
+      "title": "An easel by the window",
+      "text": "Good light, and a view to get lost in.",
+      "x": 50,
+      "y": 62
+     },
+     {
+      "title": "Guitars on loan",
+      "text": "Take one home after the first lesson.",
+      "x": 78,
+      "y": 75
+     },
+     {
+      "title": "Brushes for everyone",
+      "text": "Wash them, please. Really.",
+      "x": 24,
+      "y": 76
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "gallery",
+   "component": "media.gallery",
+   "variant": "mosaic",
+   "anchor": "gallery",
+   "props": {
+    "heading": "From the last exhibition",
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:visual-art.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:workshops.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:piano.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:music.webp"
+      }
+     },
+     {
+      "image": {
+       "asset": "media:studio.webp"
+      }
+     }
+    ],
+    "lead": "Sample pictures. Show your students' work, with their permission.",
+    "eyebrow": "Gallery"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Beginners ask",
+    "questions": [
+     {
+      "question": "Do I need to read music?",
+      "answer": "No. You'll learn it on the way, like reading a map while walking."
+     },
+     {
+      "question": "How much should I practise?",
+      "answer": "Ten minutes a day beats an hour on Sunday."
+     },
+     {
+      "question": "Can I switch instruments?",
+      "answer": "Yes. Finding yours is part of it."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "You're not too old, and your fingers aren't too short.",
+    "text": "Come for one lesson. Borrow an instrument, or an apron.",
+    "primary_cta": {
+     "label": "Book a trial lesson",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Classes",
+     "target": {
+      "type": "page",
+      "page": "@classes"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "The Blue Easel School teaches music and art to anyone who wants to try. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

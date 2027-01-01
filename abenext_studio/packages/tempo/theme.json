@@ -1,0 +1,71 @@
+{
+ "theme_name": "Tempo",
+ "colors": {
+  "brand": "#a13f69",
+  "brand-on": "#ffffff",
+  "action": "#a13f69",
+  "action-hover": "#8e375c",
+  "action-active": "#7e3152",
+  "action-on": "#ffffff",
+  "action-disabled": "#ded4cf",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#565653",
+  "ink-subtle": "#565653",
+  "ink-inverse": "#ffffff",
+  "link": "#a13f69",
+  "link-hover": "#8e375c",
+  "surface": "#fff3ed",
+  "surface-alt": "#feecea",
+  "surface-tint": "#fce6e7",
+  "surface-dark": "#29272b",
+  "surface-dark-elevated": "#3e3d40",
+  "border": "#d7cec9",
+  "border-strong": "#aaa5a0",
+  "border-interactive": "#6f6b68",
+  "border-dark": "#747375",
+  "focus-ring": "#a13f69",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 1,
+   "md": 2,
+   "lg": 4,
+   "xl": 6,
+   "2xl": 8
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Fraunces', Georgia, 'Times New Roman', serif",
+   "body": "'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}
