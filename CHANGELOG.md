@@ -16,6 +16,8 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Batch 9 of 10: Common (charities), Salaam (mosques and community centres), Perspective (consulting firms), Match (recruitment agencies) and Coverline (insurance brokers).
 - Batch 10 of 10: Sentinel (security companies), Dash (couriers), Sprout (daycares), Tempo (music and art schools) and Outline (freelancers).
 - Centred heroes and centred call-to-action bands keep their small heading in the middle.
+- The moving ticker stays a list for screen readers.
+- Audit of all fifty (`docs/development/industry-templates-audit.md`), release and rollback guide (`docs/deployment/industry-templates-release.md`) and the browser audit `scripts/template_audit.py`.
 
 ### Added (one login)
 - Customers open the Studio console straight from their Abenext account, with no second password, sign-up form or activation code. The account is made from the purchase the first time (R109).
