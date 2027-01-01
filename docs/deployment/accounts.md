@@ -48,6 +48,7 @@ With the server helper ([`server-helper.md`](server-helper.md)), spare sites and
 ## Rules worth knowing
 
 - **One website is one Frappe site**, with its own data, backups and licence. The account's licence only decides how many there may be.
-- **Remove frees the place.** Studio on that website becomes view-only. The site and its published pages stay until you take them down; Studio never deletes a site.
-- **When the account's licence expires,** paused or suspended, every website under it becomes view-only. Published pages and enquiry forms stay online (R44). Renewing restores them all.
+- **Remove frees the place.** Studio on that website becomes view-only. The site stays for 30 days (its address stays taken), then the server helper deletes it (R107).
+- **When the account stops paying (R107):** during abenext.com's grace period (set **Grace days** on the Abenext Studio product to 30) everything works. The day after, if the licence expired, every website shows a paused page; 30 days later (**Keep days** in Studio Sign-up Settings) the server helper deletes the websites and their data and closes the account. The owner gets emails before each step. Renewing before deletion brings everything back by itself. A licence that Abenext paused, suspended or withdrew only makes the websites view-only (R44); it never starts this clock.
+- **Hold.** On the Customers screen, **Accounts that stopped paying** lists these accounts with their dates. **Hold** stops pausing and deleting while you talk to the customer; releasing it starts the 30 days again. To switch the whole rule off, untick **Pause, then delete…** in Studio Sign-up Settings.
 - **Suspending an account** (**Status** on its record in Desk) stops the console from creating, opening or removing websites. The websites themselves stay as they are.

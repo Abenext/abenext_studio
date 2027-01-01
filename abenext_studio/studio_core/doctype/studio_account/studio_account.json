@@ -22,6 +22,15 @@
   "licence_state",
   "last_synced",
   "last_error",
+  "lapse_section",
+  "hold",
+  "lapse_reason",
+  "grace_until",
+  "column_3",
+  "paused_on",
+  "delete_on",
+  "closed_on",
+  "lapse_sent",
   "installation_id",
   "licence_domain",
   "signing_secret",
@@ -61,7 +70,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Active\nSuspended",
+   "options": "Active\nSuspended\nClosed",
    "default": "Active",
    "in_list_view": 1,
    "description": "Suspended: the console can't create, open or remove websites. Existing websites aren't touched."
@@ -133,6 +142,59 @@
    "read_only": 1
   },
   {
+   "fieldname": "lapse_section",
+   "fieldtype": "Section Break",
+   "label": "Payment stopped (R107)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "hold",
+   "fieldtype": "Check",
+   "label": "Hold: don't pause or delete this account's websites",
+   "description": "For a customer you're still talking to. The clock starts again when you untick it."
+  },
+  {
+   "fieldname": "lapse_reason",
+   "fieldtype": "Data",
+   "label": "Why the licence isn't active",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grace_until",
+   "fieldtype": "Date",
+   "label": "Grace until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paused_on",
+   "fieldtype": "Date",
+   "label": "Websites paused on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delete_on",
+   "fieldtype": "Date",
+   "label": "Websites deleted on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lapse_sent",
+   "fieldtype": "Small Text",
+   "label": "Emails sent",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
    "fieldname": "installation_id",
    "fieldtype": "Data",
    "label": "Installation",
@@ -170,7 +232,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-30 22:03:42.569081",
+ "modified": "2027-01-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Account",

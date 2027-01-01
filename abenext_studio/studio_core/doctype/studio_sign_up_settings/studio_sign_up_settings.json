@@ -21,6 +21,8 @@
   "notify",
   "helper_section",
   "keep_spares",
+  "delete_unpaid",
+  "keep_days",
   "update_requested_on"
  ],
  "fields": [
@@ -113,6 +115,20 @@
    "description": "The server helper makes new ones when fewer are left. 0: five."
   },
   {
+   "fieldname": "delete_unpaid",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Pause, then delete, websites of accounts that stopped paying",
+   "description": "After the grace period the websites are paused for the days below, then deleted with their data. Removed websites are deleted after the same number of days. Hold on an account stops it (R107)."
+  },
+  {
+   "fieldname": "keep_days",
+   "fieldtype": "Int",
+   "default": "30",
+   "label": "Days a paused or removed website is kept",
+   "depends_on": "delete_unpaid"
+  },
+  {
    "fieldname": "update_requested_on",
    "fieldtype": "Datetime",
    "label": "Update asked for",
@@ -123,7 +139,7 @@
  "index_web_pages_for_search": 0,
  "istable": 0,
  "links": [],
- "modified": "2026-12-30 22:14:53.506181",
+ "modified": "2027-01-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Sign-up Settings",
