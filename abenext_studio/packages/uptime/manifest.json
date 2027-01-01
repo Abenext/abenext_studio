@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "uptime",
  "name": "Uptime",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A dark, technical website for IT companies: managed services around one core, support terms in a table, what to do when something breaks, and requests from companies.",
  "author": {
   "name": "Abenext",
@@ -20,7 +20,7 @@
   "b2b"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {
