@@ -40,6 +40,10 @@
   "analytics_id",
   "consent_text",
   "consent_page",
+  "engage_sb",
+  "engage_enabled",
+  "engage_host",
+  "engage_key",
   "system_sb",
   "publication_seq",
   "idempotency_key",
@@ -267,6 +271,35 @@
    "description": "The cookie banner links to it"
   },
   {
+   "fieldname": "engage_sb",
+   "fieldtype": "Section Break",
+   "label": "Chat and phone (Abenext Engage)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "engage_enabled",
+   "fieldtype": "Check",
+   "label": "Show Engage's chat and phone buttons",
+   "default": "0",
+   "description": "Takes effect with the next publication. Previews never load it."
+  },
+  {
+   "fieldname": "engage_host",
+   "fieldtype": "Data",
+   "label": "Engage site",
+   "read_only": 1,
+   "depends_on": "engage_host",
+   "description": "Taken from the line copied in Engage"
+  },
+  {
+   "fieldname": "engage_key",
+   "fieldtype": "Data",
+   "label": "Website key",
+   "read_only": 1,
+   "depends_on": "engage_key",
+   "description": "Public by design; Engage answers only on websites listed there"
+  },
+  {
    "fieldname": "system_sb",
    "fieldtype": "Section Break",
    "label": "System",
@@ -353,7 +386,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-23 20:30:00.000000",
+ "modified": "2027-01-01 17:00:00.000000",
  "modified_by": "Administrator",
  "module": "Studio Core",
  "name": "Studio Website",

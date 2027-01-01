@@ -20,10 +20,13 @@ const busy = ref("");
 const mail = reactive({ error: "", done: "" });
 const crm = reactive({ error: "", done: "" });
 const analytics = reactive({ open: false, done: "" });
+const engage = reactive({ error: "", done: "", line: "", on: false });
 
 function show(d) {
 	data.value = d;
 	recipients.value = d.email.own;
+	engage.on = d.engage.enabled;
+	engage.line = "";
 }
 async function load() {
 	loadError.value = "";
@@ -53,6 +56,12 @@ const test = () => run("test", mail, "send_test_email", {}, (r) => `Sent to ${r.
 const setCrm = (on) => run("crm", crm, "save_integrations", { changes: { crm: on } }, on ? "On. New enquiries are added to Leads." : "Off. Enquiries stay in Studio.");
 const catchUp = () => run("catchup", crm, "add_waiting_to_crm", {}, (r) => (r.added === 1 ? "1 enquiry was added." : `${r.added} enquiries were added.`));
 
+const saveEngage = () =>
+	run("engage", engage, "save_engage", { base_rev: data.value.engage.draft_rev, enabled: engage.on ? 1 : 0, line: engage.line.trim() }, () =>
+		data.value.engage.published ? "Saved. Publish your website to apply it." : "Saved. It appears when you publish your website."
+	);
+const engageChanged = computed(() => engage.on !== data.value.engage.enabled || Boolean(engage.line.trim()));
+
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const mailState = computed(() => {
 	const e = data.value.email;
@@ -72,6 +81,11 @@ const analyticsState = computed(() => {
 	if (a.provider === a.off) return a.live_provider && a.live_provider !== a.off ? { label: "Off after publishing", tone: "warning" } : { label: "Off", tone: "neutral" };
 	return a.live_provider === a.provider ? { label: "On", tone: "success" } : { label: "On after publishing", tone: "warning" };
 });
+const engageState = computed(() => {
+	const g = data.value.engage;
+	if (!g.enabled) return g.live ? { label: "Off after publishing", tone: "warning" } : { label: "Off", tone: "neutral" };
+	return g.live ? { label: "On", tone: "success" } : { label: "On after publishing", tone: "warning" };
+});
 </script>
 
 <template>
@@ -80,7 +94,7 @@ const analyticsState = computed(() => {
 			<div>
 				<p class="stu-eyebrow">Manage</p>
 				<h1>Integrations</h1>
-				<p class="sc-head__lead">Where your website's enquiries go, and how you measure visits. ERPNext is optional.</p>
+				<p class="sc-head__lead">Where your website's enquiries go, how you measure visits, and chat with visitors. ERPNext is optional.</p>
 			</div>
 		</header>
 		<p v-if="loadError" class="sc-problem" role="alert"><StudioIcon name="CircleAlert" :size="16" />{{ loadError }} <button type="button" class="sc-link" @click="load">Try again</button></p>
@@ -163,6 +177,32 @@ const analyticsState = computed(() => {
 					<div class="in-actions">
 						<StudioButton :disabled="Boolean(busy)" @click="analytics.open = true">{{ data.analytics.provider === data.analytics.off ? "Set up" : "Change" }}</StudioButton>
 						<span class="sc-small" role="status">{{ analytics.done }}</span>
+					</div>
+				</StudioCard>
+
+				<StudioCard>
+					<div class="in-head"><span class="in-icon"><StudioIcon name="MessageCircle" :size="20" /></span><StudioBadge :tone="engageState.tone" dot>{{ engageState.label }}</StudioBadge></div>
+					<h2 class="sc-h2">Chat and phone (Abenext Engage)</h2>
+					<p class="sc-text">Shows Engage's chat and phone buttons at the bottom right of every page. Visitors talk to your Engage assistant; conversations arrive in Engage.</p>
+					<StudioField
+						v-model="engage.line"
+						class="in-field"
+						type="textarea"
+						label="Line from Engage"
+						:placeholder="data.engage.configured ? `Saved: ${data.engage.host}, key …${data.engage.key_end}. Paste a new line to change it.` : '<script async src=&quot;https://…/assets/abenext_engage/chat.js&quot; data-key=&quot;…&quot;></script>'"
+						hint="In Engage: Messaging Channels, Website Live Chat, Copy Code. Paste the whole line."
+					/>
+					<StudioField v-model="engage.on" class="in-field" label="Show on my website" type="toggle" :disabled="Boolean(busy) || (!data.engage.configured && !engage.line.trim())" />
+					<ul class="in-facts">
+						<li><StudioIcon name="Info" :size="15" /><span>In Engage, add <b dir="ltr">{{ data.engage.domain }}</b> to the websites allowed to use the chat. Engage answers nowhere else.</span></li>
+						<li><StudioIcon name="Info" :size="15" />Changes apply when you publish again. Previews don't show the buttons.</li>
+						<li><StudioIcon name="Info" :size="15" />It sets no cookies. Mention in your privacy policy that visitors can chat with an AI assistant and that Google processes voice calls.</li>
+					</ul>
+					<p v-if="engage.error" class="sc-problem" role="alert"><StudioIcon name="CircleAlert" :size="16" />{{ engage.error }}</p>
+					<div class="in-actions">
+						<StudioButton variant="primary" :disabled="Boolean(busy) || !engageChanged" @click="saveEngage">{{ busy === "engage" ? "Saving…" : "Save" }}</StudioButton>
+						<RouterLink v-if="engage.done" to="/publish" class="sc-link">Publish</RouterLink>
+						<span class="sc-small" role="status">{{ engage.done }}</span>
 					</div>
 				</StudioCard>
 			</div>

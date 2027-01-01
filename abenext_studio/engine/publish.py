@@ -76,7 +76,7 @@ WEBSITE_KEYS = (
 	"name", "website_name", "language", "company_name", "tagline", "primary_domain", "contact_email", "contact_phone",
 	"whatsapp", "address", "home_page", "public_routing",
 	"analytics_provider", "analytics_domain", "analytics_host", "analytics_id",
-	"consent_text", "consent_page", "title_suffix", "organization_logo",
+	"consent_text", "consent_page", "engage_enabled", "engage_host", "engage_key", "title_suffix", "organization_logo",
 	"logo_on_dark", "favicon",
 	"robots_txt",
 )  # fmt: skip
@@ -597,10 +597,11 @@ def render_snapshot(snap: dict, seq: int, publication: str, tick=None) -> dict:
 	if ctx.problems:
 		raise PublishError("; ".join(p["message"] for p in ctx.problems[:5]))
 
-	from abenext_studio.engine import analytics
+	from abenext_studio.engine import analytics, engage
 
 	tracking = analytics.settings_of(website)
 	analytics_tags, analytics_hashes, analytics_sources = analytics.head_tags(tracking)
+	engage_tag, engage_sources = engage.head_tag(engage.settings_of(website))
 	policy = next((p for p, _body in rendered if p["name"] == tracking["consent_page"]), None)
 	consent = analytics.consent_html(tracking, policy, ctx.lang)
 
@@ -642,7 +643,7 @@ def render_snapshot(snap: dict, seq: int, publication: str, tick=None) -> dict:
 				lang=ctx.lang,
 				noindex=bool(page.get("noindex")),
 				canonical=canonical,
-				head_extra=font_tags + analytics_tags,
+				head_extra=font_tags + analytics_tags + engage_tag,
 				structured_data=structured,
 				icon_tags=icon_tags,
 				consent=consent,
@@ -674,7 +675,7 @@ def render_snapshot(snap: dict, seq: int, publication: str, tick=None) -> dict:
 			js_url=js_url,
 			lang=ctx.lang,
 			noindex=True,
-			head_extra=font_tags + analytics_tags,
+			head_extra=font_tags + analytics_tags + engage_tag,
 			icon_tags=icon_tags,
 			consent=consent,
 		).encode()
@@ -702,9 +703,10 @@ def render_snapshot(snap: dict, seq: int, publication: str, tick=None) -> dict:
 			"bundle": {"css": css_url, "js": js_url},
 			"assets": sorted(ctx.assets.records.values(), key=lambda a: a["url"]),
 			"csp_script_hashes": [head_script_hash(), *analytics_hashes],
-			"csp_sources": analytics_sources,
+			"csp_sources": engage.merge(analytics_sources, engage_sources),
 			"analytics": tracking["provider"] if analytics_sources else analytics.NONE,
 			"analytics_consent": bool(consent[0]),
+			"engage": bool(engage_tag),
 			"language": ctx.lang.name,
 			"erp": snap.get("erp"),
 			"captured_revs": snap["captured_revs"],

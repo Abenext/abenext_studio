@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (Abenext Engage)
+- Integrations: a card "Chat and phone (Abenext Engage)". Paste the line from Engage, switch it on, publish: Engage's chat and phone buttons appear on every page. Only the exact line from Engage is accepted (R108).
+
 ### Changed
 - Publishing no longer stops at example content from a template; each example item is listed as a warning (R106).
 - The account console has a new design: plan at a glance, websites as cards, a clearer new-website form, and a welcome page for visitors.
