@@ -6,8 +6,9 @@ from frappe.utils import add_days, now_datetime
 from frappe.utils.scheduler import is_scheduler_inactive
 
 from abenext_studio.api._util import get_website_name, only_keys, parse
-from abenext_studio.engine import analytics, enquiries
+from abenext_studio.engine import analytics, engage, enquiries
 from abenext_studio.engine.registry import get_registry
+from abenext_studio.engine.revisions import cas_save
 from abenext_studio.licensing.licence import licensed
 from abenext_studio.permissions import require_capability
 
@@ -24,6 +25,7 @@ def get_integrations() -> dict:
 		"email": _email(website),
 		"crm": _crm(),
 		"analytics": _analytics(website),
+		"engage": _engage(website),
 	}
 
 
@@ -118,6 +120,50 @@ def _analytics(website) -> dict:
 		else None
 	)
 	return {**_analytics_state(website.name, live), "published": bool(live), "off": analytics.NONE}
+
+
+def _engage(website) -> dict:
+	"""Chat and phone from Abenext Engage (R108): the draft setting and what the live publication sends."""
+	live = None
+	if website.live_publication:
+		from abenext_studio.engine.publish import read_manifest
+
+		try:
+			live = bool(read_manifest(frappe.get_doc("Studio Publication", website.live_publication)).get("engage"))
+		except Exception:
+			live = None
+	return {
+		**engage.describe(engage.settings_of(website)),
+		"live": live,
+		"published": bool(website.live_publication),
+		"domain": website.primary_domain or frappe.local.site,
+		"draft_rev": website.draft_rev,
+	}
+
+
+@frappe.whitelist(methods=["POST"])
+@licensed
+def save_engage(base_rev: int | None = None, enabled: bool = False, line: str | None = None) -> dict:
+	"""Switch Engage's buttons on or off, and take the host and key from the line copied in Engage.
+	Only those two values are kept; the pasted line itself is never stored. Takes effect with the next publication."""
+	require_capability("manage_integrations")
+	enabled = bool(frappe.utils.cint(enabled))
+	found = None
+	if (line or "").strip():
+		found = engage.parse(line)
+		if not found:
+			frappe.throw(engage.problem(), title=_("Chat and phone"))
+	website = frappe.get_doc("Studio Website", get_website_name())
+	if enabled and not found and not engage.valid(engage.settings_of(website)):
+		frappe.throw(_("Paste the line from Abenext Engage first."), title=_("Chat and phone"))
+
+	def apply(doc):
+		doc.engage_enabled = 1 if enabled else 0
+		if found:
+			doc.engage_host, doc.engage_key = found
+
+	cas_save("Studio Website", website.name, base_rev, apply)
+	return get_integrations()
 
 
 @frappe.whitelist(methods=["POST"])
