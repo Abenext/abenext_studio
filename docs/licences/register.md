@@ -16,6 +16,7 @@ before adding the dependency.
 | Jinja2, MarkupSafe | Frappe dependencies | BSD-3-Clause | Sandboxed component templates | Already required by Frappe |
 | Placeholder images | — | Abenext proprietary (own work) | `public/images/placeholders/` | Neutral SVGs drawn for component defaults |
 | Juniper Bakery illustrations | — | Abenext proprietary (own work) | `public/images/samples/juniper/` | Original SVGs for the fictional sample website; no stock imagery |
+| Pictures in the templates Verdict, Dentara, Ledger, Nocturne and Crumb | — | Abenext proprietary (own work) | `packages/<id>/media/` | 25 original drawings made by `scripts/template_pictures/batch_1.py`; no stock photos, no pictures from ChatGPT. `preview.webp` is a screenshot of our own template |
 | Component thumbnails | — | Abenext proprietary (own work) | `components/*/preview.webp` | Screenshots of our own components, made by `e2e/make_component_previews.py` |
 | Inter | variable | SIL OFL 1.1 | `public/fonts/inter.woff2` | Licence file included |
 | Manrope | variable | SIL OFL 1.1 | `public/fonts/manrope.woff2` | Licence file included |

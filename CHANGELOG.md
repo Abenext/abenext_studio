@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (industry templates, batch 1 of 10)
+- Five templates as concepts: Verdict (law firms), Dentara (dental clinics), Ledger (accountants), Nocturne (restaurants) and Crumb (cafés and bakeries), with 25 original pictures (R110).
+
 ### Added (one login)
 - Customers open the Studio console straight from their Abenext account, with no second password, sign-up form or activation code. The account is made from the purchase the first time (R109).
 

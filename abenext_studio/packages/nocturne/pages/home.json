@@ -1,0 +1,162 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample restaurant website with a seasonal menu and table requests.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "centered",
+   "props": {
+    "brand_text": "Maison Velmora",
+    "cta": {
+     "label": "Request a table",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Seasonal dining",
+    "heading": "An evening,",
+    "accent": "beautifully considered.",
+    "lead": "A short menu, a quiet room and a table that's yours for the night.",
+    "primary_cta": {
+     "label": "Request a table",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the menu",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    },
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:evening-table.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "tilt": false,
+    "surface": "default"
+   }
+  },
+  {
+   "key": "words",
+   "component": "content.ticker",
+   "variant": "outline",
+   "props": {
+    "words": [
+     "Open fire",
+     "Slow evenings",
+     "Seasonal menu",
+     "Candlelight",
+     "Good company"
+    ],
+    "icon": "flame"
+   }
+  },
+  {
+   "key": "dishes",
+   "component": "collection.products",
+   "variant": "feature",
+   "anchor": "dishes",
+   "props": {
+    "eyebrow": "From the menu",
+    "heading": "Tonight, perhaps",
+    "lead": "Six plates from the current menu. It changes when the market does.",
+    "collection": "studio.product",
+    "limit": 6,
+    "show_filter": false,
+    "more": {
+     "label": "The whole menu",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    }
+   }
+  },
+  {
+   "key": "evening",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "props": {
+    "eyebrow": "The evening",
+    "heading": "Nothing is in a hurry here",
+    "rows": [
+     {
+      "image": {
+       "asset": "media:dining-room.webp"
+      },
+      "title": "Your table, all night",
+      "text": "We seat each table once. Arrive, settle in and leave when the candle does."
+     },
+     {
+      "image": {
+       "asset": "media:kitchen.webp"
+      },
+      "title": "Cooked over fire",
+      "text": "One grill, one oven and a few people who know both very well."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "Keep the evening free.",
+    "text": "Tell us the date and how many you are. We'll reply to confirm your table.",
+    "primary_cta": {
+     "label": "Request a table",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See the menu",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    }
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Maison Velmora serves a short menu that changes with the season. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
