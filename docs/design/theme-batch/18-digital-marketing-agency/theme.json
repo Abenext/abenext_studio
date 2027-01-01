@@ -1,11 +1,11 @@
 {
   "id": "digital-marketing-agency",
   "name": "Signal",
-  "summary": "A marketing website for marketing studio businesses to present their offerings and collect enquiries.",
+  "summary": "A marketing website for marketing studio businesses.",
   "categories": [
     "marketing"
   ],
-  "motion_level": "subtle",
+  "motion_level": "rich",
   "theme": {
     "colors": {
       "brand": "#A52A64",
@@ -14,33 +14,33 @@
       "action-hover": "#912558",
       "action-active": "#81214E",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDCDF",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626467",
-      "ink-subtle": "#626467",
+      "action-disabled": "#DED5CC",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#565753",
+      "ink-subtle": "#565753",
       "ink-inverse": "#FFFFFF",
       "link": "#A52A64",
       "link-hover": "#912558",
-      "surface": "#FCF8FA",
-      "surface-alt": "#FAF4F7",
-      "surface-tint": "#F3E3EB",
-      "surface-dark": "#231A23",
-      "surface-dark-elevated": "#392B37",
-      "border": "#D9D6D8",
-      "border-strong": "#AFAEB1",
-      "border-interactive": "#6F6F73",
-      "border-dark": "#777777",
+      "surface": "#FFF4EA",
+      "surface-alt": "#FDEDE6",
+      "surface-tint": "#FBE6E3",
+      "surface-dark": "#2A252A",
+      "surface-dark-elevated": "#3F3B3F",
+      "border": "#D7CFC6",
+      "border-strong": "#AAA59E",
+      "border-interactive": "#6F6B67",
+      "border-dark": "#757175",
       "focus-ring": "#A52A64",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 4,
-        "md": 8,
-        "lg": 12,
-        "xl": 16,
-        "2xl": 20
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.blueprint",
-          "variant": "plain",
+          "component": "hero.collage",
+          "variant": "below",
           "content": {
             "eyebrow": "MARKETING STUDIO",
             "heading": "Make your message matter.",
@@ -108,15 +108,25 @@
               "Explore services"
             ],
             "picture": "A creative campaign planning board",
-            "alt": "A creative campaign planning board"
+            "alt": "A creative campaign planning board",
+            "items": [
+              {
+                "picture": "A detail illustrating strategy",
+                "alt": "A detail illustrating strategy"
+              },
+              {
+                "picture": "A detail illustrating content",
+                "alt": "A detail illustrating content"
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Creative and digital marketing for meaningful communication. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore services on your terms.",
+            "lead": "Define audiences and objectives. Plan useful creative assets. Explore channels and measurement."
           }
         },
         {
@@ -127,25 +137,25 @@
             "items": [
               {
                 "title": "Strategy",
-                "text": "Discuss strategy options and find out what suits your requirements."
+                "text": "Define audiences and objectives."
               },
               {
                 "title": "Content",
-                "text": "Discuss content options and find out what suits your requirements."
+                "text": "Plan useful creative assets."
               },
               {
                 "title": "Campaigns",
-                "text": "Discuss campaigns options and find out what suits your requirements."
+                "text": "Explore channels and measurement."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your marketing studio requirements.",
+            "heading": "Start a conversation.",
+            "lead": "Contact Sample Marketing Studio to discuss your requirements.",
             "buttons": [
               "Start a conversation"
             ]
@@ -156,7 +166,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Marketing Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Creative and digital marketing for meaningful communication.",
             "menu": [
               "Services",
               "Work",
@@ -170,7 +180,7 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Marketing Studio.",
+      "seo_description": "Creative and digital marketing for meaningful communication.",
       "sections": [
         {
           "component": "site.header",
@@ -201,25 +211,25 @@
             "items": [
               {
                 "title": "Strategy",
-                "text": "Discuss strategy options and find out what suits your requirements."
+                "text": "Define audiences and objectives."
               },
               {
                 "title": "Content",
-                "text": "Discuss content options and find out what suits your requirements."
+                "text": "Plan useful creative assets."
               },
               {
                 "title": "Campaigns",
-                "text": "Discuss campaigns options and find out what suits your requirements."
+                "text": "Explore channels and measurement."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your marketing studio requirements.",
+            "heading": "Start a conversation.",
+            "lead": "Contact Sample Marketing Studio to discuss your requirements.",
             "buttons": [
               "Start a conversation"
             ]
@@ -230,7 +240,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Marketing Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Creative and digital marketing for meaningful communication.",
             "menu": [
               "Services",
               "Work",
@@ -244,7 +254,7 @@
       "key": "work",
       "title": "Work",
       "route": "/work",
-      "seo_description": "Learn more about Sample Marketing Studio.",
+      "seo_description": "Define audiences and objectives. Plan useful creative assets. Explore channels and measurement.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +274,15 @@
           "variant": "plain",
           "content": {
             "heading": "Work",
-            "lead": "Discover the approach at Sample Marketing Studio."
+            "lead": "Creative and digital marketing for meaningful communication."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Creative and digital marketing for meaningful communication. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore services on your terms.",
+            "lead": "Define audiences and objectives. Plan useful creative assets. Explore channels and measurement."
           }
         },
         {
@@ -287,7 +297,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +311,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Marketing Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Creative and digital marketing for meaningful communication.",
             "menu": [
               "Services",
               "Work",
@@ -340,7 +350,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -358,7 +368,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Marketing Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Creative and digital marketing for meaningful communication.",
             "menu": [
               "Services",
               "Work",

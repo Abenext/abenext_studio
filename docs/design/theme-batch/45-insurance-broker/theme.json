@@ -1,11 +1,11 @@
 {
   "id": "insurance-broker",
   "name": "Coverline",
-  "summary": "A finance website for insurance advisory businesses to present their offerings and collect enquiries.",
+  "summary": "A finance website for insurance advisory businesses.",
   "categories": [
     "finance"
   ],
-  "motion_level": "rich",
+  "motion_level": "subtle",
   "theme": {
     "colors": {
       "brand": "#254D78",
@@ -14,33 +14,33 @@
       "action-hover": "#21446A",
       "action-active": "#1D3C5E",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DBDDDF",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D4D8DB",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535857",
+      "ink-subtle": "#535857",
       "ink-inverse": "#FFFFFF",
       "link": "#254D78",
       "link-hover": "#21446A",
-      "surface": "#F7F9FA",
-      "surface-alt": "#F3F6F7",
-      "surface-tint": "#E2E8ED",
-      "surface-dark": "#161D25",
-      "surface-dark-elevated": "#282F39",
-      "border": "#D5D7D8",
-      "border-strong": "#ACAEB1",
-      "border-interactive": "#6E7073",
-      "border-dark": "#777777",
+      "surface": "#F4F8FC",
+      "surface-alt": "#EFF5FA",
+      "surface-tint": "#EAF2F7",
+      "surface-dark": "#1D282C",
+      "surface-dark-elevated": "#343E41",
+      "border": "#CED2D5",
+      "border-strong": "#A3A8AA",
+      "border-interactive": "#6A6D6F",
+      "border-dark": "#6C7376",
       "focus-ring": "#254D78",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 6,
-        "md": 12,
-        "lg": 24,
-        "xl": 48,
-        "2xl": 96
+        "sm": 2,
+        "md": 4,
+        "lg": 8,
+        "xl": 12,
+        "2xl": 16
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.product-stage",
-          "variant": "stage-below",
+          "component": "hero.blueprint",
+          "variant": "framed",
           "content": {
             "eyebrow": "INSURANCE ADVISORY",
             "heading": "Understand your coverage options.",
@@ -107,51 +107,62 @@
               "Request a consultation",
               "Explore coverage"
             ],
-            "picture": "Insurance documents on an organised desk",
-            "alt": "Insurance documents on an organised desk"
+            "picture": "Insurance documents on a desk",
+            "alt": "Insurance documents on a desk"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Personal cover"
+              },
+              {
+                "title": "Business cover"
+              },
+              {
+                "title": "Policy review"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards.list",
+          "variant": "rows",
+          "content": {
+            "heading": "Coverage",
+            "items": [
+              {
+                "title": "Personal cover",
+                "text": "Explore coverage categories."
+              },
+              {
+                "title": "Business cover",
+                "text": "Discuss relevant business risks."
+              },
+              {
+                "title": "Policy review",
+                "text": "Review existing coverage requirements."
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore coverage with us.",
-            "lead": "Discuss insurance for personal and business needs. Tell us what you are looking for so we can discuss suitable options."
-          }
-        },
-        {
-          "component": "collection.cards",
-          "variant": "photo",
-          "content": {
-            "heading": "Coverage",
-            "items": [
-              {
-                "title": "Personal cover",
-                "text": "Discuss personal cover options and find out what suits your requirements.",
-                "picture": "Sample visual of personal cover",
-                "alt": "Sample visual of personal cover"
-              },
-              {
-                "title": "Business cover",
-                "text": "Discuss business cover options and find out what suits your requirements.",
-                "picture": "Sample visual of business cover",
-                "alt": "Sample visual of business cover"
-              },
-              {
-                "title": "Policy review",
-                "text": "Discuss policy review options and find out what suits your requirements.",
-                "picture": "Sample visual of policy review",
-                "alt": "Sample visual of policy review"
-              }
-            ]
+            "heading": "A considered approach to coverage.",
+            "lead": "Explore coverage categories. Discuss relevant business risks. Review existing coverage requirements."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your insurance advisory requirements.",
+            "heading": "Request a consultation.",
+            "lead": "Contact Sample Insurance Advisory to discuss your requirements.",
             "buttons": [
               "Request a consultation"
             ]
@@ -159,10 +170,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Insurance Advisory",
-            "text": "Explore coverage and contact our team.",
+            "text": "Discuss insurance for personal and business needs.",
             "menu": [
               "Coverage",
               "Guide",
@@ -176,7 +187,7 @@
       "key": "coverage",
       "title": "Coverage",
       "route": "/coverage",
-      "seo_description": "Explore coverage at Sample Insurance Advisory.",
+      "seo_description": "Discuss insurance for personal and business needs.",
       "sections": [
         {
           "component": "site.header",
@@ -207,15 +218,15 @@
             "items": [
               {
                 "title": "Personal cover",
-                "text": "Discuss personal cover options and find out what suits your requirements."
+                "text": "Explore coverage categories."
               },
               {
                 "title": "Business cover",
-                "text": "Discuss business cover options and find out what suits your requirements."
+                "text": "Discuss relevant business risks."
               },
               {
                 "title": "Policy review",
-                "text": "Discuss policy review options and find out what suits your requirements."
+                "text": "Review existing coverage requirements."
               }
             ]
           }
@@ -224,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your insurance advisory requirements.",
+            "heading": "Request a consultation.",
+            "lead": "Contact Sample Insurance Advisory to discuss your requirements.",
             "buttons": [
               "Request a consultation"
             ]
@@ -233,10 +244,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Insurance Advisory",
-            "text": "Explore coverage and contact our team.",
+            "text": "Discuss insurance for personal and business needs.",
             "menu": [
               "Coverage",
               "Guide",
@@ -250,7 +261,7 @@
       "key": "guide",
       "title": "Guide",
       "route": "/guide",
-      "seo_description": "Learn more about Sample Insurance Advisory.",
+      "seo_description": "Explore coverage categories. Discuss relevant business risks. Review existing coverage requirements.",
       "sections": [
         {
           "component": "site.header",
@@ -270,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Guide",
-            "lead": "Discover the approach at Sample Insurance Advisory."
+            "lead": "Discuss insurance for personal and business needs."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore coverage with us.",
-            "lead": "Discuss insurance for personal and business needs. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to coverage.",
+            "lead": "Explore coverage categories. Discuss relevant business risks. Review existing coverage requirements."
           }
         },
         {
@@ -293,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -304,10 +315,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Insurance Advisory",
-            "text": "Explore coverage and contact our team.",
+            "text": "Discuss insurance for personal and business needs.",
             "menu": [
               "Coverage",
               "Guide",
@@ -361,10 +372,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Insurance Advisory",
-            "text": "Explore coverage and contact our team.",
+            "text": "Discuss insurance for personal and business needs.",
             "menu": [
               "Coverage",
               "Guide",

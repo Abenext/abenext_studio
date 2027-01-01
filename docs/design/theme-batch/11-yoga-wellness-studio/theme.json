@@ -1,7 +1,7 @@
 {
   "id": "yoga-wellness-studio",
   "name": "Still",
-  "summary": "A wellness website for yoga studio businesses to present their offerings and collect enquiries.",
+  "summary": "A wellness website for yoga studio businesses.",
   "categories": [
     "wellness"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#495F40",
       "action-active": "#415439",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DDDEDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D6D6CB",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535753",
+      "ink-subtle": "#535753",
       "ink-inverse": "#FFFFFF",
       "link": "#536C49",
       "link-hover": "#495F40",
-      "surface": "#F9FAF9",
-      "surface-alt": "#F6F7F5",
-      "surface-tint": "#E8ECE7",
-      "surface-dark": "#1A2021",
-      "surface-dark-elevated": "#2E3333",
-      "border": "#D6D8D8",
-      "border-strong": "#ADAFB0",
-      "border-interactive": "#6F7072",
-      "border-dark": "#777777",
+      "surface": "#F6F5E9",
+      "surface-alt": "#F2F2E4",
+      "surface-tint": "#EEEFE0",
+      "surface-dark": "#222B28",
+      "surface-dark-elevated": "#38403E",
+      "border": "#CFD0C5",
+      "border-strong": "#A5A69E",
+      "border-interactive": "#6B6C67",
+      "border-dark": "#6F7573",
       "focus-ring": "#536C49",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "sm": 5,
+        "md": 9,
+        "lg": 18,
+        "xl": 27,
+        "2xl": 36
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Yoga Studio",
             "menu": [
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.split",
-          "variant": "image-right",
+          "variant": "centered",
           "content": {
             "eyebrow": "YOGA STUDIO",
             "heading": "Make space for yourself.",
@@ -112,40 +112,40 @@
           }
         },
         {
+          "component": "content.rich-text",
+          "variant": "narrow",
+          "content": {
+            "heading": "A considered approach to classes.",
+            "lead": "Explore guided yoga movements. Practise attentive breathing. Find a comfortable pace."
+          }
+        },
+        {
           "component": "features.grid",
-          "variant": "minimal",
+          "variant": "cards",
           "content": {
             "heading": "Classes",
             "items": [
               {
                 "title": "Yoga",
-                "text": "Discuss yoga options and find out what suits your requirements."
+                "text": "Explore guided yoga movements."
               },
               {
                 "title": "Breathwork",
-                "text": "Discuss breathwork options and find out what suits your requirements."
+                "text": "Practise attentive breathing."
               },
               {
                 "title": "Gentle sessions",
-                "text": "Discuss gentle sessions options and find out what suits your requirements."
+                "text": "Find a comfortable pace."
               }
             ]
           }
         },
         {
-          "component": "content.rich-text",
-          "variant": "side-heading",
-          "content": {
-            "heading": "Explore classes with us.",
-            "lead": "Find mindful movement and calmer moments in your routine. Tell us what you are looking for so we can discuss suitable options."
-          }
-        },
-        {
           "component": "cta.band",
-          "variant": "split",
+          "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your yoga studio requirements.",
+            "heading": "Enquire about a class.",
+            "lead": "Contact Sample Yoga Studio to discuss your requirements.",
             "buttons": [
               "Enquire about a class"
             ]
@@ -153,10 +153,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Yoga Studio",
-            "text": "Explore classes and contact our team.",
+            "text": "Find mindful movement and calmer moments in your routine.",
             "menu": [
               "Classes",
               "Our Approach",
@@ -170,11 +170,11 @@
       "key": "classes",
       "title": "Classes",
       "route": "/classes",
-      "seo_description": "Explore classes at Sample Yoga Studio.",
+      "seo_description": "Find mindful movement and calmer moments in your routine.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Yoga Studio",
             "menu": [
@@ -201,25 +201,25 @@
             "items": [
               {
                 "title": "Yoga",
-                "text": "Discuss yoga options and find out what suits your requirements."
+                "text": "Explore guided yoga movements."
               },
               {
                 "title": "Breathwork",
-                "text": "Discuss breathwork options and find out what suits your requirements."
+                "text": "Practise attentive breathing."
               },
               {
                 "title": "Gentle sessions",
-                "text": "Discuss gentle sessions options and find out what suits your requirements."
+                "text": "Find a comfortable pace."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "split",
+          "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your yoga studio requirements.",
+            "heading": "Enquire about a class.",
+            "lead": "Contact Sample Yoga Studio to discuss your requirements.",
             "buttons": [
               "Enquire about a class"
             ]
@@ -227,10 +227,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Yoga Studio",
-            "text": "Explore classes and contact our team.",
+            "text": "Find mindful movement and calmer moments in your routine.",
             "menu": [
               "Classes",
               "Our Approach",
@@ -244,11 +244,11 @@
       "key": "our-approach",
       "title": "Our Approach",
       "route": "/our-approach",
-      "seo_description": "Learn more about Sample Yoga Studio.",
+      "seo_description": "Explore guided yoga movements. Practise attentive breathing. Find a comfortable pace.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Yoga Studio",
             "menu": [
@@ -264,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Our Approach",
-            "lead": "Discover the approach at Sample Yoga Studio."
+            "lead": "Find mindful movement and calmer moments in your routine."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "side-heading",
+          "variant": "narrow",
           "content": {
-            "heading": "Explore classes with us.",
-            "lead": "Find mindful movement and calmer moments in your routine. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to classes.",
+            "lead": "Explore guided yoga movements. Practise attentive breathing. Find a comfortable pace."
           }
         },
         {
@@ -287,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -298,10 +298,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Yoga Studio",
-            "text": "Explore classes and contact our team.",
+            "text": "Find mindful movement and calmer moments in your routine.",
             "menu": [
               "Classes",
               "Our Approach",
@@ -319,7 +319,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Yoga Studio",
             "menu": [
@@ -340,7 +340,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -355,10 +355,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Yoga Studio",
-            "text": "Explore classes and contact our team.",
+            "text": "Find mindful movement and calmer moments in your routine.",
             "menu": [
               "Classes",
               "Our Approach",

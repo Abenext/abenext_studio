@@ -1,11 +1,11 @@
 {
   "id": "organic-farm",
   "name": "Fieldnote",
-  "summary": "A food website for farm produce businesses to present their offerings and collect enquiries.",
+  "summary": "A food website for farm produce businesses.",
   "categories": [
     "food"
   ],
-  "motion_level": "rich",
+  "motion_level": "subtle",
   "theme": {
     "colors": {
       "brand": "#55703C",
@@ -14,33 +14,33 @@
       "action-hover": "#4B6335",
       "action-active": "#42572F",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DDDEDD",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616466",
-      "ink-subtle": "#616466",
+      "action-disabled": "#D6D5C9",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535752",
+      "ink-subtle": "#535752",
       "ink-inverse": "#FFFFFF",
       "link": "#55703C",
       "link-hover": "#4B6335",
-      "surface": "#F9FAF8",
-      "surface-alt": "#F6F7F4",
-      "surface-tint": "#E9ECE5",
-      "surface-dark": "#1B211F",
-      "surface-dark-elevated": "#2F3432",
-      "border": "#D6D8D7",
-      "border-strong": "#ADAFAF",
-      "border-interactive": "#6F7072",
-      "border-dark": "#777777",
+      "surface": "#F6F4E6",
+      "surface-alt": "#F2F1E0",
+      "surface-tint": "#EEEEDA",
+      "surface-dark": "#222C26",
+      "surface-dark-elevated": "#38413C",
+      "border": "#CFCFC3",
+      "border-strong": "#A5A59C",
+      "border-interactive": "#6B6B65",
+      "border-dark": "#6F7672",
       "focus-ring": "#55703C",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 6,
-        "md": 12,
-        "lg": 24,
-        "xl": 48,
-        "2xl": 96
+        "sm": 2,
+        "md": 4,
+        "lg": 8,
+        "xl": 12,
+        "2xl": 16
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.product-stage",
-          "variant": "stage-right",
+          "component": "hero.split",
+          "variant": "image-left",
           "content": {
             "eyebrow": "FARM PRODUCE",
             "heading": "Closer to the land.",
@@ -129,40 +129,46 @@
           }
         },
         {
-          "component": "features.service-grid",
-          "variant": "highlight-top",
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
             "heading": "Produce",
             "items": [
               {
                 "title": "Vegetables",
-                "text": "Discuss vegetables options and find out what suits your requirements."
+                "text": "Discover seasonal crops.",
+                "picture": "A sample visual illustrating vegetables",
+                "alt": "A sample visual illustrating vegetables"
               },
               {
                 "title": "Fruit",
-                "text": "Discuss fruit options and find out what suits your requirements."
+                "text": "Explore available varieties.",
+                "picture": "A sample visual illustrating fruit",
+                "alt": "A sample visual illustrating fruit"
               },
               {
                 "title": "Farm boxes",
-                "text": "Discuss farm boxes options and find out what suits your requirements."
+                "text": "Discuss a mixed produce order.",
+                "picture": "A sample visual illustrating farm boxes",
+                "alt": "A sample visual illustrating farm boxes"
               }
             ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore produce with us.",
-            "lead": "Explore seasonal produce and farm orders. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore produce on your terms.",
+            "lead": "Discover seasonal crops. Explore available varieties. Discuss a mixed produce order."
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your farm produce requirements.",
+            "heading": "Enquire about produce.",
+            "lead": "Contact Sample Farm Produce to discuss your requirements.",
             "buttons": [
               "Enquire about produce"
             ]
@@ -173,7 +179,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Farm Produce",
-            "text": "Explore produce and contact our team.",
+            "text": "Explore seasonal produce and farm orders.",
             "menu": [
               "Produce",
               "Our Farm",
@@ -187,7 +193,7 @@
       "key": "produce",
       "title": "Produce",
       "route": "/produce",
-      "seo_description": "Explore produce at Sample Farm Produce.",
+      "seo_description": "Explore seasonal produce and farm orders.",
       "sections": [
         {
           "component": "site.header",
@@ -218,25 +224,25 @@
             "items": [
               {
                 "title": "Vegetables",
-                "text": "Discuss vegetables options and find out what suits your requirements."
+                "text": "Discover seasonal crops."
               },
               {
                 "title": "Fruit",
-                "text": "Discuss fruit options and find out what suits your requirements."
+                "text": "Explore available varieties."
               },
               {
                 "title": "Farm boxes",
-                "text": "Discuss farm boxes options and find out what suits your requirements."
+                "text": "Discuss a mixed produce order."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your farm produce requirements.",
+            "heading": "Enquire about produce.",
+            "lead": "Contact Sample Farm Produce to discuss your requirements.",
             "buttons": [
               "Enquire about produce"
             ]
@@ -247,7 +253,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Farm Produce",
-            "text": "Explore produce and contact our team.",
+            "text": "Explore seasonal produce and farm orders.",
             "menu": [
               "Produce",
               "Our Farm",
@@ -261,7 +267,7 @@
       "key": "our-farm",
       "title": "Our Farm",
       "route": "/our-farm",
-      "seo_description": "Learn more about Sample Farm Produce.",
+      "seo_description": "Discover seasonal crops. Explore available varieties. Discuss a mixed produce order.",
       "sections": [
         {
           "component": "site.header",
@@ -281,15 +287,15 @@
           "variant": "plain",
           "content": {
             "heading": "Our Farm",
-            "lead": "Discover the approach at Sample Farm Produce."
+            "lead": "Explore seasonal produce and farm orders."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore produce with us.",
-            "lead": "Explore seasonal produce and farm orders. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore produce on your terms.",
+            "lead": "Discover seasonal crops. Explore available varieties. Discuss a mixed produce order."
           }
         },
         {
@@ -304,7 +310,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -318,7 +324,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Farm Produce",
-            "text": "Explore produce and contact our team.",
+            "text": "Explore seasonal produce and farm orders.",
             "menu": [
               "Produce",
               "Our Farm",
@@ -357,7 +363,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -375,7 +381,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Farm Produce",
-            "text": "Explore produce and contact our team.",
+            "text": "Explore seasonal produce and farm orders.",
             "menu": [
               "Produce",
               "Our Farm",

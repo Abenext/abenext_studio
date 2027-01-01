@@ -1,11 +1,11 @@
 {
   "id": "real-estate-agency",
   "name": "Haven",
-  "summary": "A real-estate website for property agency businesses to present their offerings and collect enquiries.",
+  "summary": "A real-estate website for property agency businesses.",
   "categories": [
     "real-estate"
   ],
-  "motion_level": "subtle",
+  "motion_level": "rich",
   "theme": {
     "colors": {
       "brand": "#31584E",
@@ -14,33 +14,33 @@
       "action-hover": "#2B4D45",
       "action-active": "#26453D",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DCDDDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D4D4D0",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535654",
+      "ink-subtle": "#535654",
       "ink-inverse": "#FFFFFF",
       "link": "#31584E",
       "link-hover": "#2B4D45",
-      "surface": "#F8F9F9",
-      "surface-alt": "#F4F6F6",
-      "surface-tint": "#E4E9E8",
-      "surface-dark": "#171E21",
-      "surface-dark-elevated": "#2A3134",
-      "border": "#D5D7D8",
-      "border-strong": "#ACAEB0",
-      "border-interactive": "#6E7072",
-      "border-dark": "#777777",
+      "surface": "#F4F3EE",
+      "surface-alt": "#EFEFE8",
+      "surface-tint": "#E9EBE2",
+      "surface-dark": "#1E2928",
+      "surface-dark-elevated": "#353E3E",
+      "border": "#CECEC9",
+      "border-strong": "#A3A5A1",
+      "border-interactive": "#6A6B69",
+      "border-dark": "#6D7473",
       "focus-ring": "#31584E",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "sm": 2,
+        "md": 4,
+        "lg": 8,
+        "xl": 12,
+        "2xl": 16
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -81,7 +81,7 @@
       "key": "home",
       "title": "Home",
       "route": "/",
-      "seo_description": "Explore spaces that suit the way you want to live and work.",
+      "seo_description": "Explore spaces that suit how you want to live and work.",
       "sections": [
         {
           "component": "site.header",
@@ -101,51 +101,67 @@
           "variant": "side",
           "content": {
             "eyebrow": "PROPERTY AGENCY",
-            "heading": "Find your next address.",
-            "lead": "Explore spaces that suit the way you want to live and work.",
+            "heading": "A place that feels like yours.",
+            "lead": "Explore spaces that suit how you want to live and work.",
             "buttons": [
               "Discuss a property",
               "Explore properties"
             ],
             "picture": "A contemporary home with a garden",
-            "alt": "A contemporary home with a garden"
+            "alt": "A contemporary home with a garden",
+            "items": [
+              {
+                "picture": "A detail illustrating residential",
+                "alt": "A detail illustrating residential"
+              },
+              {
+                "picture": "A detail illustrating commercial",
+                "alt": "A detail illustrating commercial"
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore properties with us.",
-            "lead": "Explore spaces that suit the way you want to live and work. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore properties on your terms.",
+            "lead": "Explore houses and apartments. Find premises for work or retail. Discuss your search requirements."
           }
         },
         {
-          "component": "cards.list",
-          "variant": "rows",
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
             "heading": "Properties",
             "items": [
               {
-                "title": "Residential properties",
-                "text": "Discuss residential properties options and find out what suits your requirements."
+                "title": "Residential",
+                "text": "Explore houses and apartments.",
+                "picture": "A sample visual illustrating residential",
+                "alt": "A sample visual illustrating residential"
               },
               {
-                "title": "Commercial properties",
-                "text": "Discuss commercial properties options and find out what suits your requirements."
+                "title": "Commercial",
+                "text": "Find premises for work or retail.",
+                "picture": "A sample visual illustrating commercial",
+                "alt": "A sample visual illustrating commercial"
               },
               {
                 "title": "Property advice",
-                "text": "Discuss property advice options and find out what suits your requirements."
+                "text": "Discuss your search requirements.",
+                "picture": "A sample visual illustrating property advice",
+                "alt": "A sample visual illustrating property advice"
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your property agency requirements.",
+            "heading": "Discuss a property.",
+            "lead": "Contact Sample Property Agency to discuss your requirements.",
             "buttons": [
               "Discuss a property"
             ]
@@ -156,7 +172,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Property Agency",
-            "text": "Explore properties and contact our team.",
+            "text": "Explore spaces that suit how you want to live and work.",
             "menu": [
               "Properties",
               "Buying Guide",
@@ -170,7 +186,7 @@
       "key": "properties",
       "title": "Properties",
       "route": "/properties",
-      "seo_description": "Explore properties at Sample Property Agency.",
+      "seo_description": "Explore spaces that suit how you want to live and work.",
       "sections": [
         {
           "component": "site.header",
@@ -190,7 +206,7 @@
           "variant": "plain",
           "content": {
             "heading": "Properties",
-            "lead": "Explore spaces that suit the way you want to live and work."
+            "lead": "Explore spaces that suit how you want to live and work."
           }
         },
         {
@@ -200,26 +216,26 @@
             "heading": "Properties",
             "items": [
               {
-                "title": "Residential properties",
-                "text": "Discuss residential properties options and find out what suits your requirements."
+                "title": "Residential",
+                "text": "Explore houses and apartments."
               },
               {
-                "title": "Commercial properties",
-                "text": "Discuss commercial properties options and find out what suits your requirements."
+                "title": "Commercial",
+                "text": "Find premises for work or retail."
               },
               {
                 "title": "Property advice",
-                "text": "Discuss property advice options and find out what suits your requirements."
+                "text": "Discuss your search requirements."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your property agency requirements.",
+            "heading": "Discuss a property.",
+            "lead": "Contact Sample Property Agency to discuss your requirements.",
             "buttons": [
               "Discuss a property"
             ]
@@ -230,7 +246,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Property Agency",
-            "text": "Explore properties and contact our team.",
+            "text": "Explore spaces that suit how you want to live and work.",
             "menu": [
               "Properties",
               "Buying Guide",
@@ -244,7 +260,7 @@
       "key": "buying-guide",
       "title": "Buying Guide",
       "route": "/buying-guide",
-      "seo_description": "Learn more about Sample Property Agency.",
+      "seo_description": "Explore houses and apartments. Find premises for work or retail. Discuss your search requirements.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +280,15 @@
           "variant": "plain",
           "content": {
             "heading": "Buying Guide",
-            "lead": "Discover the approach at Sample Property Agency."
+            "lead": "Explore spaces that suit how you want to live and work."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore properties with us.",
-            "lead": "Explore spaces that suit the way you want to live and work. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore properties on your terms.",
+            "lead": "Explore houses and apartments. Find premises for work or retail. Discuss your search requirements."
           }
         },
         {
@@ -287,7 +303,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +317,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Property Agency",
-            "text": "Explore properties and contact our team.",
+            "text": "Explore spaces that suit how you want to live and work.",
             "menu": [
               "Properties",
               "Buying Guide",
@@ -340,7 +356,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -358,7 +374,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Property Agency",
-            "text": "Explore properties and contact our team.",
+            "text": "Explore spaces that suit how you want to live and work.",
             "menu": [
               "Properties",
               "Buying Guide",

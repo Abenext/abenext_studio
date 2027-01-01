@@ -1,11 +1,11 @@
 {
   "id": "interior-design-studio",
   "name": "Stillroom",
-  "summary": "A design website for interiors businesses to present their offerings and collect enquiries.",
+  "summary": "A design website for interiors businesses.",
   "categories": [
     "design"
   ],
-  "motion_level": "rich",
+  "motion_level": "subtle",
   "theme": {
     "colors": {
       "brand": "#795440",
@@ -14,33 +14,33 @@
       "action-hover": "#6A4A38",
       "action-active": "#5E4232",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DEDDDD",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616466",
-      "ink-subtle": "#616466",
+      "action-disabled": "#D6D0C6",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535551",
+      "ink-subtle": "#535551",
       "ink-inverse": "#FFFFFF",
       "link": "#795440",
       "link-hover": "#6A4A38",
-      "surface": "#FAF9F8",
-      "surface-alt": "#F7F6F4",
-      "surface-tint": "#EDE9E6",
-      "surface-dark": "#1E1E20",
-      "surface-dark-elevated": "#333032",
-      "border": "#D7D7D7",
-      "border-strong": "#AEAEAF",
-      "border-interactive": "#6F7072",
-      "border-dark": "#777777",
+      "surface": "#F6EEE3",
+      "surface-alt": "#F3E9DD",
+      "surface-tint": "#EFE4D7",
+      "surface-dark": "#252927",
+      "surface-dark-elevated": "#3B3E3D",
+      "border": "#CFCAC0",
+      "border-strong": "#A5A29A",
+      "border-interactive": "#6B6964",
+      "border-dark": "#717473",
       "focus-ring": "#795440",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 0,
-        "lg": 0,
-        "xl": 0,
-        "2xl": 0
+        "sm": 1,
+        "md": 2,
+        "lg": 3,
+        "xl": 5,
+        "2xl": 6
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -81,7 +81,7 @@
       "key": "home",
       "title": "Home",
       "route": "/",
-      "seo_description": "Interiors shaped around your habits, materials and atmosphere.",
+      "seo_description": "Interiors shaped around habits, materials and atmosphere.",
       "sections": [
         {
           "component": "site.header",
@@ -97,55 +97,78 @@
           }
         },
         {
-          "component": "hero.collage",
-          "variant": "below",
+          "component": "hero.split",
+          "variant": "image-left",
           "content": {
             "eyebrow": "INTERIORS",
             "heading": "Rooms with a quieter rhythm.",
-            "lead": "Interiors shaped around your habits, materials and atmosphere.",
+            "lead": "Interiors shaped around habits, materials and atmosphere.",
             "buttons": [
               "Start a design enquiry",
               "Explore portfolio"
             ],
-            "picture": "A warm minimalist interior with timber furniture",
-            "alt": "A warm minimalist interior with timber furniture"
+            "picture": "A warm minimalist interior",
+            "alt": "A warm minimalist interior"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Space planning"
+              },
+              {
+                "title": "Materials"
+              },
+              {
+                "title": "Styling"
+              }
+            ]
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Portfolio",
+            "items": [
+              {
+                "title": "Space planning",
+                "text": "Reconsider circulation and use of space.",
+                "picture": "A sample visual illustrating space planning",
+                "alt": "A sample visual illustrating space planning"
+              },
+              {
+                "title": "Materials",
+                "text": "Explore tactile surfaces and finishes.",
+                "picture": "A sample visual illustrating materials",
+                "alt": "A sample visual illustrating materials"
+              },
+              {
+                "title": "Styling",
+                "text": "Bring furnishings and details together.",
+                "picture": "A sample visual illustrating styling",
+                "alt": "A sample visual illustrating styling"
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore portfolio with us.",
-            "lead": "Interiors shaped around your habits, materials and atmosphere. Tell us what you are looking for so we can discuss suitable options."
-          }
-        },
-        {
-          "component": "collection.cards",
-          "variant": "grid",
-          "content": {
-            "heading": "Portfolio",
-            "items": [
-              {
-                "title": "Space planning",
-                "text": "Discuss space planning options and find out what suits your requirements."
-              },
-              {
-                "title": "Materials",
-                "text": "Discuss materials options and find out what suits your requirements."
-              },
-              {
-                "title": "Styling",
-                "text": "Discuss styling options and find out what suits your requirements."
-              }
-            ]
+            "heading": "A considered approach to portfolio.",
+            "lead": "Reconsider circulation and use of space. Explore tactile surfaces and finishes. Bring furnishings and details together."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your interiors requirements.",
+            "heading": "Start a design enquiry.",
+            "lead": "Contact Sample Interiors to discuss your requirements.",
             "buttons": [
               "Start a design enquiry"
             ]
@@ -153,10 +176,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Interiors",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Interiors shaped around habits, materials and atmosphere.",
             "menu": [
               "Portfolio",
               "Process",
@@ -170,7 +193,7 @@
       "key": "portfolio",
       "title": "Portfolio",
       "route": "/portfolio",
-      "seo_description": "Explore portfolio at Sample Interiors.",
+      "seo_description": "Interiors shaped around habits, materials and atmosphere.",
       "sections": [
         {
           "component": "site.header",
@@ -190,7 +213,7 @@
           "variant": "plain",
           "content": {
             "heading": "Portfolio",
-            "lead": "Interiors shaped around your habits, materials and atmosphere."
+            "lead": "Interiors shaped around habits, materials and atmosphere."
           }
         },
         {
@@ -201,15 +224,15 @@
             "items": [
               {
                 "title": "Space planning",
-                "text": "Discuss space planning options and find out what suits your requirements."
+                "text": "Reconsider circulation and use of space."
               },
               {
                 "title": "Materials",
-                "text": "Discuss materials options and find out what suits your requirements."
+                "text": "Explore tactile surfaces and finishes."
               },
               {
                 "title": "Styling",
-                "text": "Discuss styling options and find out what suits your requirements."
+                "text": "Bring furnishings and details together."
               }
             ]
           }
@@ -218,8 +241,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your interiors requirements.",
+            "heading": "Start a design enquiry.",
+            "lead": "Contact Sample Interiors to discuss your requirements.",
             "buttons": [
               "Start a design enquiry"
             ]
@@ -227,10 +250,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Interiors",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Interiors shaped around habits, materials and atmosphere.",
             "menu": [
               "Portfolio",
               "Process",
@@ -244,7 +267,7 @@
       "key": "process",
       "title": "Process",
       "route": "/process",
-      "seo_description": "Learn more about Sample Interiors.",
+      "seo_description": "Reconsider circulation and use of space. Explore tactile surfaces and finishes. Bring furnishings and details together.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +287,15 @@
           "variant": "plain",
           "content": {
             "heading": "Process",
-            "lead": "Discover the approach at Sample Interiors."
+            "lead": "Interiors shaped around habits, materials and atmosphere."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore portfolio with us.",
-            "lead": "Interiors shaped around your habits, materials and atmosphere. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to portfolio.",
+            "lead": "Reconsider circulation and use of space. Explore tactile surfaces and finishes. Bring furnishings and details together."
           }
         },
         {
@@ -287,7 +310,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -298,10 +321,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Interiors",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Interiors shaped around habits, materials and atmosphere.",
             "menu": [
               "Portfolio",
               "Process",
@@ -355,10 +378,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Interiors",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Interiors shaped around habits, materials and atmosphere.",
             "menu": [
               "Portfolio",
               "Process",

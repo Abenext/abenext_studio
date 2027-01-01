@@ -1,11 +1,11 @@
 {
   "id": "fashion-boutique",
   "name": "Thread",
-  "summary": "A retail website for fashion boutique businesses to present their offerings and collect enquiries.",
+  "summary": "A retail website for fashion boutique businesses.",
   "categories": [
     "retail"
   ],
-  "motion_level": "subtle",
+  "motion_level": "rich",
   "theme": {
     "colors": {
       "brand": "#963E50",
@@ -14,33 +14,33 @@
       "action-hover": "#843746",
       "action-active": "#75303E",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDCDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626467",
-      "ink-subtle": "#626467",
+      "action-disabled": "#DAD3D0",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#555654",
+      "ink-subtle": "#555654",
       "ink-inverse": "#FFFFFF",
       "link": "#963E50",
       "link-hover": "#843746",
-      "surface": "#FBF8F9",
-      "surface-alt": "#F9F4F6",
-      "surface-tint": "#F1E5E8",
-      "surface-dark": "#211C21",
-      "surface-dark-elevated": "#372D34",
-      "border": "#D8D6D8",
-      "border-strong": "#AEAEB0",
-      "border-interactive": "#6F6F72",
-      "border-dark": "#777777",
+      "surface": "#FBF2EE",
+      "surface-alt": "#F9ECE9",
+      "surface-tint": "#F7E6E4",
+      "surface-dark": "#282728",
+      "surface-dark-elevated": "#3E3D3E",
+      "border": "#D4CDC9",
+      "border-strong": "#A8A4A1",
+      "border-interactive": "#6D6B69",
+      "border-dark": "#737373",
       "focus-ring": "#963E50",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
         "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.collage",
-          "variant": "side",
+          "variant": "below",
           "content": {
             "eyebrow": "FASHION BOUTIQUE",
             "heading": "Dress for your own story.",
@@ -108,44 +108,60 @@
               "Explore collections"
             ],
             "picture": "A curated rack of neutral garments",
-            "alt": "A curated rack of neutral garments"
+            "alt": "A curated rack of neutral garments",
+            "items": [
+              {
+                "picture": "A detail illustrating essentials",
+                "alt": "A detail illustrating essentials"
+              },
+              {
+                "picture": "A detail illustrating occasionwear",
+                "alt": "A detail illustrating occasionwear"
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore collections with us.",
-            "lead": "Discover a considered collection of everyday style. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore collections on your terms.",
+            "lead": "Explore versatile clothing. Find pieces for special moments. Complete your look."
           }
         },
         {
-          "component": "cards.list",
-          "variant": "rows",
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
             "heading": "Collections",
             "items": [
               {
                 "title": "Essentials",
-                "text": "Discuss essentials options and find out what suits your requirements."
+                "text": "Explore versatile clothing.",
+                "picture": "A sample visual illustrating essentials",
+                "alt": "A sample visual illustrating essentials"
               },
               {
                 "title": "Occasionwear",
-                "text": "Discuss occasionwear options and find out what suits your requirements."
+                "text": "Find pieces for special moments.",
+                "picture": "A sample visual illustrating occasionwear",
+                "alt": "A sample visual illustrating occasionwear"
               },
               {
                 "title": "Accessories",
-                "text": "Discuss accessories options and find out what suits your requirements."
+                "text": "Complete your look.",
+                "picture": "A sample visual illustrating accessories",
+                "alt": "A sample visual illustrating accessories"
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your fashion boutique requirements.",
+            "heading": "Ask about a piece.",
+            "lead": "Contact Sample Fashion Boutique to discuss your requirements.",
             "buttons": [
               "Ask about a piece"
             ]
@@ -156,7 +172,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fashion Boutique",
-            "text": "Explore collections and contact our team.",
+            "text": "Discover a considered collection of everyday style.",
             "menu": [
               "Collections",
               "Style Guide",
@@ -170,7 +186,7 @@
       "key": "collections",
       "title": "Collections",
       "route": "/collections",
-      "seo_description": "Explore collections at Sample Fashion Boutique.",
+      "seo_description": "Discover a considered collection of everyday style.",
       "sections": [
         {
           "component": "site.header",
@@ -201,25 +217,25 @@
             "items": [
               {
                 "title": "Essentials",
-                "text": "Discuss essentials options and find out what suits your requirements."
+                "text": "Explore versatile clothing."
               },
               {
                 "title": "Occasionwear",
-                "text": "Discuss occasionwear options and find out what suits your requirements."
+                "text": "Find pieces for special moments."
               },
               {
                 "title": "Accessories",
-                "text": "Discuss accessories options and find out what suits your requirements."
+                "text": "Complete your look."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your fashion boutique requirements.",
+            "heading": "Ask about a piece.",
+            "lead": "Contact Sample Fashion Boutique to discuss your requirements.",
             "buttons": [
               "Ask about a piece"
             ]
@@ -230,7 +246,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fashion Boutique",
-            "text": "Explore collections and contact our team.",
+            "text": "Discover a considered collection of everyday style.",
             "menu": [
               "Collections",
               "Style Guide",
@@ -244,7 +260,7 @@
       "key": "style-guide",
       "title": "Style Guide",
       "route": "/style-guide",
-      "seo_description": "Learn more about Sample Fashion Boutique.",
+      "seo_description": "Explore versatile clothing. Find pieces for special moments. Complete your look.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +280,15 @@
           "variant": "plain",
           "content": {
             "heading": "Style Guide",
-            "lead": "Discover the approach at Sample Fashion Boutique."
+            "lead": "Discover a considered collection of everyday style."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore collections with us.",
-            "lead": "Discover a considered collection of everyday style. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore collections on your terms.",
+            "lead": "Explore versatile clothing. Find pieces for special moments. Complete your look."
           }
         },
         {
@@ -287,7 +303,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +317,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fashion Boutique",
-            "text": "Explore collections and contact our team.",
+            "text": "Discover a considered collection of everyday style.",
             "menu": [
               "Collections",
               "Style Guide",
@@ -340,7 +356,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -358,7 +374,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fashion Boutique",
-            "text": "Explore collections and contact our team.",
+            "text": "Discover a considered collection of everyday style.",
             "menu": [
               "Collections",
               "Style Guide",

@@ -1,7 +1,7 @@
 {
   "id": "construction-company",
   "name": "Forgeworks",
-  "summary": "A construction website for construction businesses to present their offerings and collect enquiries.",
+  "summary": "A construction website for construction businesses.",
   "categories": [
     "construction"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#8F3E13",
       "action-active": "#7F3711",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDDDC",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626466",
-      "ink-subtle": "#626466",
+      "action-disabled": "#D3D2CC",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#525653",
+      "ink-subtle": "#525653",
       "ink-inverse": "#FFFFFF",
       "link": "#A34716",
       "link-hover": "#8F3E13",
-      "surface": "#FCF9F7",
-      "surface-alt": "#FAF5F3",
-      "surface-tint": "#F3E7E1",
-      "surface-dark": "#221D1B",
-      "surface-dark-elevated": "#392F2D",
-      "border": "#D9D7D6",
-      "border-strong": "#AFAEAF",
-      "border-interactive": "#6F7071",
-      "border-dark": "#777777",
+      "surface": "#F2F0EA",
+      "surface-alt": "#EDE9E2",
+      "surface-tint": "#E7E3DA",
+      "surface-dark": "#2A2823",
+      "surface-dark-elevated": "#3F3E39",
+      "border": "#CCCBC6",
+      "border-strong": "#A2A39E",
+      "border-interactive": "#696A67",
+      "border-dark": "#757370",
       "focus-ring": "#A34716",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
-        "lg": 24,
-        "xl": 32,
-        "2xl": 48
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -81,11 +81,11 @@
       "key": "home",
       "title": "Home",
       "route": "/",
-      "seo_description": "Planning and building services for considered spaces.",
+      "seo_description": "Planning and construction for considered spaces.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Construction",
             "menu": [
@@ -97,12 +97,12 @@
           }
         },
         {
-          "component": "hero.split",
-          "variant": "centered",
+          "component": "hero.blueprint",
+          "variant": "plain",
           "content": {
             "eyebrow": "CONSTRUCTION",
             "heading": "Built with purpose.",
-            "lead": "Planning and building services for considered spaces.",
+            "lead": "Planning and construction for considered spaces.",
             "buttons": [
               "Request a project enquiry",
               "Explore services"
@@ -129,22 +129,22 @@
           }
         },
         {
-          "component": "content.capabilities",
-          "variant": "cards",
+          "component": "features.grid",
+          "variant": "minimal",
           "content": {
             "heading": "Services",
             "items": [
               {
                 "title": "Building works",
-                "text": "Discuss building works options and find out what suits your requirements."
+                "text": "Discuss project scope and requirements."
               },
               {
                 "title": "Renovations",
-                "text": "Discuss renovations options and find out what suits your requirements."
+                "text": "Improve existing buildings."
               },
               {
                 "title": "Site coordination",
-                "text": "Discuss site coordination options and find out what suits your requirements."
+                "text": "Plan activities and project stages."
               }
             ]
           }
@@ -153,16 +153,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Planning and building services for considered spaces. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Discuss project scope and requirements. Improve existing buildings. Plan activities and project stages."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your construction requirements.",
+            "heading": "Request a project enquiry.",
+            "lead": "Contact Sample Construction to discuss your requirements.",
             "buttons": [
               "Request a project enquiry"
             ]
@@ -173,7 +173,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Construction",
-            "text": "Explore services and contact our team.",
+            "text": "Planning and construction for considered spaces.",
             "menu": [
               "Services",
               "Projects",
@@ -187,11 +187,11 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Construction.",
+      "seo_description": "Planning and construction for considered spaces.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Construction",
             "menu": [
@@ -207,7 +207,7 @@
           "variant": "plain",
           "content": {
             "heading": "Services",
-            "lead": "Planning and building services for considered spaces."
+            "lead": "Planning and construction for considered spaces."
           }
         },
         {
@@ -218,15 +218,15 @@
             "items": [
               {
                 "title": "Building works",
-                "text": "Discuss building works options and find out what suits your requirements."
+                "text": "Discuss project scope and requirements."
               },
               {
                 "title": "Renovations",
-                "text": "Discuss renovations options and find out what suits your requirements."
+                "text": "Improve existing buildings."
               },
               {
                 "title": "Site coordination",
-                "text": "Discuss site coordination options and find out what suits your requirements."
+                "text": "Plan activities and project stages."
               }
             ]
           }
@@ -235,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your construction requirements.",
+            "heading": "Request a project enquiry.",
+            "lead": "Contact Sample Construction to discuss your requirements.",
             "buttons": [
               "Request a project enquiry"
             ]
@@ -247,7 +247,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Construction",
-            "text": "Explore services and contact our team.",
+            "text": "Planning and construction for considered spaces.",
             "menu": [
               "Services",
               "Projects",
@@ -261,11 +261,11 @@
       "key": "projects",
       "title": "Projects",
       "route": "/projects",
-      "seo_description": "Learn more about Sample Construction.",
+      "seo_description": "Discuss project scope and requirements. Improve existing buildings. Plan activities and project stages.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Construction",
             "menu": [
@@ -281,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Projects",
-            "lead": "Discover the approach at Sample Construction."
+            "lead": "Planning and construction for considered spaces."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Planning and building services for considered spaces. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Discuss project scope and requirements. Improve existing buildings. Plan activities and project stages."
           }
         },
         {
@@ -304,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -318,7 +318,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Construction",
-            "text": "Explore services and contact our team.",
+            "text": "Planning and construction for considered spaces.",
             "menu": [
               "Services",
               "Projects",
@@ -336,7 +336,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Construction",
             "menu": [
@@ -375,7 +375,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Construction",
-            "text": "Explore services and contact our team.",
+            "text": "Planning and construction for considered spaces.",
             "menu": [
               "Services",
               "Projects",

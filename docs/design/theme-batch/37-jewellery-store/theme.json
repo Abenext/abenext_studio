@@ -1,7 +1,7 @@
 {
   "id": "jewellery-store",
   "name": "Aurelia",
-  "summary": "A retail website for jewellery businesses to present their offerings and collect enquiries.",
+  "summary": "A retail website for jewellery businesses.",
   "categories": [
     "retail"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#E8CFA1",
       "action-active": "#EBD5AC",
       "action-on": "#000000",
-      "action-disabled": "#403F3D",
-      "action-disabled-on": "#FFFFFF",
-      "ink": "#FFFFFF",
-      "ink-muted": "#BDBDBC",
-      "ink-subtle": "#BDBDBC",
+      "action-disabled": "#44403C",
+      "action-disabled-on": "#FFF9EF",
+      "ink": "#FFF9EF",
+      "ink-muted": "#CAC5BC",
+      "ink-subtle": "#CAC5BC",
       "ink-inverse": "#FFFFFF",
       "link": "#E5C994",
       "link-hover": "#E8CFA1",
-      "surface": "#232220",
-      "surface-alt": "#332F29",
-      "surface-tint": "#464035",
-      "surface-dark": "#292A28",
-      "surface-dark-elevated": "#41403D",
-      "border": "#464544",
-      "border-strong": "#706F6E",
-      "border-interactive": "#9C9C9B",
-      "border-dark": "#777777",
+      "surface": "#231F1C",
+      "surface-alt": "#28231F",
+      "surface-tint": "#2C2721",
+      "surface-dark": "#30352F",
+      "surface-dark-elevated": "#454944",
+      "border": "#4B4642",
+      "border-strong": "#77726C",
+      "border-interactive": "#8B8782",
+      "border-dark": "#787C78",
       "focus-ring": "#E5C994",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
-        "lg": 24,
-        "xl": 32,
-        "2xl": 48
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Jewellery",
             "menu": [
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.split",
-          "variant": "centered",
+          "variant": "image-right",
           "content": {
             "eyebrow": "JEWELLERY",
             "heading": "Small details, lasting meaning.",
@@ -129,22 +129,28 @@
           }
         },
         {
-          "component": "content.capabilities",
-          "variant": "cards",
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
             "heading": "Collections",
             "items": [
               {
                 "title": "Rings",
-                "text": "Discuss rings options and find out what suits your requirements."
+                "text": "Discover ring styles and settings.",
+                "picture": "A sample visual illustrating rings",
+                "alt": "A sample visual illustrating rings"
               },
               {
                 "title": "Necklaces",
-                "text": "Discuss necklaces options and find out what suits your requirements."
+                "text": "Explore delicate and bold pieces.",
+                "picture": "A sample visual illustrating necklaces",
+                "alt": "A sample visual illustrating necklaces"
               },
               {
                 "title": "Custom enquiries",
-                "text": "Discuss custom enquiries options and find out what suits your requirements."
+                "text": "Discuss your preferred design.",
+                "picture": "A sample visual illustrating custom enquiries",
+                "alt": "A sample visual illustrating custom enquiries"
               }
             ]
           }
@@ -153,16 +159,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore collections with us.",
-            "lead": "Explore jewellery collections for meaningful occasions. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to collections.",
+            "lead": "Discover ring styles and settings. Explore delicate and bold pieces. Discuss your preferred design."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your jewellery requirements.",
+            "heading": "Enquire about jewellery.",
+            "lead": "Contact Sample Jewellery to discuss your requirements.",
             "buttons": [
               "Enquire about jewellery"
             ]
@@ -170,10 +176,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Jewellery",
-            "text": "Explore collections and contact our team.",
+            "text": "Explore jewellery collections for meaningful occasions.",
             "menu": [
               "Collections",
               "Care Guide",
@@ -187,11 +193,11 @@
       "key": "collections",
       "title": "Collections",
       "route": "/collections",
-      "seo_description": "Explore collections at Sample Jewellery.",
+      "seo_description": "Explore jewellery collections for meaningful occasions.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Jewellery",
             "menu": [
@@ -218,15 +224,15 @@
             "items": [
               {
                 "title": "Rings",
-                "text": "Discuss rings options and find out what suits your requirements."
+                "text": "Discover ring styles and settings."
               },
               {
                 "title": "Necklaces",
-                "text": "Discuss necklaces options and find out what suits your requirements."
+                "text": "Explore delicate and bold pieces."
               },
               {
                 "title": "Custom enquiries",
-                "text": "Discuss custom enquiries options and find out what suits your requirements."
+                "text": "Discuss your preferred design."
               }
             ]
           }
@@ -235,8 +241,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your jewellery requirements.",
+            "heading": "Enquire about jewellery.",
+            "lead": "Contact Sample Jewellery to discuss your requirements.",
             "buttons": [
               "Enquire about jewellery"
             ]
@@ -244,10 +250,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Jewellery",
-            "text": "Explore collections and contact our team.",
+            "text": "Explore jewellery collections for meaningful occasions.",
             "menu": [
               "Collections",
               "Care Guide",
@@ -261,11 +267,11 @@
       "key": "care-guide",
       "title": "Care Guide",
       "route": "/care-guide",
-      "seo_description": "Learn more about Sample Jewellery.",
+      "seo_description": "Discover ring styles and settings. Explore delicate and bold pieces. Discuss your preferred design.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Jewellery",
             "menu": [
@@ -281,15 +287,15 @@
           "variant": "plain",
           "content": {
             "heading": "Care Guide",
-            "lead": "Discover the approach at Sample Jewellery."
+            "lead": "Explore jewellery collections for meaningful occasions."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore collections with us.",
-            "lead": "Explore jewellery collections for meaningful occasions. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to collections.",
+            "lead": "Discover ring styles and settings. Explore delicate and bold pieces. Discuss your preferred design."
           }
         },
         {
@@ -304,7 +310,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -315,10 +321,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Jewellery",
-            "text": "Explore collections and contact our team.",
+            "text": "Explore jewellery collections for meaningful occasions.",
             "menu": [
               "Collections",
               "Care Guide",
@@ -336,7 +342,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Jewellery",
             "menu": [
@@ -372,10 +378,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Jewellery",
-            "text": "Explore collections and contact our team.",
+            "text": "Explore jewellery collections for meaningful occasions.",
             "menu": [
               "Collections",
               "Care Guide",

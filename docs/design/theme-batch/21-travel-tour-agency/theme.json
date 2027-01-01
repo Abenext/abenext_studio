@@ -1,11 +1,11 @@
 {
   "id": "travel-tour-agency",
   "name": "Roam",
-  "summary": "A travel website for travel agency businesses to present their offerings and collect enquiries.",
+  "summary": "A travel website for travel agency businesses.",
   "categories": [
     "travel"
   ],
-  "motion_level": "subtle",
+  "motion_level": "rich",
   "theme": {
     "colors": {
       "brand": "#186E76",
@@ -14,33 +14,33 @@
       "action-hover": "#156168",
       "action-active": "#13565C",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DBDEDF",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D3D8D8",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#525856",
+      "ink-subtle": "#525856",
       "ink-inverse": "#FFFFFF",
       "link": "#186E76",
       "link-hover": "#156168",
-      "surface": "#F7FAFA",
-      "surface-alt": "#F3F7F7",
-      "surface-tint": "#E1ECED",
-      "surface-dark": "#142125",
-      "surface-dark-elevated": "#273439",
-      "border": "#D5D8D8",
-      "border-strong": "#ACAFB1",
-      "border-interactive": "#6E7073",
-      "border-dark": "#777777",
+      "surface": "#F2F8F8",
+      "surface-alt": "#EBF4F4",
+      "surface-tint": "#E4F0F1",
+      "surface-dark": "#1C2B2C",
+      "surface-dark-elevated": "#334041",
+      "border": "#CCD2D2",
+      "border-strong": "#A2A8A7",
+      "border-interactive": "#696D6D",
+      "border-dark": "#6B7576",
       "focus-ring": "#186E76",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "sm": 3,
+        "md": 5,
+        "lg": 10,
+        "xl": 15,
+        "2xl": 20
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.split",
-          "variant": "image-right",
+          "component": "hero.collage",
+          "variant": "below",
           "content": {
             "eyebrow": "TRAVEL AGENCY",
             "heading": "Find a different horizon.",
@@ -107,35 +107,51 @@
               "Plan a trip",
               "Explore destinations"
             ],
-            "picture": "A scenic mountain road and distant lake",
-            "alt": "A scenic mountain road and distant lake"
+            "picture": "A scenic mountain road and lake",
+            "alt": "A scenic mountain road and lake",
+            "items": [
+              {
+                "picture": "A detail illustrating city escapes",
+                "alt": "A detail illustrating city escapes"
+              },
+              {
+                "picture": "A detail illustrating nature trips",
+                "alt": "A detail illustrating nature trips"
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore destinations with us.",
-            "lead": "Explore travel ideas around your interests. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to destinations.",
+            "lead": "Discover urban itineraries. Explore landscapes and outdoor experiences. Discuss a route shaped around you."
           }
         },
         {
-          "component": "features.grid",
-          "variant": "minimal",
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
             "heading": "Destinations",
             "items": [
               {
                 "title": "City escapes",
-                "text": "Discuss city escapes options and find out what suits your requirements."
+                "text": "Discover urban itineraries.",
+                "picture": "A sample visual illustrating city escapes",
+                "alt": "A sample visual illustrating city escapes"
               },
               {
                 "title": "Nature trips",
-                "text": "Discuss nature trips options and find out what suits your requirements."
+                "text": "Explore landscapes and outdoor experiences.",
+                "picture": "A sample visual illustrating nature trips",
+                "alt": "A sample visual illustrating nature trips"
               },
               {
                 "title": "Custom travel",
-                "text": "Discuss custom travel options and find out what suits your requirements."
+                "text": "Discuss a route shaped around you.",
+                "picture": "A sample visual illustrating custom travel",
+                "alt": "A sample visual illustrating custom travel"
               }
             ]
           }
@@ -144,8 +160,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your travel agency requirements.",
+            "heading": "Plan a trip.",
+            "lead": "Contact Sample Travel Agency to discuss your requirements.",
             "buttons": [
               "Plan a trip"
             ]
@@ -153,10 +169,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Travel Agency",
-            "text": "Explore destinations and contact our team.",
+            "text": "Explore travel ideas around your interests.",
             "menu": [
               "Destinations",
               "Travel Guide",
@@ -170,7 +186,7 @@
       "key": "destinations",
       "title": "Destinations",
       "route": "/destinations",
-      "seo_description": "Explore destinations at Sample Travel Agency.",
+      "seo_description": "Explore travel ideas around your interests.",
       "sections": [
         {
           "component": "site.header",
@@ -201,15 +217,15 @@
             "items": [
               {
                 "title": "City escapes",
-                "text": "Discuss city escapes options and find out what suits your requirements."
+                "text": "Discover urban itineraries."
               },
               {
                 "title": "Nature trips",
-                "text": "Discuss nature trips options and find out what suits your requirements."
+                "text": "Explore landscapes and outdoor experiences."
               },
               {
                 "title": "Custom travel",
-                "text": "Discuss custom travel options and find out what suits your requirements."
+                "text": "Discuss a route shaped around you."
               }
             ]
           }
@@ -218,8 +234,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your travel agency requirements.",
+            "heading": "Plan a trip.",
+            "lead": "Contact Sample Travel Agency to discuss your requirements.",
             "buttons": [
               "Plan a trip"
             ]
@@ -227,10 +243,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Travel Agency",
-            "text": "Explore destinations and contact our team.",
+            "text": "Explore travel ideas around your interests.",
             "menu": [
               "Destinations",
               "Travel Guide",
@@ -244,7 +260,7 @@
       "key": "travel-guide",
       "title": "Travel Guide",
       "route": "/travel-guide",
-      "seo_description": "Learn more about Sample Travel Agency.",
+      "seo_description": "Discover urban itineraries. Explore landscapes and outdoor experiences. Discuss a route shaped around you.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +280,15 @@
           "variant": "plain",
           "content": {
             "heading": "Travel Guide",
-            "lead": "Discover the approach at Sample Travel Agency."
+            "lead": "Explore travel ideas around your interests."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore destinations with us.",
-            "lead": "Explore travel ideas around your interests. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to destinations.",
+            "lead": "Discover urban itineraries. Explore landscapes and outdoor experiences. Discuss a route shaped around you."
           }
         },
         {
@@ -287,7 +303,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -298,10 +314,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Travel Agency",
-            "text": "Explore destinations and contact our team.",
+            "text": "Explore travel ideas around your interests.",
             "menu": [
               "Destinations",
               "Travel Guide",
@@ -355,10 +371,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Travel Agency",
-            "text": "Explore destinations and contact our team.",
+            "text": "Explore travel ideas around your interests.",
             "menu": [
               "Destinations",
               "Travel Guide",

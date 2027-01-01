@@ -1,7 +1,7 @@
 {
   "id": "dental-clinic",
   "name": "Dentara",
-  "summary": "A healthcare website for dental care businesses to present their offerings and collect enquiries.",
+  "summary": "A healthcare website for dental care businesses.",
   "categories": [
     "healthcare"
   ],
@@ -14,32 +14,32 @@
       "action-hover": "#06535E",
       "action-active": "#054953",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DADDDF",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#606467",
-      "ink-subtle": "#606467",
+      "action-disabled": "#D5DADA",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535857",
+      "ink-subtle": "#535857",
       "ink-inverse": "#FFFFFF",
       "link": "#075E6B",
       "link-hover": "#06535E",
-      "surface": "#F6F9FA",
-      "surface-alt": "#F1F6F7",
-      "surface-tint": "#DEEAEC",
-      "surface-dark": "#131F24",
-      "surface-dark-elevated": "#253238",
-      "border": "#D4D7D8",
-      "border-strong": "#ABAEB1",
-      "border-interactive": "#6D7073",
-      "border-dark": "#777777",
+      "surface": "#F5FAFA",
+      "surface-alt": "#EEF7F6",
+      "surface-tint": "#E7F3F2",
+      "surface-dark": "#1A2A2B",
+      "surface-dark-elevated": "#313F40",
+      "border": "#CFD4D3",
+      "border-strong": "#A4A9A8",
+      "border-interactive": "#6B6E6D",
+      "border-dark": "#6A7575",
       "focus-ring": "#075E6B",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
+        "sm": 6,
+        "md": 12,
         "lg": 24,
-        "xl": 32,
+        "xl": 36,
         "2xl": 48
       }
     },
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -90,7 +90,7 @@
             "brand_text": "Sample Dental Care",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ],
             "button": "Request appointment"
@@ -112,43 +112,57 @@
           }
         },
         {
-          "component": "cards.icon-grid",
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Preventive care"
+              },
+              {
+                "title": "Cosmetic dentistry"
+              },
+              {
+                "title": "Restorative care"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.grid",
           "variant": "cards",
           "content": {
             "heading": "Treatments",
             "items": [
               {
                 "title": "Preventive care",
-                "text": "Discuss preventive care options and find out what suits your requirements.",
-                "icon": "shield-check"
+                "text": "Routine examinations and oral hygiene guidance."
               },
               {
                 "title": "Cosmetic dentistry",
-                "text": "Discuss cosmetic dentistry options and find out what suits your requirements.",
-                "icon": "sparkles"
+                "text": "Explore options for improving your smile."
               },
               {
                 "title": "Restorative care",
-                "text": "Discuss restorative care options and find out what suits your requirements.",
-                "icon": "heart"
+                "text": "Assessment and restoration of damaged teeth."
               }
             ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore treatments with us.",
-            "lead": "Personalised dental care with your comfort in mind. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore treatments on your terms.",
+            "lead": "Routine examinations and oral hygiene guidance. Explore options for improving your smile. Assessment and restoration of damaged teeth."
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your dental care requirements.",
+            "heading": "Request appointment.",
+            "lead": "Contact Sample Dental Care to discuss your requirements.",
             "buttons": [
               "Request appointment"
             ]
@@ -159,10 +173,10 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Dental Care",
-            "text": "Explore treatments and contact our team.",
+            "text": "Personalised dental care with your comfort in mind.",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ]
           }
@@ -173,7 +187,7 @@
       "key": "treatments",
       "title": "Treatments",
       "route": "/treatments",
-      "seo_description": "Explore treatments at Sample Dental Care.",
+      "seo_description": "Personalised dental care with your comfort in mind.",
       "sections": [
         {
           "component": "site.header",
@@ -182,7 +196,7 @@
             "brand_text": "Sample Dental Care",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ],
             "button": "Request appointment"
@@ -204,25 +218,25 @@
             "items": [
               {
                 "title": "Preventive care",
-                "text": "Discuss preventive care options and find out what suits your requirements."
+                "text": "Routine examinations and oral hygiene guidance."
               },
               {
                 "title": "Cosmetic dentistry",
-                "text": "Discuss cosmetic dentistry options and find out what suits your requirements."
+                "text": "Explore options for improving your smile."
               },
               {
                 "title": "Restorative care",
-                "text": "Discuss restorative care options and find out what suits your requirements."
+                "text": "Assessment and restoration of damaged teeth."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your dental care requirements.",
+            "heading": "Request appointment.",
+            "lead": "Contact Sample Dental Care to discuss your requirements.",
             "buttons": [
               "Request appointment"
             ]
@@ -233,10 +247,10 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Dental Care",
-            "text": "Explore treatments and contact our team.",
+            "text": "Personalised dental care with your comfort in mind.",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ]
           }
@@ -244,10 +258,10 @@
       ]
     },
     {
-      "key": "about",
-      "title": "About",
-      "route": "/about",
-      "seo_description": "Learn more about Sample Dental Care.",
+      "key": "patient-guide",
+      "title": "Patient Guide",
+      "route": "/patient-guide",
+      "seo_description": "Routine examinations and oral hygiene guidance. Explore options for improving your smile. Assessment and restoration of damaged teeth.",
       "sections": [
         {
           "component": "site.header",
@@ -256,7 +270,7 @@
             "brand_text": "Sample Dental Care",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ],
             "button": "Request appointment"
@@ -266,16 +280,16 @@
           "component": "hero.page",
           "variant": "plain",
           "content": {
-            "heading": "About",
-            "lead": "Discover the approach at Sample Dental Care."
+            "heading": "Patient Guide",
+            "lead": "Personalised dental care with your comfort in mind."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore treatments with us.",
-            "lead": "Personalised dental care with your comfort in mind. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore treatments on your terms.",
+            "lead": "Routine examinations and oral hygiene guidance. Explore options for improving your smile. Assessment and restoration of damaged teeth."
           }
         },
         {
@@ -290,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -304,10 +318,10 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Dental Care",
-            "text": "Explore treatments and contact our team.",
+            "text": "Personalised dental care with your comfort in mind.",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ]
           }
@@ -327,7 +341,7 @@
             "brand_text": "Sample Dental Care",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ],
             "button": "Request appointment"
@@ -343,7 +357,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -361,10 +375,10 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Dental Care",
-            "text": "Explore treatments and contact our team.",
+            "text": "Personalised dental care with your comfort in mind.",
             "menu": [
               "Treatments",
-              "About",
+              "Patient Guide",
               "Contact"
             ]
           }

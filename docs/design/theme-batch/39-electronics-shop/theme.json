@@ -1,11 +1,11 @@
 {
   "id": "electronics-shop",
   "name": "Circuit",
-  "summary": "A retail website for electronics businesses to present their offerings and collect enquiries.",
+  "summary": "A retail website for electronics businesses.",
   "categories": [
     "retail"
   ],
-  "motion_level": "rich",
+  "motion_level": "subtle",
   "theme": {
     "colors": {
       "brand": "#364CC1",
@@ -14,33 +14,33 @@
       "action-hover": "#3043AA",
       "action-active": "#2A3B97",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DCDDE1",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616468",
-      "ink-subtle": "#616468",
+      "action-disabled": "#D4D7DE",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535758",
+      "ink-subtle": "#535758",
       "ink-inverse": "#FFFFFF",
       "link": "#364CC1",
       "link-hover": "#3043AA",
-      "surface": "#F8F9FD",
-      "surface-alt": "#F4F6FC",
-      "surface-tint": "#E5E8F7",
-      "surface-dark": "#171D2D",
-      "surface-dark-elevated": "#2B2F43",
-      "border": "#D5D7DB",
-      "border-strong": "#ACAEB2",
-      "border-interactive": "#6E7074",
-      "border-dark": "#777777",
+      "surface": "#F4F6FF",
+      "surface-alt": "#EFF2FE",
+      "surface-tint": "#EAEEFD",
+      "surface-dark": "#1F2834",
+      "surface-dark-elevated": "#353E48",
+      "border": "#CED0D7",
+      "border-strong": "#A3A7AB",
+      "border-interactive": "#6A6D6F",
+      "border-dark": "#6D737B",
       "focus-ring": "#364CC1",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 0,
-        "lg": 0,
-        "xl": 0,
-        "2xl": 0
+        "sm": 2,
+        "md": 4,
+        "lg": 8,
+        "xl": 12,
+        "2xl": 16
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.collage",
-          "variant": "below",
+          "component": "hero.product-stage",
+          "variant": "stage-right",
           "content": {
             "eyebrow": "ELECTRONICS",
             "heading": "Find technology that fits.",
@@ -107,45 +107,45 @@
               "Ask about a product",
               "Explore products"
             ],
-            "picture": "Electronic devices on a clean display counter",
-            "alt": "Electronic devices on a clean display counter"
+            "picture": "Electronic devices on a counter",
+            "alt": "Electronic devices on a counter"
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Products",
+            "items": [
+              {
+                "title": "Computing",
+                "text": "Explore computers and peripherals."
+              },
+              {
+                "title": "Audio",
+                "text": "Discover listening accessories."
+              },
+              {
+                "title": "Connectivity",
+                "text": "Find cables and device accessories."
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore products with us.",
-            "lead": "Explore devices and accessories for everyday life. Tell us what you are looking for so we can discuss suitable options."
-          }
-        },
-        {
-          "component": "collection.cards",
-          "variant": "grid",
-          "content": {
-            "heading": "Products",
-            "items": [
-              {
-                "title": "Computing",
-                "text": "Discuss computing options and find out what suits your requirements."
-              },
-              {
-                "title": "Audio",
-                "text": "Discuss audio options and find out what suits your requirements."
-              },
-              {
-                "title": "Connectivity",
-                "text": "Discuss connectivity options and find out what suits your requirements."
-              }
-            ]
+            "heading": "A considered approach to products.",
+            "lead": "Explore computers and peripherals. Discover listening accessories. Find cables and device accessories."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your electronics requirements.",
+            "heading": "Ask about a product.",
+            "lead": "Contact Sample Electronics to discuss your requirements.",
             "buttons": [
               "Ask about a product"
             ]
@@ -153,10 +153,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Electronics",
-            "text": "Explore products and contact our team.",
+            "text": "Explore devices and accessories for everyday life.",
             "menu": [
               "Products",
               "Buying Guide",
@@ -170,7 +170,7 @@
       "key": "products",
       "title": "Products",
       "route": "/products",
-      "seo_description": "Explore products at Sample Electronics.",
+      "seo_description": "Explore devices and accessories for everyday life.",
       "sections": [
         {
           "component": "site.header",
@@ -201,15 +201,15 @@
             "items": [
               {
                 "title": "Computing",
-                "text": "Discuss computing options and find out what suits your requirements."
+                "text": "Explore computers and peripherals."
               },
               {
                 "title": "Audio",
-                "text": "Discuss audio options and find out what suits your requirements."
+                "text": "Discover listening accessories."
               },
               {
                 "title": "Connectivity",
-                "text": "Discuss connectivity options and find out what suits your requirements."
+                "text": "Find cables and device accessories."
               }
             ]
           }
@@ -218,8 +218,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your electronics requirements.",
+            "heading": "Ask about a product.",
+            "lead": "Contact Sample Electronics to discuss your requirements.",
             "buttons": [
               "Ask about a product"
             ]
@@ -227,10 +227,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Electronics",
-            "text": "Explore products and contact our team.",
+            "text": "Explore devices and accessories for everyday life.",
             "menu": [
               "Products",
               "Buying Guide",
@@ -244,7 +244,7 @@
       "key": "buying-guide",
       "title": "Buying Guide",
       "route": "/buying-guide",
-      "seo_description": "Learn more about Sample Electronics.",
+      "seo_description": "Explore computers and peripherals. Discover listening accessories. Find cables and device accessories.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Buying Guide",
-            "lead": "Discover the approach at Sample Electronics."
+            "lead": "Explore devices and accessories for everyday life."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore products with us.",
-            "lead": "Explore devices and accessories for everyday life. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to products.",
+            "lead": "Explore computers and peripherals. Discover listening accessories. Find cables and device accessories."
           }
         },
         {
@@ -287,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -298,10 +298,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Electronics",
-            "text": "Explore products and contact our team.",
+            "text": "Explore devices and accessories for everyday life.",
             "menu": [
               "Products",
               "Buying Guide",
@@ -355,10 +355,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Electronics",
-            "text": "Explore products and contact our team.",
+            "text": "Explore devices and accessories for everyday life.",
             "menu": [
               "Products",
               "Buying Guide",

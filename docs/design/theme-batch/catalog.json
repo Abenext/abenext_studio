@@ -9,7 +9,13 @@
     "heading_font": "Playfair Display",
     "body_font": "Inter",
     "preview": "01-law-firm/index.html",
-    "spec": "01-law-firm/theme.json"
+    "spec": "01-law-firm/theme.json",
+    "direction": "Heritage editorial",
+    "layout": "editorial",
+    "card_style": "rule",
+    "surface": "#F6F2E8",
+    "accent": "#C8B79B",
+    "headline": "Clarity in complex matters."
   },
   {
     "number": 2,
@@ -21,7 +27,13 @@
     "heading_font": "Plus Jakarta Sans",
     "body_font": "DM Sans",
     "preview": "02-dental-clinic/index.html",
-    "spec": "02-dental-clinic/theme.json"
+    "spec": "02-dental-clinic/theme.json",
+    "direction": "Coastal clinical",
+    "layout": "left",
+    "card_style": "tiles",
+    "surface": "#F5FAFA",
+    "accent": "#B9DDDA",
+    "headline": "More reasons to smile."
   },
   {
     "number": 3,
@@ -33,7 +45,13 @@
     "heading_font": "Space Grotesk",
     "body_font": "Source Sans 3",
     "preview": "03-accounting-tax/index.html",
-    "spec": "03-accounting-tax/theme.json"
+    "spec": "03-accounting-tax/theme.json",
+    "direction": "Swiss financial",
+    "layout": "blueprint",
+    "card_style": "rows",
+    "surface": "#F6F7FC",
+    "accent": "#BFCBE7",
+    "headline": "Make your numbers more useful."
   },
   {
     "number": 4,
@@ -45,7 +63,13 @@
     "heading_font": "Lora",
     "body_font": "Manrope",
     "preview": "04-fine-dining-restaurant/index.html",
-    "spec": "04-fine-dining-restaurant/theme.json"
+    "spec": "04-fine-dining-restaurant/theme.json",
+    "direction": "Midnight dining",
+    "layout": "framed",
+    "card_style": "photo",
+    "surface": "#211B18",
+    "accent": "#514039",
+    "headline": "An evening, beautifully considered."
   },
   {
     "number": 5,
@@ -57,7 +81,13 @@
     "heading_font": "Fraunces",
     "body_font": "Nunito Sans",
     "preview": "05-cafe-bakery/index.html",
-    "spec": "05-cafe-bakery/theme.json"
+    "spec": "05-cafe-bakery/theme.json",
+    "direction": "Artisan morning",
+    "layout": "stage-below",
+    "card_style": "photo",
+    "surface": "#FFF8EC",
+    "accent": "#E6C7A8",
+    "headline": "Good mornings begin here."
   },
   {
     "number": 6,
@@ -69,7 +99,13 @@
     "heading_font": "DM Sans",
     "body_font": "Inter",
     "preview": "06-real-estate-agency/index.html",
-    "spec": "06-real-estate-agency/theme.json"
+    "spec": "06-real-estate-agency/theme.json",
+    "direction": "Property journal",
+    "layout": "side",
+    "card_style": "photo",
+    "surface": "#F4F3EE",
+    "accent": "#C7D0BD",
+    "headline": "A place that feels like yours."
   },
   {
     "number": 7,
@@ -81,7 +117,13 @@
     "heading_font": "Montserrat",
     "body_font": "Work Sans",
     "preview": "07-construction-company/index.html",
-    "spec": "07-construction-company/theme.json"
+    "spec": "07-construction-company/theme.json",
+    "direction": "Industrial bold",
+    "layout": "blueprint-plain",
+    "card_style": "rule",
+    "surface": "#F2F0EA",
+    "accent": "#C6B9A8",
+    "headline": "Built with purpose."
   },
   {
     "number": 8,
@@ -93,7 +135,13 @@
     "heading_font": "Outfit",
     "body_font": "DM Sans",
     "preview": "08-architecture-studio/index.html",
-    "spec": "08-architecture-studio/theme.json"
+    "spec": "08-architecture-studio/theme.json",
+    "direction": "Architectural canvas",
+    "layout": "below",
+    "card_style": "photo",
+    "surface": "#F7F6F3",
+    "accent": "#C8C9C5",
+    "headline": "Space shaped by intent."
   },
   {
     "number": 9,
@@ -105,7 +153,13 @@
     "heading_font": "Source Serif 4",
     "body_font": "Inter",
     "preview": "09-interior-design-studio/index.html",
-    "spec": "09-interior-design-studio/theme.json"
+    "spec": "09-interior-design-studio/theme.json",
+    "direction": "Warm gallery",
+    "layout": "editorial-left",
+    "card_style": "photo",
+    "surface": "#F6EEE3",
+    "accent": "#D9C3B2",
+    "headline": "Rooms with a quieter rhythm."
   },
   {
     "number": 10,
@@ -117,7 +171,13 @@
     "heading_font": "Sora",
     "body_font": "DM Sans",
     "preview": "10-fitness-gym/index.html",
-    "spec": "10-fitness-gym/theme.json"
+    "spec": "10-fitness-gym/theme.json",
+    "direction": "Athletic brutalism",
+    "layout": "stage-right",
+    "card_style": "rows",
+    "surface": "#181B17",
+    "accent": "#3E4933",
+    "headline": "Move with intention."
   },
   {
     "number": 11,
@@ -129,7 +189,13 @@
     "heading_font": "Lora",
     "body_font": "Nunito Sans",
     "preview": "11-yoga-wellness-studio/index.html",
-    "spec": "11-yoga-wellness-studio/theme.json"
+    "spec": "11-yoga-wellness-studio/theme.json",
+    "direction": "Quiet botanical",
+    "layout": "centered",
+    "card_style": "tiles",
+    "surface": "#F6F5E9",
+    "accent": "#D4DBC2",
+    "headline": "Make space for yourself."
   },
   {
     "number": 12,
@@ -141,7 +207,13 @@
     "heading_font": "Playfair Display",
     "body_font": "DM Sans",
     "preview": "12-beauty-salon-spa/index.html",
-    "spec": "12-beauty-salon-spa/theme.json"
+    "spec": "12-beauty-salon-spa/theme.json",
+    "direction": "Beauty editorial",
+    "layout": "portrait",
+    "card_style": "photo",
+    "surface": "#FFF3F1",
+    "accent": "#E5BCC4",
+    "headline": "A little time for you."
   },
   {
     "number": 13,
@@ -153,7 +225,13 @@
     "heading_font": "Space Grotesk",
     "body_font": "Work Sans",
     "preview": "13-barber-shop/index.html",
-    "spec": "13-barber-shop/theme.json"
+    "spec": "13-barber-shop/theme.json",
+    "direction": "Barber noir",
+    "layout": "editorial-left",
+    "card_style": "rule",
+    "surface": "#24201D",
+    "accent": "#514238",
+    "headline": "A cut above the ordinary."
   },
   {
     "number": 14,
@@ -165,7 +243,13 @@
     "heading_font": "Nunito Sans",
     "body_font": "Source Sans 3",
     "preview": "14-private-school/index.html",
-    "spec": "14-private-school/theme.json"
+    "spec": "14-private-school/theme.json",
+    "direction": "Schoolhouse",
+    "layout": "side",
+    "card_style": "tiles",
+    "surface": "#F7FAFF",
+    "accent": "#C5D9EB",
+    "headline": "A place to grow and learn."
   },
   {
     "number": 15,
@@ -177,7 +261,13 @@
     "heading_font": "Plus Jakarta Sans",
     "body_font": "Inter",
     "preview": "15-online-course-academy/index.html",
-    "spec": "15-online-course-academy/theme.json"
+    "spec": "15-online-course-academy/theme.json",
+    "direction": "Digital classroom",
+    "layout": "stage-right",
+    "card_style": "tiles",
+    "surface": "#F6F2FF",
+    "accent": "#DCCEF8",
+    "headline": "Learn at your own pace."
   },
   {
     "number": 16,
@@ -189,7 +279,13 @@
     "heading_font": "Sora",
     "body_font": "DM Sans",
     "preview": "16-software-company/index.html",
-    "spec": "16-software-company/theme.json"
+    "spec": "16-software-company/theme.json",
+    "direction": "Product lab",
+    "layout": "stage-below",
+    "card_style": "tiles",
+    "surface": "#F5F5FF",
+    "accent": "#D1CDF8",
+    "headline": "Work flows better together."
   },
   {
     "number": 17,
@@ -201,7 +297,13 @@
     "heading_font": "Space Grotesk",
     "body_font": "Inter",
     "preview": "17-it-services/index.html",
-    "spec": "17-it-services/theme.json"
+    "spec": "17-it-services/theme.json",
+    "direction": "Technical night",
+    "layout": "blueprint",
+    "card_style": "rule",
+    "surface": "#111D27",
+    "accent": "#264454",
+    "headline": "Technology that stays connected."
   },
   {
     "number": 18,
@@ -213,7 +315,13 @@
     "heading_font": "Outfit",
     "body_font": "DM Sans",
     "preview": "18-digital-marketing-agency/index.html",
-    "spec": "18-digital-marketing-agency/theme.json"
+    "spec": "18-digital-marketing-agency/theme.json",
+    "direction": "Creative poster",
+    "layout": "below",
+    "card_style": "tiles",
+    "surface": "#FFF4EA",
+    "accent": "#F0B8CC",
+    "headline": "Make your message matter."
   },
   {
     "number": 19,
@@ -225,7 +333,13 @@
     "heading_font": "Lora",
     "body_font": "Inter",
     "preview": "19-photography-studio/index.html",
-    "spec": "19-photography-studio/theme.json"
+    "spec": "19-photography-studio/theme.json",
+    "direction": "Monochrome portfolio",
+    "layout": "framed",
+    "card_style": "photo",
+    "surface": "#FAFAF8",
+    "accent": "#D4D4D1",
+    "headline": "Moments, thoughtfully framed."
   },
   {
     "number": 20,
@@ -237,7 +351,13 @@
     "heading_font": "Fraunces",
     "body_font": "Manrope",
     "preview": "20-wedding-events/index.html",
-    "spec": "20-wedding-events/theme.json"
+    "spec": "20-wedding-events/theme.json",
+    "direction": "Romantic editorial",
+    "layout": "portrait",
+    "card_style": "photo",
+    "surface": "#FBF3EC",
+    "accent": "#E3C7BE",
+    "headline": "Make your day feel like you."
   },
   {
     "number": 21,
@@ -249,7 +369,13 @@
     "heading_font": "Montserrat",
     "body_font": "DM Sans",
     "preview": "21-travel-tour-agency/index.html",
-    "spec": "21-travel-tour-agency/theme.json"
+    "spec": "21-travel-tour-agency/theme.json",
+    "direction": "Travel atlas",
+    "layout": "below",
+    "card_style": "photo",
+    "surface": "#F2F8F8",
+    "accent": "#B8D8D9",
+    "headline": "Find a different horizon."
   },
   {
     "number": 22,
@@ -261,7 +387,13 @@
     "heading_font": "Playfair Display",
     "body_font": "Source Sans 3",
     "preview": "22-hotel-resort/index.html",
-    "spec": "22-hotel-resort/theme.json"
+    "spec": "22-hotel-resort/theme.json",
+    "direction": "Resort editorial",
+    "layout": "stage-below",
+    "card_style": "photo",
+    "surface": "#FAF6EC",
+    "accent": "#E3D2AD",
+    "headline": "Somewhere to slow down."
   },
   {
     "number": 23,
@@ -273,7 +405,13 @@
     "heading_font": "Sora",
     "body_font": "Inter",
     "preview": "23-car-dealership/index.html",
-    "spec": "23-car-dealership/theme.json"
+    "spec": "23-car-dealership/theme.json",
+    "direction": "Motor showroom",
+    "layout": "stage-right",
+    "card_style": "photo",
+    "surface": "#191E24",
+    "accent": "#444C58",
+    "headline": "Find a car for your journey."
   },
   {
     "number": 24,
@@ -285,7 +423,13 @@
     "heading_font": "Rubik",
     "body_font": "Work Sans",
     "preview": "24-auto-repair/index.html",
-    "spec": "24-auto-repair/theme.json"
+    "spec": "24-auto-repair/theme.json",
+    "direction": "Workshop utility",
+    "layout": "left",
+    "card_style": "rows",
+    "surface": "#F7F3EB",
+    "accent": "#D4C4B2",
+    "headline": "Keep your car ready for the road."
   },
   {
     "number": 25,
@@ -297,7 +441,13 @@
     "heading_font": "Manrope",
     "body_font": "Inter",
     "preview": "25-logistics-freight/index.html",
-    "spec": "25-logistics-freight/theme.json"
+    "spec": "25-logistics-freight/theme.json",
+    "direction": "Freight grid",
+    "layout": "blueprint-plain",
+    "card_style": "rows",
+    "surface": "#F3F7FA",
+    "accent": "#C7DAE5",
+    "headline": "Keep goods moving."
   },
   {
     "number": 26,
@@ -309,7 +459,13 @@
     "heading_font": "Source Serif 4",
     "body_font": "Work Sans",
     "preview": "26-textile-manufacturer/index.html",
-    "spec": "26-textile-manufacturer/theme.json"
+    "spec": "26-textile-manufacturer/theme.json",
+    "direction": "Textile swatch",
+    "layout": "side",
+    "card_style": "photo",
+    "surface": "#F5EEE7",
+    "accent": "#D7B9AB",
+    "headline": "Made to meet your brief."
   },
   {
     "number": 27,
@@ -321,7 +477,13 @@
     "heading_font": "Fraunces",
     "body_font": "DM Sans",
     "preview": "27-furniture-maker/index.html",
-    "spec": "27-furniture-maker/theme.json"
+    "spec": "27-furniture-maker/theme.json",
+    "direction": "Craft catalogue",
+    "layout": "editorial",
+    "card_style": "photo",
+    "surface": "#F8F4E7",
+    "accent": "#D5CFB5",
+    "headline": "Crafted for everyday living."
   },
   {
     "number": 28,
@@ -333,7 +495,13 @@
     "heading_font": "Space Grotesk",
     "body_font": "Source Sans 3",
     "preview": "28-printing-packaging/index.html",
-    "spec": "28-printing-packaging/theme.json"
+    "spec": "28-printing-packaging/theme.json",
+    "direction": "Print studio",
+    "layout": "side",
+    "card_style": "tiles",
+    "surface": "#FFF5E8",
+    "accent": "#F0B2BC",
+    "headline": "Give your ideas a physical form."
   },
   {
     "number": 29,
@@ -345,7 +513,13 @@
     "heading_font": "IBM Plex Mono",
     "body_font": "Inter",
     "preview": "29-industrial-machinery/index.html",
-    "spec": "29-industrial-machinery/theme.json"
+    "spec": "29-industrial-machinery/theme.json",
+    "direction": "Machine catalogue",
+    "layout": "blueprint",
+    "card_style": "rows",
+    "surface": "#F2F4F6",
+    "accent": "#BFCBD5",
+    "headline": "Equipment for the work ahead."
   },
   {
     "number": 30,
@@ -357,7 +531,13 @@
     "heading_font": "Outfit",
     "body_font": "Manrope",
     "preview": "30-solar-installer/index.html",
-    "spec": "30-solar-installer/theme.json"
+    "spec": "30-solar-installer/theme.json",
+    "direction": "Solar daylight",
+    "layout": "editorial",
+    "card_style": "tiles",
+    "surface": "#F4F8ED",
+    "accent": "#D3E3AF",
+    "headline": "Make more of daylight."
   },
   {
     "number": 31,
@@ -369,7 +549,13 @@
     "heading_font": "Plus Jakarta Sans",
     "body_font": "Source Sans 3",
     "preview": "31-hospital-clinic/index.html",
-    "spec": "31-hospital-clinic/theme.json"
+    "spec": "31-hospital-clinic/theme.json",
+    "direction": "Hospital clarity",
+    "layout": "left",
+    "card_style": "tiles",
+    "surface": "#F5F9FF",
+    "accent": "#C7DAF5",
+    "headline": "Care starts with understanding."
   },
   {
     "number": 32,
@@ -381,7 +567,13 @@
     "heading_font": "Nunito Sans",
     "body_font": "DM Sans",
     "preview": "32-pharmacy/index.html",
-    "spec": "32-pharmacy/theme.json"
+    "spec": "32-pharmacy/theme.json",
+    "direction": "Pharmacy shelf",
+    "layout": "stage-right",
+    "card_style": "tiles",
+    "surface": "#F5FBF6",
+    "accent": "#C3E6D4",
+    "headline": "Everyday health essentials."
   },
   {
     "number": 33,
@@ -393,7 +585,13 @@
     "heading_font": "Fraunces",
     "body_font": "Nunito Sans",
     "preview": "33-veterinary-clinic/index.html",
-    "spec": "33-veterinary-clinic/theme.json"
+    "spec": "33-veterinary-clinic/theme.json",
+    "direction": "Companion care",
+    "layout": "portrait",
+    "card_style": "tiles",
+    "surface": "#FFF4E6",
+    "accent": "#E7C6A6",
+    "headline": "Care for every companion."
   },
   {
     "number": 34,
@@ -405,7 +603,13 @@
     "heading_font": "DM Sans",
     "body_font": "Nunito Sans",
     "preview": "34-home-cleaning/index.html",
-    "spec": "34-home-cleaning/theme.json"
+    "spec": "34-home-cleaning/theme.json",
+    "direction": "Fresh home",
+    "layout": "left",
+    "card_style": "tiles",
+    "surface": "#F1FAFA",
+    "accent": "#BCE5E5",
+    "headline": "Enjoy a fresher space."
   },
   {
     "number": 35,
@@ -417,7 +621,13 @@
     "heading_font": "Rubik",
     "body_font": "Inter",
     "preview": "35-plumbing-electrical/index.html",
-    "spec": "35-plumbing-electrical/theme.json"
+    "spec": "35-plumbing-electrical/theme.json",
+    "direction": "Trade signal",
+    "layout": "blueprint-plain",
+    "card_style": "rows",
+    "surface": "#FFF7EF",
+    "accent": "#E8C7A9",
+    "headline": "Practical fixes for your property."
   },
   {
     "number": 36,
@@ -429,7 +639,13 @@
     "heading_font": "Playfair Display",
     "body_font": "Manrope",
     "preview": "36-fashion-boutique/index.html",
-    "spec": "36-fashion-boutique/theme.json"
+    "spec": "36-fashion-boutique/theme.json",
+    "direction": "Fashion lookbook",
+    "layout": "below",
+    "card_style": "photo",
+    "surface": "#FBF2EE",
+    "accent": "#E9BEC4",
+    "headline": "Dress for your own story."
   },
   {
     "number": 37,
@@ -441,7 +657,13 @@
     "heading_font": "Source Serif 4",
     "body_font": "DM Sans",
     "preview": "37-jewellery-store/index.html",
-    "spec": "37-jewellery-store/theme.json"
+    "spec": "37-jewellery-store/theme.json",
+    "direction": "Jewellery salon",
+    "layout": "portrait",
+    "card_style": "photo",
+    "surface": "#231F1C",
+    "accent": "#4A4032",
+    "headline": "Small details, lasting meaning."
   },
   {
     "number": 38,
@@ -453,7 +675,13 @@
     "heading_font": "Nunito Sans",
     "body_font": "Inter",
     "preview": "38-grocery-supermarket/index.html",
-    "spec": "38-grocery-supermarket/theme.json"
+    "spec": "38-grocery-supermarket/theme.json",
+    "direction": "Market aisle",
+    "layout": "stage-below",
+    "card_style": "tiles",
+    "surface": "#F9FAF0",
+    "accent": "#DAE6AE",
+    "headline": "Everyday essentials, together."
   },
   {
     "number": 39,
@@ -465,7 +693,13 @@
     "heading_font": "Space Grotesk",
     "body_font": "DM Sans",
     "preview": "39-electronics-shop/index.html",
-    "spec": "39-electronics-shop/theme.json"
+    "spec": "39-electronics-shop/theme.json",
+    "direction": "Electronics lab",
+    "layout": "stage-right",
+    "card_style": "tiles",
+    "surface": "#F4F6FF",
+    "accent": "#C9D4F7",
+    "headline": "Find technology that fits."
   },
   {
     "number": 40,
@@ -477,7 +711,13 @@
     "heading_font": "Lora",
     "body_font": "Work Sans",
     "preview": "40-organic-farm/index.html",
-    "spec": "40-organic-farm/theme.json"
+    "spec": "40-organic-farm/theme.json",
+    "direction": "Farm fieldnotes",
+    "layout": "editorial-left",
+    "card_style": "photo",
+    "surface": "#F6F4E6",
+    "accent": "#D3DDB3",
+    "headline": "Closer to the land."
   },
   {
     "number": 41,
@@ -489,7 +729,13 @@
     "heading_font": "Manrope",
     "body_font": "Source Sans 3",
     "preview": "41-non-profit-charity/index.html",
-    "spec": "41-non-profit-charity/theme.json"
+    "spec": "41-non-profit-charity/theme.json",
+    "direction": "Community journal",
+    "layout": "side",
+    "card_style": "rule",
+    "surface": "#FFF5E8",
+    "accent": "#E8C4A7",
+    "headline": "Small acts, shared purpose."
   },
   {
     "number": 42,
@@ -501,7 +747,13 @@
     "heading_font": "Noto Kufi Arabic",
     "body_font": "Tajawal",
     "preview": "42-mosque-community/index.html",
-    "spec": "42-mosque-community/theme.json"
+    "spec": "42-mosque-community/theme.json",
+    "direction": "Community courtyard",
+    "layout": "centered",
+    "card_style": "tiles",
+    "surface": "#F6F4E8",
+    "accent": "#CDDDC3",
+    "headline": "A welcoming space for community."
   },
   {
     "number": 43,
@@ -513,7 +765,13 @@
     "heading_font": "Source Serif 4",
     "body_font": "Inter",
     "preview": "43-consulting-firm/index.html",
-    "spec": "43-consulting-firm/theme.json"
+    "spec": "43-consulting-firm/theme.json",
+    "direction": "Consulting editorial",
+    "layout": "editorial",
+    "card_style": "rule",
+    "surface": "#F6F5F1",
+    "accent": "#CAD1D8",
+    "headline": "See the next step clearly."
   },
   {
     "number": 44,
@@ -525,7 +783,13 @@
     "heading_font": "Plus Jakarta Sans",
     "body_font": "DM Sans",
     "preview": "44-recruitment-agency/index.html",
-    "spec": "44-recruitment-agency/theme.json"
+    "spec": "44-recruitment-agency/theme.json",
+    "direction": "Talent studio",
+    "layout": "side",
+    "card_style": "tiles",
+    "surface": "#F9F4FC",
+    "accent": "#DEC9EC",
+    "headline": "Bring the right people together."
   },
   {
     "number": 45,
@@ -537,7 +801,13 @@
     "heading_font": "Manrope",
     "body_font": "Source Sans 3",
     "preview": "45-insurance-broker/index.html",
-    "spec": "45-insurance-broker/theme.json"
+    "spec": "45-insurance-broker/theme.json",
+    "direction": "Insurance guide",
+    "layout": "blueprint",
+    "card_style": "rows",
+    "surface": "#F4F8FC",
+    "accent": "#CBDDE9",
+    "headline": "Understand your coverage options."
   },
   {
     "number": 46,
@@ -549,7 +819,13 @@
     "heading_font": "Montserrat",
     "body_font": "Inter",
     "preview": "46-security-services/index.html",
-    "spec": "46-security-services/theme.json"
+    "spec": "46-security-services/theme.json",
+    "direction": "Security command",
+    "layout": "editorial",
+    "card_style": "rows",
+    "surface": "#171B20",
+    "accent": "#414750",
+    "headline": "Prepared for your requirements."
   },
   {
     "number": 47,
@@ -561,7 +837,13 @@
     "heading_font": "Rubik",
     "body_font": "DM Sans",
     "preview": "47-courier-delivery/index.html",
-    "spec": "47-courier-delivery/theme.json"
+    "spec": "47-courier-delivery/theme.json",
+    "direction": "Courier poster",
+    "layout": "stage-right",
+    "card_style": "rule",
+    "surface": "#FFF5EC",
+    "accent": "#F3C5AF",
+    "headline": "From here to there."
   },
   {
     "number": 48,
@@ -573,7 +855,13 @@
     "heading_font": "Nunito Sans",
     "body_font": "DM Sans",
     "preview": "48-kids-daycare/index.html",
-    "spec": "48-kids-daycare/theme.json"
+    "spec": "48-kids-daycare/theme.json",
+    "direction": "Playroom",
+    "layout": "below",
+    "card_style": "tiles",
+    "surface": "#FFF9F0",
+    "accent": "#E3D0F2",
+    "headline": "Little discoveries every day."
   },
   {
     "number": 49,
@@ -585,7 +873,13 @@
     "heading_font": "Fraunces",
     "body_font": "Outfit",
     "preview": "49-music-art-school/index.html",
-    "spec": "49-music-art-school/theme.json"
+    "spec": "49-music-art-school/theme.json",
+    "direction": "Arts poster",
+    "layout": "side",
+    "card_style": "photo",
+    "surface": "#FFF3ED",
+    "accent": "#F3BBD2",
+    "headline": "Make room for creativity."
   },
   {
     "number": 50,
@@ -597,6 +891,12 @@
     "heading_font": "Space Grotesk",
     "body_font": "Inter",
     "preview": "50-personal-portfolio/index.html",
-    "spec": "50-personal-portfolio/theme.json"
+    "spec": "50-personal-portfolio/theme.json",
+    "direction": "Freelance manifesto",
+    "layout": "framed",
+    "card_style": "photo",
+    "surface": "#191D1C",
+    "accent": "#3A493D",
+    "headline": "Ideas made visible."
   }
 ]

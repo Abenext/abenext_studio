@@ -1,7 +1,7 @@
 {
   "id": "security-services",
   "name": "Sentinel",
-  "summary": "A security website for security services businesses to present their offerings and collect enquiries.",
+  "summary": "A security website for security services businesses.",
   "categories": [
     "security"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#DBC171",
       "action-active": "#DFC881",
       "action-on": "#000000",
-      "action-disabled": "#3F3E3A",
-      "action-disabled-on": "#FFFFFF",
-      "ink": "#FFFFFF",
-      "ink-muted": "#BDBCBB",
-      "ink-subtle": "#BDBCBB",
+      "action-disabled": "#3A3C3F",
+      "action-disabled-on": "#FFF9EF",
+      "ink": "#FFF9EF",
+      "ink-muted": "#C7C4BD",
+      "ink-subtle": "#C7C4BD",
       "ink-inverse": "#FFFFFF",
       "link": "#D6B85E",
       "link-hover": "#DBC171",
-      "surface": "#22211D",
-      "surface-alt": "#302D22",
-      "surface-tint": "#423C29",
-      "surface-dark": "#272823",
-      "surface-dark-elevated": "#3F3D36",
-      "border": "#454541",
-      "border-strong": "#6F6F6C",
-      "border-interactive": "#9C9B99",
-      "border-dark": "#777777",
+      "surface": "#171B20",
+      "surface-alt": "#1C2026",
+      "surface-tint": "#21262C",
+      "surface-dark": "#2F332A",
+      "surface-dark-elevated": "#44473F",
+      "border": "#414345",
+      "border-strong": "#6F6F6F",
+      "border-interactive": "#858585",
+      "border-dark": "#787A75",
       "focus-ring": "#D6B85E",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
         "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.collage",
-          "variant": "side",
+          "component": "hero.split",
+          "variant": "image-right",
           "content": {
             "eyebrow": "SECURITY SERVICES",
             "heading": "Prepared for your requirements.",
@@ -107,8 +107,8 @@
               "Request security enquiry",
               "Explore services"
             ],
-            "picture": "A secure building entrance with access control",
-            "alt": "A secure building entrance with access control"
+            "picture": "A secure building entrance",
+            "alt": "A secure building entrance"
           }
         },
         {
@@ -136,33 +136,33 @@
             "items": [
               {
                 "title": "Site security",
-                "text": "Discuss site security options and find out what suits your requirements."
+                "text": "Discuss staffing requirements."
               },
               {
                 "title": "Access control",
-                "text": "Discuss access control options and find out what suits your requirements."
+                "text": "Review entry arrangements."
               },
               {
                 "title": "Monitoring",
-                "text": "Discuss monitoring options and find out what suits your requirements."
+                "text": "Enquire about monitoring services."
               }
             ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Explore security services for premises and operations. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore services on your terms.",
+            "lead": "Discuss staffing requirements. Review entry arrangements. Enquire about monitoring services."
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your security services requirements.",
+            "heading": "Request security enquiry.",
+            "lead": "Contact Sample Security Services to discuss your requirements.",
             "buttons": [
               "Request security enquiry"
             ]
@@ -173,7 +173,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Security Services",
-            "text": "Explore services and contact our team.",
+            "text": "Explore security services for premises and operations.",
             "menu": [
               "Services",
               "Approach",
@@ -187,7 +187,7 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Security Services.",
+      "seo_description": "Explore security services for premises and operations.",
       "sections": [
         {
           "component": "site.header",
@@ -218,25 +218,25 @@
             "items": [
               {
                 "title": "Site security",
-                "text": "Discuss site security options and find out what suits your requirements."
+                "text": "Discuss staffing requirements."
               },
               {
                 "title": "Access control",
-                "text": "Discuss access control options and find out what suits your requirements."
+                "text": "Review entry arrangements."
               },
               {
                 "title": "Monitoring",
-                "text": "Discuss monitoring options and find out what suits your requirements."
+                "text": "Enquire about monitoring services."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your security services requirements.",
+            "heading": "Request security enquiry.",
+            "lead": "Contact Sample Security Services to discuss your requirements.",
             "buttons": [
               "Request security enquiry"
             ]
@@ -247,7 +247,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Security Services",
-            "text": "Explore services and contact our team.",
+            "text": "Explore security services for premises and operations.",
             "menu": [
               "Services",
               "Approach",
@@ -261,7 +261,7 @@
       "key": "approach",
       "title": "Approach",
       "route": "/approach",
-      "seo_description": "Learn more about Sample Security Services.",
+      "seo_description": "Discuss staffing requirements. Review entry arrangements. Enquire about monitoring services.",
       "sections": [
         {
           "component": "site.header",
@@ -281,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Approach",
-            "lead": "Discover the approach at Sample Security Services."
+            "lead": "Explore security services for premises and operations."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Explore security services for premises and operations. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore services on your terms.",
+            "lead": "Discuss staffing requirements. Review entry arrangements. Enquire about monitoring services."
           }
         },
         {
@@ -304,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -318,7 +318,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Security Services",
-            "text": "Explore services and contact our team.",
+            "text": "Explore security services for premises and operations.",
             "menu": [
               "Services",
               "Approach",
@@ -357,7 +357,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -375,7 +375,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Security Services",
-            "text": "Explore services and contact our team.",
+            "text": "Explore security services for premises and operations.",
             "menu": [
               "Services",
               "Approach",

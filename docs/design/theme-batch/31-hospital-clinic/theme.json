@@ -1,7 +1,7 @@
 {
   "id": "hospital-clinic",
   "name": "Careline",
-  "summary": "A healthcare website for medical centre businesses to present their offerings and collect enquiries.",
+  "summary": "A healthcare website for medical centre businesses.",
   "categories": [
     "healthcare"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#1E4C8D",
       "action-active": "#1B437D",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DBDDE0",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616468",
-      "ink-subtle": "#616468",
+      "action-disabled": "#D5D9DE",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535858",
+      "ink-subtle": "#535858",
       "ink-inverse": "#FFFFFF",
       "link": "#2256A0",
       "link-hover": "#1E4C8D",
-      "surface": "#F7F9FC",
-      "surface-alt": "#F3F6FA",
-      "surface-tint": "#E2E9F3",
-      "surface-dark": "#151E29",
-      "surface-dark-elevated": "#28313F",
-      "border": "#D5D7DA",
-      "border-strong": "#ACAEB2",
-      "border-interactive": "#6E7073",
-      "border-dark": "#777777",
+      "surface": "#F5F9FF",
+      "surface-alt": "#EFF5FE",
+      "surface-tint": "#EAF2FD",
+      "surface-dark": "#1D2930",
+      "surface-dark-elevated": "#343E45",
+      "border": "#CFD3D7",
+      "border-strong": "#A4A8AB",
+      "border-interactive": "#6B6D6F",
+      "border-dark": "#6C7478",
       "focus-ring": "#2256A0",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "sm": 3,
+        "md": 6,
+        "lg": 12,
+        "xl": 18,
+        "2xl": 24
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.split",
-          "variant": "image-right",
+          "variant": "image-left",
           "content": {
             "eyebrow": "MEDICAL CENTRE",
             "heading": "Care starts with understanding.",
@@ -107,8 +107,8 @@
               "Request appointment",
               "Explore departments"
             ],
-            "picture": "A modern hospital reception area",
-            "alt": "A modern hospital reception area"
+            "picture": "A hospital reception area",
+            "alt": "A hospital reception area"
           }
         },
         {
@@ -130,21 +130,21 @@
         },
         {
           "component": "features.grid",
-          "variant": "minimal",
+          "variant": "cards",
           "content": {
             "heading": "Departments",
             "items": [
               {
                 "title": "General medicine",
-                "text": "Discuss general medicine options and find out what suits your requirements."
+                "text": "Discuss general health concerns."
               },
               {
                 "title": "Specialist care",
-                "text": "Discuss specialist care options and find out what suits your requirements."
+                "text": "Explore clinical departments."
               },
               {
                 "title": "Diagnostics",
-                "text": "Discuss diagnostics options and find out what suits your requirements."
+                "text": "Enquire about assessment arrangements."
               }
             ]
           }
@@ -153,16 +153,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore departments with us.",
-            "lead": "Explore healthcare departments and request a consultation. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to departments.",
+            "lead": "Discuss general health concerns. Explore clinical departments. Enquire about assessment arrangements."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your medical centre requirements.",
+            "heading": "Request appointment.",
+            "lead": "Contact Sample Medical Centre to discuss your requirements.",
             "buttons": [
               "Request appointment"
             ]
@@ -170,10 +170,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Medical Centre",
-            "text": "Explore departments and contact our team.",
+            "text": "Explore healthcare departments and request a consultation.",
             "menu": [
               "Departments",
               "Patient Guide",
@@ -187,7 +187,7 @@
       "key": "departments",
       "title": "Departments",
       "route": "/departments",
-      "seo_description": "Explore departments at Sample Medical Centre.",
+      "seo_description": "Explore healthcare departments and request a consultation.",
       "sections": [
         {
           "component": "site.header",
@@ -218,15 +218,15 @@
             "items": [
               {
                 "title": "General medicine",
-                "text": "Discuss general medicine options and find out what suits your requirements."
+                "text": "Discuss general health concerns."
               },
               {
                 "title": "Specialist care",
-                "text": "Discuss specialist care options and find out what suits your requirements."
+                "text": "Explore clinical departments."
               },
               {
                 "title": "Diagnostics",
-                "text": "Discuss diagnostics options and find out what suits your requirements."
+                "text": "Enquire about assessment arrangements."
               }
             ]
           }
@@ -235,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your medical centre requirements.",
+            "heading": "Request appointment.",
+            "lead": "Contact Sample Medical Centre to discuss your requirements.",
             "buttons": [
               "Request appointment"
             ]
@@ -244,10 +244,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Medical Centre",
-            "text": "Explore departments and contact our team.",
+            "text": "Explore healthcare departments and request a consultation.",
             "menu": [
               "Departments",
               "Patient Guide",
@@ -261,7 +261,7 @@
       "key": "patient-guide",
       "title": "Patient Guide",
       "route": "/patient-guide",
-      "seo_description": "Learn more about Sample Medical Centre.",
+      "seo_description": "Discuss general health concerns. Explore clinical departments. Enquire about assessment arrangements.",
       "sections": [
         {
           "component": "site.header",
@@ -281,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Patient Guide",
-            "lead": "Discover the approach at Sample Medical Centre."
+            "lead": "Explore healthcare departments and request a consultation."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore departments with us.",
-            "lead": "Explore healthcare departments and request a consultation. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to departments.",
+            "lead": "Discuss general health concerns. Explore clinical departments. Enquire about assessment arrangements."
           }
         },
         {
@@ -304,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -315,10 +315,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Medical Centre",
-            "text": "Explore departments and contact our team.",
+            "text": "Explore healthcare departments and request a consultation.",
             "menu": [
               "Departments",
               "Patient Guide",
@@ -372,10 +372,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Medical Centre",
-            "text": "Explore departments and contact our team.",
+            "text": "Explore healthcare departments and request a consultation.",
             "menu": [
               "Departments",
               "Patient Guide",

@@ -1,7 +1,7 @@
 {
   "id": "law-firm",
   "name": "Verdict",
-  "summary": "A legal website for legal chambers businesses to present their offerings and collect enquiries.",
+  "summary": "A legal website for legal chambers businesses.",
   "categories": [
     "legal"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#15342C",
       "action-active": "#132E27",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DBDCDD",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616466",
-      "ink-subtle": "#616466",
+      "action-disabled": "#D6D3CA",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535652",
+      "ink-subtle": "#535652",
       "ink-inverse": "#FFFFFF",
       "link": "#183B32",
       "link-hover": "#15342C",
-      "surface": "#F7F8F8",
-      "surface-alt": "#F3F4F4",
-      "surface-tint": "#E1E5E4",
-      "surface-dark": "#141C1E",
-      "surface-dark-elevated": "#272D30",
-      "border": "#D5D6D7",
-      "border-strong": "#ACAEAF",
-      "border-interactive": "#6E6F72",
-      "border-dark": "#777777",
+      "surface": "#F6F2E8",
+      "surface-alt": "#F0EBDF",
+      "surface-tint": "#EBE4D6",
+      "surface-dark": "#1C2625",
+      "surface-dark-elevated": "#333C3B",
+      "border": "#CFCDC5",
+      "border-strong": "#A5A49D",
+      "border-interactive": "#6B6B66",
+      "border-dark": "#6B7271",
       "focus-ring": "#183B32",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
         "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -81,7 +81,7 @@
       "key": "home",
       "title": "Home",
       "route": "/",
-      "seo_description": "Considered legal guidance for business and personal decisions.",
+      "seo_description": "Considered legal guidance for decisions that shape your business and life.",
       "sections": [
         {
           "component": "site.header",
@@ -90,7 +90,7 @@
             "brand_text": "Sample Legal Chambers",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ],
             "button": "Book a consultation"
@@ -102,13 +102,13 @@
           "content": {
             "eyebrow": "LEGAL CHAMBERS",
             "heading": "Clarity in complex matters.",
-            "lead": "Considered legal guidance for business and personal decisions.",
+            "lead": "Considered legal guidance for decisions that shape your business and life.",
             "buttons": [
               "Book a consultation",
               "Explore practice areas"
             ],
-            "picture": "A legal office with timber bookshelves",
-            "alt": "A legal office with timber bookshelves"
+            "picture": "A timber-lined legal office",
+            "alt": "A timber-lined legal office"
           }
         },
         {
@@ -136,15 +136,15 @@
             "items": [
               {
                 "title": "Corporate law",
-                "text": "Discuss corporate law options and find out what suits your requirements."
+                "text": "Company formation and commercial agreements."
               },
               {
                 "title": "Dispute resolution",
-                "text": "Discuss dispute resolution options and find out what suits your requirements."
+                "text": "Review practical routes to resolution."
               },
               {
                 "title": "Property law",
-                "text": "Discuss property law options and find out what suits your requirements."
+                "text": "Leases, transactions and documentation."
               }
             ]
           }
@@ -153,16 +153,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore practice areas with us.",
-            "lead": "Considered legal guidance for business and personal decisions. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to practice areas.",
+            "lead": "Company formation and commercial agreements. Review practical routes to resolution. Leases, transactions and documentation."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your legal chambers requirements.",
+            "heading": "Book a consultation.",
+            "lead": "Contact Sample Legal Chambers to discuss your requirements.",
             "buttons": [
               "Book a consultation"
             ]
@@ -173,10 +173,10 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Legal Chambers",
-            "text": "Explore practice areas and contact our team.",
+            "text": "Considered legal guidance for decisions that shape your business and life.",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ]
           }
@@ -187,7 +187,7 @@
       "key": "practice-areas",
       "title": "Practice Areas",
       "route": "/practice-areas",
-      "seo_description": "Explore practice areas at Sample Legal Chambers.",
+      "seo_description": "Considered legal guidance for decisions that shape your business and life.",
       "sections": [
         {
           "component": "site.header",
@@ -196,7 +196,7 @@
             "brand_text": "Sample Legal Chambers",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ],
             "button": "Book a consultation"
@@ -207,7 +207,7 @@
           "variant": "plain",
           "content": {
             "heading": "Practice Areas",
-            "lead": "Considered legal guidance for business and personal decisions."
+            "lead": "Considered legal guidance for decisions that shape your business and life."
           }
         },
         {
@@ -218,15 +218,15 @@
             "items": [
               {
                 "title": "Corporate law",
-                "text": "Discuss corporate law options and find out what suits your requirements."
+                "text": "Company formation and commercial agreements."
               },
               {
                 "title": "Dispute resolution",
-                "text": "Discuss dispute resolution options and find out what suits your requirements."
+                "text": "Review practical routes to resolution."
               },
               {
                 "title": "Property law",
-                "text": "Discuss property law options and find out what suits your requirements."
+                "text": "Leases, transactions and documentation."
               }
             ]
           }
@@ -235,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your legal chambers requirements.",
+            "heading": "Book a consultation.",
+            "lead": "Contact Sample Legal Chambers to discuss your requirements.",
             "buttons": [
               "Book a consultation"
             ]
@@ -247,10 +247,10 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Legal Chambers",
-            "text": "Explore practice areas and contact our team.",
+            "text": "Considered legal guidance for decisions that shape your business and life.",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ]
           }
@@ -258,10 +258,10 @@
       ]
     },
     {
-      "key": "about",
-      "title": "About",
-      "route": "/about",
-      "seo_description": "Learn more about Sample Legal Chambers.",
+      "key": "our-approach",
+      "title": "Our Approach",
+      "route": "/our-approach",
+      "seo_description": "Company formation and commercial agreements. Review practical routes to resolution. Leases, transactions and documentation.",
       "sections": [
         {
           "component": "site.header",
@@ -270,7 +270,7 @@
             "brand_text": "Sample Legal Chambers",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ],
             "button": "Book a consultation"
@@ -280,16 +280,16 @@
           "component": "hero.page",
           "variant": "plain",
           "content": {
-            "heading": "About",
-            "lead": "Discover the approach at Sample Legal Chambers."
+            "heading": "Our Approach",
+            "lead": "Considered legal guidance for decisions that shape your business and life."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore practice areas with us.",
-            "lead": "Considered legal guidance for business and personal decisions. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to practice areas.",
+            "lead": "Company formation and commercial agreements. Review practical routes to resolution. Leases, transactions and documentation."
           }
         },
         {
@@ -304,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -318,10 +318,10 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Legal Chambers",
-            "text": "Explore practice areas and contact our team.",
+            "text": "Considered legal guidance for decisions that shape your business and life.",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ]
           }
@@ -341,7 +341,7 @@
             "brand_text": "Sample Legal Chambers",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ],
             "button": "Book a consultation"
@@ -375,10 +375,10 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Legal Chambers",
-            "text": "Explore practice areas and contact our team.",
+            "text": "Considered legal guidance for decisions that shape your business and life.",
             "menu": [
               "Practice Areas",
-              "About",
+              "Our Approach",
               "Contact"
             ]
           }

@@ -1,7 +1,7 @@
 {
   "id": "photography-studio",
   "name": "Exposure",
-  "summary": "A creative website for photography businesses to present their offerings and collect enquiries.",
+  "summary": "A creative website for photography businesses.",
   "categories": [
     "creative"
   ],
@@ -14,24 +14,24 @@
       "action-hover": "#313132",
       "action-active": "#2C2C2C",
       "action-on": "#FFFFFF",
-      "action-disabled": "#373739",
-      "action-disabled-on": "#FFFFFF",
-      "ink": "#FFFFFF",
-      "ink-muted": "#BABABB",
-      "ink-subtle": "#BABABB",
+      "action-disabled": "#D9DAD8",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#545856",
+      "ink-subtle": "#545856",
       "ink-inverse": "#FFFFFF",
-      "link": "#888888",
-      "link-hover": "#838384",
-      "surface": "#19191B",
-      "surface-alt": "#1B1B1D",
-      "surface-tint": "#1F1F20",
-      "surface-dark": "#181B1F",
-      "surface-dark-elevated": "#2B2D31",
-      "border": "#3E3E3F",
-      "border-strong": "#6A6A6B",
-      "border-interactive": "#989898",
-      "border-dark": "#777777",
-      "focus-ring": "#888888",
+      "link": "#383839",
+      "link-hover": "#313132",
+      "surface": "#FAFAF8",
+      "surface-alt": "#F5F5F3",
+      "surface-tint": "#F1F1EF",
+      "surface-dark": "#1F2626",
+      "surface-dark-elevated": "#353C3C",
+      "border": "#D3D4D2",
+      "border-strong": "#A7A9A7",
+      "border-interactive": "#6D6E6D",
+      "border-dark": "#6D7272",
+      "focus-ring": "#383839",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Photography",
             "menu": [
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.collage",
-          "variant": "below",
+          "variant": "framed",
           "content": {
             "eyebrow": "PHOTOGRAPHY",
             "heading": "Moments, thoughtfully framed.",
@@ -107,62 +107,61 @@
               "Enquire about a shoot",
               "Explore portfolio"
             ],
-            "picture": "A portrait session in natural studio light",
-            "alt": "A portrait session in natural studio light"
-          }
-        },
-        {
-          "component": "content.value-strip",
-          "variant": "plain",
-          "content": {
+            "picture": "A portrait session in natural light",
+            "alt": "A portrait session in natural light",
             "items": [
               {
-                "title": "Portraits"
+                "picture": "A detail illustrating portraits",
+                "alt": "A detail illustrating portraits"
               },
               {
-                "title": "Product photography"
-              },
-              {
-                "title": "Events"
-              }
-            ]
-          }
-        },
-        {
-          "component": "collection.cards",
-          "variant": "grid",
-          "content": {
-            "heading": "Portfolio",
-            "items": [
-              {
-                "title": "Portraits",
-                "text": "Discuss portraits options and find out what suits your requirements."
-              },
-              {
-                "title": "Product photography",
-                "text": "Discuss product photography options and find out what suits your requirements."
-              },
-              {
-                "title": "Events",
-                "text": "Discuss events options and find out what suits your requirements."
+                "picture": "A detail illustrating products",
+                "alt": "A detail illustrating products"
               }
             ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "side-heading",
+          "variant": "narrow",
           "content": {
-            "heading": "Explore portfolio with us.",
-            "lead": "Photography for people, products and meaningful occasions. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to portfolio.",
+            "lead": "Plan personal or team portraits. Present products through considered imagery. Discuss coverage of a gathering."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Portfolio",
+            "items": [
+              {
+                "title": "Portraits",
+                "text": "Plan personal or team portraits.",
+                "picture": "A sample visual illustrating portraits",
+                "alt": "A sample visual illustrating portraits"
+              },
+              {
+                "title": "Products",
+                "text": "Present products through considered imagery.",
+                "picture": "A sample visual illustrating products",
+                "alt": "A sample visual illustrating products"
+              },
+              {
+                "title": "Events",
+                "text": "Discuss coverage of a gathering.",
+                "picture": "A sample visual illustrating events",
+                "alt": "A sample visual illustrating events"
+              }
+            ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "split",
+          "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your photography requirements.",
+            "heading": "Enquire about a shoot.",
+            "lead": "Contact Sample Photography to discuss your requirements.",
             "buttons": [
               "Enquire about a shoot"
             ]
@@ -170,10 +169,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Photography",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Photography for people, products and meaningful occasions.",
             "menu": [
               "Portfolio",
               "Sessions",
@@ -187,11 +186,11 @@
       "key": "portfolio",
       "title": "Portfolio",
       "route": "/portfolio",
-      "seo_description": "Explore portfolio at Sample Photography.",
+      "seo_description": "Photography for people, products and meaningful occasions.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Photography",
             "menu": [
@@ -218,25 +217,25 @@
             "items": [
               {
                 "title": "Portraits",
-                "text": "Discuss portraits options and find out what suits your requirements."
+                "text": "Plan personal or team portraits."
               },
               {
-                "title": "Product photography",
-                "text": "Discuss product photography options and find out what suits your requirements."
+                "title": "Products",
+                "text": "Present products through considered imagery."
               },
               {
                 "title": "Events",
-                "text": "Discuss events options and find out what suits your requirements."
+                "text": "Discuss coverage of a gathering."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "split",
+          "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your photography requirements.",
+            "heading": "Enquire about a shoot.",
+            "lead": "Contact Sample Photography to discuss your requirements.",
             "buttons": [
               "Enquire about a shoot"
             ]
@@ -244,10 +243,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Photography",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Photography for people, products and meaningful occasions.",
             "menu": [
               "Portfolio",
               "Sessions",
@@ -261,11 +260,11 @@
       "key": "sessions",
       "title": "Sessions",
       "route": "/sessions",
-      "seo_description": "Learn more about Sample Photography.",
+      "seo_description": "Plan personal or team portraits. Present products through considered imagery. Discuss coverage of a gathering.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Photography",
             "menu": [
@@ -281,15 +280,15 @@
           "variant": "plain",
           "content": {
             "heading": "Sessions",
-            "lead": "Discover the approach at Sample Photography."
+            "lead": "Photography for people, products and meaningful occasions."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "side-heading",
+          "variant": "narrow",
           "content": {
-            "heading": "Explore portfolio with us.",
-            "lead": "Photography for people, products and meaningful occasions. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to portfolio.",
+            "lead": "Plan personal or team portraits. Present products through considered imagery. Discuss coverage of a gathering."
           }
         },
         {
@@ -304,7 +303,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -315,10 +314,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Photography",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Photography for people, products and meaningful occasions.",
             "menu": [
               "Portfolio",
               "Sessions",
@@ -336,7 +335,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Photography",
             "menu": [
@@ -357,7 +356,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -372,10 +371,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Photography",
-            "text": "Explore portfolio and contact our team.",
+            "text": "Photography for people, products and meaningful occasions.",
             "menu": [
               "Portfolio",
               "Sessions",

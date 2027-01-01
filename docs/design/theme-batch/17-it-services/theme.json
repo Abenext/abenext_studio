@@ -1,7 +1,7 @@
 {
   "id": "it-services",
   "name": "Uptime",
-  "summary": "A technology website for it support businesses to present their offerings and collect enquiries.",
+  "summary": "A technology website for it support businesses.",
   "categories": [
     "technology"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#65DAE4",
       "action-active": "#77DEE7",
       "action-on": "#000000",
-      "action-disabled": "#383F41",
-      "action-disabled-on": "#FFFFFF",
-      "ink": "#FFFFFF",
-      "ink-muted": "#BABDBE",
-      "ink-subtle": "#BABDBE",
+      "action-disabled": "#353E45",
+      "action-disabled-on": "#FFF9EF",
+      "ink": "#FFF9EF",
+      "ink-muted": "#C6C4BF",
+      "ink-subtle": "#C6C4BF",
       "ink-inverse": "#FFFFFF",
       "link": "#50D5E0",
       "link-hover": "#65DAE4",
-      "surface": "#1A2225",
-      "surface-alt": "#1E3034",
-      "surface-tint": "#244247",
-      "surface-dark": "#1A2B30",
-      "surface-dark-elevated": "#2E4147",
-      "border": "#3F4548",
-      "border-strong": "#6A6F71",
-      "border-interactive": "#989C9D",
-      "border-dark": "#777777",
+      "surface": "#111D27",
+      "surface-alt": "#14222C",
+      "surface-tint": "#162632",
+      "surface-dark": "#213637",
+      "surface-dark-elevated": "#374A4B",
+      "border": "#3C454B",
+      "border-strong": "#6B7173",
+      "border-interactive": "#818688",
+      "border-dark": "#6F7C7D",
       "focus-ring": "#50D5E0",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
-        "lg": 24,
-        "xl": 32,
-        "2xl": 48
+        "sm": 2,
+        "md": 3,
+        "lg": 6,
+        "xl": 9,
+        "2xl": 12
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -81,11 +81,11 @@
       "key": "home",
       "title": "Home",
       "route": "/",
-      "seo_description": "Practical IT support for teams and systems.",
+      "seo_description": "Practical IT support for your teams and systems.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample IT Support",
             "menu": [
@@ -97,37 +97,54 @@
           }
         },
         {
-          "component": "hero.split",
-          "variant": "centered",
+          "component": "hero.blueprint",
+          "variant": "framed",
           "content": {
             "eyebrow": "IT SUPPORT",
             "heading": "Technology that stays connected.",
-            "lead": "Practical IT support for teams and systems.",
+            "lead": "Practical IT support for your teams and systems.",
             "buttons": [
               "Discuss IT support",
               "Explore services"
             ],
-            "picture": "A server rack in a tidy equipment room",
-            "alt": "A server rack in a tidy equipment room"
+            "picture": "A server rack in an equipment room",
+            "alt": "A server rack in an equipment room"
           }
         },
         {
-          "component": "content.capabilities",
-          "variant": "cards",
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Managed support"
+              },
+              {
+                "title": "Networks"
+              },
+              {
+                "title": "Security"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "minimal",
           "content": {
             "heading": "Services",
             "items": [
               {
                 "title": "Managed support",
-                "text": "Discuss managed support options and find out what suits your requirements."
+                "text": "Discuss ongoing system support."
               },
               {
                 "title": "Networks",
-                "text": "Discuss networks options and find out what suits your requirements."
+                "text": "Review connectivity requirements."
               },
               {
                 "title": "Security",
-                "text": "Discuss security options and find out what suits your requirements."
+                "text": "Explore maintenance and protection options."
               }
             ]
           }
@@ -136,16 +153,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Practical IT support for teams and systems. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Discuss ongoing system support. Review connectivity requirements. Explore maintenance and protection options."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your it support requirements.",
+            "heading": "Discuss IT support.",
+            "lead": "Contact Sample IT Support to discuss your requirements.",
             "buttons": [
               "Discuss IT support"
             ]
@@ -156,7 +173,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample IT Support",
-            "text": "Explore services and contact our team.",
+            "text": "Practical IT support for your teams and systems.",
             "menu": [
               "Services",
               "Support",
@@ -170,11 +187,11 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample IT Support.",
+      "seo_description": "Practical IT support for your teams and systems.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample IT Support",
             "menu": [
@@ -190,7 +207,7 @@
           "variant": "plain",
           "content": {
             "heading": "Services",
-            "lead": "Practical IT support for teams and systems."
+            "lead": "Practical IT support for your teams and systems."
           }
         },
         {
@@ -201,15 +218,15 @@
             "items": [
               {
                 "title": "Managed support",
-                "text": "Discuss managed support options and find out what suits your requirements."
+                "text": "Discuss ongoing system support."
               },
               {
                 "title": "Networks",
-                "text": "Discuss networks options and find out what suits your requirements."
+                "text": "Review connectivity requirements."
               },
               {
                 "title": "Security",
-                "text": "Discuss security options and find out what suits your requirements."
+                "text": "Explore maintenance and protection options."
               }
             ]
           }
@@ -218,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your it support requirements.",
+            "heading": "Discuss IT support.",
+            "lead": "Contact Sample IT Support to discuss your requirements.",
             "buttons": [
               "Discuss IT support"
             ]
@@ -230,7 +247,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample IT Support",
-            "text": "Explore services and contact our team.",
+            "text": "Practical IT support for your teams and systems.",
             "menu": [
               "Services",
               "Support",
@@ -244,11 +261,11 @@
       "key": "support",
       "title": "Support",
       "route": "/support",
-      "seo_description": "Learn more about Sample IT Support.",
+      "seo_description": "Discuss ongoing system support. Review connectivity requirements. Explore maintenance and protection options.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample IT Support",
             "menu": [
@@ -264,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Support",
-            "lead": "Discover the approach at Sample IT Support."
+            "lead": "Practical IT support for your teams and systems."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Practical IT support for teams and systems. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Discuss ongoing system support. Review connectivity requirements. Explore maintenance and protection options."
           }
         },
         {
@@ -287,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +318,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample IT Support",
-            "text": "Explore services and contact our team.",
+            "text": "Practical IT support for your teams and systems.",
             "menu": [
               "Services",
               "Support",
@@ -319,7 +336,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample IT Support",
             "menu": [
@@ -358,7 +375,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample IT Support",
-            "text": "Explore services and contact our team.",
+            "text": "Practical IT support for your teams and systems.",
             "menu": [
               "Services",
               "Support",

@@ -1,7 +1,7 @@
 {
   "id": "courier-delivery",
   "name": "Dash",
-  "summary": "A logistics website for courier service businesses to present their offerings and collect enquiries.",
+  "summary": "A logistics website for courier service businesses.",
   "categories": [
     "logistics"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#943315",
       "action-active": "#832D13",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDCDC",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626466",
-      "ink-subtle": "#626466",
+      "action-disabled": "#DED6CE",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#565753",
+      "ink-subtle": "#565753",
       "ink-inverse": "#FFFFFF",
       "link": "#A83A18",
       "link-hover": "#943315",
-      "surface": "#FCF8F7",
-      "surface-alt": "#FAF4F3",
-      "surface-tint": "#F4E5E1",
-      "surface-dark": "#231B1C",
-      "surface-dark-elevated": "#3A2D2D",
-      "border": "#D9D6D6",
-      "border-strong": "#AFAEAF",
-      "border-interactive": "#6F6F71",
-      "border-dark": "#777777",
+      "surface": "#FFF5EC",
+      "surface-alt": "#FEEFE5",
+      "surface-tint": "#FCE9DD",
+      "surface-dark": "#2A2623",
+      "surface-dark-elevated": "#3F3C39",
+      "border": "#D7D0C8",
+      "border-strong": "#AAA6A0",
+      "border-interactive": "#6F6C68",
+      "border-dark": "#757270",
       "focus-ring": "#A83A18",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
-        "lg": 24,
-        "xl": 32,
-        "2xl": 48
+        "sm": 2,
+        "md": 3,
+        "lg": 6,
+        "xl": 9,
+        "2xl": 12
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Courier Service",
             "menu": [
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.split",
-          "variant": "centered",
+          "component": "hero.product-stage",
+          "variant": "stage-right",
           "content": {
             "eyebrow": "COURIER SERVICE",
             "heading": "From here to there.",
@@ -107,27 +107,27 @@
               "Request delivery",
               "Explore services"
             ],
-            "picture": "A courier van beside neatly packed parcels",
-            "alt": "A courier van beside neatly packed parcels"
+            "picture": "A courier van beside packed parcels",
+            "alt": "A courier van beside packed parcels"
           }
         },
         {
-          "component": "content.capabilities",
-          "variant": "cards",
+          "component": "features.grid",
+          "variant": "minimal",
           "content": {
             "heading": "Services",
             "items": [
               {
                 "title": "Local delivery",
-                "text": "Discuss local delivery options and find out what suits your requirements."
+                "text": "Explore collection and delivery options."
               },
               {
                 "title": "Business parcels",
-                "text": "Discuss business parcels options and find out what suits your requirements."
+                "text": "Discuss regular shipments."
               },
               {
                 "title": "Delivery enquiries",
-                "text": "Discuss delivery enquiries options and find out what suits your requirements."
+                "text": "Review packaging requirements."
               }
             ]
           }
@@ -136,16 +136,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Discuss local delivery and parcel requirements. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Explore collection and delivery options. Discuss regular shipments. Review packaging requirements."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your courier service requirements.",
+            "heading": "Request delivery.",
+            "lead": "Contact Sample Courier Service to discuss your requirements.",
             "buttons": [
               "Request delivery"
             ]
@@ -156,7 +156,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Courier Service",
-            "text": "Explore services and contact our team.",
+            "text": "Discuss local delivery and parcel requirements.",
             "menu": [
               "Services",
               "Delivery Guide",
@@ -170,11 +170,11 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Courier Service.",
+      "seo_description": "Discuss local delivery and parcel requirements.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Courier Service",
             "menu": [
@@ -201,15 +201,15 @@
             "items": [
               {
                 "title": "Local delivery",
-                "text": "Discuss local delivery options and find out what suits your requirements."
+                "text": "Explore collection and delivery options."
               },
               {
                 "title": "Business parcels",
-                "text": "Discuss business parcels options and find out what suits your requirements."
+                "text": "Discuss regular shipments."
               },
               {
                 "title": "Delivery enquiries",
-                "text": "Discuss delivery enquiries options and find out what suits your requirements."
+                "text": "Review packaging requirements."
               }
             ]
           }
@@ -218,8 +218,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your courier service requirements.",
+            "heading": "Request delivery.",
+            "lead": "Contact Sample Courier Service to discuss your requirements.",
             "buttons": [
               "Request delivery"
             ]
@@ -230,7 +230,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Courier Service",
-            "text": "Explore services and contact our team.",
+            "text": "Discuss local delivery and parcel requirements.",
             "menu": [
               "Services",
               "Delivery Guide",
@@ -244,11 +244,11 @@
       "key": "delivery-guide",
       "title": "Delivery Guide",
       "route": "/delivery-guide",
-      "seo_description": "Learn more about Sample Courier Service.",
+      "seo_description": "Explore collection and delivery options. Discuss regular shipments. Review packaging requirements.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Courier Service",
             "menu": [
@@ -264,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Delivery Guide",
-            "lead": "Discover the approach at Sample Courier Service."
+            "lead": "Discuss local delivery and parcel requirements."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Discuss local delivery and parcel requirements. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Explore collection and delivery options. Discuss regular shipments. Review packaging requirements."
           }
         },
         {
@@ -287,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +301,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Courier Service",
-            "text": "Explore services and contact our team.",
+            "text": "Discuss local delivery and parcel requirements.",
             "menu": [
               "Services",
               "Delivery Guide",
@@ -319,7 +319,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Courier Service",
             "menu": [
@@ -358,7 +358,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Courier Service",
-            "text": "Explore services and contact our team.",
+            "text": "Discuss local delivery and parcel requirements.",
             "menu": [
               "Services",
               "Delivery Guide",

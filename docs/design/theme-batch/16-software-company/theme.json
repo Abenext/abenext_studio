@@ -1,7 +1,7 @@
 {
   "id": "software-company",
   "name": "Nimble",
-  "summary": "A saas website for software businesses to present their offerings and collect enquiries.",
+  "summary": "A saas website for software businesses.",
   "categories": [
     "saas"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#3F34AC",
       "action-active": "#382E99",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DDDCE1",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616468",
-      "ink-subtle": "#616468",
+      "action-disabled": "#D5D6DE",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535758",
+      "ink-subtle": "#535758",
       "ink-inverse": "#FFFFFF",
       "link": "#483BC4",
       "link-hover": "#3F34AC",
-      "surface": "#F9F8FD",
-      "surface-alt": "#F5F4FC",
-      "surface-tint": "#E7E5F7",
-      "surface-dark": "#191C2D",
-      "surface-dark-elevated": "#2D2D43",
-      "border": "#D6D6DB",
-      "border-strong": "#ADAEB2",
-      "border-interactive": "#6F6F74",
-      "border-dark": "#777777",
+      "surface": "#F5F5FF",
+      "surface-alt": "#F1F0FE",
+      "surface-tint": "#ECEBFD",
+      "surface-dark": "#202634",
+      "surface-dark-elevated": "#363C48",
+      "border": "#CFD0D7",
+      "border-strong": "#A4A6AB",
+      "border-interactive": "#6B6C6F",
+      "border-dark": "#6E727B",
       "focus-ring": "#483BC4",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 2,
-        "lg": 4,
-        "xl": 6,
-        "2xl": 8
+        "sm": 3,
+        "md": 6,
+        "lg": 12,
+        "xl": 18,
+        "2xl": 24
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Software",
             "menu": [
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.collage",
-          "variant": "side",
+          "component": "hero.product-stage",
+          "variant": "stage-below",
           "content": {
             "eyebrow": "SOFTWARE",
             "heading": "Work flows better together.",
@@ -112,39 +112,22 @@
           }
         },
         {
-          "component": "content.value-strip",
-          "variant": "plain",
-          "content": {
-            "items": [
-              {
-                "title": "Workflows"
-              },
-              {
-                "title": "Collaboration"
-              },
-              {
-                "title": "Reporting"
-              }
-            ]
-          }
-        },
-        {
-          "component": "cards.list",
-          "variant": "rows",
+          "component": "features.grid",
+          "variant": "cards",
           "content": {
             "heading": "Product",
             "items": [
               {
                 "title": "Workflows",
-                "text": "Discuss workflows options and find out what suits your requirements."
+                "text": "Organise recurring tasks."
               },
               {
                 "title": "Collaboration",
-                "text": "Discuss collaboration options and find out what suits your requirements."
+                "text": "Keep team activity together."
               },
               {
                 "title": "Reporting",
-                "text": "Discuss reporting options and find out what suits your requirements."
+                "text": "Review useful business information."
               }
             ]
           }
@@ -153,16 +136,16 @@
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore product with us.",
-            "lead": "Software designed to simplify everyday business tasks. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore product on your terms.",
+            "lead": "Organise recurring tasks. Keep team activity together. Review useful business information."
           }
         },
         {
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your software requirements.",
+            "heading": "Request a demo.",
+            "lead": "Contact Sample Software to discuss your requirements.",
             "buttons": [
               "Request a demo"
             ]
@@ -173,7 +156,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Software",
-            "text": "Explore product and contact our team.",
+            "text": "Software designed to simplify everyday business tasks.",
             "menu": [
               "Product",
               "Solutions",
@@ -187,11 +170,11 @@
       "key": "product",
       "title": "Product",
       "route": "/product",
-      "seo_description": "Explore product at Sample Software.",
+      "seo_description": "Software designed to simplify everyday business tasks.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Software",
             "menu": [
@@ -218,15 +201,15 @@
             "items": [
               {
                 "title": "Workflows",
-                "text": "Discuss workflows options and find out what suits your requirements."
+                "text": "Organise recurring tasks."
               },
               {
                 "title": "Collaboration",
-                "text": "Discuss collaboration options and find out what suits your requirements."
+                "text": "Keep team activity together."
               },
               {
                 "title": "Reporting",
-                "text": "Discuss reporting options and find out what suits your requirements."
+                "text": "Review useful business information."
               }
             ]
           }
@@ -235,8 +218,8 @@
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your software requirements.",
+            "heading": "Request a demo.",
+            "lead": "Contact Sample Software to discuss your requirements.",
             "buttons": [
               "Request a demo"
             ]
@@ -247,7 +230,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Software",
-            "text": "Explore product and contact our team.",
+            "text": "Software designed to simplify everyday business tasks.",
             "menu": [
               "Product",
               "Solutions",
@@ -261,11 +244,11 @@
       "key": "solutions",
       "title": "Solutions",
       "route": "/solutions",
-      "seo_description": "Learn more about Sample Software.",
+      "seo_description": "Organise recurring tasks. Keep team activity together. Review useful business information.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Software",
             "menu": [
@@ -281,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Solutions",
-            "lead": "Discover the approach at Sample Software."
+            "lead": "Software designed to simplify everyday business tasks."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore product with us.",
-            "lead": "Software designed to simplify everyday business tasks. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore product on your terms.",
+            "lead": "Organise recurring tasks. Keep team activity together. Review useful business information."
           }
         },
         {
@@ -304,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -318,7 +301,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Software",
-            "text": "Explore product and contact our team.",
+            "text": "Software designed to simplify everyday business tasks.",
             "menu": [
               "Product",
               "Solutions",
@@ -336,7 +319,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Software",
             "menu": [
@@ -375,7 +358,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Software",
-            "text": "Explore product and contact our team.",
+            "text": "Software designed to simplify everyday business tasks.",
             "menu": [
               "Product",
               "Solutions",

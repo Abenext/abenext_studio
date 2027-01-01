@@ -1,11 +1,11 @@
 {
   "id": "kids-daycare",
   "name": "Sprout",
-  "summary": "A education website for daycare businesses to present their offerings and collect enquiries.",
+  "summary": "A education website for daycare businesses.",
   "categories": [
     "education"
   ],
-  "motion_level": "subtle",
+  "motion_level": "rich",
   "theme": {
     "colors": {
       "brand": "#8050A2",
@@ -14,33 +14,33 @@
       "action-hover": "#71468F",
       "action-active": "#643E7E",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDDE0",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626468",
-      "ink-subtle": "#626468",
+      "action-disabled": "#DED9D1",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#565854",
+      "ink-subtle": "#565854",
       "ink-inverse": "#FFFFFF",
       "link": "#8050A2",
       "link-hover": "#71468F",
-      "surface": "#FBF9FC",
-      "surface-alt": "#F9F6FA",
-      "surface-tint": "#EFE8F3",
-      "surface-dark": "#1F1E29",
-      "surface-dark-elevated": "#34303F",
-      "border": "#D8D7DA",
-      "border-strong": "#AEAEB2",
-      "border-interactive": "#6F7073",
-      "border-dark": "#777777",
+      "surface": "#FFF9F0",
+      "surface-alt": "#FCF4F0",
+      "surface-tint": "#F8EFF0",
+      "surface-dark": "#262831",
+      "surface-dark-elevated": "#3C3E46",
+      "border": "#D7D3CB",
+      "border-strong": "#AAA8A2",
+      "border-interactive": "#6F6D69",
+      "border-dark": "#727379",
       "focus-ring": "#8050A2",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 4,
-        "md": 8,
-        "lg": 12,
-        "xl": 16,
-        "2xl": 20
+        "sm": 8,
+        "md": 16,
+        "lg": 32,
+        "xl": 48,
+        "2xl": 64
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.blueprint",
-          "variant": "plain",
+          "component": "hero.collage",
+          "variant": "below",
           "content": {
             "eyebrow": "DAYCARE",
             "heading": "Little discoveries every day.",
@@ -107,16 +107,26 @@
               "Enquire about enrolment",
               "Explore activities"
             ],
-            "picture": "A colourful playroom with books and wooden toys",
-            "alt": "A colourful playroom with books and wooden toys"
+            "picture": "A colourful playroom with wooden toys",
+            "alt": "A colourful playroom with wooden toys",
+            "items": [
+              {
+                "picture": "A detail illustrating play",
+                "alt": "A detail illustrating play"
+              },
+              {
+                "picture": "A detail illustrating learning",
+                "alt": "A detail illustrating learning"
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore activities with us.",
-            "lead": "A caring environment for play and early learning. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore activities on your terms.",
+            "lead": "Discover imaginative activities. Explore age-appropriate experiences. Discuss care arrangements."
           }
         },
         {
@@ -127,25 +137,25 @@
             "items": [
               {
                 "title": "Play",
-                "text": "Discuss play options and find out what suits your requirements."
+                "text": "Discover imaginative activities."
               },
               {
                 "title": "Learning",
-                "text": "Discuss learning options and find out what suits your requirements."
+                "text": "Explore age-appropriate experiences."
               },
               {
                 "title": "Daily routine",
-                "text": "Discuss daily routine options and find out what suits your requirements."
+                "text": "Discuss care arrangements."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your daycare requirements.",
+            "heading": "Enquire about enrolment.",
+            "lead": "Contact Sample Daycare to discuss your requirements.",
             "buttons": [
               "Enquire about enrolment"
             ]
@@ -156,7 +166,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Daycare",
-            "text": "Explore activities and contact our team.",
+            "text": "A caring environment for play and early learning.",
             "menu": [
               "Activities",
               "Parent Guide",
@@ -170,7 +180,7 @@
       "key": "activities",
       "title": "Activities",
       "route": "/activities",
-      "seo_description": "Explore activities at Sample Daycare.",
+      "seo_description": "A caring environment for play and early learning.",
       "sections": [
         {
           "component": "site.header",
@@ -201,25 +211,25 @@
             "items": [
               {
                 "title": "Play",
-                "text": "Discuss play options and find out what suits your requirements."
+                "text": "Discover imaginative activities."
               },
               {
                 "title": "Learning",
-                "text": "Discuss learning options and find out what suits your requirements."
+                "text": "Explore age-appropriate experiences."
               },
               {
                 "title": "Daily routine",
-                "text": "Discuss daily routine options and find out what suits your requirements."
+                "text": "Discuss care arrangements."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your daycare requirements.",
+            "heading": "Enquire about enrolment.",
+            "lead": "Contact Sample Daycare to discuss your requirements.",
             "buttons": [
               "Enquire about enrolment"
             ]
@@ -230,7 +240,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Daycare",
-            "text": "Explore activities and contact our team.",
+            "text": "A caring environment for play and early learning.",
             "menu": [
               "Activities",
               "Parent Guide",
@@ -244,7 +254,7 @@
       "key": "parent-guide",
       "title": "Parent Guide",
       "route": "/parent-guide",
-      "seo_description": "Learn more about Sample Daycare.",
+      "seo_description": "Discover imaginative activities. Explore age-appropriate experiences. Discuss care arrangements.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +274,15 @@
           "variant": "plain",
           "content": {
             "heading": "Parent Guide",
-            "lead": "Discover the approach at Sample Daycare."
+            "lead": "A caring environment for play and early learning."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore activities with us.",
-            "lead": "A caring environment for play and early learning. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore activities on your terms.",
+            "lead": "Discover imaginative activities. Explore age-appropriate experiences. Discuss care arrangements."
           }
         },
         {
@@ -287,7 +297,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +311,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Daycare",
-            "text": "Explore activities and contact our team.",
+            "text": "A caring environment for play and early learning.",
             "menu": [
               "Activities",
               "Parent Guide",
@@ -340,7 +350,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -358,7 +368,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Daycare",
-            "text": "Explore activities and contact our team.",
+            "text": "A caring environment for play and early learning.",
             "menu": [
               "Activities",
               "Parent Guide",

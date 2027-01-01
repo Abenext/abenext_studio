@@ -1,7 +1,7 @@
 {
   "id": "accounting-tax",
   "name": "Ledger",
-  "summary": "A finance website for ledger advisory businesses to present their offerings and collect enquiries.",
+  "summary": "A finance website for ledger advisory businesses.",
   "categories": [
     "finance"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#213771",
       "action-active": "#1E3064",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DBDCE0",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D6D8DB",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535757",
+      "ink-subtle": "#535757",
       "ink-inverse": "#FFFFFF",
       "link": "#263E80",
       "link-hover": "#213771",
-      "surface": "#F7F8FB",
-      "surface-alt": "#F3F4F9",
-      "surface-tint": "#E2E5EF",
-      "surface-dark": "#161C26",
-      "surface-dark-elevated": "#292D3A",
-      "border": "#D5D6D9",
-      "border-strong": "#ACAEB1",
-      "border-interactive": "#6E6F73",
-      "border-dark": "#777777",
+      "surface": "#F6F7FC",
+      "surface-alt": "#EFF2F9",
+      "surface-tint": "#E9ECF7",
+      "surface-dark": "#1D272D",
+      "surface-dark-elevated": "#343D42",
+      "border": "#CFD1D5",
+      "border-strong": "#A5A7AA",
+      "border-interactive": "#6B6D6F",
+      "border-dark": "#6C7377",
       "focus-ring": "#263E80",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 4,
-        "md": 8,
-        "lg": 12,
-        "xl": 16,
-        "2xl": 20
+        "sm": 1,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -81,11 +81,11 @@
       "key": "home",
       "title": "Home",
       "route": "/",
-      "seo_description": "Accounting and tax support designed around your business.",
+      "seo_description": "Accounting and tax support designed around your everyday business needs.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Ledger Advisory",
             "menu": [
@@ -101,8 +101,8 @@
           "variant": "framed",
           "content": {
             "eyebrow": "LEDGER ADVISORY",
-            "heading": "Better organised finances. Better decisions.",
-            "lead": "Accounting and tax support designed around your business.",
+            "heading": "Make your numbers more useful.",
+            "lead": "Accounting and tax support designed around your everyday business needs.",
             "buttons": [
               "Discuss your business",
               "Explore services"
@@ -112,40 +112,57 @@
           }
         },
         {
-          "component": "content.rich-text",
-          "variant": "side-heading",
+          "component": "content.value-strip",
+          "variant": "plain",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Accounting and tax support designed around your business. Tell us what you are looking for so we can discuss suitable options."
+            "items": [
+              {
+                "title": "Bookkeeping"
+              },
+              {
+                "title": "Tax preparation"
+              },
+              {
+                "title": "Business advisory"
+              }
+            ]
           }
         },
         {
-          "component": "features.service-grid",
-          "variant": "highlight-left",
+          "component": "cards.list",
+          "variant": "rows",
           "content": {
             "heading": "Services",
             "items": [
               {
                 "title": "Bookkeeping",
-                "text": "Discuss bookkeeping options and find out what suits your requirements."
+                "text": "Keep transactions organised and accounts reconciled."
               },
               {
                 "title": "Tax preparation",
-                "text": "Discuss tax preparation options and find out what suits your requirements."
+                "text": "Prepare records for applicable filing requirements."
               },
               {
                 "title": "Business advisory",
-                "text": "Discuss business advisory options and find out what suits your requirements."
+                "text": "Review reporting, costs and cash flow."
               }
             ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "A considered approach to services.",
+            "lead": "Keep transactions organised and accounts reconciled. Prepare records for applicable filing requirements. Review reporting, costs and cash flow."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your ledger advisory requirements.",
+            "heading": "Discuss your business.",
+            "lead": "Contact Sample Ledger Advisory to discuss your requirements.",
             "buttons": [
               "Discuss your business"
             ]
@@ -153,10 +170,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Ledger Advisory",
-            "text": "Explore services and contact our team.",
+            "text": "Accounting and tax support designed around your everyday business needs.",
             "menu": [
               "Services",
               "Industries",
@@ -170,11 +187,11 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Ledger Advisory.",
+      "seo_description": "Accounting and tax support designed around your everyday business needs.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Ledger Advisory",
             "menu": [
@@ -190,7 +207,7 @@
           "variant": "plain",
           "content": {
             "heading": "Services",
-            "lead": "Accounting and tax support designed around your business."
+            "lead": "Accounting and tax support designed around your everyday business needs."
           }
         },
         {
@@ -201,15 +218,15 @@
             "items": [
               {
                 "title": "Bookkeeping",
-                "text": "Discuss bookkeeping options and find out what suits your requirements."
+                "text": "Keep transactions organised and accounts reconciled."
               },
               {
                 "title": "Tax preparation",
-                "text": "Discuss tax preparation options and find out what suits your requirements."
+                "text": "Prepare records for applicable filing requirements."
               },
               {
                 "title": "Business advisory",
-                "text": "Discuss business advisory options and find out what suits your requirements."
+                "text": "Review reporting, costs and cash flow."
               }
             ]
           }
@@ -218,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your ledger advisory requirements.",
+            "heading": "Discuss your business.",
+            "lead": "Contact Sample Ledger Advisory to discuss your requirements.",
             "buttons": [
               "Discuss your business"
             ]
@@ -227,10 +244,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Ledger Advisory",
-            "text": "Explore services and contact our team.",
+            "text": "Accounting and tax support designed around your everyday business needs.",
             "menu": [
               "Services",
               "Industries",
@@ -244,11 +261,11 @@
       "key": "industries",
       "title": "Industries",
       "route": "/industries",
-      "seo_description": "Learn more about Sample Ledger Advisory.",
+      "seo_description": "Keep transactions organised and accounts reconciled. Prepare records for applicable filing requirements. Review reporting, costs and cash flow.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Ledger Advisory",
             "menu": [
@@ -264,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Industries",
-            "lead": "Discover the approach at Sample Ledger Advisory."
+            "lead": "Accounting and tax support designed around your everyday business needs."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Accounting and tax support designed around your business. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Keep transactions organised and accounts reconciled. Prepare records for applicable filing requirements. Review reporting, costs and cash flow."
           }
         },
         {
@@ -287,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -298,10 +315,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Ledger Advisory",
-            "text": "Explore services and contact our team.",
+            "text": "Accounting and tax support designed around your everyday business needs.",
             "menu": [
               "Services",
               "Industries",
@@ -318,8 +335,8 @@
       "seo_description": "Send an enquiry to Sample Ledger Advisory.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Ledger Advisory",
             "menu": [
@@ -355,10 +372,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Ledger Advisory",
-            "text": "Explore services and contact our team.",
+            "text": "Accounting and tax support designed around your everyday business needs.",
             "menu": [
               "Services",
               "Industries",

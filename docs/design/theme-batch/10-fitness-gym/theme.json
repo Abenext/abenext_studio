@@ -1,11 +1,11 @@
 {
   "id": "fitness-gym",
   "name": "Rep",
-  "summary": "A fitness website for fitness businesses to present their offerings and collect enquiries.",
+  "summary": "A fitness website for fitness businesses.",
   "categories": [
     "fitness"
   ],
-  "motion_level": "rich",
+  "motion_level": "subtle",
   "theme": {
     "colors": {
       "brand": "#C9ED5A",
@@ -14,33 +14,33 @@
       "action-hover": "#CFEF6E",
       "action-active": "#D5F17E",
       "action-on": "#000000",
-      "action-disabled": "#3F403A",
-      "action-disabled-on": "#FFFFFF",
-      "ink": "#FFFFFF",
-      "ink-muted": "#BDBDBB",
-      "ink-subtle": "#BDBDBB",
+      "action-disabled": "#3B3C37",
+      "action-disabled-on": "#FFF9EF",
+      "ink": "#FFF9EF",
+      "ink-muted": "#C8C4BB",
+      "ink-subtle": "#C8C4BB",
       "ink-inverse": "#FFFFFF",
       "link": "#C9ED5A",
       "link-hover": "#CFEF6E",
-      "surface": "#22241D",
-      "surface-alt": "#2F3422",
-      "surface-tint": "#404828",
-      "surface-dark": "#262D22",
-      "surface-dark-elevated": "#3E4435",
-      "border": "#454741",
-      "border-strong": "#6F716C",
-      "border-interactive": "#9C9C99",
-      "border-dark": "#777777",
+      "surface": "#181B17",
+      "surface-alt": "#1D211A",
+      "surface-tint": "#21261E",
+      "surface-dark": "#2D3829",
+      "surface-dark-elevated": "#424C3E",
+      "border": "#42433E",
+      "border-strong": "#706F69",
+      "border-interactive": "#858580",
+      "border-dark": "#777E74",
       "focus-ring": "#C9ED5A",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 6,
-        "md": 12,
-        "lg": 24,
-        "xl": 48,
-        "2xl": 96
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -101,68 +101,51 @@
           "variant": "stage-right",
           "content": {
             "eyebrow": "FITNESS",
-            "heading": "Make movement your habit.",
+            "heading": "Move with intention.",
             "lead": "Build strength and confidence at your own pace.",
             "buttons": [
               "Enquire about membership",
               "Explore training"
             ],
-            "picture": "A gym with training equipment",
-            "alt": "A gym with training equipment"
+            "picture": "A gym with strength equipment",
+            "alt": "A gym with strength equipment"
           }
         },
         {
-          "component": "content.value-strip",
-          "variant": "plain",
-          "content": {
-            "items": [
-              {
-                "title": "Strength training"
-              },
-              {
-                "title": "Group sessions"
-              },
-              {
-                "title": "Personal coaching"
-              }
-            ]
-          }
-        },
-        {
-          "component": "features.service-grid",
-          "variant": "highlight-top",
+          "component": "cards.list",
+          "variant": "rows",
           "content": {
             "heading": "Training",
             "items": [
               {
                 "title": "Strength training",
-                "text": "Discuss strength training options and find out what suits your requirements."
+                "text": "Build a resistance training routine."
               },
               {
                 "title": "Group sessions",
-                "text": "Discuss group sessions options and find out what suits your requirements."
+                "text": "Join guided movement sessions."
               },
               {
                 "title": "Personal coaching",
-                "text": "Discuss personal coaching options and find out what suits your requirements."
+                "text": "Discuss your training plan."
               }
             ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore training with us.",
-            "lead": "Build strength and confidence at your own pace. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore training on your terms.",
+            "lead": "Build a resistance training routine. Join guided movement sessions. Discuss your training plan."
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your fitness requirements.",
+            "heading": "Enquire about membership.",
+            "lead": "Contact Sample Fitness to discuss your requirements.",
             "buttons": [
               "Enquire about membership"
             ]
@@ -173,7 +156,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fitness",
-            "text": "Explore training and contact our team.",
+            "text": "Build strength and confidence at your own pace.",
             "menu": [
               "Training",
               "Membership",
@@ -187,7 +170,7 @@
       "key": "training",
       "title": "Training",
       "route": "/training",
-      "seo_description": "Explore training at Sample Fitness.",
+      "seo_description": "Build strength and confidence at your own pace.",
       "sections": [
         {
           "component": "site.header",
@@ -218,25 +201,25 @@
             "items": [
               {
                 "title": "Strength training",
-                "text": "Discuss strength training options and find out what suits your requirements."
+                "text": "Build a resistance training routine."
               },
               {
                 "title": "Group sessions",
-                "text": "Discuss group sessions options and find out what suits your requirements."
+                "text": "Join guided movement sessions."
               },
               {
                 "title": "Personal coaching",
-                "text": "Discuss personal coaching options and find out what suits your requirements."
+                "text": "Discuss your training plan."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your fitness requirements.",
+            "heading": "Enquire about membership.",
+            "lead": "Contact Sample Fitness to discuss your requirements.",
             "buttons": [
               "Enquire about membership"
             ]
@@ -247,7 +230,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fitness",
-            "text": "Explore training and contact our team.",
+            "text": "Build strength and confidence at your own pace.",
             "menu": [
               "Training",
               "Membership",
@@ -261,7 +244,7 @@
       "key": "membership",
       "title": "Membership",
       "route": "/membership",
-      "seo_description": "Learn more about Sample Fitness.",
+      "seo_description": "Build a resistance training routine. Join guided movement sessions. Discuss your training plan.",
       "sections": [
         {
           "component": "site.header",
@@ -281,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Membership",
-            "lead": "Discover the approach at Sample Fitness."
+            "lead": "Build strength and confidence at your own pace."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore training with us.",
-            "lead": "Build strength and confidence at your own pace. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore training on your terms.",
+            "lead": "Build a resistance training routine. Join guided movement sessions. Discuss your training plan."
           }
         },
         {
@@ -304,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -318,7 +301,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fitness",
-            "text": "Explore training and contact our team.",
+            "text": "Build strength and confidence at your own pace.",
             "menu": [
               "Training",
               "Membership",
@@ -357,7 +340,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -375,7 +358,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Fitness",
-            "text": "Explore training and contact our team.",
+            "text": "Build strength and confidence at your own pace.",
             "menu": [
               "Training",
               "Membership",

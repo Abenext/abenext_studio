@@ -1,7 +1,7 @@
 {
   "id": "grocery-supermarket",
   "name": "Basket",
-  "summary": "A retail website for market businesses to present their offerings and collect enquiries.",
+  "summary": "A retail website for market businesses.",
   "categories": [
     "retail"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#316337",
       "action-active": "#2C5731",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DCDEDD",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616466",
-      "ink-subtle": "#616466",
+      "action-disabled": "#D8DAD1",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#545854",
+      "ink-subtle": "#545854",
       "ink-inverse": "#FFFFFF",
       "link": "#38703F",
       "link-hover": "#316337",
-      "surface": "#F8FAF8",
-      "surface-alt": "#F4F7F4",
-      "surface-tint": "#E5ECE6",
-      "surface-dark": "#182120",
-      "surface-dark-elevated": "#2B3432",
-      "border": "#D5D8D7",
-      "border-strong": "#ACAFAF",
-      "border-interactive": "#6E7072",
-      "border-dark": "#777777",
+      "surface": "#F9FAF0",
+      "surface-alt": "#F5F8E8",
+      "surface-tint": "#F2F5E0",
+      "surface-dark": "#1F2C27",
+      "surface-dark-elevated": "#35413D",
+      "border": "#D2D4CB",
+      "border-strong": "#A7A9A2",
+      "border-interactive": "#6D6E69",
+      "border-dark": "#6D7673",
       "focus-ring": "#38703F",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
         "sm": 4,
-        "md": 8,
-        "lg": 12,
-        "xl": 16,
-        "2xl": 20
+        "md": 7,
+        "lg": 14,
+        "xl": 21,
+        "2xl": 28
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Market",
             "menu": [
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.blueprint",
-          "variant": "plain",
+          "component": "hero.product-stage",
+          "variant": "stage-below",
           "content": {
             "eyebrow": "MARKET",
             "heading": "Everyday essentials, together.",
@@ -119,15 +119,15 @@
             "items": [
               {
                 "title": "Fresh produce",
-                "text": "Discuss fresh produce options and find out what suits your requirements."
+                "text": "Discover seasonal fruits and vegetables."
               },
               {
                 "title": "Pantry",
-                "text": "Discuss pantry options and find out what suits your requirements."
+                "text": "Explore cooking essentials."
               },
               {
-                "title": "Household supplies",
-                "text": "Discuss household supplies options and find out what suits your requirements."
+                "title": "Household",
+                "text": "Find everyday supplies."
               }
             ]
           }
@@ -136,16 +136,16 @@
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore products with us.",
-            "lead": "Explore grocery categories for your household. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore products on your terms.",
+            "lead": "Discover seasonal fruits and vegetables. Explore cooking essentials. Find everyday supplies."
           }
         },
         {
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your market requirements.",
+            "heading": "Ask about availability.",
+            "lead": "Contact Sample Market to discuss your requirements.",
             "buttons": [
               "Ask about availability"
             ]
@@ -156,7 +156,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Market",
-            "text": "Explore products and contact our team.",
+            "text": "Explore grocery categories for your household.",
             "menu": [
               "Products",
               "Departments",
@@ -170,11 +170,11 @@
       "key": "products",
       "title": "Products",
       "route": "/products",
-      "seo_description": "Explore products at Sample Market.",
+      "seo_description": "Explore grocery categories for your household.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Market",
             "menu": [
@@ -201,15 +201,15 @@
             "items": [
               {
                 "title": "Fresh produce",
-                "text": "Discuss fresh produce options and find out what suits your requirements."
+                "text": "Discover seasonal fruits and vegetables."
               },
               {
                 "title": "Pantry",
-                "text": "Discuss pantry options and find out what suits your requirements."
+                "text": "Explore cooking essentials."
               },
               {
-                "title": "Household supplies",
-                "text": "Discuss household supplies options and find out what suits your requirements."
+                "title": "Household",
+                "text": "Find everyday supplies."
               }
             ]
           }
@@ -218,8 +218,8 @@
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your market requirements.",
+            "heading": "Ask about availability.",
+            "lead": "Contact Sample Market to discuss your requirements.",
             "buttons": [
               "Ask about availability"
             ]
@@ -230,7 +230,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Market",
-            "text": "Explore products and contact our team.",
+            "text": "Explore grocery categories for your household.",
             "menu": [
               "Products",
               "Departments",
@@ -244,11 +244,11 @@
       "key": "departments",
       "title": "Departments",
       "route": "/departments",
-      "seo_description": "Learn more about Sample Market.",
+      "seo_description": "Discover seasonal fruits and vegetables. Explore cooking essentials. Find everyday supplies.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Market",
             "menu": [
@@ -264,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Departments",
-            "lead": "Discover the approach at Sample Market."
+            "lead": "Explore grocery categories for your household."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore products with us.",
-            "lead": "Explore grocery categories for your household. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore products on your terms.",
+            "lead": "Discover seasonal fruits and vegetables. Explore cooking essentials. Find everyday supplies."
           }
         },
         {
@@ -287,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +301,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Market",
-            "text": "Explore products and contact our team.",
+            "text": "Explore grocery categories for your household.",
             "menu": [
               "Products",
               "Departments",
@@ -319,7 +319,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Market",
             "menu": [
@@ -358,7 +358,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Market",
-            "text": "Explore products and contact our team.",
+            "text": "Explore grocery categories for your household.",
             "menu": [
               "Products",
               "Departments",

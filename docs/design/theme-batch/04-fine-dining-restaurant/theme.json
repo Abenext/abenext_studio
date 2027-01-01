@@ -1,7 +1,7 @@
 {
   "id": "fine-dining-restaurant",
   "name": "Nocturne",
-  "summary": "A hospitality website for nocturne restaurant businesses to present their offerings and collect enquiries.",
+  "summary": "A hospitality website for nocturne restaurant businesses.",
   "categories": [
     "hospitality"
   ],
@@ -14,23 +14,23 @@
       "action-hover": "#EAC595",
       "action-active": "#ECCCA1",
       "action-on": "#000000",
-      "action-disabled": "#403E3D",
-      "action-disabled-on": "#FFFFFF",
-      "ink": "#FFFFFF",
-      "ink-muted": "#BDBCBC",
-      "ink-subtle": "#BDBCBC",
+      "action-disabled": "#423C38",
+      "action-disabled-on": "#FFF9EF",
+      "ink": "#FFF9EF",
+      "ink-muted": "#CAC4BB",
+      "ink-subtle": "#CAC4BB",
       "ink-inverse": "#FFFFFF",
       "link": "#E7BD86",
       "link-hover": "#EAC595",
-      "surface": "#232120",
-      "surface-alt": "#332D28",
-      "surface-tint": "#463D32",
-      "surface-dark": "#292927",
-      "surface-dark-elevated": "#423E3B",
-      "border": "#464544",
-      "border-strong": "#706F6E",
-      "border-interactive": "#9C9B9B",
-      "border-dark": "#777777",
+      "surface": "#211B18",
+      "surface-alt": "#271F1C",
+      "surface-tint": "#2D2420",
+      "surface-dark": "#30332E",
+      "surface-dark-elevated": "#454743",
+      "border": "#49433F",
+      "border-strong": "#756F6A",
+      "border-interactive": "#8A8580",
+      "border-dark": "#787A77",
       "focus-ring": "#E7BD86",
       "focus-ring-on-dark": "#FFFFFF"
     },
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -81,7 +81,7 @@
       "key": "home",
       "title": "Home",
       "route": "/",
-      "seo_description": "Seasonal ingredients and thoughtfully prepared meals.",
+      "seo_description": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal.",
       "sections": [
         {
           "component": "site.header",
@@ -101,31 +101,32 @@
           "variant": "framed",
           "content": {
             "eyebrow": "NOCTURNE RESTAURANT",
-            "heading": "An evening to remember.",
-            "lead": "Seasonal ingredients and thoughtfully prepared meals.",
+            "heading": "An evening, beautifully considered.",
+            "lead": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal.",
             "buttons": [
               "Reserve a table",
               "Explore menu"
             ],
             "picture": "A carefully plated fine dining dish",
-            "alt": "A carefully plated fine dining dish"
+            "alt": "A carefully plated fine dining dish",
+            "items": [
+              {
+                "picture": "A detail illustrating to begin",
+                "alt": "A detail illustrating to begin"
+              },
+              {
+                "picture": "A detail illustrating main courses",
+                "alt": "A detail illustrating main courses"
+              }
+            ]
           }
         },
         {
-          "component": "content.value-strip",
-          "variant": "plain",
+          "component": "content.rich-text",
+          "variant": "narrow",
           "content": {
-            "items": [
-              {
-                "title": "Seasonal starters"
-              },
-              {
-                "title": "Main courses"
-              },
-              {
-                "title": "Desserts"
-              }
-            ]
+            "heading": "Explore menu on your terms.",
+            "lead": "Fresh seasonal starters. Thoughtful combinations of texture and flavour. Delicate desserts to close the evening."
           }
         },
         {
@@ -135,40 +136,32 @@
             "heading": "Menu",
             "items": [
               {
-                "title": "Seasonal starters",
-                "text": "Discuss seasonal starters options and find out what suits your requirements.",
-                "picture": "Sample visual of seasonal starters",
-                "alt": "Sample visual of seasonal starters"
+                "title": "To begin",
+                "text": "Fresh seasonal starters.",
+                "picture": "A sample visual illustrating to begin",
+                "alt": "A sample visual illustrating to begin"
               },
               {
                 "title": "Main courses",
-                "text": "Discuss main courses options and find out what suits your requirements.",
-                "picture": "Sample visual of main courses",
-                "alt": "Sample visual of main courses"
+                "text": "Thoughtful combinations of texture and flavour.",
+                "picture": "A sample visual illustrating main courses",
+                "alt": "A sample visual illustrating main courses"
               },
               {
-                "title": "Desserts",
-                "text": "Discuss desserts options and find out what suits your requirements.",
-                "picture": "Sample visual of desserts",
-                "alt": "Sample visual of desserts"
+                "title": "Sweet finish",
+                "text": "Delicate desserts to close the evening.",
+                "picture": "A sample visual illustrating sweet finish",
+                "alt": "A sample visual illustrating sweet finish"
               }
             ]
-          }
-        },
-        {
-          "component": "content.rich-text",
-          "variant": "narrow",
-          "content": {
-            "heading": "Explore menu with us.",
-            "lead": "Seasonal ingredients and thoughtfully prepared meals. Tell us what you are looking for so we can discuss suitable options."
           }
         },
         {
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your nocturne restaurant requirements.",
+            "heading": "Reserve a table.",
+            "lead": "Contact Sample Nocturne Restaurant to discuss your requirements.",
             "buttons": [
               "Reserve a table"
             ]
@@ -179,7 +172,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Nocturne Restaurant",
-            "text": "Explore menu and contact our team.",
+            "text": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal.",
             "menu": [
               "Menu",
               "Experience",
@@ -193,7 +186,7 @@
       "key": "menu",
       "title": "Menu",
       "route": "/menu",
-      "seo_description": "Explore menu at Sample Nocturne Restaurant.",
+      "seo_description": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal.",
       "sections": [
         {
           "component": "site.header",
@@ -213,7 +206,7 @@
           "variant": "plain",
           "content": {
             "heading": "Menu",
-            "lead": "Seasonal ingredients and thoughtfully prepared meals."
+            "lead": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal."
           }
         },
         {
@@ -223,16 +216,16 @@
             "heading": "Menu",
             "items": [
               {
-                "title": "Seasonal starters",
-                "text": "Discuss seasonal starters options and find out what suits your requirements."
+                "title": "To begin",
+                "text": "Fresh seasonal starters."
               },
               {
                 "title": "Main courses",
-                "text": "Discuss main courses options and find out what suits your requirements."
+                "text": "Thoughtful combinations of texture and flavour."
               },
               {
-                "title": "Desserts",
-                "text": "Discuss desserts options and find out what suits your requirements."
+                "title": "Sweet finish",
+                "text": "Delicate desserts to close the evening."
               }
             ]
           }
@@ -241,8 +234,8 @@
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your nocturne restaurant requirements.",
+            "heading": "Reserve a table.",
+            "lead": "Contact Sample Nocturne Restaurant to discuss your requirements.",
             "buttons": [
               "Reserve a table"
             ]
@@ -253,7 +246,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Nocturne Restaurant",
-            "text": "Explore menu and contact our team.",
+            "text": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal.",
             "menu": [
               "Menu",
               "Experience",
@@ -267,7 +260,7 @@
       "key": "experience",
       "title": "Experience",
       "route": "/experience",
-      "seo_description": "Learn more about Sample Nocturne Restaurant.",
+      "seo_description": "Fresh seasonal starters. Thoughtful combinations of texture and flavour. Delicate desserts to close the evening.",
       "sections": [
         {
           "component": "site.header",
@@ -287,15 +280,15 @@
           "variant": "plain",
           "content": {
             "heading": "Experience",
-            "lead": "Discover the approach at Sample Nocturne Restaurant."
+            "lead": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore menu with us.",
-            "lead": "Seasonal ingredients and thoughtfully prepared meals. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore menu on your terms.",
+            "lead": "Fresh seasonal starters. Thoughtful combinations of texture and flavour. Delicate desserts to close the evening."
           }
         },
         {
@@ -310,7 +303,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -324,7 +317,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Nocturne Restaurant",
-            "text": "Explore menu and contact our team.",
+            "text": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal.",
             "menu": [
               "Menu",
               "Experience",
@@ -381,7 +374,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Nocturne Restaurant",
-            "text": "Explore menu and contact our team.",
+            "text": "Seasonal ingredients and the quiet pleasure of a beautifully prepared meal.",
             "menu": [
               "Menu",
               "Experience",

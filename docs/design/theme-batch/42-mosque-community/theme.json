@@ -1,7 +1,7 @@
 {
   "id": "mosque-community",
   "name": "Salaam",
-  "summary": "A community website for community centre businesses to present their offerings and collect enquiries.",
+  "summary": "A community website for community centre businesses.",
   "categories": [
     "community"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#1F5443",
       "action-active": "#1B4B3B",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DBDDDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D6D5CA",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535752",
+      "ink-subtle": "#535752",
       "ink-inverse": "#FFFFFF",
       "link": "#23604C",
       "link-hover": "#1F5443",
-      "surface": "#F7F9F9",
-      "surface-alt": "#F3F6F6",
-      "surface-tint": "#E2EAE8",
-      "surface-dark": "#161F21",
-      "surface-dark-elevated": "#283234",
-      "border": "#D5D7D8",
-      "border-strong": "#ACAEB0",
-      "border-interactive": "#6E7072",
-      "border-dark": "#777777",
+      "surface": "#F6F4E8",
+      "surface-alt": "#F1F1E4",
+      "surface-tint": "#ECEEDF",
+      "surface-dark": "#1D2A28",
+      "surface-dark-elevated": "#343F3E",
+      "border": "#CFCFC5",
+      "border-strong": "#A5A59D",
+      "border-interactive": "#6B6B66",
+      "border-dark": "#6C7573",
       "focus-ring": "#23604C",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
-        "lg": 24,
-        "xl": 32,
-        "2xl": 48
+        "sm": 3,
+        "md": 6,
+        "lg": 12,
+        "xl": 18,
+        "2xl": 24
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Community Centre",
             "menu": [
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.split",
-          "variant": "image-left",
+          "variant": "centered",
           "content": {
             "eyebrow": "COMMUNITY CENTRE",
             "heading": "A welcoming space for community.",
@@ -107,38 +107,35 @@
               "Contact the centre",
               "Explore activities"
             ],
-            "picture": "A peaceful mosque courtyard with geometric details",
-            "alt": "A peaceful mosque courtyard with geometric details"
+            "picture": "A peaceful mosque courtyard",
+            "alt": "A peaceful mosque courtyard"
           }
         },
         {
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore activities with us.",
-            "lead": "Discover learning, worship and community activities. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore activities on your terms.",
+            "lead": "Ask about prayer arrangements. Explore educational sessions. Discover gatherings and activities."
           }
         },
         {
-          "component": "cards.icon-grid",
+          "component": "features.grid",
           "variant": "cards",
           "content": {
             "heading": "Activities",
             "items": [
               {
                 "title": "Worship",
-                "text": "Discuss worship options and find out what suits your requirements.",
-                "icon": "shield-check"
+                "text": "Ask about prayer arrangements."
               },
               {
                 "title": "Learning",
-                "text": "Discuss learning options and find out what suits your requirements.",
-                "icon": "sparkles"
+                "text": "Explore educational sessions."
               },
               {
-                "title": "Community gatherings",
-                "text": "Discuss community gatherings options and find out what suits your requirements.",
-                "icon": "heart"
+                "title": "Community",
+                "text": "Discover gatherings and activities."
               }
             ]
           }
@@ -147,8 +144,8 @@
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your community centre requirements.",
+            "heading": "Contact the centre.",
+            "lead": "Contact Sample Community Centre to discuss your requirements.",
             "buttons": [
               "Contact the centre"
             ]
@@ -159,7 +156,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Community Centre",
-            "text": "Explore activities and contact our team.",
+            "text": "Discover learning, worship and community activities.",
             "menu": [
               "Activities",
               "Community",
@@ -173,11 +170,11 @@
       "key": "activities",
       "title": "Activities",
       "route": "/activities",
-      "seo_description": "Explore activities at Sample Community Centre.",
+      "seo_description": "Discover learning, worship and community activities.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Community Centre",
             "menu": [
@@ -204,15 +201,15 @@
             "items": [
               {
                 "title": "Worship",
-                "text": "Discuss worship options and find out what suits your requirements."
+                "text": "Ask about prayer arrangements."
               },
               {
                 "title": "Learning",
-                "text": "Discuss learning options and find out what suits your requirements."
+                "text": "Explore educational sessions."
               },
               {
-                "title": "Community gatherings",
-                "text": "Discuss community gatherings options and find out what suits your requirements."
+                "title": "Community",
+                "text": "Discover gatherings and activities."
               }
             ]
           }
@@ -221,8 +218,8 @@
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your community centre requirements.",
+            "heading": "Contact the centre.",
+            "lead": "Contact Sample Community Centre to discuss your requirements.",
             "buttons": [
               "Contact the centre"
             ]
@@ -233,7 +230,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Community Centre",
-            "text": "Explore activities and contact our team.",
+            "text": "Discover learning, worship and community activities.",
             "menu": [
               "Activities",
               "Community",
@@ -247,11 +244,11 @@
       "key": "community",
       "title": "Community",
       "route": "/community",
-      "seo_description": "Learn more about Sample Community Centre.",
+      "seo_description": "Ask about prayer arrangements. Explore educational sessions. Discover gatherings and activities.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Community Centre",
             "menu": [
@@ -267,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Community",
-            "lead": "Discover the approach at Sample Community Centre."
+            "lead": "Discover learning, worship and community activities."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore activities with us.",
-            "lead": "Discover learning, worship and community activities. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore activities on your terms.",
+            "lead": "Ask about prayer arrangements. Explore educational sessions. Discover gatherings and activities."
           }
         },
         {
@@ -290,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -304,7 +301,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Community Centre",
-            "text": "Explore activities and contact our team.",
+            "text": "Discover learning, worship and community activities.",
             "menu": [
               "Activities",
               "Community",
@@ -322,7 +319,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Community Centre",
             "menu": [
@@ -361,7 +358,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Community Centre",
-            "text": "Explore activities and contact our team.",
+            "text": "Discover learning, worship and community activities.",
             "menu": [
               "Activities",
               "Community",

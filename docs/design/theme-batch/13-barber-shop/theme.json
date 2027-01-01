@@ -1,7 +1,7 @@
 {
   "id": "barber-shop",
   "name": "Clip",
-  "summary": "A grooming website for barber shop businesses to present their offerings and collect enquiries.",
+  "summary": "A grooming website for barber shop businesses.",
   "categories": [
     "grooming"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#EBB778",
       "action-active": "#EDBF88",
       "action-on": "#000000",
-      "action-disabled": "#403D3B",
-      "action-disabled-on": "#FFFFFF",
-      "ink": "#FFFFFF",
-      "ink-muted": "#BDBCBC",
-      "ink-subtle": "#BDBCBC",
+      "action-disabled": "#45413D",
+      "action-disabled-on": "#FFF9EF",
+      "ink": "#FFF9EF",
+      "ink-muted": "#CAC5BD",
+      "ink-subtle": "#CAC5BD",
       "ink-inverse": "#FFFFFF",
       "link": "#E8AD66",
       "link-hover": "#EBB778",
-      "surface": "#24201E",
-      "surface-alt": "#342B24",
-      "surface-tint": "#47392B",
-      "surface-dark": "#292723",
-      "surface-dark-elevated": "#423C37",
-      "border": "#474442",
-      "border-strong": "#716E6D",
-      "border-interactive": "#9C9B9A",
-      "border-dark": "#777777",
+      "surface": "#24201D",
+      "surface-alt": "#292420",
+      "surface-tint": "#2F2823",
+      "surface-dark": "#30322B",
+      "surface-dark-elevated": "#454740",
+      "border": "#4B4743",
+      "border-strong": "#77726D",
+      "border-interactive": "#8B8783",
+      "border-dark": "#787A75",
       "focus-ring": "#E8AD66",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 4,
-        "md": 8,
-        "lg": 12,
-        "xl": 16,
-        "2xl": 20
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -84,8 +84,8 @@
       "seo_description": "Classic and contemporary grooming with attention to detail.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Barber Shop",
             "menu": [
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.blueprint",
-          "variant": "framed",
+          "component": "hero.split",
+          "variant": "image-left",
           "content": {
             "eyebrow": "BARBER SHOP",
             "heading": "A cut above the ordinary.",
@@ -129,22 +129,22 @@
           }
         },
         {
-          "component": "features.service-grid",
-          "variant": "highlight-left",
+          "component": "features.grid",
+          "variant": "minimal",
           "content": {
             "heading": "Services",
             "items": [
               {
                 "title": "Haircuts",
-                "text": "Discuss haircuts options and find out what suits your requirements."
+                "text": "Choose a style that suits you."
               },
               {
                 "title": "Beard care",
-                "text": "Discuss beard care options and find out what suits your requirements."
+                "text": "Discuss shaping and maintenance."
               },
               {
                 "title": "Styling",
-                "text": "Discuss styling options and find out what suits your requirements."
+                "text": "Finish your look with care."
               }
             ]
           }
@@ -153,16 +153,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Classic and contemporary grooming with attention to detail. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Choose a style that suits you. Discuss shaping and maintenance. Finish your look with care."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your barber shop requirements.",
+            "heading": "Book a visit.",
+            "lead": "Contact Sample Barber Shop to discuss your requirements.",
             "buttons": [
               "Book a visit"
             ]
@@ -173,7 +173,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Barber Shop",
-            "text": "Explore services and contact our team.",
+            "text": "Classic and contemporary grooming with attention to detail.",
             "menu": [
               "Services",
               "Our Shop",
@@ -187,11 +187,11 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Barber Shop.",
+      "seo_description": "Classic and contemporary grooming with attention to detail.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Barber Shop",
             "menu": [
@@ -218,15 +218,15 @@
             "items": [
               {
                 "title": "Haircuts",
-                "text": "Discuss haircuts options and find out what suits your requirements."
+                "text": "Choose a style that suits you."
               },
               {
                 "title": "Beard care",
-                "text": "Discuss beard care options and find out what suits your requirements."
+                "text": "Discuss shaping and maintenance."
               },
               {
                 "title": "Styling",
-                "text": "Discuss styling options and find out what suits your requirements."
+                "text": "Finish your look with care."
               }
             ]
           }
@@ -235,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your barber shop requirements.",
+            "heading": "Book a visit.",
+            "lead": "Contact Sample Barber Shop to discuss your requirements.",
             "buttons": [
               "Book a visit"
             ]
@@ -247,7 +247,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Barber Shop",
-            "text": "Explore services and contact our team.",
+            "text": "Classic and contemporary grooming with attention to detail.",
             "menu": [
               "Services",
               "Our Shop",
@@ -261,11 +261,11 @@
       "key": "our-shop",
       "title": "Our Shop",
       "route": "/our-shop",
-      "seo_description": "Learn more about Sample Barber Shop.",
+      "seo_description": "Choose a style that suits you. Discuss shaping and maintenance. Finish your look with care.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Barber Shop",
             "menu": [
@@ -281,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Our Shop",
-            "lead": "Discover the approach at Sample Barber Shop."
+            "lead": "Classic and contemporary grooming with attention to detail."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Classic and contemporary grooming with attention to detail. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Choose a style that suits you. Discuss shaping and maintenance. Finish your look with care."
           }
         },
         {
@@ -304,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -318,7 +318,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Barber Shop",
-            "text": "Explore services and contact our team.",
+            "text": "Classic and contemporary grooming with attention to detail.",
             "menu": [
               "Services",
               "Our Shop",
@@ -335,8 +335,8 @@
       "seo_description": "Send an enquiry to Sample Barber Shop.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Barber Shop",
             "menu": [
@@ -375,7 +375,7 @@
           "variant": "simple",
           "content": {
             "brand_text": "Sample Barber Shop",
-            "text": "Explore services and contact our team.",
+            "text": "Classic and contemporary grooming with attention to detail.",
             "menu": [
               "Services",
               "Our Shop",

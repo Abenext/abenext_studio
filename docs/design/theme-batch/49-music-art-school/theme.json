@@ -1,7 +1,7 @@
 {
   "id": "music-art-school",
   "name": "Tempo",
-  "summary": "A education website for arts school businesses to present their offerings and collect enquiries.",
+  "summary": "A education website for arts school businesses.",
   "categories": [
     "education"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#8E375C",
       "action-active": "#7E3152",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDCDF",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626467",
-      "ink-subtle": "#626467",
+      "action-disabled": "#DED4CF",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#565653",
+      "ink-subtle": "#565653",
       "ink-inverse": "#FFFFFF",
       "link": "#A13F69",
       "link-hover": "#8E375C",
-      "surface": "#FCF8FA",
-      "surface-alt": "#FAF4F7",
-      "surface-tint": "#F3E6EC",
-      "surface-dark": "#221C24",
-      "surface-dark-elevated": "#392E37",
-      "border": "#D9D6D8",
-      "border-strong": "#AFAEB1",
-      "border-interactive": "#6F6F73",
-      "border-dark": "#777777",
+      "surface": "#FFF3ED",
+      "surface-alt": "#FEECEA",
+      "surface-tint": "#FCE6E7",
+      "surface-dark": "#29272B",
+      "surface-dark-elevated": "#3E3D40",
+      "border": "#D7CEC9",
+      "border-strong": "#AAA5A0",
+      "border-interactive": "#6F6B68",
+      "border-dark": "#747375",
       "focus-ring": "#A13F69",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 0,
-        "md": 0,
-        "lg": 0,
-        "xl": 0,
-        "2xl": 0
+        "sm": 1,
+        "md": 2,
+        "lg": 4,
+        "xl": 6,
+        "2xl": 8
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.collage",
-          "variant": "below",
+          "variant": "side",
           "content": {
             "eyebrow": "ARTS SCHOOL",
             "heading": "Make room for creativity.",
@@ -107,44 +107,16 @@
               "Ask about lessons",
               "Explore classes"
             ],
-            "picture": "An art studio with instruments and drawing supplies",
-            "alt": "An art studio with instruments and drawing supplies"
-          }
-        },
-        {
-          "component": "content.value-strip",
-          "variant": "plain",
-          "content": {
+            "picture": "An art studio with musical instruments",
+            "alt": "An art studio with musical instruments",
             "items": [
               {
-                "title": "Music"
+                "picture": "A detail illustrating music",
+                "alt": "A detail illustrating music"
               },
               {
-                "title": "Visual art"
-              },
-              {
-                "title": "Creative workshops"
-              }
-            ]
-          }
-        },
-        {
-          "component": "collection.cards",
-          "variant": "grid",
-          "content": {
-            "heading": "Classes",
-            "items": [
-              {
-                "title": "Music",
-                "text": "Discuss music options and find out what suits your requirements."
-              },
-              {
-                "title": "Visual art",
-                "text": "Discuss visual art options and find out what suits your requirements."
-              },
-              {
-                "title": "Creative workshops",
-                "text": "Discuss creative workshops options and find out what suits your requirements."
+                "picture": "A detail illustrating visual art",
+                "alt": "A detail illustrating visual art"
               }
             ]
           }
@@ -153,16 +125,43 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore classes with us.",
-            "lead": "Music and art lessons for curious learners. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to classes.",
+            "lead": "Discover instrument and voice lessons. Explore drawing and painting. Try guided creative activities."
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
+          "content": {
+            "heading": "Classes",
+            "items": [
+              {
+                "title": "Music",
+                "text": "Discover instrument and voice lessons.",
+                "picture": "A sample visual illustrating music",
+                "alt": "A sample visual illustrating music"
+              },
+              {
+                "title": "Visual art",
+                "text": "Explore drawing and painting.",
+                "picture": "A sample visual illustrating visual art",
+                "alt": "A sample visual illustrating visual art"
+              },
+              {
+                "title": "Creative workshops",
+                "text": "Try guided creative activities.",
+                "picture": "A sample visual illustrating creative workshops",
+                "alt": "A sample visual illustrating creative workshops"
+              }
+            ]
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your arts school requirements.",
+            "heading": "Ask about lessons.",
+            "lead": "Contact Sample Arts School to discuss your requirements.",
             "buttons": [
               "Ask about lessons"
             ]
@@ -170,10 +169,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Arts School",
-            "text": "Explore classes and contact our team.",
+            "text": "Music and art lessons for curious learners.",
             "menu": [
               "Classes",
               "Learning Guide",
@@ -187,7 +186,7 @@
       "key": "classes",
       "title": "Classes",
       "route": "/classes",
-      "seo_description": "Explore classes at Sample Arts School.",
+      "seo_description": "Music and art lessons for curious learners.",
       "sections": [
         {
           "component": "site.header",
@@ -218,15 +217,15 @@
             "items": [
               {
                 "title": "Music",
-                "text": "Discuss music options and find out what suits your requirements."
+                "text": "Discover instrument and voice lessons."
               },
               {
                 "title": "Visual art",
-                "text": "Discuss visual art options and find out what suits your requirements."
+                "text": "Explore drawing and painting."
               },
               {
                 "title": "Creative workshops",
-                "text": "Discuss creative workshops options and find out what suits your requirements."
+                "text": "Try guided creative activities."
               }
             ]
           }
@@ -235,8 +234,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your arts school requirements.",
+            "heading": "Ask about lessons.",
+            "lead": "Contact Sample Arts School to discuss your requirements.",
             "buttons": [
               "Ask about lessons"
             ]
@@ -244,10 +243,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Arts School",
-            "text": "Explore classes and contact our team.",
+            "text": "Music and art lessons for curious learners.",
             "menu": [
               "Classes",
               "Learning Guide",
@@ -261,7 +260,7 @@
       "key": "learning-guide",
       "title": "Learning Guide",
       "route": "/learning-guide",
-      "seo_description": "Learn more about Sample Arts School.",
+      "seo_description": "Discover instrument and voice lessons. Explore drawing and painting. Try guided creative activities.",
       "sections": [
         {
           "component": "site.header",
@@ -281,15 +280,15 @@
           "variant": "plain",
           "content": {
             "heading": "Learning Guide",
-            "lead": "Discover the approach at Sample Arts School."
+            "lead": "Music and art lessons for curious learners."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore classes with us.",
-            "lead": "Music and art lessons for curious learners. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to classes.",
+            "lead": "Discover instrument and voice lessons. Explore drawing and painting. Try guided creative activities."
           }
         },
         {
@@ -304,7 +303,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -315,10 +314,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Arts School",
-            "text": "Explore classes and contact our team.",
+            "text": "Music and art lessons for curious learners.",
             "menu": [
               "Classes",
               "Learning Guide",
@@ -372,10 +371,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Arts School",
-            "text": "Explore classes and contact our team.",
+            "text": "Music and art lessons for curious learners.",
             "menu": [
               "Classes",
               "Learning Guide",

@@ -1,7 +1,7 @@
 {
   "id": "beauty-salon-spa",
   "name": "Veloura",
-  "summary": "A beauty website for beauty studio businesses to present their offerings and collect enquiries.",
+  "summary": "A beauty website for beauty studio businesses.",
   "categories": [
     "beauty"
   ],
@@ -14,32 +14,32 @@
       "action-hover": "#7A3E53",
       "action-active": "#6C3749",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDDDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626467",
-      "ink-subtle": "#626467",
+      "action-disabled": "#DED4D2",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#565654",
+      "ink-subtle": "#565654",
       "ink-inverse": "#FFFFFF",
       "link": "#8B465E",
       "link-hover": "#7A3E53",
-      "surface": "#FBF9F9",
-      "surface-alt": "#F9F5F6",
-      "surface-tint": "#F0E7EA",
-      "surface-dark": "#201D23",
-      "surface-dark-elevated": "#362F36",
-      "border": "#D8D7D8",
-      "border-strong": "#AEAEB0",
-      "border-interactive": "#6F7072",
-      "border-dark": "#777777",
+      "surface": "#FFF3F1",
+      "surface-alt": "#FCECEC",
+      "surface-tint": "#F9E6E6",
+      "surface-dark": "#27272A",
+      "surface-dark-elevated": "#3D3D3F",
+      "border": "#D7CECC",
+      "border-strong": "#AAA5A3",
+      "border-interactive": "#6F6B6A",
+      "border-dark": "#737375",
       "focus-ring": "#8B465E",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
+        "sm": 6,
+        "md": 12,
         "lg": 24,
-        "xl": 32,
+        "xl": 36,
         "2xl": 48
       }
     },
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -98,7 +98,7 @@
         },
         {
           "component": "hero.split",
-          "variant": "image-left",
+          "variant": "image-right",
           "content": {
             "eyebrow": "BEAUTY STUDIO",
             "heading": "A little time for you.",
@@ -107,48 +107,68 @@
               "Request appointment",
               "Explore treatments"
             ],
-            "picture": "A tranquil salon with soft linen and warm light",
-            "alt": "A tranquil salon with soft linen and warm light"
+            "picture": "A tranquil salon with soft linen",
+            "alt": "A tranquil salon with soft linen"
           }
         },
         {
-          "component": "content.rich-text",
-          "variant": "narrow",
+          "component": "content.value-strip",
+          "variant": "plain",
           "content": {
-            "heading": "Explore treatments with us.",
-            "lead": "Discover beauty and relaxation services in a welcoming space. Tell us what you are looking for so we can discuss suitable options."
-          }
-        },
-        {
-          "component": "cards.icon-grid",
-          "variant": "cards",
-          "content": {
-            "heading": "Treatments",
             "items": [
               {
-                "title": "Hair care",
-                "text": "Discuss hair care options and find out what suits your requirements.",
-                "icon": "shield-check"
+                "title": "Hair care"
               },
               {
-                "title": "Skin care",
-                "text": "Discuss skin care options and find out what suits your requirements.",
-                "icon": "sparkles"
+                "title": "Skin care"
               },
               {
-                "title": "Relaxation",
-                "text": "Discuss relaxation options and find out what suits your requirements.",
-                "icon": "heart"
+                "title": "Relaxation"
               }
             ]
           }
         },
         {
-          "component": "cta.band",
-          "variant": "centered",
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your beauty studio requirements.",
+            "heading": "Treatments",
+            "items": [
+              {
+                "title": "Hair care",
+                "text": "Discuss cuts, colour and styling.",
+                "picture": "A sample visual illustrating hair care",
+                "alt": "A sample visual illustrating hair care"
+              },
+              {
+                "title": "Skin care",
+                "text": "Explore facial care services.",
+                "picture": "A sample visual illustrating skin care",
+                "alt": "A sample visual illustrating skin care"
+              },
+              {
+                "title": "Relaxation",
+                "text": "Ask about spa treatments.",
+                "picture": "A sample visual illustrating relaxation",
+                "alt": "A sample visual illustrating relaxation"
+              }
+            ]
+          }
+        },
+        {
+          "component": "content.rich-text",
+          "variant": "side-heading",
+          "content": {
+            "heading": "Explore treatments on your terms.",
+            "lead": "Discuss cuts, colour and styling. Explore facial care services. Ask about spa treatments."
+          }
+        },
+        {
+          "component": "cta.band",
+          "variant": "split",
+          "content": {
+            "heading": "Request appointment.",
+            "lead": "Contact Sample Beauty Studio to discuss your requirements.",
             "buttons": [
               "Request appointment"
             ]
@@ -159,7 +179,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Beauty Studio",
-            "text": "Explore treatments and contact our team.",
+            "text": "Discover beauty and relaxation services in a welcoming space.",
             "menu": [
               "Treatments",
               "About",
@@ -173,7 +193,7 @@
       "key": "treatments",
       "title": "Treatments",
       "route": "/treatments",
-      "seo_description": "Explore treatments at Sample Beauty Studio.",
+      "seo_description": "Discover beauty and relaxation services in a welcoming space.",
       "sections": [
         {
           "component": "site.header",
@@ -204,25 +224,25 @@
             "items": [
               {
                 "title": "Hair care",
-                "text": "Discuss hair care options and find out what suits your requirements."
+                "text": "Discuss cuts, colour and styling."
               },
               {
                 "title": "Skin care",
-                "text": "Discuss skin care options and find out what suits your requirements."
+                "text": "Explore facial care services."
               },
               {
                 "title": "Relaxation",
-                "text": "Discuss relaxation options and find out what suits your requirements."
+                "text": "Ask about spa treatments."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your beauty studio requirements.",
+            "heading": "Request appointment.",
+            "lead": "Contact Sample Beauty Studio to discuss your requirements.",
             "buttons": [
               "Request appointment"
             ]
@@ -233,7 +253,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Beauty Studio",
-            "text": "Explore treatments and contact our team.",
+            "text": "Discover beauty and relaxation services in a welcoming space.",
             "menu": [
               "Treatments",
               "About",
@@ -247,7 +267,7 @@
       "key": "about",
       "title": "About",
       "route": "/about",
-      "seo_description": "Learn more about Sample Beauty Studio.",
+      "seo_description": "Discuss cuts, colour and styling. Explore facial care services. Ask about spa treatments.",
       "sections": [
         {
           "component": "site.header",
@@ -267,15 +287,15 @@
           "variant": "plain",
           "content": {
             "heading": "About",
-            "lead": "Discover the approach at Sample Beauty Studio."
+            "lead": "Discover beauty and relaxation services in a welcoming space."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore treatments with us.",
-            "lead": "Discover beauty and relaxation services in a welcoming space. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore treatments on your terms.",
+            "lead": "Discuss cuts, colour and styling. Explore facial care services. Ask about spa treatments."
           }
         },
         {
@@ -290,7 +310,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -304,7 +324,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Beauty Studio",
-            "text": "Explore treatments and contact our team.",
+            "text": "Discover beauty and relaxation services in a welcoming space.",
             "menu": [
               "Treatments",
               "About",
@@ -343,7 +363,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -361,7 +381,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Beauty Studio",
-            "text": "Explore treatments and contact our team.",
+            "text": "Discover beauty and relaxation services in a welcoming space.",
             "menu": [
               "Treatments",
               "About",

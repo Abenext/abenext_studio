@@ -1,11 +1,11 @@
 {
   "id": "industrial-machinery",
   "name": "Torque",
-  "summary": "A industrial website for machinery businesses to present their offerings and collect enquiries.",
+  "summary": "A industrial website for machinery businesses.",
   "categories": [
     "industrial"
   ],
-  "motion_level": "rich",
+  "motion_level": "subtle",
   "theme": {
     "colors": {
       "brand": "#344B60",
@@ -14,23 +14,23 @@
       "action-hover": "#2E4254",
       "action-active": "#293B4B",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DCDDDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D3D5D6",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#525756",
+      "ink-subtle": "#525756",
       "ink-inverse": "#FFFFFF",
       "link": "#344B60",
       "link-hover": "#2E4254",
-      "surface": "#F8F9F9",
-      "surface-alt": "#F4F6F6",
-      "surface-tint": "#E4E8EA",
-      "surface-dark": "#171D23",
-      "surface-dark-elevated": "#2A2F36",
-      "border": "#D5D7D8",
-      "border-strong": "#ACAEB0",
-      "border-interactive": "#6E7072",
-      "border-dark": "#777777",
+      "surface": "#F2F4F6",
+      "surface-alt": "#ECEFF2",
+      "surface-tint": "#E6EAEE",
+      "surface-dark": "#1E282A",
+      "surface-dark-elevated": "#353E3F",
+      "border": "#CCCFD0",
+      "border-strong": "#A2A5A6",
+      "border-interactive": "#696B6C",
+      "border-dark": "#6D7375",
       "focus-ring": "#344B60",
       "focus-ring-on-dark": "#FFFFFF"
     },
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.collage",
-          "variant": "below",
+          "component": "hero.blueprint",
+          "variant": "framed",
           "content": {
             "eyebrow": "MACHINERY",
             "heading": "Equipment for the work ahead.",
@@ -112,22 +112,39 @@
           }
         },
         {
-          "component": "collection.cards",
-          "variant": "grid",
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Processing equipment"
+              },
+              {
+                "title": "Components"
+              },
+              {
+                "title": "Technical support"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards.list",
+          "variant": "rows",
           "content": {
             "heading": "Equipment",
             "items": [
               {
                 "title": "Processing equipment",
-                "text": "Discuss processing equipment options and find out what suits your requirements."
+                "text": "Review machinery categories."
               },
               {
                 "title": "Components",
-                "text": "Discuss components options and find out what suits your requirements."
+                "text": "Discuss replacement requirements."
               },
               {
                 "title": "Technical support",
-                "text": "Discuss technical support options and find out what suits your requirements."
+                "text": "Enquire about equipment specifications."
               }
             ]
           }
@@ -136,16 +153,16 @@
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore equipment with us.",
-            "lead": "Explore industrial equipment and application requirements. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to equipment.",
+            "lead": "Review machinery categories. Discuss replacement requirements. Enquire about equipment specifications."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your machinery requirements.",
+            "heading": "Request technical information.",
+            "lead": "Contact Sample Machinery to discuss your requirements.",
             "buttons": [
               "Request technical information"
             ]
@@ -153,10 +170,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Machinery",
-            "text": "Explore equipment and contact our team.",
+            "text": "Explore industrial equipment and application requirements.",
             "menu": [
               "Equipment",
               "Capabilities",
@@ -170,7 +187,7 @@
       "key": "equipment",
       "title": "Equipment",
       "route": "/equipment",
-      "seo_description": "Explore equipment at Sample Machinery.",
+      "seo_description": "Explore industrial equipment and application requirements.",
       "sections": [
         {
           "component": "site.header",
@@ -201,15 +218,15 @@
             "items": [
               {
                 "title": "Processing equipment",
-                "text": "Discuss processing equipment options and find out what suits your requirements."
+                "text": "Review machinery categories."
               },
               {
                 "title": "Components",
-                "text": "Discuss components options and find out what suits your requirements."
+                "text": "Discuss replacement requirements."
               },
               {
                 "title": "Technical support",
-                "text": "Discuss technical support options and find out what suits your requirements."
+                "text": "Enquire about equipment specifications."
               }
             ]
           }
@@ -218,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your machinery requirements.",
+            "heading": "Request technical information.",
+            "lead": "Contact Sample Machinery to discuss your requirements.",
             "buttons": [
               "Request technical information"
             ]
@@ -227,10 +244,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Machinery",
-            "text": "Explore equipment and contact our team.",
+            "text": "Explore industrial equipment and application requirements.",
             "menu": [
               "Equipment",
               "Capabilities",
@@ -244,7 +261,7 @@
       "key": "capabilities",
       "title": "Capabilities",
       "route": "/capabilities",
-      "seo_description": "Learn more about Sample Machinery.",
+      "seo_description": "Review machinery categories. Discuss replacement requirements. Enquire about equipment specifications.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Capabilities",
-            "lead": "Discover the approach at Sample Machinery."
+            "lead": "Explore industrial equipment and application requirements."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore equipment with us.",
-            "lead": "Explore industrial equipment and application requirements. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to equipment.",
+            "lead": "Review machinery categories. Discuss replacement requirements. Enquire about equipment specifications."
           }
         },
         {
@@ -287,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -298,10 +315,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Machinery",
-            "text": "Explore equipment and contact our team.",
+            "text": "Explore industrial equipment and application requirements.",
             "menu": [
               "Equipment",
               "Capabilities",
@@ -355,10 +372,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Machinery",
-            "text": "Explore equipment and contact our team.",
+            "text": "Explore industrial equipment and application requirements.",
             "menu": [
               "Equipment",
               "Capabilities",

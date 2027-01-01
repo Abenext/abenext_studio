@@ -1,7 +1,7 @@
 {
   "id": "hotel-resort",
   "name": "Solara",
-  "summary": "A hospitality website for boutique resort businesses to present their offerings and collect enquiries.",
+  "summary": "A hospitality website for boutique resort businesses.",
   "categories": [
     "hospitality"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#BD9A65",
       "action-active": "#C5A577",
       "action-on": "#000000",
-      "action-disabled": "#DFDFDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626567",
-      "ink-subtle": "#626567",
+      "action-disabled": "#D9D7CE",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#545753",
+      "ink-subtle": "#545753",
       "ink-inverse": "#FFFFFF",
       "link": "#87693C",
       "link-hover": "#846C47",
-      "surface": "#FCFBF9",
-      "surface-alt": "#FBF9F6",
-      "surface-tint": "#F5F0E8",
-      "surface-dark": "#242421",
-      "surface-dark-elevated": "#3B3834",
-      "border": "#D9D9D8",
-      "border-strong": "#AFB0B0",
-      "border-interactive": "#6F7172",
-      "border-dark": "#777777",
+      "surface": "#FAF6EC",
+      "surface-alt": "#F7F2E4",
+      "surface-tint": "#F4EDDD",
+      "surface-dark": "#2B2E28",
+      "surface-dark-elevated": "#40433E",
+      "border": "#D3D0C8",
+      "border-strong": "#A7A7A0",
+      "border-interactive": "#6D6D68",
+      "border-dark": "#757773",
       "focus-ring": "#87693C",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
-        "lg": 24,
-        "xl": 32,
-        "2xl": 48
+        "sm": 0,
+        "md": 0,
+        "lg": 0,
+        "xl": 0,
+        "2xl": 0
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
-          76
+          44,
+          90
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -85,7 +85,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Boutique Resort",
             "menu": [
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.split",
-          "variant": "image-left",
+          "component": "hero.product-stage",
+          "variant": "stage-below",
           "content": {
             "eyebrow": "BOUTIQUE RESORT",
             "heading": "Somewhere to slow down.",
@@ -107,47 +107,33 @@
               "Enquire about a stay",
               "Explore stay"
             ],
-            "picture": "A tranquil resort terrace overlooking water",
-            "alt": "A tranquil resort terrace overlooking water"
+            "picture": "A resort terrace overlooking water",
+            "alt": "A resort terrace overlooking water"
           }
         },
         {
-          "component": "content.value-strip",
-          "variant": "plain",
-          "content": {
-            "items": [
-              {
-                "title": "Rooms"
-              },
-              {
-                "title": "Dining"
-              },
-              {
-                "title": "Experiences"
-              }
-            ]
-          }
-        },
-        {
-          "component": "cards.icon-grid",
-          "variant": "cards",
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
             "heading": "Stay",
             "items": [
               {
                 "title": "Rooms",
-                "text": "Discuss rooms options and find out what suits your requirements.",
-                "icon": "shield-check"
+                "text": "Explore accommodation options.",
+                "picture": "A sample visual illustrating rooms",
+                "alt": "A sample visual illustrating rooms"
               },
               {
                 "title": "Dining",
-                "text": "Discuss dining options and find out what suits your requirements.",
-                "icon": "sparkles"
+                "text": "Discover the dining atmosphere.",
+                "picture": "A sample visual illustrating dining",
+                "alt": "A sample visual illustrating dining"
               },
               {
                 "title": "Experiences",
-                "text": "Discuss experiences options and find out what suits your requirements.",
-                "icon": "heart"
+                "text": "Plan activities around your stay.",
+                "picture": "A sample visual illustrating experiences",
+                "alt": "A sample visual illustrating experiences"
               }
             ]
           }
@@ -156,16 +142,16 @@
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore stay with us.",
-            "lead": "Discover restful stays and thoughtful hospitality. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore stay on your terms.",
+            "lead": "Explore accommodation options. Discover the dining atmosphere. Plan activities around your stay."
           }
         },
         {
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your boutique resort requirements.",
+            "heading": "Enquire about a stay.",
+            "lead": "Contact Sample Boutique Resort to discuss your requirements.",
             "buttons": [
               "Enquire about a stay"
             ]
@@ -176,7 +162,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Boutique Resort",
-            "text": "Explore stay and contact our team.",
+            "text": "Discover restful stays and thoughtful hospitality.",
             "menu": [
               "Stay",
               "Experiences",
@@ -190,11 +176,11 @@
       "key": "stay",
       "title": "Stay",
       "route": "/stay",
-      "seo_description": "Explore stay at Sample Boutique Resort.",
+      "seo_description": "Discover restful stays and thoughtful hospitality.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Boutique Resort",
             "menu": [
@@ -221,15 +207,15 @@
             "items": [
               {
                 "title": "Rooms",
-                "text": "Discuss rooms options and find out what suits your requirements."
+                "text": "Explore accommodation options."
               },
               {
                 "title": "Dining",
-                "text": "Discuss dining options and find out what suits your requirements."
+                "text": "Discover the dining atmosphere."
               },
               {
                 "title": "Experiences",
-                "text": "Discuss experiences options and find out what suits your requirements."
+                "text": "Plan activities around your stay."
               }
             ]
           }
@@ -238,8 +224,8 @@
           "component": "cta.band",
           "variant": "centered",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your boutique resort requirements.",
+            "heading": "Enquire about a stay.",
+            "lead": "Contact Sample Boutique Resort to discuss your requirements.",
             "buttons": [
               "Enquire about a stay"
             ]
@@ -250,7 +236,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Boutique Resort",
-            "text": "Explore stay and contact our team.",
+            "text": "Discover restful stays and thoughtful hospitality.",
             "menu": [
               "Stay",
               "Experiences",
@@ -264,11 +250,11 @@
       "key": "experiences",
       "title": "Experiences",
       "route": "/experiences",
-      "seo_description": "Learn more about Sample Boutique Resort.",
+      "seo_description": "Explore accommodation options. Discover the dining atmosphere. Plan activities around your stay.",
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Boutique Resort",
             "menu": [
@@ -284,15 +270,15 @@
           "variant": "plain",
           "content": {
             "heading": "Experiences",
-            "lead": "Discover the approach at Sample Boutique Resort."
+            "lead": "Discover restful stays and thoughtful hospitality."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "narrow",
           "content": {
-            "heading": "Explore stay with us.",
-            "lead": "Discover restful stays and thoughtful hospitality. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore stay on your terms.",
+            "lead": "Explore accommodation options. Discover the dining atmosphere. Plan activities around your stay."
           }
         },
         {
@@ -307,7 +293,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -321,7 +307,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Boutique Resort",
-            "text": "Explore stay and contact our team.",
+            "text": "Discover restful stays and thoughtful hospitality.",
             "menu": [
               "Stay",
               "Experiences",
@@ -339,7 +325,7 @@
       "sections": [
         {
           "component": "site.header",
-          "variant": "split",
+          "variant": "centered",
           "content": {
             "brand_text": "Sample Boutique Resort",
             "menu": [
@@ -378,7 +364,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Boutique Resort",
-            "text": "Explore stay and contact our team.",
+            "text": "Discover restful stays and thoughtful hospitality.",
             "menu": [
               "Stay",
               "Experiences",

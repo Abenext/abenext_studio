@@ -1,7 +1,7 @@
 {
   "id": "pharmacy",
   "name": "Remedy",
-  "summary": "A healthcare website for pharmacy businesses to present their offerings and collect enquiries.",
+  "summary": "A healthcare website for pharmacy businesses.",
   "categories": [
     "healthcare"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#145F4B",
       "action-active": "#125442",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DBDEDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#616467",
-      "ink-subtle": "#616467",
+      "action-disabled": "#D5DBD6",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#535856",
+      "ink-subtle": "#535856",
       "ink-inverse": "#FFFFFF",
       "link": "#176C55",
       "link-hover": "#145F4B",
-      "surface": "#F7FAF9",
-      "surface-alt": "#F3F7F6",
-      "surface-tint": "#E1ECE9",
-      "surface-dark": "#142022",
-      "surface-dark-elevated": "#273335",
-      "border": "#D5D8D8",
-      "border-strong": "#ACAFB0",
-      "border-interactive": "#6E7072",
-      "border-dark": "#777777",
+      "surface": "#F5FBF6",
+      "surface-alt": "#EFF8F2",
+      "surface-tint": "#E9F6EE",
+      "surface-dark": "#1C2B29",
+      "surface-dark-elevated": "#33403E",
+      "border": "#CFD4D0",
+      "border-strong": "#A4AAA6",
+      "border-interactive": "#6B6F6C",
+      "border-dark": "#6B7574",
       "focus-ring": "#176C55",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 8,
-        "md": 16,
-        "lg": 24,
-        "xl": 32,
-        "2xl": 48
+        "sm": 4,
+        "md": 7,
+        "lg": 14,
+        "xl": 21,
+        "2xl": 28
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.split",
-          "variant": "image-left",
+          "component": "hero.product-stage",
+          "variant": "stage-right",
           "content": {
             "eyebrow": "PHARMACY",
             "heading": "Everyday health essentials.",
@@ -107,48 +107,45 @@
               "Contact the pharmacy",
               "Explore products"
             ],
-            "picture": "A well-organised pharmacy shelving area",
-            "alt": "A well-organised pharmacy shelving area"
+            "picture": "Well-organised pharmacy shelves",
+            "alt": "Well-organised pharmacy shelves"
           }
         },
         {
-          "component": "cards.icon-grid",
+          "component": "features.grid",
           "variant": "cards",
           "content": {
             "heading": "Products",
             "items": [
               {
                 "title": "Health essentials",
-                "text": "Discuss health essentials options and find out what suits your requirements.",
-                "icon": "shield-check"
+                "text": "Explore everyday care categories."
               },
               {
                 "title": "Prescription enquiries",
-                "text": "Discuss prescription enquiries options and find out what suits your requirements.",
-                "icon": "sparkles"
+                "text": "Ask about dispensing requirements."
               },
               {
                 "title": "Personal care",
-                "text": "Discuss personal care options and find out what suits your requirements.",
-                "icon": "heart"
+                "text": "Find hygiene and personal care supplies."
               }
             ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore products with us.",
-            "lead": "Explore pharmacy services and product availability. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore products on your terms.",
+            "lead": "Explore everyday care categories. Ask about dispensing requirements. Find hygiene and personal care supplies."
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your pharmacy requirements.",
+            "heading": "Contact the pharmacy.",
+            "lead": "Contact Sample Pharmacy to discuss your requirements.",
             "buttons": [
               "Contact the pharmacy"
             ]
@@ -159,7 +156,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Pharmacy",
-            "text": "Explore products and contact our team.",
+            "text": "Explore pharmacy services and product availability.",
             "menu": [
               "Products",
               "Services",
@@ -173,7 +170,7 @@
       "key": "products",
       "title": "Products",
       "route": "/products",
-      "seo_description": "Explore products at Sample Pharmacy.",
+      "seo_description": "Explore pharmacy services and product availability.",
       "sections": [
         {
           "component": "site.header",
@@ -204,25 +201,25 @@
             "items": [
               {
                 "title": "Health essentials",
-                "text": "Discuss health essentials options and find out what suits your requirements."
+                "text": "Explore everyday care categories."
               },
               {
                 "title": "Prescription enquiries",
-                "text": "Discuss prescription enquiries options and find out what suits your requirements."
+                "text": "Ask about dispensing requirements."
               },
               {
                 "title": "Personal care",
-                "text": "Discuss personal care options and find out what suits your requirements."
+                "text": "Find hygiene and personal care supplies."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your pharmacy requirements.",
+            "heading": "Contact the pharmacy.",
+            "lead": "Contact Sample Pharmacy to discuss your requirements.",
             "buttons": [
               "Contact the pharmacy"
             ]
@@ -233,7 +230,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Pharmacy",
-            "text": "Explore products and contact our team.",
+            "text": "Explore pharmacy services and product availability.",
             "menu": [
               "Products",
               "Services",
@@ -247,7 +244,7 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Learn more about Sample Pharmacy.",
+      "seo_description": "Explore everyday care categories. Ask about dispensing requirements. Find hygiene and personal care supplies.",
       "sections": [
         {
           "component": "site.header",
@@ -267,15 +264,15 @@
           "variant": "plain",
           "content": {
             "heading": "Services",
-            "lead": "Discover the approach at Sample Pharmacy."
+            "lead": "Explore pharmacy services and product availability."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore products with us.",
-            "lead": "Explore pharmacy services and product availability. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore products on your terms.",
+            "lead": "Explore everyday care categories. Ask about dispensing requirements. Find hygiene and personal care supplies."
           }
         },
         {
@@ -290,7 +287,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -304,7 +301,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Pharmacy",
-            "text": "Explore products and contact our team.",
+            "text": "Explore pharmacy services and product availability.",
             "menu": [
               "Products",
               "Services",
@@ -343,7 +340,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -361,7 +358,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Pharmacy",
-            "text": "Explore products and contact our team.",
+            "text": "Explore pharmacy services and product availability.",
             "menu": [
               "Products",
               "Services",

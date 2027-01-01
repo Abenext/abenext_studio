@@ -1,7 +1,7 @@
 {
   "id": "veterinary-clinic",
   "name": "Pawcare",
-  "summary": "A healthcare website for veterinary clinic businesses to present their offerings and collect enquiries.",
+  "summary": "A healthcare website for veterinary clinic businesses.",
   "categories": [
     "healthcare"
   ],
@@ -14,33 +14,33 @@
       "action-hover": "#72462F",
       "action-active": "#653E29",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDDDD",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626466",
-      "ink-subtle": "#626466",
+      "action-disabled": "#DED5C9",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#565752",
+      "ink-subtle": "#565752",
       "ink-inverse": "#FFFFFF",
       "link": "#825035",
       "link-hover": "#72462F",
-      "surface": "#FBF9F8",
-      "surface-alt": "#F9F6F4",
-      "surface-tint": "#EFE8E5",
-      "surface-dark": "#1F1E1F",
-      "surface-dark-elevated": "#353031",
-      "border": "#D8D7D7",
-      "border-strong": "#AEAEAF",
-      "border-interactive": "#6F7072",
-      "border-dark": "#777777",
+      "surface": "#FFF4E6",
+      "surface-alt": "#FCEEDE",
+      "surface-tint": "#F9E9D7",
+      "surface-dark": "#262826",
+      "surface-dark-elevated": "#3C3E3C",
+      "border": "#D7CFC3",
+      "border-strong": "#AAA59C",
+      "border-interactive": "#6F6B65",
+      "border-dark": "#727372",
       "focus-ring": "#825035",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 4,
-        "md": 8,
-        "lg": 12,
-        "xl": 16,
-        "2xl": 20
+        "sm": 7,
+        "md": 14,
+        "lg": 28,
+        "xl": 42,
+        "2xl": 56
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -84,8 +84,8 @@
       "seo_description": "Veterinary consultations for the animals in your life.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
             "menu": [
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.blueprint",
-          "variant": "framed",
+          "component": "hero.split",
+          "variant": "image-right",
           "content": {
             "eyebrow": "VETERINARY CLINIC",
             "heading": "Care for every companion.",
@@ -107,45 +107,62 @@
               "Request a visit",
               "Explore services"
             ],
-            "picture": "A veterinary examination room with a pet carrier",
-            "alt": "A veterinary examination room with a pet carrier"
+            "picture": "A veterinary examination room",
+            "alt": "A veterinary examination room"
+          }
+        },
+        {
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Routine care"
+              },
+              {
+                "title": "Preventive care"
+              },
+              {
+                "title": "Consultations"
+              }
+            ]
+          }
+        },
+        {
+          "component": "features.grid",
+          "variant": "cards",
+          "content": {
+            "heading": "Services",
+            "items": [
+              {
+                "title": "Routine care",
+                "text": "Discuss health checks."
+              },
+              {
+                "title": "Preventive care",
+                "text": "Ask about suitable preventive care."
+              },
+              {
+                "title": "Consultations",
+                "text": "Discuss your pet's concerns."
+              }
+            ]
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Veterinary consultations for the animals in your life. Tell us what you are looking for so we can discuss suitable options."
-          }
-        },
-        {
-          "component": "features.service-grid",
-          "variant": "highlight-left",
-          "content": {
-            "heading": "Services",
-            "items": [
-              {
-                "title": "Routine care",
-                "text": "Discuss routine care options and find out what suits your requirements."
-              },
-              {
-                "title": "Preventive care",
-                "text": "Discuss preventive care options and find out what suits your requirements."
-              },
-              {
-                "title": "Consultations",
-                "text": "Discuss consultations options and find out what suits your requirements."
-              }
-            ]
+            "heading": "A considered approach to services.",
+            "lead": "Discuss health checks. Ask about suitable preventive care. Discuss your pet's concerns."
           }
         },
         {
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your veterinary clinic requirements.",
+            "heading": "Request a visit.",
+            "lead": "Contact Sample Veterinary Clinic to discuss your requirements.",
             "buttons": [
               "Request a visit"
             ]
@@ -153,10 +170,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
-            "text": "Explore services and contact our team.",
+            "text": "Veterinary consultations for the animals in your life.",
             "menu": [
               "Services",
               "Pet Guide",
@@ -170,11 +187,11 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Veterinary Clinic.",
+      "seo_description": "Veterinary consultations for the animals in your life.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
             "menu": [
@@ -201,15 +218,15 @@
             "items": [
               {
                 "title": "Routine care",
-                "text": "Discuss routine care options and find out what suits your requirements."
+                "text": "Discuss health checks."
               },
               {
                 "title": "Preventive care",
-                "text": "Discuss preventive care options and find out what suits your requirements."
+                "text": "Ask about suitable preventive care."
               },
               {
                 "title": "Consultations",
-                "text": "Discuss consultations options and find out what suits your requirements."
+                "text": "Discuss your pet's concerns."
               }
             ]
           }
@@ -218,8 +235,8 @@
           "component": "cta.band",
           "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your veterinary clinic requirements.",
+            "heading": "Request a visit.",
+            "lead": "Contact Sample Veterinary Clinic to discuss your requirements.",
             "buttons": [
               "Request a visit"
             ]
@@ -227,10 +244,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
-            "text": "Explore services and contact our team.",
+            "text": "Veterinary consultations for the animals in your life.",
             "menu": [
               "Services",
               "Pet Guide",
@@ -244,11 +261,11 @@
       "key": "pet-guide",
       "title": "Pet Guide",
       "route": "/pet-guide",
-      "seo_description": "Learn more about Sample Veterinary Clinic.",
+      "seo_description": "Discuss health checks. Ask about suitable preventive care. Discuss your pet's concerns.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
             "menu": [
@@ -264,15 +281,15 @@
           "variant": "plain",
           "content": {
             "heading": "Pet Guide",
-            "lead": "Discover the approach at Sample Veterinary Clinic."
+            "lead": "Veterinary consultations for the animals in your life."
           }
         },
         {
           "component": "content.rich-text",
           "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Veterinary consultations for the animals in your life. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "A considered approach to services.",
+            "lead": "Discuss health checks. Ask about suitable preventive care. Discuss your pet's concerns."
           }
         },
         {
@@ -287,7 +304,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -298,10 +315,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
-            "text": "Explore services and contact our team.",
+            "text": "Veterinary consultations for the animals in your life.",
             "menu": [
               "Services",
               "Pet Guide",
@@ -318,8 +335,8 @@
       "seo_description": "Send an enquiry to Sample Veterinary Clinic.",
       "sections": [
         {
-          "component": "nav.header-mega",
-          "variant": "right",
+          "component": "site.header",
+          "variant": "split",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
             "menu": [
@@ -355,10 +372,10 @@
         },
         {
           "component": "site.footer",
-          "variant": "simple",
+          "variant": "columns",
           "content": {
             "brand_text": "Sample Veterinary Clinic",
-            "text": "Explore services and contact our team.",
+            "text": "Veterinary consultations for the animals in your life.",
             "menu": [
               "Services",
               "Pet Guide",

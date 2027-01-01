@@ -1,11 +1,11 @@
 {
   "id": "wedding-events",
   "name": "Vow",
-  "summary": "A events website for events studio businesses to present their offerings and collect enquiries.",
+  "summary": "A events website for events studio businesses.",
   "categories": [
     "events"
   ],
-  "motion_level": "rich",
+  "motion_level": "subtle",
   "theme": {
     "colors": {
       "brand": "#936149",
@@ -14,33 +14,33 @@
       "action-hover": "#815540",
       "action-active": "#734C39",
       "action-on": "#FFFFFF",
-      "action-disabled": "#DFDDDE",
-      "action-disabled-on": "#202428",
-      "ink": "#202428",
-      "ink-muted": "#626467",
-      "ink-subtle": "#626467",
+      "action-disabled": "#DAD4CE",
+      "action-disabled-on": "#202523",
+      "ink": "#202523",
+      "ink-muted": "#555653",
+      "ink-subtle": "#555653",
       "ink-inverse": "#FFFFFF",
       "link": "#936149",
       "link-hover": "#815540",
-      "surface": "#FBF9F9",
-      "surface-alt": "#F9F6F5",
-      "surface-tint": "#F1EAE7",
-      "surface-dark": "#211F21",
-      "surface-dark-elevated": "#373233",
-      "border": "#D8D7D8",
-      "border-strong": "#AEAEB0",
-      "border-interactive": "#6F7072",
-      "border-dark": "#777777",
+      "surface": "#FBF3EC",
+      "surface-alt": "#F8EEE6",
+      "surface-tint": "#F5E8E1",
+      "surface-dark": "#282A28",
+      "surface-dark-elevated": "#3E3F3E",
+      "border": "#D4CEC8",
+      "border-strong": "#A8A5A0",
+      "border-interactive": "#6D6B68",
+      "border-dark": "#737573",
       "focus-ring": "#936149",
       "focus-ring-on-dark": "#FFFFFF"
     },
     "shape": {
       "radius": {
-        "sm": 6,
-        "md": 12,
-        "lg": 24,
-        "xl": 48,
-        "2xl": 96
+        "sm": 5,
+        "md": 9,
+        "lg": 18,
+        "xl": 27,
+        "2xl": 36
       }
     },
     "type": {
@@ -50,20 +50,20 @@
       },
       "scale": {
         "display": [
-          42,
+          44,
           76
         ],
         "h1": [
           36,
-          58
+          62
         ],
         "h2": [
-          28,
-          46
+          30,
+          50
         ],
         "h3": [
           21,
-          27
+          28
         ],
         "h4": [
           18,
@@ -71,7 +71,7 @@
         ],
         "body": [
           16,
-          17
+          18
         ]
       }
     }
@@ -97,8 +97,8 @@
           }
         },
         {
-          "component": "hero.product-stage",
-          "variant": "stage-right",
+          "component": "hero.split",
+          "variant": "image-right",
           "content": {
             "eyebrow": "EVENTS STUDIO",
             "heading": "Make your day feel like you.",
@@ -107,45 +107,68 @@
               "Discuss your event",
               "Explore services"
             ],
-            "picture": "A wedding table with flowers and linens",
-            "alt": "A wedding table with flowers and linens"
+            "picture": "A wedding table with flowers and linen",
+            "alt": "A wedding table with flowers and linen"
           }
         },
         {
-          "component": "features.service-grid",
-          "variant": "highlight-top",
+          "component": "content.value-strip",
+          "variant": "plain",
+          "content": {
+            "items": [
+              {
+                "title": "Planning"
+              },
+              {
+                "title": "Styling"
+              },
+              {
+                "title": "Coordination"
+              }
+            ]
+          }
+        },
+        {
+          "component": "collection.cards",
+          "variant": "photo",
           "content": {
             "heading": "Services",
             "items": [
               {
-                "title": "Event planning",
-                "text": "Discuss event planning options and find out what suits your requirements."
+                "title": "Planning",
+                "text": "Define your celebration requirements.",
+                "picture": "A sample visual illustrating planning",
+                "alt": "A sample visual illustrating planning"
               },
               {
                 "title": "Styling",
-                "text": "Discuss styling options and find out what suits your requirements."
+                "text": "Explore colour, setting and arrangements.",
+                "picture": "A sample visual illustrating styling",
+                "alt": "A sample visual illustrating styling"
               },
               {
                 "title": "Coordination",
-                "text": "Discuss coordination options and find out what suits your requirements."
+                "text": "Plan timing and event details.",
+                "picture": "A sample visual illustrating coordination",
+                "alt": "A sample visual illustrating coordination"
               }
             ]
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Thoughtful planning and styling for meaningful celebrations. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore services on your terms.",
+            "lead": "Define your celebration requirements. Explore colour, setting and arrangements. Plan timing and event details."
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your events studio requirements.",
+            "heading": "Discuss your event.",
+            "lead": "Contact Sample Events Studio to discuss your requirements.",
             "buttons": [
               "Discuss your event"
             ]
@@ -156,7 +179,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Events Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Thoughtful planning and styling for meaningful celebrations.",
             "menu": [
               "Services",
               "Gallery",
@@ -170,7 +193,7 @@
       "key": "services",
       "title": "Services",
       "route": "/services",
-      "seo_description": "Explore services at Sample Events Studio.",
+      "seo_description": "Thoughtful planning and styling for meaningful celebrations.",
       "sections": [
         {
           "component": "site.header",
@@ -200,26 +223,26 @@
             "heading": "Services",
             "items": [
               {
-                "title": "Event planning",
-                "text": "Discuss event planning options and find out what suits your requirements."
+                "title": "Planning",
+                "text": "Define your celebration requirements."
               },
               {
                 "title": "Styling",
-                "text": "Discuss styling options and find out what suits your requirements."
+                "text": "Explore colour, setting and arrangements."
               },
               {
                 "title": "Coordination",
-                "text": "Discuss coordination options and find out what suits your requirements."
+                "text": "Plan timing and event details."
               }
             ]
           }
         },
         {
           "component": "cta.band",
-          "variant": "centered",
+          "variant": "split",
           "content": {
-            "heading": "Start with a conversation.",
-            "lead": "Tell us about your events studio requirements.",
+            "heading": "Discuss your event.",
+            "lead": "Contact Sample Events Studio to discuss your requirements.",
             "buttons": [
               "Discuss your event"
             ]
@@ -230,7 +253,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Events Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Thoughtful planning and styling for meaningful celebrations.",
             "menu": [
               "Services",
               "Gallery",
@@ -244,7 +267,7 @@
       "key": "gallery",
       "title": "Gallery",
       "route": "/gallery",
-      "seo_description": "Learn more about Sample Events Studio.",
+      "seo_description": "Define your celebration requirements. Explore colour, setting and arrangements. Plan timing and event details.",
       "sections": [
         {
           "component": "site.header",
@@ -264,15 +287,15 @@
           "variant": "plain",
           "content": {
             "heading": "Gallery",
-            "lead": "Discover the approach at Sample Events Studio."
+            "lead": "Thoughtful planning and styling for meaningful celebrations."
           }
         },
         {
           "component": "content.rich-text",
-          "variant": "narrow",
+          "variant": "side-heading",
           "content": {
-            "heading": "Explore services with us.",
-            "lead": "Thoughtful planning and styling for meaningful celebrations. Tell us what you are looking for so we can discuss suitable options."
+            "heading": "Explore services on your terms.",
+            "lead": "Define your celebration requirements. Explore colour, setting and arrangements. Plan timing and event details."
           }
         },
         {
@@ -287,7 +310,7 @@
               },
               {
                 "title": "Discuss",
-                "text": "Tell us what you are looking for."
+                "text": "Share your requirements."
               },
               {
                 "title": "Plan",
@@ -301,7 +324,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Events Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Thoughtful planning and styling for meaningful celebrations.",
             "menu": [
               "Services",
               "Gallery",
@@ -340,7 +363,7 @@
         },
         {
           "component": "form.enquiry",
-          "variant": "centered",
+          "variant": "split",
           "content": {
             "heading": "Send an enquiry",
             "lead": "Please do not include sensitive personal information.",
@@ -358,7 +381,7 @@
           "variant": "columns",
           "content": {
             "brand_text": "Sample Events Studio",
-            "text": "Explore services and contact our team.",
+            "text": "Thoughtful planning and styling for meaningful celebrations.",
             "menu": [
               "Services",
               "Gallery",
