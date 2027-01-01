@@ -1,0 +1,110 @@
+[
+ {
+  "title": "Beetroot and fresh cheese",
+  "slug": "beetroot-and-fresh-cheese",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Two kinds of beetroot, baked in salt, with herbs from the window box.",
+   "category": "Starters",
+   "image": "media:beetroot.webp",
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Milk"
+    }
+   ],
+   "body": "<p>Served at room temperature.</p>"
+  }
+ },
+ {
+  "title": "Roasted squash soup",
+  "slug": "roasted-squash-soup",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Smoky, smooth and finished with cream and chives.",
+   "category": "Starters",
+   "image": "media:squash-soup.webp",
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Milk"
+    }
+   ],
+   "body": "<p>Served with bread from our oven.</p>"
+  }
+ },
+ {
+  "title": "River fish and asparagus",
+  "slug": "river-fish-and-asparagus",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Cooked on the skin over embers, with lemon.",
+   "category": "Mains",
+   "image": "media:river-fish.webp",
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Fish"
+    }
+   ],
+   "body": "<p>The fish changes with the catch.</p>"
+  }
+ },
+ {
+  "title": "Lamb from the fire",
+  "slug": "lamb-from-the-fire",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "Three cutlets, pink inside, with their own dark sauce.",
+   "category": "Mains",
+   "image": "media:lamb.webp",
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Celery, mustard"
+    }
+   ],
+   "body": "<p>Ask for it well done if you prefer.</p>"
+  }
+ },
+ {
+  "title": "Dark chocolate tart",
+  "slug": "dark-chocolate-tart",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Bitter chocolate, sour berries and a spoon of cream.",
+   "category": "Desserts",
+   "image": "media:chocolate-tart.webp",
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Wheat, milk, eggs"
+    }
+   ],
+   "body": "<p>Made in the afternoon.</p>"
+  }
+ },
+ {
+  "title": "Poached pear",
+  "slug": "poached-pear",
+  "studio_status": "Approved",
+  "sort_order": 6,
+  "values": {
+   "summary": "A winter pear cooked slowly with spices, with almond cream.",
+   "category": "Desserts",
+   "image": "media:poached-pear.webp",
+   "options": [
+    {
+     "label": "Contains",
+     "value": "Nuts, milk"
+    }
+   ],
+   "body": "<p>Light enough for after anything.</p>"
+  }
+ }
+]

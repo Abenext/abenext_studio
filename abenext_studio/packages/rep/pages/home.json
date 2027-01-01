@@ -1,0 +1,236 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Ironvale Gym is a place to train, whatever your starting point.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Ironvale Gym",
+    "cta": {
+     "label": "Book a trial session",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.collage",
+   "variant": "framed",
+   "props": {
+    "eyebrow": "Strength and conditioning",
+    "heading": "Move with",
+    "lead": "Good equipment, patient coaches and a room that doesn't care what you lifted last year.",
+    "primary_cta": {
+     "label": "Book a trial session",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Training",
+     "target": {
+      "type": "page",
+      "page": "@training"
+     }
+    },
+    "accent": "intention.",
+    "points": [
+     "Beginners welcome",
+     "Coached classes"
+    ],
+    "pictures": [
+     {
+      "image": {
+       "asset": "media:rack.webp"
+      }
+     }
+    ]
+   },
+   "style": {
+    "surface": "default",
+    "tilt": false
+   }
+  },
+  {
+   "key": "ticker",
+   "component": "content.ticker",
+   "variant": "band",
+   "props": {
+    "words": [
+     "Warm up",
+     "Lift",
+     "Breathe",
+     "Repeat",
+     "Cool down"
+    ],
+    "icon": "zap"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "grid",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 4,
+    "heading": "Pick your way in",
+    "eyebrow": "Training",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all classes",
+     "target": {
+      "type": "page",
+      "page": "@training"
+     }
+    }
+   },
+   "style": {
+    "columns": "2",
+    "image_ratio": "landscape"
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "A week at Ironvale",
+    "name_label": "Session",
+    "column_1": "Good for",
+    "column_2": "How long",
+    "column_3": "How it feels",
+    "rows": [
+     {
+      "icon": "zap",
+      "name": "Strength basics",
+      "text": "Small groups.",
+      "value_1": "First-timers and returners",
+      "value_2": "Add your duration",
+      "value_3": "Slow, precise, proud"
+     },
+     {
+      "icon": "flame",
+      "name": "Conditioning",
+      "text": "Bring water.",
+      "value_1": "Stamina and mood",
+      "value_2": "Add your duration",
+      "value_3": "Loud and over quickly"
+     },
+     {
+      "icon": "heart",
+      "name": "Mobility",
+      "text": "No rush.",
+      "value_1": "Stiff backs and rest days",
+      "value_2": "Add your duration",
+      "value_3": "Like an early night"
+     }
+    ],
+    "note": "Sample sessions. Add your own timetable.",
+    "eyebrow": "Timetable"
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:dumbbells.webp"
+      },
+      "title": "Everything has a place",
+      "text": "Pairs in order, racks free, floor dry. You spend your hour training, not searching."
+     },
+     {
+      "image": {
+       "asset": "media:locker.webp"
+      },
+      "title": "Come straight from work",
+      "text": "Lockers, showers and a bench to tie your shoes on."
+     }
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "First-day questions",
+    "questions": [
+     {
+      "question": "I've never been to a gym. Is that a problem?",
+      "answer": "No. Your first sessions are about technique with light weights and a coach beside you."
+     },
+     {
+      "question": "What should I bring?",
+      "answer": "Shoes with a flat sole, a towel and water."
+     },
+     {
+      "question": "I have an injury. Can I train?",
+      "answer": "Ask your doctor first, then tell your coach. We adapt exercises to what you've been cleared to do."
+     }
+    ],
+    "eyebrow": "Good to know"
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Your first session is for looking around.",
+    "text": "Come in comfortable shoes. We'll show you the floor, the people and where the good playlist is.",
+    "primary_cta": {
+     "label": "Book a trial session",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Training",
+     "target": {
+      "type": "page",
+      "page": "@training"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ironvale Gym is a place to train, whatever your starting point. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

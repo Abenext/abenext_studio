@@ -1,0 +1,89 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Request an appointment at the sample dental clinic.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Willowbrook Dental",
+    "cta": {
+     "label": "Request an appointment",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "eyebrow": "Appointments",
+    "heading": "When would you like to come?",
+    "lead": "Send your preferred days and we'll call to agree a time. In pain now? Please call us instead.",
+    "interests": [
+     {
+      "label": "Check-up and cleaning"
+     },
+     {
+      "label": "Pain or a broken tooth"
+     },
+     {
+      "label": "Whitening"
+     },
+     {
+      "label": "Braces or aligners"
+     },
+     {
+      "label": "A child's visit"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "questions": [
+     {
+      "label": "Preferred date",
+      "kind": "date",
+      "required": false
+     },
+     {
+      "label": "Time of day",
+      "kind": "choice",
+      "choices": "Morning\nMidday\nAfternoon",
+      "required": false
+     },
+     {
+      "label": "Have you been here before?",
+      "kind": "choice",
+      "choices": "Yes\nNo, this is my first visit",
+      "required": false
+     }
+    ],
+    "message_label": "Anything we should know?",
+    "button_label": "Request an appointment",
+    "show_company": false,
+    "show_phone": true,
+    "privacy_note": "Please don't send medical details here. We use this only to arrange your visit."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "light",
+   "props": {
+    "blurb": "Willowbrook Dental looks after teeth of every age. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

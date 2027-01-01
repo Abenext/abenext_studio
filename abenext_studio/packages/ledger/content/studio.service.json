@@ -1,0 +1,57 @@
+[
+ {
+  "title": "Monthly bookkeeping",
+  "slug": "monthly-bookkeeping",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Every invoice and payment recorded, matched and explained.",
+   "icon": "book-open",
+   "body": "<p>You send the papers; we record them, match them with the bank and send one list of questions a month.</p><ul><li>Sales and purchase records</li><li>Bank matching</li><li>A one-page monthly summary</li></ul>"
+  }
+ },
+ {
+  "title": "Tax returns",
+  "slug": "tax-returns",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Prepared early, explained clearly and filed when you approve.",
+   "icon": "file-check",
+   "body": "<p>We prepare the return, show you how the figure was reached and file it only after you've agreed.</p>"
+  }
+ },
+ {
+  "title": "Payroll",
+  "slug": "payroll",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Your team paid correctly, with payslips they can read.",
+   "icon": "banknote",
+   "body": "<p>Tell us about hours, leave and changes by an agreed day. We prepare the payslips and the filings that go with them.</p>"
+  }
+ },
+ {
+  "title": "Annual accounts",
+  "slug": "annual-accounts",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "A true picture of the year, ready for owners and banks.",
+   "icon": "chart-column",
+   "body": "<p>We close the year, prepare the accounts and go through them with you in one meeting.</p>"
+  }
+ },
+ {
+  "title": "Business advice",
+  "slug": "business-advice",
+  "studio_status": "Approved",
+  "sort_order": 5,
+  "values": {
+   "summary": "Help with prices, hiring and the big purchase you're considering.",
+   "icon": "lightbulb",
+   "body": "<p>Bring the question and we'll bring your numbers. You leave with two or three options and what each would do to your cash.</p>"
+  }
+ }
+]

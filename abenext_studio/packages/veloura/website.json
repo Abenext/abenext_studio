@@ -1,0 +1,14 @@
+{
+ "website_name": "Maison Rosewell",
+ "company_name": "Maison Rosewell",
+ "tagline": "A little time for you",
+ "contact_email": "hello@rosewell.example",
+ "contact_phone": "+1 555 0132",
+ "address": "5 Example Arcade, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/rosewell/instagram"
+  }
+ ]
+}

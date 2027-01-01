@@ -1,0 +1,76 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Cedar Hill School.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Cedar Hill School",
+    "cta": {
+     "label": "Arrange a visit",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Arrange a visit",
+    "lead": "Tell us which age group and a few days that suit you. Please leave medical details for our meeting.",
+    "interests": [
+     {
+      "label": "A visit"
+     },
+     {
+      "label": "An application"
+     },
+     {
+      "label": "A question about fees"
+     },
+     {
+      "label": "Something else"
+     }
+    ],
+    "button_label": "Arrange a visit",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Visits",
+    "questions": [
+     {
+      "label": "Which stage?",
+      "kind": "choice",
+      "required": false,
+      "choices": "Early years\nPrimary\nNot sure"
+     },
+     {
+      "label": "Preferred date",
+      "kind": "date",
+      "required": false
+     }
+    ],
+    "success_text": "Thank you. The school office will write back with a time."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Cedar Hill School is a small school for children from nursery to the end of primary. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

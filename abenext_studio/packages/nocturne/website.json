@@ -1,0 +1,14 @@
+{
+ "website_name": "Maison Velmora",
+ "company_name": "Maison Velmora",
+ "tagline": "An evening, beautifully considered",
+ "contact_email": "hello@velmora.example",
+ "contact_phone": "+1 555 0154",
+ "address": "3 Example Quay, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/velmora/instagram"
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "key": "services",
+ "title": "Services",
+ "route": "/services",
+ "status": "Included",
+ "seo_description": "Services of the sample business Ridgeback Building.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Ridgeback Building",
+    "cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true,
+    "border": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Services"
+     }
+    ],
+    "heading": "Services",
+    "lead": "From a first survey to the day you move in.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "clipboard-list",
+     "title": "Every project includes",
+     "points": [
+      "A named site manager",
+      "A written programme",
+      "A weekly photo report",
+      "A list of guarantees at handover"
+     ]
+    }
+   }
+  },
+  {
+   "key": "split",
+   "component": "content.split-list",
+   "variant": "split",
+   "anchor": "split",
+   "props": {
+    "heading": "What we build",
+    "items": [
+     {
+      "icon": "building-2",
+      "title": "New buildings",
+      "text": "Foundations, structure, envelope and fit-out under one contract."
+     },
+     {
+      "icon": "hammer",
+      "title": "Renovations and extensions",
+      "text": "Living or working next to the site? We plan around you."
+     },
+     {
+      "icon": "workflow",
+      "title": "Coordination",
+      "text": "We line up trades, deliveries and inspections for projects you lead."
+     },
+     {
+      "icon": "pencil-ruler",
+      "title": "Early advice",
+      "text": "Is it possible, and roughly what would it take? Ask before you draw."
+     }
+    ],
+    "eyebrow": "Services"
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "From survey to keys",
+    "steps": [
+     {
+      "icon": "map-pin",
+      "title": "Survey",
+      "text": "We look at the ground, the access and what's already there."
+     },
+     {
+      "icon": "file-text",
+      "title": "Offer",
+      "text": "A price by section, with what's not included written down."
+     },
+     {
+      "icon": "hammer",
+      "title": "Build",
+      "text": "Weekly reports with pictures, and decisions in good time."
+     },
+     {
+      "icon": "badge-check",
+      "title": "Handover",
+      "text": "We walk through together and fix what's on the list."
+     }
+    ],
+    "eyebrow": "How we work"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before you sign",
+    "questions": [
+     {
+      "question": "Do you work with our architect?",
+      "answer": "Yes, and we like being asked early. It saves redrawing."
+     },
+     {
+      "question": "Who arranges the permits?",
+      "answer": "Either your architect or we do. The offer says which."
+     },
+     {
+      "question": "Can we stay in the house?",
+      "answer": "Often. We seal off the work area and agree quiet hours."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Have drawings, or just an idea?",
+    "text": "Either is a good start. Tell us where the site is and what you want to stand there.",
+    "primary_cta": {
+     "label": "Discuss a project",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Projects",
+     "target": {
+      "type": "page",
+      "page": "@projects"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ridgeback Building plans, builds and renovates for homes, schools and companies. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

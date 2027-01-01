@@ -1,0 +1,162 @@
+{
+ "key": "membership",
+ "title": "Membership",
+ "route": "/membership",
+ "status": "Included",
+ "seo_description": "Membership of the sample business Ironvale Gym.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Ironvale Gym",
+    "cta": {
+     "label": "Book a trial session",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Membership"
+     }
+    ],
+    "heading": "Membership",
+    "lead": "Simple terms, written in full sentences.",
+    "primary_cta": {
+     "label": "Book a trial session",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "badge-check",
+     "title": "Every membership includes",
+     "points": [
+      "An introduction with a coach",
+      "Open floor during all hours",
+      "Lockers and showers",
+      "A pause when life gets busy"
+     ]
+    }
+   }
+  },
+  {
+   "key": "table",
+   "component": "content.capabilities",
+   "variant": "table",
+   "anchor": "table",
+   "props": {
+    "heading": "Choose by how often you'll come",
+    "name_label": "Membership",
+    "column_1": "Who it's for",
+    "column_2": "Includes",
+    "column_3": "Price",
+    "rows": [
+     {
+      "icon": "calendar",
+      "name": "Twice a week",
+      "text": "A steady habit.",
+      "value_1": "People with full diaries",
+      "value_2": "Two visits a week",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "flame",
+      "name": "Unlimited",
+      "text": "Come when you like.",
+      "value_1": "People who sleep better after training",
+      "value_2": "All classes and open floor",
+      "value_3": "Add your price"
+     },
+     {
+      "icon": "user",
+      "name": "With a coach",
+      "text": "A plan of your own.",
+      "value_1": "People with one clear goal",
+      "value_2": "Personal sessions and a programme",
+      "value_3": "Add your price"
+     }
+    ],
+    "note": "Sample memberships. Add your own prices and terms."
+   },
+   "style": {
+    "values": "text",
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "narrow",
+   "anchor": "faq",
+   "props": {
+    "heading": "Terms, in short",
+    "questions": [
+     {
+      "question": "How do I cancel?",
+      "answer": "In writing, with the notice period shown in your agreement."
+     },
+     {
+      "question": "Can I freeze my membership?",
+      "answer": "Yes, for holidays, illness or a new baby. Just tell us."
+     }
+    ]
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Your first session is for looking around.",
+    "text": "Come in comfortable shoes. We'll show you the floor, the people and where the good playlist is.",
+    "primary_cta": {
+     "label": "Book a trial session",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Training",
+     "target": {
+      "type": "page",
+      "page": "@training"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Ironvale Gym is a place to train, whatever your starting point. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

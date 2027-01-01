@@ -1,0 +1,114 @@
+{
+ "key": "story",
+ "title": "Our story",
+ "route": "/story",
+ "status": "Included",
+ "seo_description": "The story of the sample bakery.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "site.header",
+   "variant": "split",
+   "props": {
+    "brand_text": "Butterwick Bakes",
+    "cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "heading": "It started with one good loaf",
+    "lead": "Then the neighbours asked for another.",
+    "image": {
+     "asset": "media:oven.webp"
+    }
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "narrow",
+   "props": {
+    "body": "<p>We began baking at home, with a small oven and a large amount of patience. Friends ate the mistakes. After a while there were fewer mistakes and more friends.</p><p>Today there's a shop, a proper oven and a queue on Saturdays, but the recipe hasn't changed: flour, water, salt and time.</p>"
+   },
+   "style": {
+    "size": "large"
+   }
+  },
+  {
+   "key": "values",
+   "component": "features.grid",
+   "variant": "cards",
+   "props": {
+    "heading": "Three things we don't skip",
+    "items": [
+     {
+      "icon": "wheat",
+      "title": "Good flour",
+      "text": "We pick it for taste and ask the mill too many questions."
+     },
+     {
+      "icon": "clock",
+      "title": "Time",
+      "text": "Doughs rest overnight. You can't hurry flavour."
+     },
+     {
+      "icon": "heart",
+      "title": "Hands",
+      "text": "Every loaf is shaped by a person, so no two match."
+     }
+    ]
+   },
+   "style": {
+    "columns": "3",
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "Save me a warm one.",
+    "text": "Order by the afternoon and pick it up the next morning. We'll write your name on the bag.",
+    "primary_cta": {
+     "label": "Order ahead",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "See what we bake",
+     "target": {
+      "type": "page",
+      "page": "@menu"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Butterwick Bakes bakes bread and pastries in small batches every morning. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
