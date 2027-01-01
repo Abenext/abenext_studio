@@ -48,6 +48,7 @@
 | Industry templates, batch 2 of 10: Haven (estate agents), Forgeworks (builders), Axis (architects), Stillroom (interior designers) and Rep (gyms) | ✅ | R110 |
 | Industry templates, batch 3 of 10: Still (yoga studios), Veloura (salons and spas), Clip (barbers), Cedar (schools) and Skillpath (online academies) | ✅ | R110 |
 | Industry templates, batch 4 of 10: Nimble (software companies), Uptime (IT companies), Signal (marketing agencies), Exposure (photographers) and Vow (wedding planners) | ✅ | R110 |
+| Industry templates, batch 5 of 10: Roam (travel agencies), Solara (hotels), Motorline (car dealers), Pitlane (garages) and Route (freight companies) | ✅ | R110 |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

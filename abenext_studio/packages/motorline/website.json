@@ -1,0 +1,14 @@
+{
+ "website_name": "Kestrel Motors",
+ "company_name": "Kestrel Motors",
+ "tagline": "Find a car for your journey",
+ "contact_email": "hello@kestrel.example",
+ "contact_phone": "+1 555 0153",
+ "address": "Example Ring Road 88, Springfield",
+ "social_links": [
+  {
+   "network": "Instagram",
+   "url": "https://example.com/kestrel/instagram"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business Farwater Travel.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Farwater Travel",
+    "cta": {
+     "label": "Plan a trip",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Plan a trip",
+    "lead": "A season, a wish and the number of people are enough to begin.",
+    "interests": [
+     {
+      "label": "City and culture"
+     },
+     {
+      "label": "Mountains and nature"
+     },
+     {
+      "label": "Coast and islands"
+     },
+     {
+      "label": "Something made to measure"
+     }
+    ],
+    "button_label": "Plan a trip",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Trips",
+    "questions": [
+     {
+      "label": "When would you like to go?",
+      "kind": "text",
+      "required": false
+     },
+     {
+      "label": "How many people?",
+      "kind": "number",
+      "required": false
+     },
+     {
+      "label": "How long?",
+      "kind": "text",
+      "required": false
+     }
+    ],
+    "message_label": "What would make it a good trip?"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Farwater Travel plans small-group trips and journeys made to measure. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}
