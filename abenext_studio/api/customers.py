@@ -40,3 +40,13 @@ def update_all() -> dict:
 		frappe.throw(frappe._("The server helper isn't set up on this server. Update in the terminal instead."))
 	helper.request_update()
 	return customers.overview()
+
+
+@frappe.whitelist(methods=["POST"])
+def hold(name: str, on: bool) -> dict:
+	"""Stop, or start again, the pause-and-delete clock of an account that stopped paying (R107)."""
+	customers.require()
+	from abenext_studio.engine import lapse
+
+	lapse.hold(name, frappe.utils.cint(on))
+	return customers.overview()

@@ -110,8 +110,12 @@
 				<form id="refresh" class="cn-inline"><button class="cn-textbtn">{{ icon("refresh", 15) }}<span>Check again</span></button><p class="su-error cn-alert is-bad" role="alert" hidden></p></form>
 			</div>
 		</section>
-		{%- if s.state == "read_only" %}
-		<p class="cn-alert is-bad cn-rise" role="alert">Your Studio licence isn't active, so websites can't be added or edited. Published websites stay online. Renew it in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>.</p>
+		{%- if s.paused_on %}
+		<p class="cn-alert is-bad cn-rise" role="alert"><b>Your websites are paused</b> because your Studio licence wasn't renewed. Visitors see a paused page.{% if s.delete_on %} They and their data will be <b>deleted on {{ frappe.utils.formatdate(s.delete_on, "d MMMM yyyy") }}</b>.{% endif %} Renew in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a> to bring them back.</p>
+		{%- elif s.state == "read_only" %}
+		<p class="cn-alert is-bad cn-rise" role="alert">Your Studio licence isn't active, so websites can't be added or edited. Renew it in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>.</p>
+		{%- elif s.state == "grace" and s.grace_until %}
+		<p class="cn-alert cn-rise" role="status"><b>Payment due.</b> Your websites keep working until {{ frappe.utils.formatdate(s.grace_until, "d MMMM yyyy") }}; after that they are paused. Renew in <a href="{{ s.portal | e }}" target="_blank" rel="noopener">your Abenext account</a>.</p>
 		{%- endif %}
 
 		<section class="cn-section" aria-labelledby="ac-sites">

@@ -74,6 +74,28 @@ async function updateAll() {
 	}
 }
 
+async function hold(account, on) {
+	busy.value = account.name;
+	problem.value = "";
+	done.value = "";
+	try {
+		take(await call(`${API}.hold`, { name: account.name, on: on ? 1 : 0 }, { http: "POST" }));
+		done.value = on ? `${account.account_name} is on hold: its websites won't be paused or deleted.` : `${account.account_name} is no longer on hold.`;
+	} catch (e) {
+		problem.value = e.message;
+	} finally {
+		busy.value = "";
+	}
+}
+
+function lapseStage(a) {
+	if (a.hold) return ["On hold", "info"];
+	if (a.paused_on) return ["Paused", "error"];
+	if (a.licence_state === "grace") return ["Payment due", "warning"];
+	if (a.licence_state === "read_only" && a.lapse_reason !== "expired") return ["Not active: " + (a.lapse_reason || "unknown"), "neutral"];
+	return ["Not active", "warning"];
+}
+
 async function answer(request, approve) {
 	busy.value = request.name;
 	done.value = "";
@@ -162,6 +184,25 @@ async function copy(text) {
 							<StudioBadge :tone="l.ok ? 'success' : 'error'" dot>{{ l.ok ? "Done" : "Didn't work" }}</StudioBadge>
 							<span class="cu-sub">{{ l.message }}</span>
 							<span class="cu-sub">{{ timeAgo(l.creation) }}</span>
+						</div>
+					</li>
+				</ul>
+			</StudioCard>
+
+			<StudioCard v-if="data.unpaid && data.unpaid.length" class="cu-requests">
+				<h2 class="sc-h2">Accounts that stopped paying</h2>
+				<p class="cu-sub">After the grace period an account's websites are paused, then deleted with their data {{ data.keep_days }} days later. Hold stops both while you talk to the customer.</p>
+				<ul class="cu-list">
+					<li v-for="a in data.unpaid" :key="a.name" class="cu-request">
+						<div class="cu-main">
+							<b>{{ a.account_name }}</b>
+							<StudioBadge :tone="lapseStage(a)[1]" dot>{{ lapseStage(a)[0] }}</StudioBadge>
+							<span class="cu-sub"><a :href="`mailto:${a.user}`">{{ a.user }}</a> · {{ a.websites }} {{ a.websites === 1 ? "website" : "websites" }}</span>
+							<span v-if="a.grace_until && !a.paused_on" class="cu-sub">Websites keep working until {{ a.grace_until }}</span>
+							<span v-if="a.paused_on" class="cu-sub">Paused on {{ a.paused_on }}<template v-if="a.delete_on">; deleted on <b>{{ a.delete_on }}</b></template></span>
+						</div>
+						<div class="cu-actions">
+							<StudioButton size="sm" :disabled="!!busy" :aria-label="`${a.hold ? 'Release' : 'Hold'} ${a.account_name}`" @click="hold(a, !a.hold)">{{ busy === a.name ? "Saving…" : a.hold ? "Release hold" : "Hold" }}</StudioButton>
 						</div>
 					</li>
 				</ul>

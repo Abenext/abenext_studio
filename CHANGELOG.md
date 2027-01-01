@@ -4,6 +4,9 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 
 ## [Unreleased]
 
+### Added (accounts that stop paying)
+- Accounts for several websites that stop paying: after the grace period their websites show a paused page, and 30 days later the server helper deletes them with their data and closes the account. Emails before each step; paying brings everything back; **Hold** on the Customers screen stops it. Removed websites are deleted 30 days after removal (R107).
+
 ### Changed
 - Publishing no longer stops at example content from a template; each example item is listed as a warning (R106).
 - The account console has a new design: plan at a glance, websites as cards, a clearer new-website form, and a welcome page for visitors.

@@ -43,7 +43,7 @@ for _name in [n for n in dir(test_own_domain.TestConnect) if n.startswith("test"
 class TestPlan(HelperCase):
 	def test_spares_and_domains_whose_dns_is_ready(self):
 		frappe.db.set_single_value(signup.SETTINGS, "keep_spares", 3)
-		self.assertEqual(helper.plan(), {"spares_needed": 2, "domains": [], "update": False})
+		self.assertEqual(helper.plan(), {"spares_needed": 2, "domains": [], "update": False, "delete": []})
 		api.ask("shop.example")
 		self.dns = {}
 		self.assertEqual(helper.plan()["domains"], [], "not until the DNS points here")
@@ -126,6 +126,8 @@ class TestRootScript(HelperCase):
 
 	def fake_desk(self, conf, method, stdin=None, **kwargs):
 		self.desk_calls.append((method, kwargs))
+		if method == "drop_site":
+			assert stdin == "pw\n", "the password goes through the pipe, never the command line"
 		return self.answers.get(method, {"ok": True})
 
 	def test_a_domain_is_connected_with_checked_commands_only(self):
@@ -152,6 +154,14 @@ class TestRootScript(HelperCase):
 		with patch.object(host_helper, "root", lambda *c: c[0] != "certbot"):
 			host_helper.connect(self.conf, {"domain": "shop.example", "site": "shop-site.example.com"})
 		self.assertEqual([m for m, _k in self.desk_calls], ["domain_prepare", "domain_undo"])
+
+	def test_deleting_passes_the_password_by_pipe_and_removes_certificates(self):
+		self.answers["drop_site"] = {"ok": True, "certs": ["www.shop.example", "bad name; rm -rf /"]}
+		with patch.object(host_helper, "db_password", return_value="pw"), patch.object(host_helper, "nginx", return_value=True) as nginx:
+			host_helper.delete(self.conf, [{"site": "shop-site.example.com"}, {"site": "start.sites.example.com"}, {"site": "spare-0a"}, {"site": "../etc"}])
+		self.assertEqual(self.desk_calls, [("drop_site", {"site": "shop-site.example.com"})], "never the desk, a spare or a strange name")
+		self.assertEqual([c for c in self.root_ran if c[0] == "certbot"], [("certbot", "delete", "--non-interactive", "--cert-name", "www.shop.example")])
+		nginx.assert_called_once()
 
 	def test_the_password_file_must_be_roots_alone(self):
 		path = os.path.join(self.bench, "pw")

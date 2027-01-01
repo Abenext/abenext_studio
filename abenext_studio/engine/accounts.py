@@ -251,7 +251,15 @@ def sync(account, quietly: bool = False):
 	try:
 		reply = _signed(account, "entitlement", app_version=abenext_studio.__version__)
 		payload = _accept(account, reply.get("entitlement"))
-		account.db_set({"entitlement": json.dumps(reply["entitlement"]), "plan": payload.get("plan"), "licence_state": payload.get("state")})
+		account.db_set(
+			{
+				"entitlement": json.dumps(reply["entitlement"]),
+				"plan": payload.get("plan"),
+				"licence_state": payload.get("state"),
+				"grace_until": payload.get("grace_until"),
+				"lapse_reason": payload.get("read_only_reason") if payload.get("state") == "read_only" else None,
+			}
+		)
 		_counts(account, _signed(account, "websites"))
 	except AccountError as e:
 		account.db_set({"last_error": str(e)[:500], "last_synced": now_datetime()})
@@ -276,7 +284,7 @@ def daily():
 def websites(account) -> list[dict]:
 	rows = frappe.get_all(
 		WEBSITE,
-		filters={"account": account.name, "status": ["!=", "Removed"]},
+		filters={"account": account.name, "status": ["not in", ["Removed", "Deleted"]]},
 		fields=["name", "client", "site", "status", "domain", "made_on", "last_error"],
 		order_by="creation",
 	)
@@ -300,6 +308,9 @@ def describe(account) -> dict:
 		"base_domain": signup.settings().base_domain,
 		"portal": licence.PORTAL,
 		"websites": websites(account),
+		"grace_until": str(account.grace_until) if account.grace_until else None,
+		"paused_on": str(account.paused_on) if account.paused_on else None,
+		"delete_on": str(account.delete_on) if account.delete_on else None,
 	}
 
 
@@ -330,7 +341,7 @@ def new_website(account, client: str, address: str, domain: str | None = None) -
 	with filelock("studio_signup_create", timeout=TIMEOUT + 20):
 		frappe.db.commit()  # nosemgrep: see what the previous holder of the lock saved
 		# the address chosen when signing up belongs to the account itself, for its first website
-		if not signup.is_free(address, besides=account.signup) or frappe.db.exists(WEBSITE, {"address": address, "status": ["!=", "Removed"]}):
+		if not signup.is_free(address, besides=account.signup) or frappe.db.exists(WEBSITE, {"address": address, "status": ["!=", "Deleted"]}):
 			raise AccountError(_("This address is taken. Choose another one."))
 		if not signup.spares():
 			signup._tell_owner(_("No spare sites are left for {0}").format(account.account_name), frappe._dict(business=account.account_name, person=client, email=account.user, address=address, name=account.name))
@@ -407,7 +418,9 @@ def remove_website(account, website: str) -> dict:
 		return {"removed": True}
 	reply = _signed(account, "release_site", website_domain=row.site)
 	_counts(account, reply)
-	row.db_set({"status": "Removed", "removed_on": now_datetime()})
+	from abenext_studio.engine import lapse
+
+	row.db_set({"status": "Removed", "removed_on": now_datetime(), "delete_on": lapse.removal_date()})
 	signup._tell_owner(_("Website removed from an account: {0}").format(row.site), frappe._dict(business=account.account_name, person=row.client, email=account.user, address=row.address, name=account.name))
 	return {"removed": True}
 
