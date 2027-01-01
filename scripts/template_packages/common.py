@@ -41,9 +41,9 @@ def write(pid,src,meta,website,menus,pages,content,media,colors=None,extra_theme
     vers={p.parent.name:json.load(open(p))['version'] for p in (ROOT.parent/'components').glob('*/component.json')}
     for p in pages:
         for s in p['sections']: comps[s['component']]='^'+'.'.join(vers[s['component']].split('.')[:2])+'.0'
-    m={"format":"abenext-studio-template","format_version":1,"id":pid,"name":meta['name'],"version":"1.0.0","summary":meta['summary'],
+    m={"format":"abenext-studio-template","format_version":1,"id":pid,"name":meta['name'],"version":"0.1.0","summary":meta['summary'],
      "author":{"name":"Abenext","url":"https://abenext.com"},"licence":{"type":"commercial","tier":"premium","file":"LICENCE.md"},
-     "categories":meta['categories'],"motion_level":"low","status":"production","engine":">=1.0.0 <2.0.0",
+     "categories":meta['categories'],"motion_level":"low","status":"concept","engine":">=1.0.0 <2.0.0",
      "requires":{"components":comps,"presets":meta['presets'],"content_types":list(content)},"pages":[p['key'] for p in pages],
      "sample":{"short_name":website['website_name'],"description":meta['blurb']},"parts":meta['parts']}
     def w(p,o): p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(o,indent=1,ensure_ascii=False)+"\n")

@@ -3,7 +3,7 @@
  "format_version": 1,
  "id": "crumb",
  "name": "Crumb",
- "version": "1.0.0",
+ "version": "0.1.0",
  "summary": "A warm, playful website for cafés and bakeries: what's baked each morning with its own pages, a loaf up close, the story of the oven, and orders to pick up.",
  "author": {
   "name": "Abenext",
@@ -20,7 +20,7 @@
   "shop"
  ],
  "motion_level": "low",
- "status": "production",
+ "status": "concept",
  "engine": ">=1.0.0 <2.0.0",
  "requires": {
   "components": {
