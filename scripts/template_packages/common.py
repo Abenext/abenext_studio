@@ -37,6 +37,8 @@ def write(pid,src,meta,website,menus,pages,content,media,colors=None,extra_theme
     col={k:v.lower() for k,v in t['colors'].items()}; col.update(colors or {})
     theme={"theme_name":meta['name'],"colors":col,"shape":t['shape'],"type":{"families":{k:fam(v) for k,v in t['type']['families'].items()},"scale":meta.get('scale') or t['type']['scale']}}
     if extra_theme: theme.update(extra_theme)
+    if sum(int(col["surface"][i:i+2],16) for i in (1,3,5))<300:  # dark pages: notes, ticks and form errors in light colours
+        theme["colors"]={"success":"#86dba6","success-tint":"#17362a","warning":"#f2cb7f","warning-tint":"#3b2d12","error":"#ffa79e","error-tint":"#431d1b","info":"#a3c8f5","info-tint":"#1b2f47",**col}
     comps={}
     vers={p.parent.name:json.load(open(p))['version'] for p in (ROOT.parent/'components').glob('*/component.json')}
     for p in pages:

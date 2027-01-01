@@ -1,0 +1,79 @@
+{
+ "theme_name": "Uptime",
+ "colors": {
+  "success": "#86dba6",
+  "success-tint": "#17362a",
+  "warning": "#f2cb7f",
+  "warning-tint": "#3b2d12",
+  "error": "#ffa79e",
+  "error-tint": "#431d1b",
+  "info": "#a3c8f5",
+  "info-tint": "#1b2f47",
+  "brand": "#50d5e0",
+  "brand-on": "#000000",
+  "action": "#50d5e0",
+  "action-hover": "#65dae4",
+  "action-active": "#77dee7",
+  "action-on": "#000000",
+  "action-disabled": "#353e45",
+  "action-disabled-on": "#fff9ef",
+  "ink": "#fff9ef",
+  "ink-muted": "#c6c4bf",
+  "ink-subtle": "#c6c4bf",
+  "ink-inverse": "#ffffff",
+  "link": "#50d5e0",
+  "link-hover": "#65dae4",
+  "surface": "#111d27",
+  "surface-alt": "#14222c",
+  "surface-tint": "#162632",
+  "surface-dark": "#213637",
+  "surface-dark-elevated": "#374a4b",
+  "border": "#3c454b",
+  "border-strong": "#6b7173",
+  "border-interactive": "#818688",
+  "border-dark": "#6f7c7d",
+  "focus-ring": "#50d5e0",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 2,
+   "md": 3,
+   "lg": 6,
+   "xl": 9,
+   "2xl": 12
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    52
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    26
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

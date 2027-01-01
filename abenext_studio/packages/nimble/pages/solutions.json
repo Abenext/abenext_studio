@@ -1,0 +1,154 @@
+{
+ "key": "solutions",
+ "title": "Solutions",
+ "route": "/solutions",
+ "status": "Included",
+ "seo_description": "Solutions of the sample business Tidewell.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "Tidewell",
+    "cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "photo",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Solutions"
+     }
+    ],
+    "heading": "Solutions",
+    "lead": "The same app, arranged for different days.",
+    "primary_cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "image": {
+     "asset": "media:collaboration.webp"
+    }
+   }
+  },
+  {
+   "key": "features",
+   "component": "features.grid",
+   "variant": "cards",
+   "anchor": "features",
+   "props": {
+    "heading": "Made for teams like these",
+    "items": [
+     {
+      "icon": "palette",
+      "title": "Design and marketing",
+      "text": "Requests, versions and approvals in order."
+     },
+     {
+      "icon": "hammer",
+      "title": "Workshops and trades",
+      "text": "Jobs, materials and who's where tomorrow."
+     },
+     {
+      "icon": "headset",
+      "title": "Support teams",
+      "text": "Questions from customers, sorted and answered."
+     },
+     {
+      "icon": "book-open",
+      "title": "Schools and clubs",
+      "text": "Plans, lists and a calendar everybody reads."
+     }
+    ]
+   },
+   "style": {
+    "columns": "2"
+   }
+  },
+  {
+   "key": "rows",
+   "component": "content.picture-rows",
+   "variant": "alternate",
+   "anchor": "rows",
+   "props": {
+    "rows": [
+     {
+      "image": {
+       "asset": "media:phone-app.webp"
+      },
+      "title": "On the road",
+      "text": "Tick things off on your phone. The office sees it at once."
+     },
+     {
+      "image": {
+       "asset": "media:reporting.webp"
+      },
+      "title": "At the end of the month",
+      "text": "Open the report and talk about the next step instead of the last one."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "centered",
+   "props": {
+    "heading": "See it with your own work in it.",
+    "text": "Bring one messy project to the demo. We'll set it up together.",
+    "primary_cta": {
+     "label": "Request a demo",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Product",
+     "target": {
+      "type": "page",
+      "page": "@product"
+     }
+    }
+   },
+   "style": {
+    "surface": "brand",
+    "inset": true
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Tidewell is an app that keeps small teams' work in one place. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

@@ -8,6 +8,7 @@ All notable changes to Abenext Studio. Dates are in Asia/Karachi time.
 - Batch 1 of 10: Verdict (law firms), Dentara (dental clinics), Ledger (accountants), Nocturne (restaurants) and Crumb (cafés and bakeries), with 25 original pictures (R110).
 - Batch 2 of 10: Haven (estate agents), Forgeworks (builders), Axis (architects), Stillroom (interior designers) and Rep (gyms).
 - Batch 3 of 10: Still (yoga studios), Veloura (salons and spas), Clip (barbers), Cedar (schools) and Skillpath (online academies).
+- Batch 4 of 10: Nimble (software companies), Uptime (IT companies), Signal (marketing agencies), Exposure (photographers) and Vow (wedding planners).
 - Centred heroes and centred call-to-action bands keep their small heading in the middle.
 
 ### Added (one login)

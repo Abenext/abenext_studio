@@ -1,6 +1,14 @@
 {
  "theme_name": "Rep",
  "colors": {
+  "success": "#86dba6",
+  "success-tint": "#17362a",
+  "warning": "#f2cb7f",
+  "warning-tint": "#3b2d12",
+  "error": "#ffa79e",
+  "error-tint": "#431d1b",
+  "info": "#a3c8f5",
+  "info-tint": "#1b2f47",
   "brand": "#c9ed5a",
   "brand-on": "#000000",
   "action": "#c9ed5a",

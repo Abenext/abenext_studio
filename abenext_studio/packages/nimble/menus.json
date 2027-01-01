@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Product",
+   "page": "@product"
+  },
+  {
+   "label": "Solutions",
+   "page": "@solutions"
+  },
+  {
+   "label": "Questions",
+   "page": "@home",
+   "anchor": "faq"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Product",
+     "page": "@product"
+    },
+    {
+     "label": "Solutions",
+     "page": "@solutions"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Questions",
+     "page": "@home",
+     "anchor": "faq"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}

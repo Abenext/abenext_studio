@@ -1,0 +1,50 @@
+{
+ "Header": [
+  {
+   "label": "Portfolio",
+   "page": "@portfolio"
+  },
+  {
+   "label": "Sessions",
+   "page": "@sessions"
+  },
+  {
+   "label": "Gallery",
+   "page": "@home",
+   "anchor": "gallery"
+  },
+  {
+   "label": "Contact",
+   "page": "@contact"
+  }
+ ],
+ "Footer": [
+  {
+   "label": "Explore",
+   "children": [
+    {
+     "label": "Portfolio",
+     "page": "@portfolio"
+    },
+    {
+     "label": "Sessions",
+     "page": "@sessions"
+    }
+   ]
+  },
+  {
+   "label": "Get in touch",
+   "children": [
+    {
+     "label": "Gallery",
+     "page": "@home",
+     "anchor": "gallery"
+    },
+    {
+     "label": "Contact",
+     "page": "@contact"
+    }
+   ]
+  }
+ ]
+}
