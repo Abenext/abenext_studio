@@ -1,0 +1,14 @@
+{
+ "website_name": "The Longtable Project",
+ "company_name": "The Longtable Project",
+ "tagline": "Small acts, shared purpose",
+ "contact_email": "hello@longtable.example",
+ "contact_phone": "+1 555 0171",
+ "address": "The Old Library, Example Street, Springfield",
+ "social_links": [
+  {
+   "network": "Facebook",
+   "url": "https://example.com/longtable/facebook"
+  }
+ ]
+}

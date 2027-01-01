@@ -1,0 +1,148 @@
+{
+ "key": "approach",
+ "title": "Approach",
+ "route": "/approach",
+ "status": "Included",
+ "seo_description": "Approach of the sample business Holm & Varga.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Holm & Varga",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "intro",
+   "component": "hero.page",
+   "variant": "card",
+   "props": {
+    "breadcrumbs": [
+     {
+      "label": "Home",
+      "target": {
+       "type": "page",
+       "page": "@home"
+      }
+     },
+     {
+      "label": "Approach"
+     }
+    ],
+    "heading": "Approach",
+    "lead": "We slow down at the beginning, so you can move faster later.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "card": {
+     "icon": "check",
+     "title": "Our promises",
+     "points": [
+      "One named partner",
+      "A written question before we start",
+      "Bad news early",
+      "An end date"
+     ]
+    }
+   }
+  },
+  {
+   "key": "steps",
+   "component": "timeline.progress",
+   "variant": "horizontal",
+   "anchor": "steps",
+   "props": {
+    "heading": "Five weeks, not five months",
+    "steps": [
+     {
+      "icon": "search",
+      "title": "Ask",
+      "text": "We talk to the people who do the work."
+     },
+     {
+      "icon": "chart-column",
+      "title": "Look",
+      "text": "At your numbers, and at what's missing from them."
+     },
+     {
+      "icon": "flask-conical",
+      "title": "Test",
+      "text": "One idea, small, in real life."
+     },
+     {
+      "icon": "target",
+      "title": "Decide",
+      "text": "With the facts on the table and the doubts beside them."
+     },
+     {
+      "icon": "refresh-cw",
+      "title": "Return",
+      "text": "After a while, to see what held."
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "text",
+   "component": "content.rich-text",
+   "variant": "side-heading",
+   "props": {
+    "body": "<p>Plans look best on paper. So we try the riskiest part first, with one team or one shop, and learn what the spreadsheet couldn't tell us.</p>",
+    "heading": "Why we test before we advise",
+    "eyebrow": "How we think"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What would you ask, if nobody were listening?",
+    "text": "That's usually the right question. Bring it to a first talk.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Holm & Varga advises companies that have come to a fork in the road. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

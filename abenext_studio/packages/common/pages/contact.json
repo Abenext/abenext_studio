@@ -1,0 +1,75 @@
+{
+ "key": "contact",
+ "title": "Contact",
+ "route": "/contact",
+ "status": "Included",
+ "seo_description": "Contact the sample business The Longtable Project.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "split",
+   "props": {
+    "brand_text": "The Longtable Project",
+    "cta": {
+     "label": "Get involved",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "form",
+   "component": "form.enquiry",
+   "variant": "split",
+   "props": {
+    "heading": "Get involved",
+    "lead": "Tell us a little about yourself. To donate, ask us here first: we'll send you our details personally.",
+    "interests": [
+     {
+      "label": "Volunteer"
+     },
+     {
+      "label": "Give things"
+     },
+     {
+      "label": "Make a donation"
+     },
+     {
+      "label": "Partner with us"
+     },
+     {
+      "label": "I need help"
+     }
+    ],
+    "button_label": "Get involved",
+    "show_company": false,
+    "show_phone": true,
+    "eyebrow": "Join in",
+    "questions": [
+     {
+      "label": "When are you free?",
+      "kind": "choice",
+      "required": false,
+      "choices": "Mornings\nAfternoons\nEvenings\nWeekends"
+     }
+    ],
+    "message_label": "What would you like to do, or what do you need?",
+    "success_text": "Thank you. Someone from the table will write back."
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "The Longtable Project brings neighbours together around food, learning and a garden. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

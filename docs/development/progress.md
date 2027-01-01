@@ -52,6 +52,7 @@
 | Industry templates, batch 6 of 10: Weft (textile makers), Grain (furniture makers), Imprint (printers and packaging), Torque (machinery suppliers) and Daylight (solar installers) | ✅ | R110 |
 | Industry templates, batch 7 of 10: Careline (hospitals and clinics), Remedy (pharmacies), Pawcare (vets), Freshspace (cleaning companies) and Fixpoint (plumbers and electricians) | ✅ | R110 |
 | Industry templates, batch 8 of 10: Thread (fashion boutiques), Aurelia (jewellers), Basket (grocers), Circuit (electronics shops) and Fieldnote (farms) | ✅ | R110 |
+| Industry templates, batch 9 of 10: Common (charities), Salaam (mosques and community centres), Perspective (consulting firms), Match (recruitment agencies) and Coverline (insurance brokers) | ✅ | R110 |
 
 ## Milestone 1.8 — Launch readiness for client websites (built, waiting for the owner's review)
 

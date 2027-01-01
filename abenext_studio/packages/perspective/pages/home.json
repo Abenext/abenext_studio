@@ -1,0 +1,201 @@
+{
+ "key": "home",
+ "title": "Home",
+ "route": "/",
+ "status": "Included",
+ "seo_description": "Sample website: Holm & Varga advises companies that have come to a fork in the road.",
+ "sections": [
+  {
+   "key": "header",
+   "component": "nav.header-mega",
+   "variant": "right",
+   "props": {
+    "brand_text": "Holm & Varga",
+    "cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    }
+   },
+   "style": {
+    "sticky": true
+   }
+  },
+  {
+   "key": "hero",
+   "component": "hero.split",
+   "variant": "image-right",
+   "props": {
+    "eyebrow": "Management consulting",
+    "heading": "See the next step clearly.",
+    "lead": "We help owners and boards decide what to do next, and stay until it's working.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    },
+    "image": {
+     "asset": "media:workshop.webp"
+    }
+   },
+   "style": {
+    "image_shape": "square"
+   }
+  },
+  {
+   "key": "list",
+   "component": "collection.cards",
+   "variant": "icons",
+   "anchor": "list",
+   "props": {
+    "collection": "studio.service",
+    "limit": 3,
+    "heading": "Where we're useful",
+    "eyebrow": "Services",
+    "link_label": "Read more",
+    "more": {
+     "label": "See all services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "columns": "3"
+   }
+  },
+  {
+   "key": "cases",
+   "component": "collection.case-study-explorer",
+   "variant": "side",
+   "anchor": "cases",
+   "props": {
+    "eyebrow": "Case studies",
+    "heading": "Three decisions, and how they were made",
+    "lead": "Sample stories about fictional companies.",
+    "collection": "studio.case-study",
+    "limit": 3,
+    "challenge_label": "The question",
+    "steps_label": "What we did",
+    "results_label": "What changed",
+    "kind_names": [
+     {
+      "kind": "Plan",
+      "name": "Ask"
+     },
+     {
+      "kind": "Build",
+      "name": "Test"
+     },
+     {
+      "kind": "Launch",
+      "name": "Decide"
+     }
+    ]
+   },
+   "style": {
+    "surface": "alt"
+   }
+  },
+  {
+   "key": "pairs",
+   "component": "content.problem-outcome",
+   "variant": "grid",
+   "anchor": "pairs",
+   "props": {
+    "heading": "What to expect from us",
+    "pairs": [
+     {
+      "problem": "A slide deck with a hundred pages",
+      "outcome": "Two pages, and someone who can defend them."
+     },
+     {
+      "problem": "Words like “synergy”",
+      "outcome": "Words your team already uses."
+     },
+     {
+      "problem": "Juniors after the contract is signed",
+      "outcome": "The people you met are the people who come."
+     },
+     {
+      "problem": "Advice that ends at the door",
+      "outcome": "We return after three months to see what held."
+     }
+    ],
+    "eyebrow": "Plainly put"
+   }
+  },
+  {
+   "key": "faq",
+   "component": "content.faq",
+   "variant": "split",
+   "anchor": "faq",
+   "props": {
+    "heading": "Before we meet",
+    "questions": [
+     {
+      "question": "Do you know our industry?",
+      "answer": "Perhaps. We know how to ask. You know the industry."
+     },
+     {
+      "question": "How do you charge?",
+      "answer": "A fixed price for a defined question. Longer work by the month, with an end date."
+     },
+     {
+      "question": "Is our first talk confidential?",
+      "answer": "Yes. We can sign an agreement before you send anything."
+     }
+    ]
+   },
+   "style": {
+    "surface": "tint"
+   }
+  },
+  {
+   "key": "cta",
+   "component": "cta.band",
+   "variant": "split",
+   "props": {
+    "heading": "What would you ask, if nobody were listening?",
+    "text": "That's usually the right question. Bring it to a first talk.",
+    "primary_cta": {
+     "label": "Book a consultation",
+     "target": {
+      "type": "page",
+      "page": "@contact"
+     }
+    },
+    "secondary_cta": {
+     "label": "Services",
+     "target": {
+      "type": "page",
+      "page": "@services"
+     }
+    }
+   },
+   "style": {
+    "surface": "dark"
+   }
+  },
+  {
+   "key": "footer",
+   "component": "nav.footer-columns",
+   "variant": "tinted",
+   "props": {
+    "blurb": "Holm & Varga advises companies that have come to a fork in the road. This is sample content: replace it with your own."
+   }
+  }
+ ]
+}

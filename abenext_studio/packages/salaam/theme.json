@@ -1,0 +1,71 @@
+{
+ "theme_name": "Salaam",
+ "colors": {
+  "brand": "#23604c",
+  "brand-on": "#ffffff",
+  "action": "#23604c",
+  "action-hover": "#1f5443",
+  "action-active": "#1b4b3b",
+  "action-on": "#ffffff",
+  "action-disabled": "#d6d5ca",
+  "action-disabled-on": "#202523",
+  "ink": "#202523",
+  "ink-muted": "#535752",
+  "ink-subtle": "#535752",
+  "ink-inverse": "#ffffff",
+  "link": "#23604c",
+  "link-hover": "#1f5443",
+  "surface": "#f6f4e8",
+  "surface-alt": "#f1f1e4",
+  "surface-tint": "#eceedf",
+  "surface-dark": "#1d2a28",
+  "surface-dark-elevated": "#343f3e",
+  "border": "#cfcfc5",
+  "border-strong": "#a5a59d",
+  "border-interactive": "#6b6b66",
+  "border-dark": "#6c7573",
+  "focus-ring": "#23604c",
+  "focus-ring-on-dark": "#ffffff"
+ },
+ "shape": {
+  "radius": {
+   "sm": 3,
+   "md": 6,
+   "lg": 12,
+   "xl": 18,
+   "2xl": 24
+  }
+ },
+ "type": {
+  "families": {
+   "heading": "'Noto Kufi Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "body": "'Tajawal', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "scale": {
+   "display": [
+    40,
+    68
+   ],
+   "h1": [
+    34,
+    54
+   ],
+   "h2": [
+    28,
+    42
+   ],
+   "h3": [
+    21,
+    27
+   ],
+   "h4": [
+    18,
+    21
+   ],
+   "body": [
+    16,
+    17
+   ]
+  }
+ }
+}

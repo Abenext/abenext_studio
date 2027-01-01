@@ -1,0 +1,14 @@
+{
+ "website_name": "Fairlead People",
+ "company_name": "Fairlead People",
+ "tagline": "Bring the right people together",
+ "contact_email": "hello@fairlead.example",
+ "contact_phone": "+1 555 0174",
+ "address": "Example Terrace 21, Springfield",
+ "social_links": [
+  {
+   "network": "LinkedIn",
+   "url": "https://example.com/fairlead/linkedin"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Personal cover",
+  "slug": "personal-cover",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Liability, home, car and the people you love.",
+   "body": "<p>We begin with what could ruin you, not with what could annoy you. Often you need fewer policies than you have.</p>",
+   "image": "media:personal.webp",
+   "icon": "heart"
+  }
+ },
+ {
+  "title": "Business cover",
+  "slug": "business-cover",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "For shops, trades and offices.",
+   "body": "<p>We visit, look at the building and the work, and ask what would stop you from opening tomorrow.</p><ul><li>Liability and contents</li><li>Interruption</li><li>Vehicles and machines</li></ul>",
+   "image": "media:business.webp",
+   "icon": "briefcase"
+  }
+ },
+ {
+  "title": "Policy review",
+  "slug": "policy-review",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Everything you have, on one page.",
+   "body": "<p>Bring the folder. We sort: keep, change, cancel. You decide, and we write the letters.</p>",
+   "image": "media:review.webp",
+   "icon": "scan-text"
+  }
+ }
+]

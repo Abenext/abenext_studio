@@ -1,0 +1,122 @@
+[
+ {
+  "title": "Team lead, customer service",
+  "slug": "team-lead-customer-service",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Eight people, many phones and a boss who listens.",
+   "body": "<p>You'll plan shifts, train newcomers and take the calls nobody else wants. Some Saturdays.</p>",
+   "image": "media:meeting.webp",
+   "category": "Service",
+   "options": [
+    {
+     "label": "Where",
+     "value": "Springfield, on site"
+    },
+    {
+     "label": "Hours",
+     "value": "Full time"
+    },
+    {
+     "label": "Start",
+     "value": "By agreement"
+    },
+    {
+     "label": "Pay",
+     "value": "Add the range"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Bookkeeper, part time",
+  "slug": "bookkeeper-part-time",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "Quiet office, loud coffee machine.",
+   "body": "<p>You keep the books of a family company and explain them once a month to the owner.</p>",
+   "image": "media:candidates.webp",
+   "category": "Finance",
+   "options": [
+    {
+     "label": "Where",
+     "value": "Springfield, partly from home"
+    },
+    {
+     "label": "Hours",
+     "value": "Part time"
+    },
+    {
+     "label": "Start",
+     "value": "Soon"
+    },
+    {
+     "label": "Pay",
+     "value": "Add the range"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Warehouse planner",
+  "slug": "warehouse-planner",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "You like it when things fit.",
+   "body": "<p>You decide what goes where and when it leaves. Experience helps; a clear head helps more.</p>",
+   "image": "media:employers.webp",
+   "category": "Logistics",
+   "options": [
+    {
+     "label": "Where",
+     "value": "Springfield, on site"
+    },
+    {
+     "label": "Hours",
+     "value": "Full time, two shifts"
+    },
+    {
+     "label": "Start",
+     "value": "Next month"
+    },
+    {
+     "label": "Pay",
+     "value": "Add the range"
+    }
+   ]
+  }
+ },
+ {
+  "title": "Junior designer",
+  "slug": "junior-designer",
+  "studio_status": "Approved",
+  "sort_order": 4,
+  "values": {
+   "summary": "A first job with real work in it.",
+   "body": "<p>Packaging, pages and posters, with someone beside you who explains why.</p>",
+   "image": "media:cards.webp",
+   "category": "Design",
+   "options": [
+    {
+     "label": "Where",
+     "value": "Springfield, partly from home"
+    },
+    {
+     "label": "Hours",
+     "value": "Full time"
+    },
+    {
+     "label": "Start",
+     "value": "By agreement"
+    },
+    {
+     "label": "Pay",
+     "value": "Add the range"
+    }
+   ]
+  }
+ }
+]

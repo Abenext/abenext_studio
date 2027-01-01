@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Strategy",
+  "slug": "strategy",
+  "studio_status": "Approved",
+  "sort_order": 1,
+  "values": {
+   "summary": "Where to go, and what to leave behind.",
+   "body": "<p>We work out the two or three real options, what each would cost and what would have to be true for it to succeed.</p>",
+   "image": "media:strategy.webp",
+   "icon": "compass"
+  }
+ },
+ {
+  "title": "Operations",
+  "slug": "operations",
+  "studio_status": "Approved",
+  "sort_order": 2,
+  "values": {
+   "summary": "The same work, with fewer detours.",
+   "body": "<p>We follow an order through your company, step by step, and remove what nobody would miss.</p>",
+   "image": "media:operations.webp",
+   "icon": "settings"
+  }
+ },
+ {
+  "title": "Transformation",
+  "slug": "transformation",
+  "studio_status": "Approved",
+  "sort_order": 3,
+  "values": {
+   "summary": "Change that survives the second month.",
+   "body": "<p>Small steps, visible results and a team that owns them. We plan our own departure from day one.</p>",
+   "image": "media:transformation.webp",
+   "icon": "refresh-cw"
+  }
+ }
+]
